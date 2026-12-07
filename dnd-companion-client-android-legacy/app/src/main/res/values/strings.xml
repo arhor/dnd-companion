@@ -3,7 +3,6 @@
     <string name="action_character">Select Character</string>
     <string name="action_custom">Custom Data</string>
     <string name="action_delete">Delete Character</string>
-    <string name="action_export">Import / Export</string>
     <string name="action_level">Level Up</string>
     <string name="action_new">New Character</string>
     <string name="action_rest">Short/Long Rest</string>

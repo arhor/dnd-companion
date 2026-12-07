@@ -1,15 +1,11 @@
 package io.github.arhor.dnd.companion.data
 
-import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import io.github.arhor.dnd.companion.domain.BackupStub
-import java.io.FileOutputStream
-import java.io.IOException
-import java.io.InputStream
 
 class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata.db", null, 13) {
     override fun onDowngrade(sQLiteDatabase: SQLiteDatabase?, i: Int, i2: Int) {
@@ -505,7 +501,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                 }
             }
         }
-    }
+    }.toMutableList()
 
     fun setBackground(colorCode: Int) {
         readableDatabase.use { db ->
@@ -522,23 +518,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                 put("backgroundColor", colorCode.toString())
             }
             db.update("characterlist", values, "dataId = '1'", null)
-        }
-    }
-
-    @Throws(IOException::class)
-    fun importDatabase(source: InputStream) {
-        close()
-        FileOutputStream(DB_FILEPATH).use { target ->
-            val buff = ByteArray(8192)
-            var numBytesRead: Int
-            do {
-                numBytesRead = source.read(buff).also {
-                    if (it > 0) {
-                        target.write(buff, 0, it)
-                    }
-                }
-            } while (numBytesRead > 0)
-            writableDatabase.close()
         }
     }
 
@@ -579,7 +558,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                             )
                         } while (it.moveToNext())
                     }
-                }
+                }.toMutableList()
             }
         }
 
@@ -636,10 +615,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
     }
 
     companion object {
-        @SuppressLint("SdCardPath")
-        const val DB_FILEPATH =
-            "/data/data/io.github.arhor.dnd.companion/databases/charactersheetdata.db"
-
         private val commonCharacterColumns = """
             dataId                INTEGER PRIMARY KEY,
             initMiscMod           TEXT    NOT NULL DEFAULT '',

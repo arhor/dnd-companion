@@ -23,7 +23,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -40,13 +39,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
-import java.io.FileDescriptor;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.lang.reflect.Array;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
@@ -160,26 +155,8 @@ public class MainActivity extends AppCompatActivity {
     public int pageHeight = 0;
     public int MAX_SPELL_TYPES = 25;
     public int[][] spellsPerLevel = (int[][]) Array.newInstance(Integer.TYPE, 10, 20);
-    public boolean hideActionBar = false;
     public boolean waitForInput = false;
     public long MAX_BACKUP_ENTRIES = 20;
-    public ActivityResultLauncher<Intent> exportDBLauncher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        activityResult -> {
-            if (activityResult.getResultCode() != -1 || activityResult.getData() == null || activityResult.getData().getData() == null)
-                return;
-            Uri uri = activityResult.getData().getData();
-            try (InputStream in = new FileInputStream(getDatabasePath("charactersheetdata.db"));
-                 OutputStream out = getContentResolver().openOutputStream(uri)) {
-                if (out == null) throw new IOException("Unable to open export destination");
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = in.read(buffer)) > 0) out.write(buffer, 0, count);
-            } catch (Exception error) {
-                Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
-            }
-        }
-    );
     public ActivityResultLauncher<Intent> openCustomDataFileActivityResultLauncher = registerForActivityResult(
         new ActivityResultContracts.StartActivityForResult(),
         result -> {
@@ -196,10 +173,6 @@ public class MainActivity extends AppCompatActivity {
             MainActivity.this.customManager.importJSONObjectFromString(contents.toString());
             MainActivity.this.customManager.processDuplicateLists();
         }
-    );
-    public ActivityResultLauncher<Intent> importDBLauncher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        this::m222x9c22a835
     );
     public ViewPager mPager;
     public FragmentStatePagerAdapter mPagerAdapter;
@@ -3100,10 +3073,19 @@ public class MainActivity extends AppCompatActivity {
         String str;
         ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < list.size(); i++) {
-            String str2 = list.get(i).getName();
+            final BackupStub backup = list.get(i);
+            if (backup == null) {
+                continue;
+            }
+
+            final String characterName = backup.getName();
+            if (characterName == null) {
+                continue;
+            }
+
             try {
-                str = str2.split("⊠")[15] + ", " + str2.split("⊠")[16];
-                date = getDate(Timestamp.valueOf(list.get(i).getTime()));
+                str = characterName.split("⊠")[15] + ", " + characterName.split("⊠")[16];
+                date = getDate(Timestamp.valueOf(backup.getTime()));
             } catch (Exception unused) {
                 date = "";
                 str = " , ";
@@ -3197,7 +3179,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main, menu);
-        menu.getItem(1).setVisible(this.hideActionBar);
         return true;
     }
 
@@ -3233,10 +3214,6 @@ public class MainActivity extends AppCompatActivity {
         }
         if (itemId == R.id.action_rest) {
             new RestDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-            return true;
-        }
-        if (itemId == R.id.action_export) {
-            new Import_Export_Dialog().show(getSupportFragmentManager(), "fragment_edit_name");
             return true;
         }
         if (itemId == R.id.action_restore) {
@@ -3553,73 +3530,6 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         textView.setAllCaps(false);
-    }
-
-    public void exportDatabase() {
-        Intent intent = new Intent("android.intent.action.CREATE_DOCUMENT");
-        intent.setType("application/octet-stream");
-        intent.putExtra("android.intent.extra.TITLE", "charactersheetdata.db");
-        this.exportDBLauncher.launch(intent);
-    }
-
-    public void importConfirm() {
-        new ImportConfirmDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-    }
-
-    void m222x9c22a835(ActivityResult activityResult) {
-        if (activityResult.getResultCode() != -1 || activityResult.getData() == null) {
-            return;
-        }
-        try {
-            InputStream inputStreamOpenInputStream = getContentResolver().openInputStream(activityResult.getData().getData());
-            try {
-                this.dbTools.importDatabase(inputStreamOpenInputStream);
-                if (inputStreamOpenInputStream != null) {
-                    inputStreamOpenInputStream.close();
-                }
-                refreshAfterDBImport();
-            } catch (Throwable th) {
-                if (inputStreamOpenInputStream != null) {
-                    try {
-                        inputStreamOpenInputStream.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
-            }
-        } catch (Exception e) {
-            Toast.makeText(this, e.toString(), LENGTH_LONG).show();
-        }
-    }
-
-    public void importDatabase() {
-        Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
-        intent.addCategory("android.intent.category.OPENABLE");
-        intent.setType("application/octet-stream");
-        this.importDBLauncher.launch(intent);
-    }
-
-    public void refreshAfterDBImport() {
-        this.dbTools.updateBackground(0);
-        int[] listInfo = this.dbTools.getListInfo();
-        int i = listInfo[0];
-        if (i >= 0) {
-            this.allData.characterNumber = i;
-            this.allData.totalCharacters = listInfo[1];
-            updateCharacterData(this.allData.characterNumber + 1);
-            getSupportActionBar().setTitle(this.allData.noteList.getNote(15));
-        } else {
-            this.allData.characterNumber = 0;
-            this.allData.totalCharacters = 1;
-            this.dbTools.setListInfo(this.allData.characterNumber, this.allData.totalCharacters);
-            this.dbTools.setBackground(0);
-            initializeCharacter();
-            setUpNewDB();
-            characterWizardAsk();
-        }
-        updateAllFragments();
-        updatePages();
     }
 
     public void importCustomDataFromDrive() {
