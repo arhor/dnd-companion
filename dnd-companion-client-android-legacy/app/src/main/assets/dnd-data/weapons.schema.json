@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/weapons.schema.json",
+  "title": "Weapons data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "weapons"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/weapon"
+      }
+    }
+  },
+  "$defs": {
+    "costObject": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "cp": {
+          "$ref": "#/$defs/amount"
+        },
+        "sp": {
+          "$ref": "#/$defs/amount"
+        },
+        "gp": {
+          "$ref": "#/$defs/amount"
+        },
+        "pp": {
+          "$ref": "#/$defs/amount"
+        }
+      }
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+    },
+    "weapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "rangetype"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "simple",
+            "martial"
+          ]
+        },
+        "rangetype": {
+          "enum": [
+            "melee",
+            "ranged"
+          ]
+        },
+        "cost": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+            },
+            {
+              "$ref": "#/$defs/costObject"
+            }
+          ]
+        },
+        "damagedienumber": {
+          "$ref": "#/$defs/positiveIntegerString"
+        },
+        "damagediesize": {
+          "$ref": "#/$defs/positiveIntegerString"
+        },
+        "damagetype": {
+          "enum": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ]
+        },
+        "weight": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+|/[0-9]+)?$"
+        },
+        "properties": {
+          "type": "string"
+        },
+        "rangedistance": {
+          "type": "string",
+          "pattern": "^[0-9]+/[0-9]+$"
+        },
+        "versatiledamagedienumber": {
+          "$ref": "#/$defs/positiveIntegerString"
+        },
+        "versatiledamagediesize": {
+          "$ref": "#/$defs/positiveIntegerString"
+        },
+        "light": {
+          "const": "true"
+        },
+        "finesse": {
+          "const": "true"
+        },
+        "thrown": {
+          "const": "true"
+        },
+        "twohanded": {
+          "const": "true"
+        },
+        "versatile": {
+          "const": "true"
+        },
+        "reach": {
+          "const": "true"
+        },
+        "heavy": {
+          "const": "true"
+        }
+      }
+    },
+    "positiveIntegerString": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    }
+  }
+}

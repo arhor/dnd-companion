@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="4dp">
+    <EditText
+        android:textSize="18dp"
+        android:gravity="center"
+        android:id="@+id/proficiency_bonus_editText"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="2dp"
+        android:layout_marginRight="2dp"
+        android:ems="10"
+        android:inputType="number"
+        android:imeOptions="actionDone"/>
+    <TextView
+        android:textAppearance="?android:attr/textAppearanceSmall"
+        android:textSize="14dp"
+        android:gravity="center"
+        android:id="@+id/proficiency_label_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Proficiency\10Bonus"/>
+</LinearLayout>

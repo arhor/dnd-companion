@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/menuentries.schema.json",
+  "title": "Menu Entries",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "menuentries": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "effects": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "appendstoredstring": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "text"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "appendstoredstring"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "ifthenelse": {
+                          "type": "object",
+                          "properties": {
+                            "else": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "setresource": {
+                                    "type": "object",
+                                    "properties": {
+                                      "diesize": {
+                                        "type": "string"
+                                      },
+                                      "displayname": {
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "reset": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "diesize",
+                                      "displayname",
+                                      "name",
+                                      "reset"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "setresource"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "if": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "resource": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "resource"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "else",
+                            "if"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "ifthenelse"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "modifyresource": {
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "modifyresource"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "showresource": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "showresource"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "sharedclassfeaturemenu": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "replace": {
+                              "type": "string"
+                            },
+                            "selections": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "replace",
+                            "selections"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "sharedclassfeaturemenu"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "increaseunarmedstrikedamage": {
+                          "type": "object",
+                          "properties": {
+                            "dienumber": {
+                              "type": "string"
+                            },
+                            "diesize": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "dienumber",
+                            "diesize"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "increaseunarmedstrikedamage"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "hideifprerequisitesnotmet": {
+                "type": "boolean"
+              },
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "sharedclassfeatureclass": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "sharedclassfeatureclass"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "not": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sharedclassfeatureclass": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "sharedclassfeatureclass"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "not"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "previewtext": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "effects",
+              "hideifprerequisitesnotmet",
+              "menuname",
+              "name",
+              "prerequisites",
+              "previewtext",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "previewtext": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "menuname",
+              "name",
+              "previewtext",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "displayname": {
+                "type": "string"
+              },
+              "effects": {
+                "type": "array",
+                "items": {}
+              },
+              "hideifprerequisitesnotmet": {
+                "type": "string"
+              },
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "greaterthanorequal": {
+                          "type": "object",
+                          "properties": {
+                            "first": {
+                              "type": "object",
+                              "properties": {
+                                "classlevel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "classlevel"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "second": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "first",
+                            "second"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "greaterthanorequal"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "classfeature": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "classfeature"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "previewtext": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "displayname",
+              "effects",
+              "hideifprerequisitesnotmet",
+              "menuname",
+              "name",
+              "prerequisites",
+              "previewtext",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "displayname": {
+                "type": "string"
+              },
+              "effects": {
+                "type": "array",
+                "items": {}
+              },
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "previewtext": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "displayname",
+              "effects",
+              "menuname",
+              "name",
+              "previewtext",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "displayname": {
+                "type": "string"
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "addclassfeatureflag": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "addclassfeatureflag"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "previewtext": {
+                "type": "string"
+              },
+              "replacementeffects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "removeclassfeatureflag": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "removeclassfeatureflag"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "displayname",
+              "effects",
+              "menuname",
+              "name",
+              "previewtext",
+              "replacementeffects",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "effects": {
+                "type": "array",
+                "items": {}
+              },
+              "menuname": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "previewtext": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "effects",
+              "menuname",
+              "name",
+              "previewtext"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "menuentries"
+  ],
+  "additionalProperties": false
+}

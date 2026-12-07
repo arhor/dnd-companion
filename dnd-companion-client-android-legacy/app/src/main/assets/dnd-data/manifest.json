@@ -1,0 +1,50 @@
+{
+  "source": "res/raw/custom_master_list.json",
+  "version": "23",
+  "categories": {
+    "backgrounds": {
+      "file": "backgrounds.json",
+      "count": 49
+    },
+    "races": {
+      "file": "races.json",
+      "count": 44
+    },
+    "subraces": {
+      "file": "subraces.json",
+      "count": 116
+    },
+    "classes": {
+      "file": "classes.json",
+      "count": 13
+    },
+    "archetypes": {
+      "file": "archetypes.json",
+      "count": 116
+    },
+    "sharedclassfeatures": {
+      "file": "sharedclassfeatures.json",
+      "count": 16
+    },
+    "sharedclassfeaturemenus": {
+      "file": "sharedclassfeaturemenus.json",
+      "count": 18
+    },
+    "menuentries": {
+      "file": "menuentries.json",
+      "count": 25
+    },
+    "feats": {
+      "file": "feats.json",
+      "count": 76
+    },
+    "weapons": {
+      "file": "weapons.json",
+      "count": 41
+    },
+    "armor": {
+      "file": "armor.json",
+      "count": 13
+    }
+  }
+}

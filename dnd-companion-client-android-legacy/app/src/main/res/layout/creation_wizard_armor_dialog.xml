@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="16dp"
+        android:textStyle="bold"
+        android:id="@+id/choose_armor_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Choose Armor:"/>
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/wizard_armor_radio_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/leather_radio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Leather Armor"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/scale_radio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scale Mail"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/chain_radio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chain Mail"/>
+    </RadioGroup>
+    <TextView
+        android:textSize="16dp"
+        android:textStyle="bold"
+        android:id="@+id/use_shield_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Use Shield?"/>
+    <CheckBox
+        android:textSize="16dp"
+        android:id="@+id/use_shield_checkBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Shield"/>
+</LinearLayout>

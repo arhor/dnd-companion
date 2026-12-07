@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/manifest.schema.json",
+  "title": "D&D Data Manifest",
+  "description": "Describes the source dataset and the files and record counts for each data category.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "version", "categories"],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backgrounds", "races", "subraces", "classes", "archetypes", "sharedclassfeatures", "sharedclassfeaturemenus", "menuentries", "feats", "weapons", "armor"],
+      "properties": {
+        "backgrounds": { "$ref": "#/$defs/category" },
+        "races": { "$ref": "#/$defs/category" },
+        "subraces": { "$ref": "#/$defs/category" },
+        "classes": { "$ref": "#/$defs/category" },
+        "archetypes": { "$ref": "#/$defs/category" },
+        "sharedclassfeatures": { "$ref": "#/$defs/category" },
+        "sharedclassfeaturemenus": { "$ref": "#/$defs/category" },
+        "menuentries": { "$ref": "#/$defs/category" },
+        "feats": { "$ref": "#/$defs/category" },
+        "weapons": { "$ref": "#/$defs/category" },
+        "armor": { "$ref": "#/$defs/category" }
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "count"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

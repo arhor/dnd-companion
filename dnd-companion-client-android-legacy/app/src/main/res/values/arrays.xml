@@ -1,0 +1,2743 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="ability_array">
+        <item>Strength</item>
+        <item>Dexterity</item>
+        <item>Constitution</item>
+        <item>Intelligence</item>
+        <item>Wisdom</item>
+        <item>Charisma</item>
+    </array>
+    <array name="archetype_names">
+        <item>Cleric Archetype</item>
+        <item>Fighter Archetype</item>
+        <item>Rogue Archetype</item>
+        <item>Wizard Archetype</item>
+        <item>Barbarian Archetype</item>
+        <item>Bard Archetype</item>
+        <item>Druid Archetype</item>
+        <item>Monk Archetype</item>
+        <item>Paladin Archetype</item>
+        <item>Ranger Archetype</item>
+        <item>Sorcerer Archetype</item>
+        <item>Warlock Archetype</item>
+    </array>
+    <array name="armor_type_array">
+        <item>Custom</item>
+        <item>None</item>
+        <item>Light</item>
+        <item>Medium</item>
+        <item>Heavy</item>
+    </array>
+    <array name="background_array">
+        <item>Acolyte</item>
+        <item>Charlatan</item>
+        <item>Criminal</item>
+        <item>Entertainer</item>
+        <item>Folk Hero</item>
+        <item>Guild Artisan</item>
+        <item>Hermit</item>
+        <item>Noble</item>
+        <item>Outlander</item>
+        <item>Sage</item>
+        <item>Sailor</item>
+        <item>Soldier</item>
+        <item>Urchin</item>
+        <item>Custom</item>
+    </array>
+    <array name="barbarian_archetype_info">
+        <item>Embrace the fury of your rage</item>
+        <item>Channel the abilities of totem animals</item>
+        <item>Fight with reckless abandon</item>
+    </array>
+    <array name="barbarian_archetype_starting_features">
+        <item>• Can choose to frenzy when you enter a rage, gaining an attack as a bonus action but causing exhaustion after raging\n</item>
+        <item>• You can cast beast sense and speak with animals as rituals\n</item>
+        <item>• You are proficient with spiked armor\n• You can make a bonus attack with spiked armor while raging, 1d4 + Str dmg\n• Deal 3 damage on successful grapple\n</item>
+    </array>
+    <array name="barbarian_archetype_titles">
+        <item>Berserker</item>
+        <item>Totem</item>
+        <item>Battlerager</item>
+    </array>
+    <array name="barbarian_battlerager_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain Con mod temp hp with reckless attack\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• While raging you can dash a bonus action\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• When hit by an adjacent enemy while raging, they take 3 piercing damage from your spiked armor\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="barbarian_berserker_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• While raging you are immune to charmed and frightened\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can frighten a creature within 30 feet as an action (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can attack an adjacent creature who injures you as a reaction\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="barbarian_features_array">
+        <item>• 2/day you gain advantage on Str checks and saves, deal +2 damage on strength based melee attacks, and resistance vs bludgeoning, piercing, and slashing damage\n</item>
+        <item>• You can gain advantage on Str based melee attacks by granting advantage to attacks against you for the round\n• Danger Sense: You gain advantage on Dex saves vs things you can see\n</item>
+        <item />
+        <item />
+        <item>• If not in heavy armor, your speed improves by 10 feet\n</item>
+        <item />
+        <item>• Gain advantage on initiative rolls, and you can enter a rage to not be surprised\n</item>
+        <item />
+        <item>• Gain one additional weapon die of damage on a melee critical hit\n</item>
+        <item />
+        <item>• Your rage can prevent being reduced to 0 hp (see rules)\n</item>
+        <item />
+        <item>• Two additional dice on crits\n</item>
+        <item />
+        <item>• Your rages will no longer end early unless you choose\n</item>
+        <item />
+        <item>• Three additional dice on crits\n</item>
+        <item>• Can use your Str score in place of a Str check\n</item>
+        <item />
+        <item>• Your max Str and Con score is 24 and they increase by 4\n</item>
+    </array>
+    <array name="barbarian_totem_descriptions">
+        <item>Gain resistance vs all damage but psychic while raging</item>
+        <item>You gain advantage on Str checks targeting objects and you can carry twice as much weight</item>
+        <item>Creatures adjacent to you when you are raging have disadvantage on attacks against others</item>
+        <item>When not in heavy armor and while raging you can dash as a bonus action and opportunity attacks have disadvantage against you</item>
+        <item>You can see in dim light and clearly up to a mile</item>
+        <item>You gain a fly speed equal to your walking speed while raging but at the end of your turn you will fall</item>
+        <item>Allies gain advantage on attacks against foes adjacent to you when you are raging</item>
+        <item>Tracking doesn\'t slow you and traveling at normal speed doesn\'t hamper your stealth</item>
+        <item>When you are raging and you hit a creature of at most Large size you can use a bonus action to knock it prone</item>
+        <item>You gain +15ft of speed while raging and not in heavy armor</item>
+        <item>You and your allies\' traveling rate is doubled</item>
+        <item>Bull rush up to large creatures as a bonus action while raging, dealing 1d12 + Str dmg and knocking prone on a failed Str save</item>
+        <item>Jump 3ft higher and 10ft further while raging</item>
+        <item>Proficiency with 2: Acrobatics, Athletics, Stealth, Survival</item>
+        <item>Charge attack up to large creatures as a bonus action while raging</item>
+    </array>
+    <array name="barbarian_totem_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can cast commune with nature as a ritual\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="barbarian_totem_options">
+        <item>Bear</item>
+        <item>Eagle</item>
+        <item>Wolf</item>
+        <item>Elk</item>
+        <item>Tiger</item>
+    </array>
+    <array name="bard_archetype_info">
+        <item>Expand the depth and breadth of your knowledge</item>
+        <item>Expand your skill in combat</item>
+    </array>
+    <array name="bard_archetype_starting_features">
+        <item>• You are proficient in three additional skills\n• You can spend a use of Bardic Inspiration as a reaction to give a creature within 60 feet a penalty on an attack roll, damage roll, or ability check\n</item>
+        <item>• You are proficient with martial weapons. medium armor, and shields\n• Allies can use your Bardic Inspiration on weapon damage rolls and as a reaction to increase their AC against one attack\n</item>
+    </array>
+    <array name="bard_archetype_titles">
+        <item>Lore</item>
+        <item>Valor</item>
+    </array>
+    <array name="bard_features_array">
+        <item>• Inspire an ally within 60 feet, giving them a bonus 1d6 on one ability check, attack roll, or save (Cha mod per day)\n</item>
+        <item>• Gain half your proficiency bonus on ability checks you aren\'t proficient in\n• Song of Rest: You can perform during a short rest to cause any ally or yourself to gain an additional 1d6 hp (once) if healed during the rest\n</item>
+        <item />
+        <item />
+        <item>• Inspiration improves to d8\n• Regain Bardic Inspiration with short rest\n</item>
+        <item>• You can perform as an action to give yourself and allies who can hear you advantage on saves vs charm and frightened for one round\n</item>
+        <item />
+        <item />
+        <item>• Rest healing bonus improves to 1d8\n</item>
+        <item>• Inspiration improves to d10\n• Two additional double proficient skills\n• You can learn two spells from any class\n</item>
+        <item />
+        <item />
+        <item>• Rest healing bonus improves to 1d10\n</item>
+        <item>• You can learn two more spells from any class\n</item>
+        <item>• Bardic Inspiration Improves: d12\n</item>
+        <item />
+        <item>• Rest healing bonus improves to 1d12\n</item>
+        <item>• You can learn two more spells from any class\n</item>
+        <item />
+        <item>• You regain a use of inspiration when you roll initiative and have none\n</item>
+    </array>
+    <array name="bard_lore_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can learn two more spells from any class\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can spend a use of inspiration on your own ability checks</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="bard_valor_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can make an attack as a bonus action after casting a Bard spell\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="caster_slots_array">
+        <item>Full Caster</item>
+        <item>1/2 Caster</item>
+        <item>1/3 Caster</item>
+        <item>Custom</item>
+    </array>
+    <array name="class_array">
+        <item>Barbarian</item>
+        <item>Bard</item>
+        <item>Cleric</item>
+        <item>Druid</item>
+        <item>Fighter</item>
+        <item>Monk</item>
+        <item>Paladin</item>
+        <item>Ranger</item>
+        <item>Rogue</item>
+        <item>Sorcerer</item>
+        <item>Warlock</item>
+        <item>Wizard</item>
+    </array>
+    <array name="class_hit_die">
+        <item>8</item>
+        <item>10</item>
+        <item>8</item>
+        <item>6</item>
+        <item>12</item>
+        <item>8</item>
+        <item>8</item>
+        <item>8</item>
+        <item>10</item>
+        <item>10</item>
+        <item>6</item>
+        <item>8</item>
+    </array>
+    <array name="class_names_array">
+        <item>Cleric</item>
+        <item>Fighter</item>
+        <item>Rogue</item>
+        <item>Wizard</item>
+        <item>Barbarian</item>
+        <item>Bard</item>
+        <item>Druid</item>
+        <item>Monk</item>
+        <item>Paladin</item>
+        <item>Ranger</item>
+        <item>Sorcerer</item>
+        <item>Warlock</item>
+    </array>
+    <array name="class_resource_names">
+        <item>None</item>
+        <item>Barbarian: Rages</item>
+        <item>Bard: Inspiration</item>
+        <item>Cleric: Channel Divinity</item>
+        <item>Druid: Wild Shape</item>
+        <item>Fighter: Action Surge</item>
+        <item>Fighter: Indomitable</item>
+        <item>Fighter: Superiority Dice</item>
+        <item>Monk: Ki Points</item>
+        <item>Paladin: Cleansing Touch</item>
+        <item>Paladin: Lay on Hands</item>
+        <item>Rogue: Sneak Attack</item>
+        <item>Sorcerer: Sorcery Points</item>
+        <item>Custom</item>
+    </array>
+    <array name="cleric_arcana_features">
+        <item />
+        <item>• Arcane Abjuration (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• When you cast a healing spell on an ally, you can remove a lower level spell on the target\n</item>
+        <item />
+        <item>@string/feature_potent_spellcasting</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You gain a wizard spell of your choice as a domain spell for each spell level above 5th\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_death_features">
+        <item />
+        <item>• Touch of Death (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your abilities and cleric spells that deal necrotic damage ignore resistance\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• Your single target necromancy spells of at most 5th level can target two adjacent enemies\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_domain_spells_1st">
+        <item>Command</item>
+        <item>Identify</item>
+        <item>Bless</item>
+        <item>Cure Wounds</item>
+        <item>Burning Hands</item>
+        <item>Faerie Fire</item>
+        <item>Animal Friendship</item>
+        <item>Speak with Animals</item>
+        <item>Fog Cloud</item>
+        <item>Thunderwave</item>
+        <item>Charm Person</item>
+        <item>Disguise Self</item>
+        <item>Divine Favor</item>
+        <item>Shield of Faith</item>
+        <item>@string/spell127</item>
+        <item>@string/spell274</item>
+        <item>Detect Magic</item>
+        <item>Magic Missile</item>
+    </array>
+    <array name="cleric_domain_spells_2nd">
+        <item>Augury</item>
+        <item>Suggestion</item>
+        <item>Lesser Restoration</item>
+        <item>@string/spell310</item>
+        <item>Flaming Sphere</item>
+        <item>Scorching Ray</item>
+        <item>@string/spell027</item>
+        <item>@string/spell308</item>
+        <item>Gust of Wind</item>
+        <item>Shatter</item>
+        <item>@string/spell230</item>
+        <item>@string/spell245</item>
+        <item>Magic Weapon</item>
+        <item>@string/spell310</item>
+        <item>@string/spell037</item>
+        <item>@string/spell272</item>
+        <item>Magic Weapon</item>
+        <item>Magic Aura</item>
+    </array>
+    <array name="cleric_domain_spells_3rd">
+        <item>Nondetection</item>
+        <item>Speak with Dead</item>
+        <item>Beacon of Hope</item>
+        <item>Revivify</item>
+        <item>@string/spell089</item>
+        <item>Fireball</item>
+        <item>@string/spell253</item>
+        <item>Wind Wall</item>
+        <item>@string/spell042</item>
+        <item>@string/spell301</item>
+        <item>Blink</item>
+        <item>Dispel Magic</item>
+        <item>Crusader\'s Mantle</item>
+        <item>Spirit Guardians</item>
+        <item>@string/spell008</item>
+        <item>@string/spell341</item>
+        <item>Dispel Magic</item>
+        <item>Magic Circle</item>
+    </array>
+    <array name="cleric_domain_spells_4th">
+        <item>Arcane Eye</item>
+        <item>Confusion</item>
+        <item>Death Ward</item>
+        <item>@string/spell165</item>
+        <item>@string/spell165</item>
+        <item>Wall of Fire</item>
+        <item>Dominate Beast</item>
+        <item>Grasping Vine</item>
+        <item>@string/spell075</item>
+        <item>@string/spell188</item>
+        <item>@string/spell098</item>
+        <item>Polymorph</item>
+        <item>@string/spell150</item>
+        <item>@string/spell314</item>
+        <item>@string/spell035</item>
+        <item>@string/spell090</item>
+        <item>Arcane Eye</item>
+        <item>Secret Chest</item>
+    </array>
+    <array name="cleric_domain_spells_5th">
+        <item>Legend Lore</item>
+        <item>@string/spell286</item>
+        <item>Mass Cure Wounds</item>
+        <item>Raise Dead</item>
+        <item>@string/spell142</item>
+        <item>@string/spell286</item>
+        <item>@string/spell194</item>
+        <item>Tree Stride</item>
+        <item>Destructive Wave</item>
+        <item>@string/spell194</item>
+        <item>Dominate Person</item>
+        <item>Modify Memory</item>
+        <item>@string/spell142</item>
+        <item>@string/spell182</item>
+        <item>@string/spell010</item>
+        <item>@string/spell053</item>
+        <item>Planar Binding</item>
+        <item>Teleportation Circle</item>
+    </array>
+    <array name="cleric_features_array">
+        <item>• Cleric Archetype:\n</item>
+        <item>• Turn Undead (see rules)\n</item>
+        <item />
+        <item />
+        <item>• Kill CR ½ undead that fail save vs turning\n</item>
+        <item>• Additional divinity per rest\n</item>
+        <item />
+        <item>• CR 1 undead can now be killed\n</item>
+        <item />
+        <item>• Seek aid from your deity (see rules)\n</item>
+        <item>• CR 2 undead can now be killed\n</item>
+        <item />
+        <item />
+        <item>• CR 3 undead can now be killed\n</item>
+        <item />
+        <item />
+        <item>• CR 4 undead can now be killed\n</item>
+        <item>• Additional divinity per rest\n</item>
+        <item />
+        <item>• Calls to your deity for aid are always answered\n</item>
+    </array>
+    <array name="cleric_knowledge_features">
+        <item />
+        <item>• Knowledge of the Ages (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Read Thoughts (see rules)\n</item>
+        <item />
+        <item>@string/feature_potent_spellcasting</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can meditate to gain knowledge about an object or area once between rests (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_life_features">
+        <item />
+        <item>• Preserve Life (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Heal yourself for 2 + spell level hp when you heal others\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• Always heal for max\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_light_features">
+        <item />
+        <item>• Radiance of the Dawn (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your reaction ability can now also aid allies\n</item>
+        <item />
+        <item>@string/feature_potent_spellcasting</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• As an action you can produce a 60 foot aura of bright light for one minute that causes enemies within to have disadvantage against radiant and fire spells\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_nature_features">
+        <item />
+        <item>• Charm Animals and Plants (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• As a reaction you can give yourself or a creature within 30 feet resistance against one instance of acid/cold/fire/lightning/thunder damage\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• You can command charmed animals or plants as a bonus action\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_tempest_features">
+        <item />
+        <item>• Destructive Wrath (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can push a creature of at most large size 10 feet after inflicting lightning damage\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• While outside you have a fly speed equal to walking speed\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_trickery_features">
+        <item />
+        <item>• Invoke Duplicity (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Cloak of Shadows (see rules)\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• Create three extra shadow duplicates\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="cleric_war_features">
+        <item />
+        <item>• Guided Strike (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• War God\'s Blessing (see rules)\n</item>
+        <item />
+        <item>@string/feature_divine_strike</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_divine_strike2</item>
+        <item />
+        <item />
+        <item>• You resist nonmagical bludgeoning, piercing, and slashing damage\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="damage_type_array">
+        <item>Bludgeoning</item>
+        <item>Piercing</item>
+        <item>Slashing</item>
+        <item>Acid</item>
+        <item>Cold</item>
+        <item>Fire</item>
+        <item>Force</item>
+        <item>Lightning</item>
+        <item>Necrotic</item>
+        <item>Poison</item>
+        <item>Psychic</item>
+        <item>Radiant</item>
+        <item>Thunder</item>
+    </array>
+    <array name="druid_archetype_info">
+        <item>Specialize in magic</item>
+        <item>Specialize in shapeshifting</item>
+    </array>
+    <array name="druid_archetype_starting_features">
+        <item>• You know an extra druid cantrip\n• Regain half your level worth of spell slots during a short rest (once per day)\n</item>
+        <item>• You can wild shape as a bonus action, and can use up a spell slot to regain 1d8 hp per spell slot level as a bonus action while wild shaped\n• You can wild shape into beasts of CR equal to your druid level/3 (min 1)\n</item>
+    </array>
+    <array name="druid_archetype_titles">
+        <item>Land</item>
+        <item>Moon</item>
+    </array>
+    <array name="druid_circle_lands">
+        <item>Arctic</item>
+        <item>Coast</item>
+        <item>Desert</item>
+        <item>Forest</item>
+        <item>Grassland</item>
+        <item>Mountain</item>
+        <item>Swamp</item>
+        <item>Underdark</item>
+    </array>
+    <array name="druid_circle_spells_2nd">
+        <item>@string/spell183</item>
+        <item>@string/spell308</item>
+        <item>@string/spell230</item>
+        <item>@string/spell232</item>
+        <item>Blur</item>
+        <item>Silence</item>
+        <item>@string/spell027</item>
+        <item>@string/spell307</item>
+        <item>Invisibility</item>
+        <item>@string/spell245</item>
+        <item>@string/spell307</item>
+        <item>@string/spell308</item>
+        <item>Darkness</item>
+        <item>Acid Arrow</item>
+        <item>@string/spell307</item>
+        <item>Web</item>
+    </array>
+    <array name="druid_circle_spells_3rd">
+        <item>@string/spell301</item>
+        <item>Slow</item>
+        <item>Water Breathing</item>
+        <item>@string/spell350</item>
+        <item>Create Food and Water</item>
+        <item>@string/spell266</item>
+        <item>@string/spell042</item>
+        <item>@string/spell253</item>
+        <item>@string/spell089</item>
+        <item>@string/spell174</item>
+        <item>Lightning Bolt</item>
+        <item>Meld into Stone</item>
+        <item>@string/spell350</item>
+        <item>@string/spell312</item>
+        <item>Gaseous Form</item>
+        <item>@string/spell312</item>
+    </array>
+    <array name="druid_circle_spells_4th">
+        <item>@string/spell150</item>
+        <item>@string/spell188</item>
+        <item>@string/spell075</item>
+        <item>@string/spell150</item>
+        <item>Blight</item>
+        <item>Hallucinatory Terrain</item>
+        <item>@string/spell104</item>
+        <item>@string/spell150</item>
+        <item>@string/spell104</item>
+        <item>@string/spell150</item>
+        <item>@string/spell313</item>
+        <item>@string/spell314</item>
+        <item>@string/spell150</item>
+        <item>Locate Creature</item>
+        <item>Greater Invisibility</item>
+        <item>@string/spell313</item>
+    </array>
+    <array name="druid_circle_spells_5th">
+        <item>@string/spell057</item>
+        <item>Cone of Cold</item>
+        <item>Conjure Elemental</item>
+        <item>@string/spell286</item>
+        <item>@string/spell194</item>
+        <item>@string/spell346</item>
+        <item>@string/spell057</item>
+        <item>@string/spell334</item>
+        <item>Dream</item>
+        <item>@string/spell194</item>
+        <item>Passwall</item>
+        <item>@string/spell346</item>
+        <item>@string/spell194</item>
+        <item>@string/spell286</item>
+        <item>Cloudkill</item>
+        <item>@string/spell194</item>
+    </array>
+    <array name="druid_features_array">
+        <item>• Understand a secret druid language\n</item>
+        <item>• You can shapeshift into the form of a beast as an action (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You age slower than normal\n• You can cast Druid spells while wild shaped\n</item>
+        <item />
+        <item>• You can wild shape at will\n</item>
+    </array>
+    <array name="druid_land_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>@string/feature_land_stride</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are immune to poison and disease, and to effects by elementals or fey that frighten or charm\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Natural creatures must pass a Wis save to be able to attack you\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="druid_moon_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Your attacks in wild shape ignore resistance and immunity to nonmagical attacks/damage\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can consume 2 uses of wild shape to shapeshift into an elemental\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can cast alter self at will\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="dwarf_subraces_array">
+        <item>Hill Dwarf</item>
+        <item>Mountain Dwarf</item>
+        <item>Dark Dwarf</item>
+    </array>
+    <array name="elf_subraces_array">
+        <item>High Elf</item>
+        <item>Wood Elf</item>
+        <item>Dark Elf</item>
+        <item>Eladrin</item>
+    </array>
+    <array name="extra_ability_array">
+        <item>None</item>
+        <item>Str</item>
+        <item>Dex</item>
+        <item>Con</item>
+        <item>Int</item>
+        <item>Wis</item>
+        <item>Cha</item>
+    </array>
+    <array name="feat_descriptions">
+        <item>You don\'t grant advantage vs hidden creatures, you are never surprised, and you gain +5 to initiative</item>
+        <item>You can climb at full speed, you can make a running jump after 5 feet, standing up costs you just 5 feet, and you gain +1 to either Str or Dex</item>
+        <item>You gain advantage on deception and performance checks to impersonate someone else, you can imitate the sounds or speech of another creature, and you gain +1 Cha</item>
+        <item>You can make a bonus action attack after dashing and can either gain +5 damage or push the target 10 feet if you moved in a straight line and 10 feet or more</item>
+        <item>You don\'t have disadvantage from adjacent enemies on ranged attacks, you can load crossbows faster, and you can make a bonus action attack with a hand crossbow after attacking with a one-handed weapon</item>
+        <item>You can use a reaction to gain proficiency bonus to AC when wielding a finesse weapon</item>
+        <item>You can draw/stow two weapons per round, you can dual wield non-light weapons, and you gain +1 AC while dual wielding</item>
+        <item>You gain advantage on checks to find secret doors and saves vs traps, you gain resistance vs traps, and you don\'t need to move slowly to look for traps</item>
+        <item>You always regain at least 2x Con mod from a hit die and you gain +1 Con</item>
+        <item>Your spells that deal one of acid/cold/fire/lightning/thunder ignore resistance, and you can treat rolled 1s as 2s for those spells</item>
+        <item>You can restrain a grappled foe as an action, you gain advantage on attacks vs foe you grapple, and you can grapple creatures one size larger</item>
+        <item>You can make a bonus action attack after critting or killing a creature and you can take -5 to a melee attack for +10 damage</item>
+        <item>You can use a healer\'s kit to heal a creature 1d6 + 4 hp as an action, and a dying creature you stabilize gains 1 hp</item>
+        <item>You are proficient with heavy armor and you gain +1 Str</item>
+        <item>You take 3 less bludgeoning, piercing, and slashing damage while in heavy armor and you gain +1 Str</item>
+        <item>You can take ten minutes to give six creatures your level + Cha temp hp once between rests</item>
+        <item>You can clearly recall anything seen or heard within a month, you can determine north, you know when sunrise/sunset will happen, and gain +1 to Int</item>
+        <item>You are proficient with light armor and gain +1 to either Str or Dex</item>
+        <item>You know three additional languages, can create coded ciphers, and gain +1 Int</item>
+        <item>You can reroll a d20 roll you make or an attack against you 3/day</item>
+        <item>You gain advantage on saves vs spells from adjacent creatures, can attack an adjacent creature who casts a spell as a reaction, and concentration checks caused by your damage have disadvantage</item>
+        <item>You gain two cantrips and a first level spell which you can cast 1/day from a single spellcasting class</item>
+        <item>You gain a superiority die and two battle master maneuvers</item>
+        <item>Your max Dex to AC in medium armor increases to 3, and medium armor no longer causes disadvantage on stealth</item>
+        <item>You gain +10 to speed, ignore difficult terrain when you dash, and you don\'t provoke from creatures you\'ve attacked that turn</item>
+        <item>You are proficient with shields and medium armor, and gain +1 to either Str or Dex</item>
+        <item>You can redirect an attack against your mount to yourself, you gain advantage vs unmounted foes, and your mount gains Evasion</item>
+        <item>You gain +5 to passive perception and investigation, can read lips, and gain +1 to either Int or Wis</item>
+        <item>You can make a bonus action attack with the shaft of a polearm dealing d4 damage after attacking with that polearm, and you can make opportunity attack with a polearm when a creature comes within reach</item>
+        <item>You gain proficiency with one save and +1 to that ability</item>
+        <item>You can cast spells as rituals (see rules)</item>
+        <item>You can reroll melee weapon damage 1/turn</item>
+        <item>You stop creatures hit with opportunity attacks, ignore the disengage action, and can use a reaction to attack an adjacent creature that attacks someone else</item>
+        <item>Your ranged attacks ignore ½ and ¾ cover, don\'t have disadvantage from long range, and you can take -5 to a ranged attack for +10 damage</item>
+        <item>You can shove with your shield as a bonus action after attacking, you gain your shield bonus to dex saves vs single target effects, and can use a reaction to not take half damage when you pass a dex save</item>
+        <item>You gain three skill or tool proficiencies</item>
+        <item>You can hide when only lightly obscured, missed attacks don\'t reveal you, and you can see in dim light</item>
+        <item>Your spells ignore ½ and ¾ cover, your ranged attack roll spells have doubled range, and you gain one attack roll cantrip (see rules)</item>
+        <item>Your unarmed strikes deal d4 damage, you are proficient in unarmed strikes and improvised weapons, can make a grapple as a bonus action after hitting with one, and +1 to either Str or Con</item>
+        <item>You gain 2 extra hp per level</item>
+        <item>You gain advantage on concentration vs damage, can still cast while holding weapons, and can cast a single target 1 action spell as an opportunity attack</item>
+        <item>You gain four weapon proficiencies and +1 to either Str or Dex</item>
+        <item>You can cast disguise self, blindness/deafness, and blur 1/day, and nondetection (self only) at will</item>
+    </array>
+    <array name="feat_options">
+        <item>Alert</item>
+        <item>Athlete</item>
+        <item>Actor</item>
+        <item>Charger</item>
+        <item>Crossbow Expert</item>
+        <item>Defensive Duelist</item>
+        <item>Dual Wielder</item>
+        <item>Dungeon Delver</item>
+        <item>Durable</item>
+        <item>Elemental Adept</item>
+        <item>Grappler</item>
+        <item>Great Weapon Master</item>
+        <item>Healer</item>
+        <item>Heavily Armored</item>
+        <item>Heavy Armor Master</item>
+        <item>Inspiring Leader</item>
+        <item>Keen Mind</item>
+        <item>Lightly Armored</item>
+        <item>Linguist</item>
+        <item>Lucky</item>
+        <item>Mage Slayer</item>
+        <item>Magic Initiate</item>
+        <item>Martial Adept</item>
+        <item>Medium Armor Master</item>
+        <item>Mobile</item>
+        <item>Moderately Armored</item>
+        <item>Mounted Combatant</item>
+        <item>Observant</item>
+        <item>Polearm Master</item>
+        <item>Resilient</item>
+        <item>Ritual Caster</item>
+        <item>Savage Attacker</item>
+        <item>Sentinel</item>
+        <item>Sharpshooter</item>
+        <item>Shield Master</item>
+        <item>Skilled</item>
+        <item>Skulker</item>
+        <item>Spell Sniper</item>
+        <item>Tavern Brawler</item>
+        <item>Tough</item>
+        <item>War Caster</item>
+        <item>Weapon Master</item>
+        <item>Deep Gnome Magic</item>
+    </array>
+    <array name="feat_requirements">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>Dex13</item>
+        <item />
+        <item />
+        <item />
+        <item>Caster</item>
+        <item>Str13</item>
+        <item />
+        <item />
+        <item>ArmMed</item>
+        <item>ArmHea</item>
+        <item>Cha13</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>ArmMed</item>
+        <item />
+        <item>ArmLig</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>I_W13</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>Dex13</item>
+        <item>Caster</item>
+        <item />
+        <item />
+        <item>Caster</item>
+        <item />
+        <item>GnmDep</item>
+    </array>
+    <array name="fighter_archetype_info">
+        <item>Perfect your skill in combat</item>
+        <item>Learn specialized combat maneuvers</item>
+        <item>Enhance your martial ability with magic</item>
+        <item>Lead allies in battle</item>
+    </array>
+    <array name="fighter_archetype_starting_features">
+        <item>• Crit on 19\n</item>
+        <item>• Gain four superiority dice (d8) to spend on maneuvers\n• One artisan\'s tools proficiency\n</item>
+        <item>• Form a magical bond with a weapon (see rules)\n</item>
+        <item>• Three allies within 60ft heal your level in hp when you second wind\n</item>
+    </array>
+    <array name="fighter_archetype_titles">
+        <item>Champion</item>
+        <item>Battle Master</item>
+        <item>Eldritch Knight</item>
+        <item>Knight</item>
+    </array>
+    <array name="fighter_champion_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain half your proficiency bonus on Str/Dex/Con checks you aren\'t proficient in and jump Str mod feet further\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Crit on 18\n</item>
+        <item />
+        <item />
+        <item>• When at less than half health, heal 5 + Con mod hp each turn\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="fighter_eldritch_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Attack as bonus action after casting a cantrip\n</item>
+        <item />
+        <item />
+        <item>• Creatures you hit with weapon attacks have disadvantage vs your spells for one round\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Teleport 30 feet before or after taking a second action on a turn\n</item>
+        <item />
+        <item />
+        <item>• Attack as bonus action after casting a spell\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="fighter_features_array">
+        <item>• Heal 1d10 + level hit points as a bonus action (once between rests)\n</item>
+        <item>• Take an extra action once between rests\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Reroll a failed save 1/day\n</item>
+        <item />
+        <item>• Extra Attack: Three attacks\n</item>
+        <item />
+        <item>• Reroll a failed save 2/day\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Can take an extra action twice between rests\n• Reroll a failed save 3/day\n</item>
+        <item />
+        <item />
+        <item>• Extra Attack: Four attacks\n</item>
+    </array>
+    <array name="fighter_knight_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Double proficiency with persuasion\n</item>
+        <item />
+        <item />
+        <item>• An ally within 60ft can make a reaction attack when you action surge\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• An ally within 60ft can reroll a failed mental save when you do\n</item>
+        <item />
+        <item>• Two allies can attack when you action surge\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="fighter_maneuver_descriptions">
+        <item>You may have an ally make an attack with Superiority Die extra damage in place of one of your own attacks</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and must make a Str save or drop something they are holding</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and grant advantage to the next attack against it this round from someone else</item>
+        <item>You can gain Superiority Die to AC while moving</item>
+        <item>You can spend a bonus action to grant your next attack against an adjacent foe advantage and Superiority Die extra damage</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and must make a Wis save or have disadvantage on attacks against others this round</item>
+        <item>You can cause your next melee attack to have 5 extra feet of range and deal Superiority Die extra damage</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and allow one ally to use a reaction to move half their speed without provoking from your target</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and must make a Wis save or be frightened this round</item>
+        <item>You can use a reaction to take Superiority Die + Dex mod less damage from a melee attack</item>
+        <item>You can gain Superiority Die to an attack roll</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and if it is at most Large size must make a Str save or be pushed up to 15 feet</item>
+        <item>You can give one creature Superiority Die + Cha mod temp hp</item>
+        <item>You can use a reaction when missed by a melee attack to make a melee attack back and deal Superiority Die extra damage</item>
+        <item>You can cause one creature adjacent to one you hit with a melee weapon to take Superiority Die damage if the same attack roll would hit</item>
+        <item>You can cause one creature you hit to take Superiority Die extra damage and if it is at most Large size must make a Str save or fall prone</item>
+    </array>
+    <array name="fighter_maneuver_options">
+        <item>Command Ally</item>
+        <item>Disarm</item>
+        <item>Distract</item>
+        <item>Evade</item>
+        <item>Feint</item>
+        <item>Taunt</item>
+        <item>Lunge</item>
+        <item>Reposition Ally</item>
+        <item>Frighten</item>
+        <item>Parry</item>
+        <item>Precise Strike</item>
+        <item>Push</item>
+        <item>Rally</item>
+        <item>Riposte</item>
+        <item>Cleave</item>
+        <item>Trip</item>
+    </array>
+    <array name="fighter_master_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Study a creature to gain information (see rules)\n</item>
+        <item />
+        <item />
+        <item>• Maneuver die increases to d10\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain one maneuver die when you roll initiative and have none\n</item>
+        <item />
+        <item />
+        <item>• Maneuver die increases to d12\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="genasi_subraces_array">
+        <item>Air Genasi</item>
+        <item>Earth Genasi</item>
+        <item>Fire Genasi</item>
+        <item>Water Genasi</item>
+    </array>
+    <array name="gnome_subraces_array">
+        <item>Forest Gnome</item>
+        <item>Rock Gnome</item>
+        <item>Deep Gnome</item>
+    </array>
+    <array name="halfelf_subraces_array">
+        <item>Half-elf</item>
+        <item>Variant</item>
+    </array>
+    <array name="halfling_subraces_array">
+        <item>Lightfoot</item>
+        <item>Stout</item>
+        <item>Ghastly</item>
+    </array>
+    <array name="human_subraces_array">
+        <item>Human</item>
+        <item>Variant</item>
+    </array>
+    <array name="martial_melee_weapon_damage_dice">
+        <item>4</item>
+        <item>5</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>5</item>
+        <item>6</item>
+        <item>4</item>
+        <item>5</item>
+        <item>7</item>
+        <item>4</item>
+        <item>5</item>
+        <item>4</item>
+        <item>3</item>
+        <item>3</item>
+        <item>3</item>
+        <item>4</item>
+        <item>4</item>
+        <item>4</item>
+        <item>5</item>
+        <item>2</item>
+    </array>
+    <array name="martial_melee_weapon_damage_types">
+        <item>2</item>
+        <item>2</item>
+        <item>0</item>
+        <item>2</item>
+        <item>2</item>
+        <item>2</item>
+        <item>2</item>
+        <item>1</item>
+        <item>2</item>
+        <item>2</item>
+        <item>0</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>2</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>0</item>
+        <item>0</item>
+        <item>2</item>
+    </array>
+    <array name="martial_melee_weapon_names">
+        <item>Battleaxe</item>
+        <item>Battleaxe (2h)</item>
+        <item>Flail</item>
+        <item>Glaive</item>
+        <item>Greateaxe</item>
+        <item>Greatsword</item>
+        <item>Halberd</item>
+        <item>Lance</item>
+        <item>Longsword</item>
+        <item>Longsword (2h)</item>
+        <item>Maul</item>
+        <item>Morningstar</item>
+        <item>Pike</item>
+        <item>Rapier</item>
+        <item>Scimitar</item>
+        <item>Shortsword</item>
+        <item>Trident</item>
+        <item>Trident (2h)</item>
+        <item>War Pick</item>
+        <item>Warhammer</item>
+        <item>Warhammer (2h)</item>
+        <item>Whip</item>
+    </array>
+    <array name="martial_melee_weapon_properties">
+        <item>Versatile</item>
+        <item>Versatile</item>
+        <item />
+        <item>Heavy, Reach, Two-handed</item>
+        <item>Heavy, Two-handed</item>
+        <item>Heavy, Two-handed</item>
+        <item>Heavy, Reach, Two-handed</item>
+        <item>Reach, Special</item>
+        <item>Versatile</item>
+        <item>Versatile</item>
+        <item>Heavy, Two-handed</item>
+        <item />
+        <item>Heavy, Reach, Two-handed</item>
+        <item>Finesse</item>
+        <item>Finesse, Light</item>
+        <item>Finesse, Light</item>
+        <item>Thrown, Versatile</item>
+        <item>Thrown, Versatile</item>
+        <item />
+        <item>Versatile</item>
+        <item>Versatile</item>
+        <item>Finesse, Reach</item>
+    </array>
+    <array name="martial_melee_weapon_range">
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/reach_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/reach_range</item>
+        <item>@string/reach_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/reach_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/reach_range</item>
+    </array>
+    <array name="martial_ranged_weapon_damage_dice">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>4</item>
+        <item>0</item>
+    </array>
+    <array name="martial_ranged_weapon_damage_types">
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>0</item>
+    </array>
+    <array name="martial_ranged_weapon_names">
+        <item>Blowgun</item>
+        <item>Crossbow, Hand</item>
+        <item>Crossbow, Heavy</item>
+        <item>Longbow</item>
+        <item>Net</item>
+    </array>
+    <array name="martial_ranged_weapon_properties">
+        <item>Ammunition, Loading</item>
+        <item>Ammunition, Light, Loading</item>
+        <item>Ammunition, Heavy, Loading, Two-handed</item>
+        <item>Ammunition, Heavy, Two-handed</item>
+        <item>Special, Thrown</item>
+    </array>
+    <array name="martial_ranged_weapon_range">
+        <item>25/100</item>
+        <item>@string/short_range</item>
+        <item>100/400</item>
+        <item>150/600</item>
+        <item>5/15</item>
+    </array>
+    <array name="monk_archetype_info">
+        <item>Excel in unarmed combat</item>
+        <item>Embrace the darkness</item>
+        <item>Channel the elements</item>
+        <item>Study death</item>
+        <item>A light burns within you</item>
+    </array>
+    <array name="monk_archetype_starting_features">
+        <item>• When you hit a creature with a Flurry of Blows attack you can inflict an additional effect (see rules)\n</item>
+        <item>• You can cast minor illusion, and can spend 2 ki points to cast darkness, darkvision, pass without trace, or silence\n</item>
+        <item />
+        <item>• Gain Wis mod + monk level temp hp when you down an adjacent foe\n</item>
+        <item>• You can make a spell attack with 30ft range and radiant damage equal to your unarmed strike. When you use this attack you can expend a ki point and bonus action to repeat the attack twice\n</item>
+    </array>
+    <array name="monk_archetype_titles">
+        <item>Hand</item>
+        <item>Shadow</item>
+        <item>Elements</item>
+        <item>Death</item>
+        <item>Light</item>
+    </array>
+    <array name="monk_death_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Frighten creatures within 30ft (as an action) for one round if they fail a Wis save\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• If you would be reduced to 0hp, you can use a ki point to be at 1hp\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Deal 2d10 necrotic damage per ki point spent (max 10) to an adjacent creature, Con save for half\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="monk_discipline_descriptions">
+        <item>You can cast cone of cold for 6 ki points</item>
+        <item>You can cast hold person for 3 ki points</item>
+        <item>You can cast stoneskin on yourself for 5 ki points</item>
+        <item>You can use 1 ki point to cause your unarmed strikes to deal fire damage reach 10 feet further for a round, and you can deal 1d10 extra damage on those attacks for 1 ki point each</item>
+        <item>You can cast thunderwave for 2 ki points</item>
+        <item>You can force a creature within 30 feet to make a Str save or take 3d10 bludgeoning damage and pushed 20 feet for 2 ki points (see rules)</item>
+        <item>You can cast fireball for 4 ki points</item>
+        <item>You can cast shatter for 3 ki points</item>
+        <item>You can cast gaseous form on yourself for 4 ki points</item>
+        <item>You can cast fly on yourself for 4 ki points</item>
+        <item>You can cast wall of fire for 5 ki points</item>
+        <item>You can cast gust of wind for 2 ki points</item>
+        <item>You can freeze, melt and shape water/ice in a 30 foot cube for 1 ki point (see rules)</item>
+        <item>You can cast burning hands for 2 ki points</item>
+        <item>You can use a bonus action to force a creature within 30 feet to make a Dex save or take 3d10 bludgeoning damage and either knocked prone or pulled 25 feet (see rules)</item>
+        <item>You can cast wall of stone for 6 ki points</item>
+    </array>
+    <array name="monk_discipline_options">
+        <item>Cone of Cold</item>
+        <item>Hold Person</item>
+        <item>Stoneskin</item>
+        <item>Leaping Flame</item>
+        <item>Thunderwave</item>
+        <item>Force of Wind</item>
+        <item>Fireball</item>
+        <item>Shatter</item>
+        <item>Gaseous Form</item>
+        <item>Fly</item>
+        <item>Wall of Fire</item>
+        <item>Gust of Wind</item>
+        <item>Control Water</item>
+        <item>Burning Hands</item>
+        <item>Liquid Tendrils</item>
+        <item>Wall of Stone</item>
+    </array>
+    <array name="monk_discipline_requirements">
+        <item>17</item>
+        <item>06</item>
+        <item>11</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>11</item>
+        <item>06</item>
+        <item>11</item>
+        <item>11</item>
+        <item>17</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>17</item>
+    </array>
+    <array name="monk_elements_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="monk_features_array">
+        <item>• When unarmed or using monk weapons, can use dex for attack and damage rolls, unarmed strikes deal more damage (d4), and can make an unarmed attack as a bonus action after normal attack action\n</item>
+        <item>• You gain a reservoir of energy (ki points = monk level) which is restored during a rest\n• You can use a bonus action and spend 1 ki point to make two unarmed strikes right after using the attack action\n• You can use a bonus action and spend 1 ki point to Dodge\n• You can use a bonus action and spend 1 ki point to Dash or Disengage and double the distance you can jump\n• When you are not in armor or using a shield your speed improves by 10 feet\n</item>
+        <item>• When you are hit by a ranged weapon attack you can use a reaction to reduce the damage by 1d10 + Dex mod + Monk level, and you can catch and throw the weapon if you would take 0 damage (see rules)\n</item>
+        <item>• You can use a reaction to reduce fall damage by 5 x Monk level\n</item>
+        <item>• You can spend 1 ki point when you hit a creature with a melee attack to force it to make a Con save or be stunned for a round\n</item>
+        <item>• Your unarmed attacks ignore resistance and immunity to nonmagical attacks/damage\n</item>
+        <item>• When you would make a Dex save for half damage, you take no damage if you pass or half damage if you do not\n• Stillness of Mind: If you are under an effect that is frightening or charming you, you can use an action to end it\n</item>
+        <item />
+        <item>• While moving you can walk across liquids and vertical surfaces\n</item>
+        <item>• You are immune to poison and disease\n</item>
+        <item />
+        <item />
+        <item>• You can understand all spoken languages and anyone who can speak can understand you\n</item>
+        <item>• You are proficient in all saves and you can spend a ki point to reroll a failed save\n</item>
+        <item>• You no longer need to eat or drink, can not be magically aged, and are unaffected by old age\n</item>
+        <item />
+        <item />
+        <item>• You can use an action and spend 4 ki points to gain resistance to all damage except force and become invisible for 1 minute; You can cast astral projection on yourself by spending 8 ki points\n</item>
+        <item />
+        <item>• You regain 4 ki points when you roll for initiative if you have none\n</item>
+    </array>
+    <array name="monk_hand_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can heal yourself 3 x Monk level as an action 1/day\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You cast sanctuary with a duration of 24 hours on yourself at the end of a long rest\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• When you hit a creature with an unarmed strike you can spend 3 ki points to deliver a lethal strike (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="monk_light_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use ki to cast burning hands after attacking (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You deal 2d6 radiant damage (+2d6 per ki point, max 3) to creatures that fail a Con save in a 20ft radius within 150ft\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You create 30ft of light around you and deal 5 + Wis mod radiant damage when hit with a melee attack\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="monk_shadow_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• As a bonus action you can teleport from one area of shadow to another within 60 feet, and gain advantage on the first melee attack that turn\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use an action while in shadows to become invisible until you leave the shadows, attack or cast\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a reaction to attack an adjacent creature who is hit by an attack from someone else\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="paladin_ancients_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You and allies within 10 feet gain resistance vs spells\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can not be magically aged, are unaffected by old age, and you can drop to 1hp when you would have been reduced to 0hp\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can transform into a warden of nature for 1 minute as an action 1/day (see rules)\n</item>
+    </array>
+    <array name="paladin_archetype_info">
+        <item>Become a holy warrior</item>
+        <item>Become a warden of the natural world</item>
+        <item>Become an agent of justice</item>
+        <item>A Paladin who has broken their oath</item>
+        <item>Serve the realm</item>
+    </array>
+    <array name="paladin_archetype_starting_features">
+        <item>• Sacred Weapon (see rules)\n• Turn the Unholy (see rules)\n</item>
+        <item>• Nature\'s Wrath (see rules)\n• Turn the Faithless (see rules)\n</item>
+        <item>• Abjure Enemy (see rules)\n• Vow of Enmity (see rules)\n</item>
+        <item>• Control Undead (see rules)\n• Dreadful Aspect (see rules)\n</item>
+        <item>• Champion Challenge (see rules)\n• Turn the Tide (see rules)\n</item>
+    </array>
+    <array name="paladin_archetype_titles">
+        <item>Devotion</item>
+        <item>Ancients</item>
+        <item>Vengeance</item>
+        <item>OathBreaker</item>
+        <item>Crown</item>
+    </array>
+    <array name="paladin_crown_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Use a reaction to take damage that would effect an adjacent creature\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain advantage vs stun and paralyze\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• 1/day you can, as an action, gain resistance vs nonmagical damage, give allies within 30ft advantage vs death saves, and give you and allies within 30ft advantage vs Wis saves. Lasts one hour.\n</item>
+    </array>
+    <array name="paladin_devotion_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You and allies within 10 feet gain immunity vs charmed\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain permanent protection from evil and good\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can surround yourself with 30 feet of light for a minute as an action 1/day, dealing 10 radiant damage to foes starting their turn within and granting you advantage vs fiend and undead spells\n</item>
+    </array>
+    <array name="paladin_features_array">
+        <item>• As an action, detect the location of any celestial, fiend or undead and any consecrated or desecrated place or object within 60 feet (1 + Cha mod per day)\n• Gain a reservoir of healing power (5hp), and as an action, you can heal a creature you touch by draining that power. You can also cure one poison or disease from the creature by sacrificing 5hp from the reservoir\n</item>
+        <item>• You can sacrifice a spell slot to deal (1 + spell level)d8 radiant damage plus 1d8 extra damage vs undead/fiends, when you hit with a melee weapon attack\n</item>
+        <item>• Gain immunity to disease\n</item>
+        <item />
+        <item />
+        <item>• You and allies within 10 feet gain your Cha mod as bonus on saves\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You and allies within 10 feet gain immunity vs frightened\n</item>
+        <item>• You deal an extra 1d8 radiant damage on melee weapon attacks\n</item>
+        <item />
+        <item />
+        <item>• Touch a creature as an action to end one spell effect Cha mod/day\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• 30 foot auras\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="paladin_oath_spells_1st">
+        <item>Protection from Evil and Good</item>
+        <item>Sanctuary</item>
+        <item>Ensnaring Strike</item>
+        <item>Speak with Animals</item>
+        <item>Bane</item>
+        <item>Hunter\'s Mark</item>
+        <item>@string/spell178</item>
+        <item>@string/spell193</item>
+        <item>Command</item>
+        <item>Compelled Duel</item>
+    </array>
+    <array name="paladin_oath_spells_2nd">
+        <item>Lesser Restoration</item>
+        <item>Zone of Truth</item>
+        <item>Moonbeam</item>
+        <item>@string/spell232</item>
+        <item>@string/spell183</item>
+        <item>@string/spell232</item>
+        <item>@string/spell083</item>
+        <item>@string/spell087</item>
+        <item>Warding Bond</item>
+        <item>Zone of Truth</item>
+    </array>
+    <array name="paladin_oath_spells_3rd">
+        <item>Beacon of Hope</item>
+        <item>Dispel Magic</item>
+        <item>@string/spell253</item>
+        <item>@string/spell266</item>
+        <item>@string/spell174</item>
+        <item>@string/spell266</item>
+        <item>@string/spell008</item>
+        <item>@string/spell030</item>
+        <item>Aura of Vitality</item>
+        <item>Spirit Guardian</item>
+    </array>
+    <array name="paladin_oath_spells_4th">
+        <item>@string/spell150</item>
+        <item>@string/spell165</item>
+        <item>@string/spell188</item>
+        <item>@string/spell314</item>
+        <item>Banishment</item>
+        <item>@string/spell098</item>
+        <item>@string/spell035</item>
+        <item>@string/spell062</item>
+        <item>Banishment</item>
+        <item>Guardian of Faith</item>
+    </array>
+    <array name="paladin_oath_spells_5th">
+        <item>Commune</item>
+        <item>@string/spell142</item>
+        <item>@string/spell057</item>
+        <item>@string/spell334</item>
+        <item>@string/spell182</item>
+        <item>@string/spell286</item>
+        <item>@string/spell072</item>
+        <item>@string/spell109</item>
+        <item>Circle of Power</item>
+        <item>Geas</item>
+    </array>
+    <array name="paladin_oathbreaker_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You and fiends and undead within 10 feet gain your Cha mod as a bonus to damage from melee weapons\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You resist nonmagical bludgeoning, piercing, and slashing damage\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can shroud yourself in gloom for 1 minute as an action 1/day (see rules)\n</item>
+    </array>
+    <array name="paladin_vengeance_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can move half your speed without provoking after hitting with an opportunity attack\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can attack your enmity as a reaction when it attacks\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can transform into an angel for 1 hour as an action 1/day (see rules)\n</item>
+    </array>
+    <array name="race_array">
+        <item>Dwarf</item>
+        <item>Elf</item>
+        <item>Halfling</item>
+        <item>Human</item>
+        <item>Dragonborn</item>
+        <item>Gnome</item>
+        <item>Half-Elf</item>
+        <item>Half-Orc</item>
+        <item>Tiefling</item>
+        <item>Aarakocra</item>
+        <item>Aasimar</item>
+        <item>Genasi</item>
+        <item>Goliath</item>
+    </array>
+    <array name="ranger_archetype_info">
+        <item>Learn fighting techniques</item>
+        <item>Gain an animal companion</item>
+    </array>
+    <array name="ranger_archetype_starting_features">
+        <item />
+        <item>• Gain a beast companion (see rules)\n</item>
+    </array>
+    <array name="ranger_archetype_titles">
+        <item>Hunter</item>
+        <item>Beast Master</item>
+    </array>
+    <array name="ranger_beastmaster_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• If your beast doesn\'t attack, you can use a bonus action to have it dash, disengage, dodge or help\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your beast can attack twice\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Spells you cast on yourself are also cast on your beast when within 30 feet\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="ranger_defense_descriptions">
+        <item>When you would make a Dex save for half damage, you take no damage if you pass or half damage if you do not</item>
+        <item>You can use a reaction to force an attacker who misses you to attack someone else</item>
+        <item>You can use a reaction to take half damage when hit by a foe that you see</item>
+    </array>
+    <array name="ranger_defense_options">
+        <item>Evasion</item>
+        <item>Redirect Attack</item>
+        <item>Glancing Blow</item>
+    </array>
+    <array name="ranger_features_array">
+        <item>• Gain advantage on survival and Int checks concerning your chosen creature type, and you know a language spoken by those creatures\n• Gain advantage on Wis and Int checks concerning your chosen terrain, and bonuses while traveling through that terrain (see rules)\n</item>
+        <item />
+        <item>• You can sacrifice a spell slot as an action to determine if certain creature types are within 1 mile (6 miles if favored terrain) (see rules)\n</item>
+        <item />
+        <item />
+        <item>• Additional chosen enemy\n• Additional chosen terrain\n</item>
+        <item />
+        <item>@string/feature_land_stride</item>
+        <item />
+        <item>• You can take 1 minute to give yourself +10 to stealth for as long as you do not move or act\n• Additional chosen terrain\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are untrackable without magic and you can hide as a bonus action\n• Additional chosen enemy\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You do not have disadvante for attacking blind, and can sense the location of invisible creatures within 30 feet\n</item>
+        <item />
+        <item>• You can add Wis mod 1/turn to an attack or damage roll vs a favored enemy\n</item>
+    </array>
+    <array name="ranger_hunter_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="ranger_multiattack_descriptions">
+        <item>You can make a ranged attack vs all creatures within a 10 foot area in range</item>
+        <item>You can make an attack vs all adjacent creatures</item>
+    </array>
+    <array name="ranger_multiattack_options">
+        <item>Rain of Arrows</item>
+        <item>Sweeping Blow</item>
+    </array>
+    <array name="ranger_prey_descriptions">
+        <item>You deal 1d8 extra damage vs injured creatures 1/turn</item>
+        <item>You can use a reaction to attack a creature of at least Large size that attacks you</item>
+        <item>You can make a second attack against a creature adjacent to your first target 1/turn</item>
+    </array>
+    <array name="ranger_prey_options">
+        <item>Wounded Prey</item>
+        <item>Big Game Hunter</item>
+        <item>Twin Strike</item>
+    </array>
+    <array name="ranger_tactics_descriptions">
+        <item>Opportunity attacks have disadvantage vs you</item>
+        <item>You gain +4 AC vs a creature that\'s hit you this turn</item>
+        <item>You gain advantage vs frightened</item>
+    </array>
+    <array name="ranger_tactics_options">
+        <item>Sure Stride</item>
+        <item>Hardened Guard</item>
+        <item>Fearless Fighter</item>
+    </array>
+    <array name="rogue_archetype_info">
+        <item>Focus on stealth and agility</item>
+        <item>Focus on deception and deadliness</item>
+        <item>Focus on magic</item>
+        <item>Focus on misdirection</item>
+        <item>Focus on dueling</item>
+    </array>
+    <array name="rogue_archetype_starting_features">
+        <item>• You can use an object, use thieves\' tools, or sleight of hand as a Cunning Action\n• You can climb at full speed and jump Dex mod feet further\n</item>
+        <item>• You are proficient with poisoner\'s kits and disguise kits\n• You always crit surprised creatures and you have advantage vs creatures who haven\'t acted\n</item>
+        <item>• Special abilities with mage hand (see rules)\n</item>
+        <item>• You gain fluency with two languages and proficiency with a gaming set, disguise kit, and forger\'s set\n• Can make yourself sound like a local\n• Use help action on targets within 30ft as a bonus action\n</item>
+        <item>• Creatures you attack can\'t make attacks of opportunity against you that turn\n• Gain Cha mod to initiative\n• You can sneak attack a creature if it\'s the only one adjacent to you\n</item>
+    </array>
+    <array name="rogue_archetype_titles">
+        <item>Thief</item>
+        <item>Assassin</item>
+        <item>Arcane Trickster</item>
+        <item>Mastermind</item>
+        <item>Swashbuckler</item>
+    </array>
+    <array name="rogue_assassin_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can take 7 days to create a fake identity (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can perfectly impersonate someone\'s speech, writing and behavior (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You deal double damage vs a surprised creature unless it passes a Con save (DC = 8 + Dex mod + prof)\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="rogue_features_array">
+        <item>• Double proficiency with chosen skills\n• Sneak Attack (1d6)\n• Understand a secret language\n</item>
+        <item>• You can dash, disengage, or hide as a bonus action\n</item>
+        <item />
+        <item />
+        <item>• You can use a reaction to take half damage when hit by a foe that you see\n</item>
+        <item>• Two additional double proficient skills\n</item>
+        <item>• When you would make a Dex save for half damage, you take no damage if you pass or half damage if you do not\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• When you make a proficient check, you can take 10 after the roll\n</item>
+        <item />
+        <item />
+        <item>• You can locate creatures within 10 feet by hearing\n</item>
+        <item>• You are proficient in Wis saves\n</item>
+        <item />
+        <item />
+        <item>• Attackers never have advantage vs you\n</item>
+        <item />
+        <item>• You can take 20 instead of failing a check or hit when you would have missed once between rests\n</item>
+    </array>
+    <array name="rogue_mastermind_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can study a creature outside of combat (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• If an adjacent creature would give you cover from an attack, you can make that creature the target instead, as a reaction\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are immune to truthtelling and truch detecting magic and you can make yourself immune to telepathy or show lies\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="rogue_swashbuckler_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can charm a creature with a persuasion check (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can gain advantage on an athletics or acrobatics check as a bonus action\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• 1/rest you can reroll a missed attack with advantage\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="rogue_thief_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• When you move at half speed you advantage on stealth checks\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can use magical items regardless of class, level, or race\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You act again at your initiative - 10 in the first round\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="rogue_trickster_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Creatures have disadvantage vs your spells when you are hidden\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can gain advantage on attacks vs a creature adjacent to your mage hand as a bonus aciton\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can steal the knowledge of a spell cast at you as a reaction 1/day (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="simple_melee_weapon_damage_dice">
+        <item>2</item>
+        <item>2</item>
+        <item>4</item>
+        <item>3</item>
+        <item>3</item>
+        <item>2</item>
+        <item>3</item>
+        <item>3</item>
+        <item>4</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>1</item>
+    </array>
+    <array name="simple_melee_weapon_damage_types">
+        <item>0</item>
+        <item>1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+        <item>1</item>
+        <item>0</item>
+    </array>
+    <array name="simple_melee_weapon_names">
+        <item>Club</item>
+        <item>Dagger</item>
+        <item>Greatclub</item>
+        <item>Handaxe</item>
+        <item>Javelin</item>
+        <item>Light Hammer</item>
+        <item>Mace</item>
+        <item>Quarterstaff</item>
+        <item>Quarterstaff (2h)</item>
+        <item>Sickle</item>
+        <item>Spear</item>
+        <item>Spear (2h)</item>
+        <item>Unarmed Strike</item>
+    </array>
+    <array name="simple_melee_weapon_properties">
+        <item>Light</item>
+        <item>Finesse, Light, Thrown</item>
+        <item>Two-handed</item>
+        <item>Light, Thrown</item>
+        <item>Thrown</item>
+        <item>Light, Thrown</item>
+        <item />
+        <item>Versatile</item>
+        <item>Versatile</item>
+        <item>Light</item>
+        <item>Thrown, Versatile</item>
+        <item>Thrown, Versatile</item>
+        <item />
+    </array>
+    <array name="simple_melee_weapon_range">
+        <item>@string/melee_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/short_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/melee_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/melee_range</item>
+    </array>
+    <array name="simple_ranged_weapon_damage_dice">
+        <item>4</item>
+        <item>2</item>
+        <item>3</item>
+        <item>2</item>
+    </array>
+    <array name="simple_ranged_weapon_damage_types">
+        <item>1</item>
+        <item>1</item>
+        <item>1</item>
+        <item>0</item>
+    </array>
+    <array name="simple_ranged_weapon_names">
+        <item>Crossbow, Light</item>
+        <item>Dart</item>
+        <item>Shortbow</item>
+        <item>Sling</item>
+    </array>
+    <array name="simple_ranged_weapon_properties">
+        <item>Ammunition, Loading, Two-handed</item>
+        <item>Finesse, Thrown</item>
+        <item>Ammunition, Two-handed</item>
+        <item>Ammunition</item>
+    </array>
+    <array name="simple_ranged_weapon_range">
+        <item>@string/mid_range</item>
+        <item>@string/thrown_range</item>
+        <item>@string/mid_range</item>
+        <item>@string/short_range</item>
+    </array>
+    <array name="skill_array">
+        <item>Athletics</item>
+        <item>Acrobatics</item>
+        <item>Sleight of Hand</item>
+        <item>Stealth</item>
+        <item>Arcana</item>
+        <item>History</item>
+        <item>Investigation</item>
+        <item>Nature</item>
+        <item>Religion</item>
+        <item>Animal Handling</item>
+        <item>Insight</item>
+        <item>Medicine</item>
+        <item>Perception</item>
+        <item>Survival</item>
+        <item>Deception</item>
+        <item>Intimidation</item>
+        <item>Performance</item>
+        <item>Persuasion</item>
+    </array>
+    <array name="sorcerer_draconic_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a sorcery points to gain resistance to your draconic element for an hour and your spells of that damage type deal Cha mod extra damage\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can gain a fly speed equal to your walking speed as a bonus action\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can frighten or charm foes within 60 feet for 5 sorcery points as an action (see rules)\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="sorcerer_features_array">
+        <item>• Sorcerer Archetype:\n</item>
+        <item>• You have a max of 2 sorcery points used to alter spells and regain spell slots\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Short rests restore 4 sorcery points\n</item>
+    </array>
+    <array name="sorcerer_metamagic_descriptions">
+        <item>You can cause up to Cha mod creatures to pass your spell\'s save for 1 sorcery point</item>
+        <item>You can double the range of a spell, or give a touch spell a range of 30 feet for 1 sorcery point</item>
+        <item>You can reroll up to Cha mod damage dice for 1 sorcery point and can use this with other metamagic</item>
+        <item>You can double the duration of a spell that is at least a minute long for 1 sorcery point</item>
+        <item>You can give one target disadvantage against a spell\'s save for 3 sorcery points</item>
+        <item>You can use a bonus action to cast a spell normally cast as an action for 2 sorcery points</item>
+        <item>You can cast without somatic or verbal components for 1 sorcery point</item>
+        <item>You can cast a single target non-self spell on two targets for 1 sorcery point per level</item>
+    </array>
+    <array name="sorcerer_metamagic_options">
+        <item>Careful Spell</item>
+        <item>Distant Spell</item>
+        <item>Empowered Spell</item>
+        <item>Extended Spell</item>
+        <item>Heightened Spell</item>
+        <item>Quickened Spell</item>
+        <item>Subtle Spell</item>
+        <item>Twinned Spell</item>
+    </array>
+    <array name="sorcerer_storm_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You resist thunder and lightning and you deal half level damage to creatures you choose within 10ft when you cast a thunder or lightning non-cantrip spell\n• You can alter wind and rain (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a reaction when hit by a melee attack to deal sorcerer level lightning damage to the attacker which must make a Str save or be pushed 20ft\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are immune to thunder and lightning and have a fly speed of 60ft which you can share (see rules)\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="sorcerer_wild_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can spend 2 sorcery points as a reaction to give +/- 1d4 to another creature\'s attack, save, or check\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Roll twice and take either when a wild surge occurs\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can roll one additional die of damage when a spell damage die rolls max 1/turn\n</item>
+        <item />
+        <item />
+    </array>
+    <array name="tiefling_subraces_array">
+        <item>Tiefling</item>
+        <item>Variant</item>
+    </array>
+    <array name="unarmored_defense_ability_array">
+        <item>None</item>
+        <item>Str</item>
+        <item>Con</item>
+        <item>Int</item>
+        <item>Wis</item>
+        <item>Cha</item>
+    </array>
+    <array name="warlock_archfey_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• If you take damage you can use a reaction to teleport 60 feet and become invisible until you attack, cast, or until the start of your next turn (once between rests)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are immune to charm, and can use a reaction when targeted by a charm to force the attacker to make a Wis save or be charmed until it takes damage or 1 minute\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can charm or frighten a creature within 60 feet who fail a Wis save as an action once between rests (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="warlock_features_array">
+        <item>• Warlock Archetype:\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Gain one 6th level spell that can be cast 1/day\n</item>
+        <item />
+        <item>• Gain one 7th level\n</item>
+        <item />
+        <item>• Gain one 8th level\n</item>
+        <item />
+        <item>• Gain one 9th level\n</item>
+        <item />
+        <item />
+        <item>• Take one minute to regain all spell slots 1/day\n</item>
+    </array>
+    <array name="warlock_fiend_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can add 1d10 to a save or check one between rests\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• When you rest you gain resistance vs a damage type of your choice until your next rest, except from silver and magical weapons\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can send a creature you hit to a lower plane for a round which takes 10d10 psychic damage upon return 1/day\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="warlock_invocation_descriptions">
+        <item>Your eldritch blast does Cha mod extra damage</item>
+        <item>You don\'t use a spell slot when casting mage armor on yourself</item>
+        <item>You don\'t use a spell slot when casting levitate on yourself</item>
+        <item>You don\'t use a spell slot when casting speak with animals</item>
+        <item>You are proficient in deception and persuasion</item>
+        <item>You can cast compulsion as a warlock spell 1/day</item>
+        <item>You can cast any class\'s rituals from your Book of Shadows (see rules)</item>
+        <item>You don\'t use a spell slot when casting hold monster on elementals, fiends, and celestials</item>
+        <item>You can see through 120 feet of darkness, even magical darkness</item>
+        <item>You can cast confusion as a warlock spell 1/day</item>
+        <item>You don\'t use a spell slot when casting detect magic</item>
+        <item>Your eldritch blast has a range of 300 feet</item>
+        <item>You can read any written language</item>
+        <item>You don\'t use a spell slot when casting false life on yourself</item>
+        <item>You can see/hear/etc through the senses of a creature you touch (see rules)</item>
+        <item>You deal Cha mod extra necrotic damage with your pact weapon</item>
+        <item>You don\'t use a spell slot when casting disguise self</item>
+        <item>You don\'t use a spell slot when casting alter self</item>
+        <item>You can cast conjure elemental as a warlock spell 1/day</item>
+        <item>You can cast slow as a warlock spell 1/day</item>
+        <item>You don\'t use a spell slot when casting silent image</item>
+        <item>You can use your action to become invisible until you act or move when in shadow</item>
+        <item>You don\'t use a spell slot when casting jump on yourself</item>
+        <item>You can push creatures you hit with eldritch blast ten feet</item>
+        <item>You can cast polymorph as a warlock spell 1/day</item>
+        <item>You can cast bestow curse as a warlock spell 1/day</item>
+        <item>You can cast bane as a warlock spell 1/day</item>
+        <item>You can make two attacks with your pact weapon as an action</item>
+        <item>You don\'t use a spell slot when casting arcane eye</item>
+        <item>You can speak through, sense through, and telepathically communicate with your familiar</item>
+        <item>You don\'t use a spell slot when casting speak with dead</item>
+        <item>You can see through magical alterations or deceptions to a creature\'s actual form</item>
+    </array>
+    <array name="warlock_invocation_options">
+        <item>Potent Cantrip</item>
+        <item>Mage Armor Expert</item>
+        <item>Levitation</item>
+        <item>Talk with Animals</item>
+        <item>Sweet Talker</item>
+        <item>Compulsion</item>
+        <item>Improved Tome</item>
+        <item>Hold Outsider</item>
+        <item>Improved Darkvision</item>
+        <item>Confusion</item>
+        <item>Detect Magic Expert</item>
+        <item>Extended Cantrip</item>
+        <item>True Reading</item>
+        <item>False Life Expert</item>
+        <item>See Through Another</item>
+        <item>Cursed Blade</item>
+        <item>Disguise Self Expert</item>
+        <item>Alter Self Expert</item>
+        <item>Conjure Elemental</item>
+        <item>Slow</item>
+        <item>Silent Image Expert</item>
+        <item>Become Darkness</item>
+        <item>Jump Expert</item>
+        <item>Forceful Cantrip</item>
+        <item>Polymorph</item>
+        <item>Bestow Curse</item>
+        <item>Bane</item>
+        <item>Extra Attack</item>
+        <item>Arcane Eye Expert</item>
+        <item>Familiar Link</item>
+        <item>Speak with Dead Expert</item>
+        <item>Pierce Transmutation</item>
+    </array>
+    <array name="warlock_invocation_requirements">
+        <item>01</item>
+        <item>01</item>
+        <item>07</item>
+        <item>01</item>
+        <item>01</item>
+        <item>07</item>
+        <item>01_Tome</item>
+        <item>15_Chain</item>
+        <item>01</item>
+        <item>07</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>01</item>
+        <item>12_Blade</item>
+        <item>01</item>
+        <item>15</item>
+        <item>09</item>
+        <item>05</item>
+        <item>01</item>
+        <item>05</item>
+        <item>09</item>
+        <item>01</item>
+        <item>07</item>
+        <item>05</item>
+        <item>01</item>
+        <item>05_Blade</item>
+        <item>15</item>
+        <item>01_Chain</item>
+        <item>09</item>
+        <item>15</item>
+    </array>
+    <array name="warlock_oldone_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• When attacked you can use a reaction to inflict disadvantage, and on a miss gain advantage on your next attack against that creature (once between rests)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You gain resistance vs psychic, if you take psychic damage the attacker takes the same damage, and your thoughts can\'t be read\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can permanently charm an incapacitated creature you touch (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="warlock_pact_descriptions">
+        <item>You gain a special familiar which you can command to attack</item>
+        <item>You gain the ability to conjure a magical weapon</item>
+        <item>You can cast three cantrips from any class</item>
+    </array>
+    <array name="warlock_pact_options">
+        <item>Chain</item>
+        <item>Blade</item>
+        <item>Tome</item>
+    </array>
+    <array name="warlock_undead_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• 1/day you heal 1d8 + Con mod hp when you cast spare the dying or pass a death save\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You age slowly and you don\'t need to sleep, eat, drink, or breathe\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• 1/rest you can heal 1d8 + level hp as a bonus action\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="weapon_groups">
+        <item>Simple</item>
+        <item>Martial</item>
+    </array>
+    <array name="weapon_ranges">
+        <item>Melee</item>
+        <item>Ranged</item>
+    </array>
+    <array name="wizard_abjuration_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a reaction to extend your ward to a creature within 30 feet\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You are proficient in ability checks required by abjuration spells\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You have resistance and advantage vs spells\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_archetype_info">
+        <item>Specialize in defensive magic</item>
+        <item>Specialize in creation and summoning</item>
+        <item>Specialize in knowledge and foresight</item>
+        <item>Specialize in control over others</item>
+        <item>Specialize in destructive magic</item>
+        <item>Specialize in deceptive magic</item>
+        <item>Specialize in magical control over life and death</item>
+        <item>Specialize in reshaping objects and creatures</item>
+        <item>Specialize in blade magic</item>
+    </array>
+    <array name="wizard_archetype_starting_features">
+        <item>• Half gold/time cost to copy school spells\n• Shield yourself when you cast abjuration spells (see rules)\n</item>
+        <item>• Half gold/time cost to copy school spells\n• Conjure small object as an action (see rules)\n</item>
+        <item>• Half gold/time cost to copy school spells\n• Influence future attack rolls, saves and checks (see rules)\n</item>
+        <item>• Half gold/time cost to copy school spells\n• Charm a creature for a round as an action (see rules)\n</item>
+        <item>• Half gold/time cost to copy school spells\n• Exclude 1 + spell level creatures from your evocations\n</item>
+        <item>• Half gold/time cost to copy school spells\n• You can cast minor illusion, and can have both visual and auditory effects\n</item>
+        <item>• Half gold/time cost to copy school spells\n• Regain 2 x spell level (3 if necromancy) hp when your spells kill\n</item>
+        <item>• Half gold/time cost to copy school spells\n• You can alter the composition of objects (see rules)\n</item>
+        <item>• Gain proficiency with a one-handed melee weapon, light armor, and performance\n• 2/rest you can use a bonus action to assume a magical stance while not wearing a shield, heavy or medium armor (see rules)\n</item>
+    </array>
+    <array name="wizard_archetype_titles">
+        <item>Abjuration</item>
+        <item>Conjuration</item>
+        <item>Divination</item>
+        <item>Enchantment</item>
+        <item>Evocation</item>
+        <item>Illusion</item>
+        <item>Necromancy</item>
+        <item>Transmutation</item>
+        <item>Blade</item>
+    </array>
+    <array name="wizard_blade_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a spell slot and reaction while singing to reduce damage by 5x slot level\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You gain Int mod to melee damage while singing\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_conjuration_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Teleport 30 feet and can swap places with a willing creatures 1/day and recharges after casting a non-cantrip conjuration spell\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Damage will not interrupt conjuration concentration\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Creatures from your conjuration spells gain 30 temporary hp\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_divination_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• After you cast a divination spell you regain a lower level spell slot of at most 5th level\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can use an action to enhance your senses until your next rest (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Roll three d20\'s after long rest\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_enchantment_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use a reaction when attacked by a creature within 30 feet to force the attacker to change targets unless it passes a Wis save (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your non-cantrip single target enchantment spells can target two creatures\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• One target of your enchantment spells are unaware of being charmed and you can attempt to erase memories of events while charmed (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_evocation_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• Your cantrips deal half damage on a save\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your evocation spells deal Int mod extra damage\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can cause your wizard spells of at most 5th level to deal max damage (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_features_array">
+        <item>• Regain half your level (min 1) worth of spell slots during a short rest (once per day)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You choose a 1st and 2nd level spell which you can cast at will at their given spell level\n</item>
+        <item />
+        <item>• You choose two 3rd level spells which you no longer need to prepare and can each be cast at 3rd level without a spell slot once between rests\n</item>
+    </array>
+    <array name="wizard_illusion_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can use an action to reshape your illusion spells that last at least a minute\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can use a reaction to cause an attack to miss once between rests\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can use a bonus action to make one part of a non-cantrip illusion spell real for 1 minute\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_necromancy_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You add animate dead to your spellbook, can create two undead when you cast animate dead, and any undead you create are stronger (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• Your max hp can\'t be reduced and you gain resistance to necrotic damage\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can force an undead to make a Cha save or obey your commands (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+    <array name="wizard_transmutation_features">
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item>• You can create a magical stone that bolsters the form of anyone who possesses it (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You add polymorph to your spellbook and can cast it to turn yourself into a beast of at most CR1 without using a spell slot once between rests\n</item>
+        <item />
+        <item />
+        <item />
+        <item>• You can sacrifice your stone to gain a powerful transmutation effect (see rules)\n</item>
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+        <item />
+    </array>
+</resources>

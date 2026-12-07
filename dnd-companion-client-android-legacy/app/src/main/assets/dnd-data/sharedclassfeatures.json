@@ -1,0 +1,369 @@
+{
+  "version": "23",
+  "sharedclassfeatures": [
+    {
+      "name": "Extra Attack",
+      "effects": [
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "not": {
+                  "classfeature": "Extra Attack"
+                }
+              }
+            ],
+            "then": [
+              {
+                "featuretextwithbullet": "You can make two attacks on your turn"
+              },
+              {
+                "addclassfeatureflag": "Extra Attack"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Potent Spellcasting",
+      "effects": [
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "not": {
+                  "classfeature": "Potent Spellcasting"
+                }
+              }
+            ],
+            "then": [
+              {
+                "featuretextwithbullet": "Cleric cantrips deal Wis mod extra damage"
+              },
+              {
+                "addclassfeatureflag": "Potent Spellcasting"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Divine Strike",
+      "effects": [
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "classfeature": "Divine Strike"
+              }
+            ],
+            "else": [
+              {
+                "featuretextwithbullet": "Deal 1d8 extra damage on one weapon attack each turn (see rules)"
+              },
+              {
+                "addclassfeatureflag": "Divine Strike"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Improved Divine Strike",
+      "effects": [
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "classfeature": "Improved Divine Strike"
+              }
+            ],
+            "else": [
+              {
+                "featuretextwithbullet": "Increase to 2d8 extra damage"
+              },
+              {
+                "addclassfeatureflag": "Improved Divine Strike"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Land's Stride",
+      "effects": [
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "classfeature": "Land's Stride"
+              }
+            ],
+            "else": [
+              {
+                "featuretextwithbullet": "You are unaffected by nonmagical difficult terrain or plants and gain advantage vs magical plants that effect movement"
+              },
+              {
+                "addclassfeatureflag": "Land's Stride"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replace Warlock Invocations",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Replace Warlock Invocation?",
+            "acceptbuttontext": "Replace",
+            "declinebuttontext": "Cancel",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Eldritch Invocations",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Darkvision",
+      "effects": [
+        {
+          "featuretextwithbullet": "Within 60 feet of you, treat dim light as bright, darkness as dim light"
+        }
+      ]
+    },
+    {
+      "name": "Powerful Build",
+      "effects": [
+        {
+          "featuretextwithbullet": "You can lift, drag, push, and carry weight as if one size larger"
+        }
+      ]
+    },
+    {
+      "name": "Tool or Skill",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Gain Tool or Skill Proficiency?",
+            "acceptbuttontext": "Tool",
+            "declinebuttontext": "Skill",
+            "accepteffects": [
+              {
+                "toolproficiencytext": "One tool proficiency"
+              }
+            ],
+            "declineeffects": [
+              {
+                "skillmenu": {
+                  "skills": [
+                    "acrobatics",
+                    "animal handling",
+                    "arcana",
+                    "athletics",
+                    "deception",
+                    "history",
+                    "insight",
+                    "intimidation",
+                    "investigation",
+                    "medicine",
+                    "nature",
+                    "perception",
+                    "performance",
+                    "persuasion",
+                    "religion",
+                    "sleight of hand",
+                    "stealth",
+                    "survival"
+                  ],
+                  "selections": "1",
+                  "title": "Skill Selection"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bardic Versatility",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Optional: Change Expertise",
+            "acceptbuttontext": "Accept",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Expertise",
+                  "class": "Bard",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Harness Divine Power",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Optional: Restore Slot",
+            "acceptbuttontext": "Accept",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "featuretextwithbullet": "1/day you can channel to restore a proficiency/2 spell slot using a bonus action"
+              },
+              {
+                "addclassfeatureflag": "Harness Divine Power"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Martial Versatility",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Change Style or Maneuver?",
+            "acceptbuttontext": "Change",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "showyesnodialog": {
+                  "title": "Change Style or Maneuver?",
+                  "acceptbuttontext": "Style",
+                  "declinebuttontext": "Maneuver",
+                  "accepteffects": [
+                    {
+                      "sharedclassfeaturemenu": {
+                        "name": "Fighting Style",
+                        "class": "Fighter",
+                        "selections": "0",
+                        "replace": "1"
+                      }
+                    }
+                  ],
+                  "declineeffects": [
+                    {
+                      "sharedclassfeaturemenu": {
+                        "name": "Combat Superiority Maneuvers",
+                        "selections": "0",
+                        "replace": "1"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Martial Versatility - Paladin",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Change Fighting Style?",
+            "acceptbuttontext": "Change",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Fighting Style",
+                  "class": "Paladin",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Martial Versatility - Ranger",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Change Fighting Style?",
+            "acceptbuttontext": "Change",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Fighting Style",
+                  "class": "Ranger",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sorcerous Versatility",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Optional: Change Metamagic",
+            "acceptbuttontext": "Accept",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Metamagic",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eldritch Versatility",
+      "effects": [
+        {
+          "showyesnodialog": {
+            "title": "Optional: Change Boon",
+            "acceptbuttontext": "Accept",
+            "declinebuttontext": "Decline",
+            "accepteffects": [
+              {
+                "sharedclassfeaturemenu": {
+                  "name": "Pact Boon",
+                  "selections": "0",
+                  "replace": "1"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

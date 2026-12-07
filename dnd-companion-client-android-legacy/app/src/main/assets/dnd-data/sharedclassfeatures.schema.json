@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Class Features",
+  "description": "Schema for sharedclassfeatures.json.",
+  "type": "object",
+  "required": [
+    "version",
+    "sharedclassfeatures"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "sharedclassfeatures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "feature": {
+      "type": "object",
+      "required": [
+        "name",
+        "effects"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "classfeature"
+          ],
+          "properties": {
+            "classfeature": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "ifthenelse"
+          ],
+          "properties": {
+            "ifthenelse": {
+              "type": "object",
+              "required": [
+                "if"
+              ],
+              "properties": {
+                "if": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/condition"
+                  }
+                },
+                "then": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/action"
+                  }
+                },
+                "else": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/action"
+                  }
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "then"
+                  ]
+                },
+                {
+                  "required": [
+                    "else"
+                  ]
+                }
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "showyesnodialog"
+          ],
+          "properties": {
+            "showyesnodialog": {
+              "type": "object",
+              "required": [
+                "title",
+                "acceptbuttontext",
+                "declinebuttontext",
+                "accepteffects"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "acceptbuttontext": {
+                  "type": "string"
+                },
+                "declinebuttontext": {
+                  "type": "string"
+                },
+                "accepteffects": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/action"
+                  }
+                },
+                "declineeffects": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/action"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/stringAction"
+        },
+        {
+          "$ref": "#/$defs/featureMenuAction"
+        },
+        {
+          "$ref": "#/$defs/skillMenuAction"
+        }
+      ]
+    },
+    "stringAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "featuretextwithbullet"
+          ],
+          "properties": {
+            "featuretextwithbullet": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "addclassfeatureflag"
+          ],
+          "properties": {
+            "addclassfeatureflag": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "toolproficiencytext"
+          ],
+          "properties": {
+            "toolproficiencytext": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "featureMenuAction": {
+      "type": "object",
+      "required": [
+        "sharedclassfeaturemenu"
+      ],
+      "properties": {
+        "sharedclassfeaturemenu": {
+          "type": "object",
+          "required": [
+            "name",
+            "selections",
+            "replace"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "class": {
+              "type": "string"
+            },
+            "selections": {
+              "type": "string"
+            },
+            "replace": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "skillMenuAction": {
+      "type": "object",
+      "required": [
+        "skillmenu"
+      ],
+      "properties": {
+        "skillmenu": {
+          "type": "object",
+          "required": [
+            "skills",
+            "selections",
+            "title"
+          ],
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "selections": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

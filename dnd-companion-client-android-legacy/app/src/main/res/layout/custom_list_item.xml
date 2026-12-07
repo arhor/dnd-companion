@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:descendantFocusability="blocksDescendants"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textAppearance="@android:style/TextAppearance.Medium"
+        android:gravity="center_vertical"
+        android:id="@+id/text1"
+        android:paddingRight="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:minHeight="48dp"
+        android:text="Hello World"
+        android:layout_weight="1"/>
+    <TextView
+        android:textSize="13dp"
+        android:textColor="#ff0000"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/delete1"
+        android:background="@drawable/cancelshape"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginRight="8dp"
+        android:text="X"
+        style="?android:attr/borderlessButtonStyle"/>
+</LinearLayout>

@@ -1,0 +1,426 @@
+{
+  "version": "23",
+  "menuentries": [
+    {
+      "name": "Blessed Warrior",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "Gain two cleric cantrips",
+      "prerequisites": [
+        {
+          "sharedclassfeatureclass": "Paladin"
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Blessed Warrior: Gain two cleric cantrips"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blind Fighting",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "10 feet of blindsight",
+      "prerequisites": [
+        {
+          "not": [
+            {
+              "sharedclassfeatureclass": "College of Swords"
+            }
+          ]
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Blind Fighting: 10 feet of blindsight"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Druidic Warrior",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "Gain two druid cantrips",
+      "prerequisites": [
+        {
+          "sharedclassfeatureclass": "Ranger"
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Druidic Warrior: Gain two druid cantrips"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interception",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "You can use a weapon or shield to deflect 1d10 + proficiency damage from an adjacent creature, as a reaction",
+      "prerequisites": [
+        {
+          "not": [
+            {
+              "sharedclassfeatureclass": "Ranger"
+            }
+          ]
+        },
+        {
+          "not": [
+            {
+              "sharedclassfeatureclass": "College of Swords"
+            }
+          ]
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Interception: You can use a weapon or shield to deflect 1d10 + proficiency damage from an adjacent creature, as a reaction"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Superior Technique",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "Gain a superiority die and a battle master maneuver",
+      "prerequisites": [
+        {
+          "sharedclassfeatureclass": "Fighter"
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Interception: Gain a superiority die and a battle master maneuver"
+          }
+        },
+        {
+          "ifthenelse": {
+            "if": [
+              {
+                "resource": "Superiority Dice"
+              }
+            ],
+            "else": [
+              {
+                "setresource": {
+                  "name": "Superiority Dice",
+                  "displayname": "Superiority",
+                  "diesize": "6",
+                  "reset": "shortrest"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "modifyresource": {
+            "name": "Superiority Dice",
+            "amount": "1"
+          }
+        },
+        {
+          "showresource": "Superiority Dice"
+        },
+        {
+          "sharedclassfeaturemenu": {
+            "name": "Combat Superiority Maneuvers",
+            "selections": "1",
+            "replace": "0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Thrown Weapon Fighting",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "You deal 2 extra damage with thrown weapons and can draw them for free when attacking",
+      "prerequisites": [
+        {
+          "not": [
+            {
+              "sharedclassfeatureclass": "Paladin"
+            }
+          ]
+        },
+        {
+          "not": [
+            {
+              "sharedclassfeatureclass": "College of Swords"
+            }
+          ]
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Thrown Weapon Fighting: You deal 2 extra damage with thrown weapons and can draw them for free when attacking"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unarmed Fighting",
+      "menuname": "Fighting Style",
+      "source": "TCoE",
+      "previewtext": "You deal 1d4 bludgeon damage to a grappled foe when your turn begins and your unarmed attacks deal 1d6 damage, 1d8 without shield/weapon",
+      "prerequisites": [
+        {
+          "sharedclassfeatureclass": "Fighter"
+        }
+      ],
+      "hideifprerequisitesnotmet": true,
+      "effects": [
+        {
+          "appendstoredstring": {
+            "name": "string_fightingstyle",
+            "text": " - Unarmed Fighting: You deal 1d4 bludgeon damage to a grappled foe when your turn begins and your unarmed attacks deal 1d6 damage, 1d8 without shield/weapon"
+          }
+        },
+        {
+          "increaseunarmedstrikedamage": {
+            "dienumber": "1",
+            "diesize": "6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ambush",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You can gain Superiority Die to initiative or stealth"
+    },
+    {
+      "name": "Bait and Switch",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You may grant Superiority Die to AC to yourself or adjacent ally for a round and swap places with them"
+    },
+    {
+      "name": "Brace",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You may attack a creature that enters your reach with Superiority Die extra damage, as a reaction"
+    },
+    {
+      "name": "Commanding Pressence",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You can gain Superiority Die to performance, intimidate, or persuasion"
+    },
+    {
+      "name": "Grappling Strike",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You can grapple using a bonus action gaining Superiority Die to the check, when you hit with an attack"
+    },
+    {
+      "name": "Quick Toss",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You may throw a held or sheathed weapon as a bonus action with Superiority Die extra damage"
+    },
+    {
+      "name": "Tactical Assessment",
+      "menuname": "Combat Superiority Maneuvers",
+      "source": "TCoE",
+      "previewtext": "You can gain Superiority Die to history, investigation, or insight"
+    },
+    {
+      "name": "Bond of the Talisman",
+      "displayname": "Blinking Talisman",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "Proficiency/day the creature with your talisman can teleport to you as an action, and you can also teleport to them",
+      "prerequisites": [
+        {
+          "greaterthanorequal": {
+            "first": {
+              "classlevel": "Warlock"
+            },
+            "second": "12"
+          }
+        },
+        {
+          "classfeature": "Pact of the Talisman"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Eldritch Mind",
+      "displayname": "Eldritch Concentration",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "You gain advantage vs concentration",
+      "effects": []
+    },
+    {
+      "name": "Far Scribe",
+      "displayname": "Far Sending",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "You can communicate via sending with those who enter their name in your tome (see rules)",
+      "prerequisites": [
+        {
+          "greaterthanorequal": {
+            "first": {
+              "classlevel": "Warlock"
+            },
+            "second": "5"
+          }
+        },
+        {
+          "classfeature": "Pact of the Tome"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Gift of the Protectors",
+      "displayname": "Gift of Protection",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "1/day you restore 1 hp to those who enter their name in your tome who would go unconcious (see rules)",
+      "prerequisites": [
+        {
+          "greaterthanorequal": {
+            "first": {
+              "classlevel": "Warlock"
+            },
+            "second": "9"
+          }
+        },
+        {
+          "classfeature": "Pact of the Tome"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Investment of the Chain Master",
+      "displayname": "Investing Familiar",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "Your familiar can attack as a bonus action, has magical attacks, 40 foot swim or fly speed, uses your DC, and you can give it resist all as a reaction",
+      "prerequisites": [
+        {
+          "classfeature": "Pact of the Chain"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Protection of the Talisman",
+      "displayname": "Protecting Talisman",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "Proficiency/day the talisman grants 1d4 to a failed save",
+      "prerequisites": [
+        {
+          "greaterthanorequal": {
+            "first": {
+              "classlevel": "Warlock"
+            },
+            "second": "7"
+          }
+        },
+        {
+          "classfeature": "Pact of the Talisman"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Rebuke of the Talisman",
+      "displayname": "Rebuking Talisman",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "You can push 10 feet and inflict proficiency psychic damage to a creature within 30 feet that strikes someone with your talisman, as a reaction",
+      "prerequisites": [
+        {
+          "classfeature": "Pact of the Talisman"
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Undying Servitude",
+      "displayname": "Undead Animation",
+      "menuname": "Eldritch Invocations",
+      "source": "TCoE",
+      "previewtext": "1/day you can cast animate dead",
+      "prerequisites": [
+        {
+          "greaterthanorequal": {
+            "first": {
+              "classlevel": "Warlock"
+            },
+            "second": "5"
+          }
+        }
+      ],
+      "hideifprerequisitesnotmet": "true",
+      "effects": []
+    },
+    {
+      "name": "Pact of the Talisman",
+      "displayname": "Talisman",
+      "menuname": "Pact Boon",
+      "source": "TCoE",
+      "previewtext": "You gain a talisman that proficiency/day grants 1d4 to a failed ability check",
+      "effects": [
+        {
+          "addclassfeatureflag": "Pact of the Talisman"
+        }
+      ],
+      "replacementeffects": [
+        {
+          "removeclassfeatureflag": "Pact of the Talisman"
+        }
+      ]
+    },
+    {
+      "name": "Seeking Spell",
+      "menuname": "Metamagic",
+      "previewtext": "You can reroll a spell attack for 2 sorcery points",
+      "effects": []
+    },
+    {
+      "name": "Transmuted Spell",
+      "menuname": "Metamagic",
+      "previewtext": "You can change damage type for 1 sorcery point (see rules)",
+      "effects": []
+    }
+  ]
+}

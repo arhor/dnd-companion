@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RadioGroup
+        android:id="@+id/cast_spell_radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/cast_spell_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cast Spell"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/regain_spell_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Regain Spell Slot"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/reset_spells_per_day_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reset Spells Per Day"/>
+    </RadioGroup>
+    <CheckBox
+        android:textSize="16dp"
+        android:id="@+id/reset_all_spell_levels_checkBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Reset All Spell Levels"/>
+</LinearLayout>

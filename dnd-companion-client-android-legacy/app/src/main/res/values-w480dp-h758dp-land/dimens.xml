@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="hit_dice_text_size1">42dp</dimen>
+    <dimen name="hit_dice_text_size2">31.5dp</dimen>
+    <dimen name="hit_dice_text_size3">27dp</dimen>
+    <dimen name="hit_dice_text_size4">24dp</dimen>
+    <dimen name="hit_dice_text_size5">21dp</dimen>
+    <dimen name="weapon_attack_width1">120dp</dimen>
+    <dimen name="weapon_attack_width2">75dp</dimen>
+    <dimen name="weapon_button_height">45dp</dimen>
+    <dimen name="weapon_damage_width1">180dp</dimen>
+    <dimen name="weapon_damage_width2">255dp</dimen>
+    <dimen name="weapon_damage_width3">300dp</dimen>
+</resources>

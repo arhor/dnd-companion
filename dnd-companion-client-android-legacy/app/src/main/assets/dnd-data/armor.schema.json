@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/armor.schema.json",
+  "title": "Armor data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "armor"],
+  "properties": {
+    "version": { "type": "string" },
+    "armor": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/armorItem" }
+    }
+  },
+  "$defs": {
+    "armorItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "cost", "armorclass", "weight"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["light", "medium", "heavy"] },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gp"],
+          "properties": { "gp": { "type": "string", "pattern": "^[0-9]+$" } }
+        },
+        "armorclass": { "type": "string", "pattern": "^[0-9]+$" },
+        "minstrength": { "type": "string", "pattern": "^(|Str [0-9]+)$" },
+        "stealthdisadvantage": { "enum": ["true", "false"] },
+        "weight": { "type": "string", "pattern": "^[0-9]+ lb\\.$" }
+      }
+    }
+  }
+}

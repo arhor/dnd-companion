@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="14dp"
+        android:textStyle="bold"
+        android:id="@+id/wizard_skills_title_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Choose 2 Skill Proficiencies"/>
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_gravity="left"
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="0dp"
+            android:layout_marginTop="6dp">
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill1_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Acrobatics (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill2_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Animal Handling (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill3_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Arcana (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill4_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Athletics (Str)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill5_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Deception (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill6_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="History (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill7_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Insight (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill8_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Intimidation (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill9_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Investigation (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill10_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Medicine (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill11_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Nature (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill12_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Perception (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill13_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Performance (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill14_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Persuasion (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill15_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Religion (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill16_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill17_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Stealth (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/skill18_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Survival (Wis)"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

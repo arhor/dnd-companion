@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/sharedclassfeaturemenus.schema.json",
+  "type": "object",
+  "properties": {
+    "sharedclassfeaturemenus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "advancedfeaturetext": {
+            "type": "object",
+            "properties": {
+              "prefixseperator": {
+                "type": "string"
+              },
+              "prefixwithentryname": {
+                "type": "string"
+              },
+              "removefeaturetextifreplaced": {
+                "type": "string"
+              },
+              "usebullet": {
+                "type": "string"
+              },
+              "useentrypreviewtext": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "featuretextwithbullet": {
+                  "type": "object",
+                  "properties": {
+                    "combinestrings": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "getstoredstring": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "getstoredstring": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "menu": {
+                  "type": "object",
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "effects": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "modifyabilityscore": {
+                                  "type": "object",
+                                  "properties": {
+                                    "charisma": {
+                                      "type": "string"
+                                    },
+                                    "intelligence": {
+                                      "type": "string"
+                                    },
+                                    "wisdom": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "hidepreviewtext": {
+                      "type": "string"
+                    },
+                    "selections": {
+                      "type": "string"
+                    },
+                    "singleselectionmenu": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "displayname": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "addclassfeatureflag": {
+                        "type": "string"
+                      },
+                      "addspell": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "spelllevel": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "appendstoredstring": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "appendstoredstringwithseparator": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "separator": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "featuretextwithbullet": {
+                        "type": "string"
+                      },
+                      "modifyarmorclassbonus": {
+                        "type": "string"
+                      },
+                      "modifyonehandedmeleedamagebonus": {
+                        "type": "string"
+                      },
+                      "modifyrangedattackbonus": {
+                        "type": "string"
+                      },
+                      "setskilldoubleproficiency": {
+                        "type": "object",
+                        "properties": {
+                          "acrobatics": {
+                            "type": "string"
+                          },
+                          "animal handling": {
+                            "type": "string"
+                          },
+                          "arcana": {
+                            "type": "string"
+                          },
+                          "athletics": {
+                            "type": "string"
+                          },
+                          "deception": {
+                            "type": "string"
+                          },
+                          "history": {
+                            "type": "string"
+                          },
+                          "insight": {
+                            "type": "string"
+                          },
+                          "intimidation": {
+                            "type": "string"
+                          },
+                          "investigation": {
+                            "type": "string"
+                          },
+                          "medicine": {
+                            "type": "string"
+                          },
+                          "nature": {
+                            "type": "string"
+                          },
+                          "perception": {
+                            "type": "string"
+                          },
+                          "performance": {
+                            "type": "string"
+                          },
+                          "persuasion": {
+                            "type": "string"
+                          },
+                          "religion": {
+                            "type": "string"
+                          },
+                          "sleight of hand": {
+                            "type": "string"
+                          },
+                          "stealth": {
+                            "type": "string"
+                          },
+                          "survival": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "setskillproficiency": {
+                        "type": "object",
+                        "properties": {
+                          "deception": {
+                            "type": "string"
+                          },
+                          "persuasion": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "sharedclassfeature": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "sharedclassfeaturemenu": {
+                        "type": "object",
+                        "properties": {
+                          "class": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "selections": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "skillmenu": {
+                        "type": "object",
+                        "properties": {
+                          "selections": {
+                            "type": "string"
+                          },
+                          "skills": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "hideifprerequisitesnotmet": {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "prerequisites": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "classfeature": {
+                        "type": "string"
+                      },
+                      "greaterthanorequal": {
+                        "type": "object",
+                        "properties": {
+                          "first": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "classlevel": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "second": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "not": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "sharedclassfeatureclass": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "or": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "classfeature": {
+                              "type": "string"
+                            },
+                            "not": {
+                              "type": "object",
+                              "properties": {
+                                "classfeature": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "sharedclassfeatureclass": {
+                        "type": "string"
+                      },
+                      "skillproficiency": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "previewtext": {
+                  "type": "string"
+                },
+                "replacementeffects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "removeclassfeatureflag": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "hidepreviewtext": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "previewtext": {
+            "type": "string"
+          },
+          "selections": {
+            "type": "string"
+          },
+          "singleselectionmenu": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "storestring": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "title": {
+            "type": "string"
+          },
+          "usepreviewtextasfeaturetext": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="14dp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:id="@+id/choose_style_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Choose a Fighting Style:"/>
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/fighting_style_radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/archery_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Archery"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/defense_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Defense"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/dueling_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dueling"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/great_weapon_fighting_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Great Weapon Fighting"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/protection_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Protection"/>
+        <RadioButton
+            android:textSize="16dp"
+            android:id="@+id/two_weapon_fighting_radioButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Two-Weapon Fighting"/>
+    </RadioGroup>
+    <TextView
+        android:gravity="top|center_horizontal"
+        android:id="@+id/style_info_textView"
+        android:layout_width="270dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Style Info Goes Here"
+        android:lines="4"/>
+</LinearLayout>

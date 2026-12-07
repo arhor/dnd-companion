@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/backgrounds.schema.json",
+  "title": "D&D Backgrounds Data",
+  "type": "object",
+  "required": ["version", "backgrounds"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "backgrounds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/background" }
+    }
+  },
+  "$defs": {
+    "background": {
+      "type": "object",
+      "required": ["name", "source", "features"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "displayname": { "type": "string" },
+        "source": { "type": "string" },
+        "default": { "type": "string", "enum": ["true"] },
+        "skills": { "$ref": "#/$defs/stringArray" },
+        "languages": { "$ref": "#/$defs/stringArray" },
+        "toolproficiencies": { "$ref": "#/$defs/stringArray" },
+        "equipment": { "$ref": "#/$defs/stringArray" },
+        "currency": { "$ref": "#/$defs/currency" },
+        "features": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/feature" }
+        }
+      }
+    },
+    "stringArray": { "type": "array", "items": { "type": "string" } },
+    "currency": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "gp": { "type": "string" },
+        "sp": { "type": "string" },
+        "pp": { "type": "string" }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "featuretext": { "type": "string" },
+        "featuretextwithbullet": { "type": "string" },
+        "skillmenu": { "$ref": "#/$defs/skillmenu" },
+        "menu": { "$ref": "#/$defs/menu" }
+      },
+      "oneOf": [
+        { "required": ["featuretext"], "properties": { "featuretext": { "type": "string" } } },
+        { "required": ["featuretextwithbullet"], "properties": { "featuretextwithbullet": { "type": "string" } } },
+        { "required": ["skillmenu"], "properties": { "skillmenu": { "$ref": "#/$defs/skillmenu" } } },
+        { "required": ["menu"], "properties": { "menu": { "$ref": "#/$defs/menu" } } }
+      ]
+    },
+    "skillmenu": {
+      "type": "object",
+      "required": ["skills", "selections", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "skills": { "$ref": "#/$defs/stringArray" },
+        "selections": { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    "menu": {
+      "type": "object",
+      "required": ["title", "selections", "singleselectionmenu", "hidepreviewtext", "entries"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "selections": { "type": "string" },
+        "singleselectionmenu": { "type": "string", "enum": ["true"] },
+        "hidepreviewtext": { "type": "string", "enum": ["true"] },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "effects"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["addlanguagesknown"],
+                  "additionalProperties": false,
+                  "properties": { "addlanguagesknown": { "$ref": "#/$defs/stringArray" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

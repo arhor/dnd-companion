@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="top|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="14dp"
+        android:textStyle="bold"
+        android:id="@+id/wizard_invocations_title_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Choose 2 Skill Proficiencies"/>
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_gravity="left"
+            android:orientation="vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="0dp"
+            android:layout_marginTop="6dp">
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation1_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Acrobatics (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation2_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Animal Handling (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation3_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Arcana (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation4_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Athletics (Str)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation5_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Deception (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation6_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="History (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation7_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Insight (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation8_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Intimidation (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation9_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Investigation (int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation10_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Medicine (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation11_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Nature (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation12_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Perception (Wis)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation13_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Performance (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation14_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Persuasion (Cha)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation15_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Religion (Int)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation16_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation17_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation18_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation19_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation20_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation21_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation22_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation23_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation24_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation25_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation26_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation27_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation28_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation29_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation30_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation31_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+            <CheckBox
+                android:textSize="16dp"
+                android:id="@+id/invocation32_checkBox"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="Sleight of Hand (Dex)"/>
+        </LinearLayout>
+    </ScrollView>
+    <TextView
+        android:textSize="14dp"
+        android:gravity="top|center_horizontal"
+        android:id="@+id/wizard_invocations_info_textView"
+        android:layout_width="270dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Invocation Info Goes Here"
+        android:lines="4"/>
+</LinearLayout>

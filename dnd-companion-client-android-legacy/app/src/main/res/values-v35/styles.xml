@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:buttonStyle">@style/CharacterButton</item>
+        <item name="android:textViewStyle">@style/CharacterTextView</item>
+        <item name="android:actionBarSize">38dp</item>
+        <item name="android:dialogTheme">@style/CharacterDialog</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="buttonStyle">@style/CharacterButton</item>
+    </style>
+    <style name="ThinQTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:buttonStyle">@style/CharacterButton</item>
+        <item name="android:spinnerStyle">@style/thinQSpinner</item>
+        <item name="android:textViewStyle">@style/CharacterTextView</item>
+        <item name="android:actionBarSize">38dp</item>
+        <item name="android:dialogTheme">@style/CharacterDialog</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="buttonStyle">@style/CharacterButton</item>
+    </style>
+</resources>

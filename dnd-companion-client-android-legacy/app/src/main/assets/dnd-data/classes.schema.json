@@ -1,0 +1,3142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/classes.schema.json",
+  "title": "Classes data",
+  "description": "Structural schema inferred from the classes dataset.",
+  "type": "object",
+  "properties": {
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "armorproficiencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "classskills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "armor": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "selection": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "armor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "weapon": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "range": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "armor": {
+                                "type": "object",
+                                "properties": {
+                                  "checkforproficiency": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "weapon": {
+                                "type": "object",
+                                "properties": {
+                                  "checkforproficiency": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "type": "string"
+                                  },
+                                  "range": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "weapon": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "hitdie": {
+            "type": "string"
+          },
+          "level": {
+            "type": "object",
+            "properties": {
+              "1": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "archetypemenu": {
+                      "type": "string"
+                    },
+                    "featuretext": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "not": {
+                                    "type": "object",
+                                    "properties": {
+                                      "classfeature": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "classfeature"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "not"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "not": {
+                                  "type": "object",
+                                  "properties": {
+                                    "classfeature": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "classfeature"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "not"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addclassfeatureflag": {
+                                "type": "string"
+                              },
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              },
+                              "setextraabilitymodifiertoarmorclass": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "increaseunarmedstrikedamage": {
+                      "type": "object",
+                      "properties": {
+                        "dienumber": {
+                          "type": "string"
+                        },
+                        "diesize": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dienumber",
+                        "diesize"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "languagesknowntext": {
+                      "type": "string"
+                    },
+                    "meleeclassweaponscanusedexterity": {
+                      "type": "string"
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "diesize": {
+                          "type": "string"
+                        },
+                        "displayname": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "spendable": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "class": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showresource": {
+                      "type": "string"
+                    },
+                    "useunarmedstrikedamageforclassweapons": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "10": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              },
+                              "skillmenu": {
+                                "type": "object",
+                                "properties": {
+                                  "selections": {
+                                    "type": "string"
+                                  },
+                                  "skills": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "selections",
+                                  "skills"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "diesize": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "diesize",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "class": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "11": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "increaseunarmedstrikedamage": {
+                      "type": "object",
+                      "properties": {
+                        "dienumber": {
+                          "type": "string"
+                        },
+                        "diesize": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dienumber",
+                        "diesize"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "12": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sharedclassfeature": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "sharedclassfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "13": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addspell": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "spelllevel": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "spelllevel"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "addspell"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "14": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "displayname": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "displayname",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setsaveproficiency": {
+                      "type": "object",
+                      "properties": {
+                        "charisma": {
+                          "type": "string"
+                        },
+                        "constitution": {
+                          "type": "string"
+                        },
+                        "dexterity": {
+                          "type": "string"
+                        },
+                        "intelligence": {
+                          "type": "string"
+                        },
+                        "strength": {
+                          "type": "string"
+                        },
+                        "wisdom": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "15": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "diesize": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "diesize",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setsaveproficiency": {
+                      "type": "object",
+                      "properties": {
+                        "wisdom": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "wisdom"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "16": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sharedclassfeature": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "sharedclassfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "17": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addspell": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "spelllevel": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "spelllevel"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "addspell"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "increaseunarmedstrikedamage": {
+                      "type": "object",
+                      "properties": {
+                        "dienumber": {
+                          "type": "string"
+                        },
+                        "diesize": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dienumber",
+                        "diesize"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "18": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "19": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sharedclassfeature": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "sharedclassfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "2": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "archetypemenu": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "else": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "setresource": {
+                                "type": "object",
+                                "properties": {
+                                  "displayname": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "displayname",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "setresource"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "resource": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "resource"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "else",
+                        "if"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "sethalfproficiencyabilitycheck": {
+                      "type": "object",
+                      "properties": {
+                        "charisma": {
+                          "type": "string"
+                        },
+                        "dexterity": {
+                          "type": "string"
+                        },
+                        "intelligence": {
+                          "type": "string"
+                        },
+                        "strength": {
+                          "type": "string"
+                        },
+                        "wisdom": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "displayname": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "reset": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name",
+                        "reset"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "class": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showresource": {
+                      "type": "string"
+                    },
+                    "showyesnodialog": {
+                      "type": "object",
+                      "properties": {
+                        "acceptbuttontext": {
+                          "type": "string"
+                        },
+                        "accepteffects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "declinebuttontext": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "acceptbuttontext",
+                        "accepteffects",
+                        "declinebuttontext",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "20": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "modifyabilityscore": {
+                      "type": "object",
+                      "properties": {
+                        "constitution": {
+                          "type": "string"
+                        },
+                        "strength": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "setabilityscoremax": {
+                      "type": "object",
+                      "properties": {
+                        "constitution": {
+                          "type": "string"
+                        },
+                        "strength": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "restoreshortrest": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "restoreshortrest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "3": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "archetypemenu": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        },
+                        "level2": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1",
+                        "level2"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level1": {
+                          "type": "string"
+                        },
+                        "level2": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level1",
+                        "level2"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "class": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showyesnodialog": {
+                      "type": "object",
+                      "properties": {
+                        "acceptbuttontext": {
+                          "type": "string"
+                        },
+                        "accepteffects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addclassfeatureflag": {
+                                "type": "string"
+                              },
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              },
+                              "skillmenu": {
+                                "type": "object",
+                                "properties": {
+                                  "selections": {
+                                    "type": "string"
+                                  },
+                                  "skills": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "selections",
+                                  "skills"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        },
+                        "declinebuttontext": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "acceptbuttontext",
+                        "accepteffects",
+                        "declinebuttontext",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "4": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showyesnodialog": {
+                      "type": "object",
+                      "properties": {
+                        "acceptbuttontext": {
+                          "type": "string"
+                        },
+                        "accepteffects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addclassfeatureflag": {
+                                "type": "string"
+                              },
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              },
+                              "sharedclassfeature": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        },
+                        "declinebuttontext": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "acceptbuttontext",
+                        "accepteffects",
+                        "declinebuttontext",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "5": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addspell": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "spelllevel": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "spelllevel"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "addspell"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "increaseunarmedstrikedamage": {
+                      "type": "object",
+                      "properties": {
+                        "dienumber": {
+                          "type": "string"
+                        },
+                        "diesize": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dienumber",
+                        "diesize"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level2": {
+                          "type": "string"
+                        },
+                        "level3": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level2",
+                        "level3"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level2": {
+                          "type": "string"
+                        },
+                        "level3": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level2",
+                        "level3"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "diesize": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "reset": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "diesize",
+                        "name",
+                        "reset"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showyesnodialog": {
+                      "type": "object",
+                      "properties": {
+                        "acceptbuttontext": {
+                          "type": "string"
+                        },
+                        "accepteffects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "declinebuttontext": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "acceptbuttontext",
+                        "accepteffects",
+                        "declinebuttontext",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "6": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              },
+                              "modifyspeedbonus": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyspeedbonus": {
+                      "type": "string"
+                    },
+                    "setabilitymodifiertoallsaves": {
+                      "type": "string"
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "class": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "class",
+                        "name",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "7": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level3": {
+                          "type": "string"
+                        },
+                        "level4": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level3",
+                        "level4"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level3": {
+                          "type": "string"
+                        },
+                        "level4": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level3",
+                        "level4"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showyesnodialog": {
+                      "type": "object",
+                      "properties": {
+                        "acceptbuttontext": {
+                          "type": "string"
+                        },
+                        "accepteffects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featuretextwithbullet": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "featuretextwithbullet"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "declinebuttontext": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "acceptbuttontext",
+                        "accepteffects",
+                        "declinebuttontext",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "8": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "abilityscoreimprovement": {
+                      "type": "string"
+                    },
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "sharedclassfeature": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "sharedclassfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeature": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "9": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featuretextwithbullet": {
+                      "type": "string"
+                    },
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "classfeature": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "classfeature"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "addspell": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "spelllevel": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "spelllevel"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "addspell"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifycustomspellslots": {
+                      "type": "object",
+                      "properties": {
+                        "level4": {
+                          "type": "string"
+                        },
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level4",
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "modifyrestorecustomspellslotsonshortrest": {
+                      "type": "object",
+                      "properties": {
+                        "level4": {
+                          "type": "string"
+                        },
+                        "level5": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level4",
+                        "level5"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sharedclassfeaturemenu": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "replace": {
+                          "type": "string"
+                        },
+                        "selections": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "replace",
+                        "selections"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "showresource": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "all": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ifthenelse": {
+                      "type": "object",
+                      "properties": {
+                        "if": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "greaterthan": {
+                                "type": "object",
+                                "properties": {
+                                  "first": {
+                                    "type": "object",
+                                    "properties": {
+                                      "classlevel": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "classlevel"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "second": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "first",
+                                  "second"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "greaterthan"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "then": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "modifyresource": {
+                                "type": "object",
+                                "properties": {
+                                  "amount": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "amount",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "replacelinefromfeaturetext": {
+                                "type": "object",
+                                "properties": {
+                                  "lineends": {
+                                    "type": "string"
+                                  },
+                                  "linestarts": {
+                                    "type": "string"
+                                  },
+                                  "replacementtext": {
+                                    "type": "object",
+                                    "properties": {
+                                      "combinestrings": {
+                                        "type": "array",
+                                        "items": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "value": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "classlevel": {
+                                                      "type": "string"
+                                                    },
+                                                    "multiply": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "first": {
+                                                          "type": "string"
+                                                        },
+                                                        "second": {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "classlevel": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "classlevel"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "first",
+                                                        "second"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  },
+                                                  "required": [],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "value"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            {
+                                              "type": "string"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "combinestrings"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "lineends",
+                                  "linestarts",
+                                  "replacementtext"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "setresource": {
+                                "type": "object",
+                                "properties": {
+                                  "amount": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "classlevel": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "classlevel"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "string"
+                                      }
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "amount",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "if",
+                        "then"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "replacelinefromfeaturetext": {
+                      "type": "object",
+                      "properties": {
+                        "linestarts": {
+                          "type": "string"
+                        },
+                        "replacementtext": {
+                          "type": "object",
+                          "properties": {
+                            "combinestrings": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "divide": {
+                                            "type": "object",
+                                            "properties": {
+                                              "first": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "add": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "first": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                          "classlevel": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "required": [
+                                                          "classlevel"
+                                                        ],
+                                                        "additionalProperties": false
+                                                      },
+                                                      "second": {
+                                                        "type": "string"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "first",
+                                                      "second"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                },
+                                                "required": [
+                                                  "add"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "second": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "first",
+                                              "second"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "divide"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "value"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "combinestrings"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "linestarts",
+                        "replacementtext"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "setresource": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "divide": {
+                                  "type": "object",
+                                  "properties": {
+                                    "first": {
+                                      "type": "object",
+                                      "properties": {
+                                        "add": {
+                                          "type": "object",
+                                          "properties": {
+                                            "first": {
+                                              "type": "object",
+                                              "properties": {
+                                                "classlevel": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "classlevel"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "second": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "first",
+                                            "second"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "add"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "second": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "first",
+                                    "second"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "multiply": {
+                                  "type": "object",
+                                  "properties": {
+                                    "first": {
+                                      "type": "string"
+                                    },
+                                    "second": {
+                                      "type": "object",
+                                      "properties": {
+                                        "classlevel": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "classlevel"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "first",
+                                    "second"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "1",
+              "12",
+              "16",
+              "19",
+              "2",
+              "4",
+              "8"
+            ],
+            "additionalProperties": false
+          },
+          "multiclass": {
+            "type": "object",
+            "properties": {
+              "abilityscoreprerequisites": {
+                "type": "object",
+                "properties": {
+                  "and": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "greaterthanorequal": {
+                          "type": "object",
+                          "properties": {
+                            "first": {
+                              "type": "string"
+                            },
+                            "second": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "first",
+                            "second"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "greaterthanorequal"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "greaterthanorequal": {
+                    "type": "object",
+                    "properties": {
+                      "first": {
+                        "type": "string"
+                      },
+                      "second": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "first",
+                      "second"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "or": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "greaterthanorequal": {
+                          "type": "object",
+                          "properties": {
+                            "first": {
+                              "type": "string"
+                            },
+                            "second": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "first",
+                            "second"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "greaterthanorequal"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "armorproficiencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "skillcount": {
+                "type": "string"
+              },
+              "toolproficiencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "weaponproficiencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "abilityscoreprerequisites"
+            ],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": "string"
+          },
+          "saveproficiencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skillcount": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "spellcastingability": {
+            "type": "string"
+          },
+          "spellprogression": {
+            "type": "string"
+          },
+          "spellroundup": {
+            "type": "string"
+          },
+          "toolproficiencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weaponproficiencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "classskills",
+          "equipment",
+          "hitdie",
+          "level",
+          "multiclass",
+          "name",
+          "saveproficiencies",
+          "skillcount",
+          "source",
+          "weaponproficiencies"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "classes",
+    "version"
+  ],
+  "additionalProperties": false
+}

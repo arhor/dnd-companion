@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <style name="AppTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:buttonStyle">@style/CharacterButton</item>
+        <item name="android:textViewStyle">@style/CharacterTextView</item>
+        <item name="android:actionBarSize">38dp</item>
+        <item name="android:dialogTheme">@style/CharacterDialog</item>
+        <item name="buttonStyle">@style/CharacterButton</item>
+    </style>
+    <style name="CharacterButton" parent="@android:style/Widget.Button">
+        <item name="android:textColor">#000000</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+    </style>
+    <style name="CharacterDialog" parent="@android:style/Theme.Holo.Light.Dialog">
+        <item name="android:buttonBarStyle">@style/Sphinx.ButtonBar.AlertDialog</item>
+    </style>
+    <style name="CharacterTextView" parent="@android:style/Widget.TextView">
+        <item name="android:textColor">#000000</item>
+    </style>
+    <style name="NestedEditText" parent="@android:style/Widget.EditText">
+        <item name="android:layout_marginBottom">-5dp</item>
+    </style>
+    <style name="Sphinx.ButtonBar.AlertDialog" parent="@android:style/Holo.ButtonBar.AlertDialog">
+        <item name="android:background">@android:color/background_light</item>
+    </style>
+    <style name="ThinQTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:buttonStyle">@style/CharacterButton</item>
+        <item name="android:spinnerStyle">@style/thinQSpinner</item>
+        <item name="android:textViewStyle">@style/CharacterTextView</item>
+        <item name="android:actionBarSize">38dp</item>
+        <item name="android:dialogTheme">@style/CharacterDialog</item>
+        <item name="buttonStyle">@style/CharacterButton</item>
+    </style>
+    <style name="thinQSpinner" parent="@android:style/Widget.Holo.Spinner">
+        <item name="android:spinnerMode">dropdown</item>
+    </style>
+</resources>

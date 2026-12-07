@@ -1,0 +1,309 @@
+{
+  "type": "object",
+  "properties": {
+    "races": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "abilityscorebonuses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "charisma": {
+                  "type": "string"
+                },
+                "constitution": {
+                  "type": "string"
+                },
+                "dexterity": {
+                  "type": "string"
+                },
+                "intelligence": {
+                  "type": "string"
+                },
+                "select1": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "charisma": {
+                        "type": "string"
+                      },
+                      "constitution": {
+                        "type": "string"
+                      },
+                      "dexterity": {
+                        "type": "string"
+                      },
+                      "intelligence": {
+                        "type": "string"
+                      },
+                      "strength": {
+                        "type": "string"
+                      },
+                      "wisdom": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "strength": {
+                  "type": "string"
+                },
+                "wisdom": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "basicscores": {
+            "type": "string"
+          },
+          "default": {
+            "type": "string"
+          },
+          "displayname": {
+            "type": "string"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "addtoolproficiencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "featuretext": {
+                  "type": "string"
+                },
+                "featuretextwithbullet": {
+                  "type": "string"
+                },
+                "menu": {
+                  "type": "object",
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "effects": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "featuretextwithbullet": {
+                                  "type": "string"
+                                },
+                                "setskillproficiency": {
+                                  "type": "object",
+                                  "properties": {
+                                    "arcana": {
+                                      "type": "string"
+                                    },
+                                    "history": {
+                                      "type": "string"
+                                    },
+                                    "investigation": {
+                                      "type": "string"
+                                    },
+                                    "medicine": {
+                                      "type": "string"
+                                    },
+                                    "performance": {
+                                      "type": "string"
+                                    },
+                                    "sleight of hand": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "effects",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "hidepreviewtext": {
+                      "type": "string"
+                    },
+                    "selections": {
+                      "type": "string"
+                    },
+                    "singleselectionmenu": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "entries",
+                    "hidepreviewtext",
+                    "selections",
+                    "singleselectionmenu",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "modifyarmorclassbonus": {
+                  "type": "string"
+                },
+                "selectfeat": {
+                  "type": "string"
+                },
+                "setarmorclass": {
+                  "type": "string"
+                },
+                "setarmorclassmaxdex": {
+                  "type": "string"
+                },
+                "setinitiativeproficiency": {
+                  "type": "string"
+                },
+                "setskillproficiency": {
+                  "type": "object",
+                  "properties": {
+                    "athletics": {
+                      "type": "string"
+                    },
+                    "perception": {
+                      "type": "string"
+                    },
+                    "performance": {
+                      "type": "string"
+                    },
+                    "persuasion": {
+                      "type": "string"
+                    },
+                    "stealth": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "sharedclassfeature": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "sharedclassfeaturemenu": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "selections": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "skillmenu": {
+                  "type": "object",
+                  "properties": {
+                    "selections": {
+                      "type": "string"
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "selections",
+                    "skills"
+                  ],
+                  "additionalProperties": false
+                },
+                "toolproficiencytext": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "noarmor": {
+            "type": "string"
+          },
+          "othersources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "speed": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "features",
+          "name",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "races",
+    "version"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/races.schema.json",
+  "title": "Races data"
+}
