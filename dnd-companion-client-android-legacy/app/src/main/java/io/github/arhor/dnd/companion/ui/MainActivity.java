@@ -121,7 +121,6 @@ import io.github.arhor.dnd.companion.ui.character.update.SetWeaponDamageDialog;
 import io.github.arhor.dnd.companion.ui.character.update.SetWeaponNameDialog;
 import io.github.arhor.dnd.companion.ui.character.update.StabilizeDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomWeaponSelectDialog;
-import io.github.arhor.dnd.companion.util.XMLTool;
 
 @SuppressLint("SetTextI18n")
 public class MainActivity extends AppCompatActivity {
@@ -149,8 +148,6 @@ public class MainActivity extends AppCompatActivity {
     public DBTools dbTools = new DBTools(this);
     public Character allData = new Character();
     public CustomManager customManager = new CustomManager(this, this.allData);
-    public String characterImportXMLString = "";
-    public boolean characterWaitingForImport = false;
     public DefenseFragment defense_fragment = new DefenseFragment();
     public SkillsFragment skills_fragment = new SkillsFragment();
     public OffenseFragment offense_fragment = new OffenseFragment();
@@ -198,51 +195,6 @@ public class MainActivity extends AppCompatActivity {
             }
             MainActivity.this.customManager.importJSONObjectFromString(contents.toString());
             MainActivity.this.customManager.processDuplicateLists();
-        }
-    );
-    public ActivityResultLauncher<Intent> openCharacterFileActivityResultLauncher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        result -> {
-            if (result.getResultCode() != -1 || result.getData() == null || result.getData().getData() == null)
-                return;
-            StringBuilder contents = new StringBuilder();
-            try (InputStream in = MainActivity.this.getContentResolver().openInputStream(result.getData().getData());
-                 BufferedReader reader = new BufferedReader(new InputStreamReader(Objects.requireNonNull(in)))) {
-                String line;
-                while ((line = reader.readLine()) != null) contents.append(line);
-            } catch (Exception ignored) {
-                return;
-            }
-            MainActivity.this.importCharacterToDBFromXML(contents.toString());
-        }
-    );
-    public ActivityResultLauncher<Intent> createFileActivityResultLauncher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        activityResult -> {
-            if (activityResult.getResultCode() == -1) {
-
-                Optional.ofNullable(activityResult.getData())
-                    .map(Intent::getData)
-                    .map(it -> {
-                        try {
-                            return getContentResolver().openFileDescriptor(it, "w");
-                        } catch (IOException e) {
-                            Log.w("", e);
-                            return null;
-                        }
-                    })
-                    .ifPresent(it -> {
-                        try {
-                            FileDescriptor descriptor = it.getFileDescriptor();
-                            FileOutputStream out = new FileOutputStream(descriptor);
-                            out.write(getCurrentCharacterAsXML().getBytes());
-                            out.close();
-                            it.close();
-                        } catch (IOException e) {
-                            Log.w("", e);
-                        }
-                    });
-            }
         }
     );
     public ActivityResultLauncher<Intent> importDBLauncher = registerForActivityResult(
@@ -468,17 +420,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         this.mPager.setOffscreenPageLimit(6);
-    }
-
-    @Override
-    protected void onPostResume() {
-        super.onPostResume();
-        if (!this.characterWaitingForImport || this.characterImportXMLString.isEmpty()) {
-            return;
-        }
-        importCharacterToDBFromXML(this.characterImportXMLString);
-        this.characterWaitingForImport = false;
-        this.characterImportXMLString = "";
     }
 
     public void onButtonPress(int i) {
@@ -3594,17 +3535,6 @@ public class MainActivity extends AppCompatActivity {
         new CharacterSelectDialog().show(getSupportFragmentManager(), "fragment_edit_name");
     }
 
-    public void importCharacterToDBFromXML(String str) {
-        HashMap<String, String> mapXmlStringToHashMap = new XMLTool(getApplicationContext()).xmlStringToHashMap(str, this.allData.totalCharacters);
-        if (mapXmlStringToHashMap.size() > 0) {
-            this.allData.totalCharacters++;
-            this.dbTools.insertData(mapXmlStringToHashMap);
-            new CharacterSelectDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-            return;
-        }
-        Toast.makeText(this, "Failed to load: Invalid character format", LENGTH_LONG).show();
-    }
-
     public int safeParseInt(String str) {
         try {
             return Integer.parseInt(str);
@@ -3634,21 +3564,6 @@ public class MainActivity extends AppCompatActivity {
 
     public void importConfirm() {
         new ImportConfirmDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-    }
-
-    public void createFile(String str) {
-        Intent intent = new Intent("android.intent.action.CREATE_DOCUMENT");
-        intent.addCategory("android.intent.category.OPENABLE");
-        intent.setType("application/xml");
-        intent.putExtra("android.intent.extra.TITLE", str);
-        this.createFileActivityResultLauncher.launch(intent);
-    }
-
-    public void openFile() {
-        Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
-        intent.addCategory("android.intent.category.OPENABLE");
-        intent.setType("*/*");
-        this.openCharacterFileActivityResultLauncher.launch(intent);
     }
 
     void m222x9c22a835(ActivityResult activityResult) {
@@ -3707,10 +3622,6 @@ public class MainActivity extends AppCompatActivity {
         updatePages();
     }
 
-    public String getCurrentCharacterAsXML() {
-        return new XMLTool(getApplicationContext()).exportCharacterToXML(this.allData, 1);
-    }
-
     public void importCustomDataFromDrive() {
         Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
         intent.addCategory("android.intent.category.OPENABLE");
@@ -3720,15 +3631,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onActivityResult(int i, int i2, Intent intent) {
-        if (i == 44) {
-            if (i2 == -1) {
-                new XMLTool(getApplicationContext());
-                this.characterImportXMLString = intent.getStringExtra("result");
-                this.characterWaitingForImport = true;
-                return;
-            }
-            return;
-        }
         if (i == 55) {
             if (i2 == -1 && intent.hasExtra("result")) {
                 this.customManager.importJSONObjectFromString(Objects.requireNonNull(intent.getStringExtra("result")));

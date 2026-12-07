@@ -20,18 +20,6 @@
         android:layout_marginTop="4dp"
         android:layout_marginBottom="8dp">
         <RadioButton
-            android:textSize="16dp"
-            android:id="@+id/export_character_radioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Export Character - Google Drive"/>
-        <RadioButton
-            android:textSize="16dp"
-            android:id="@+id/import_character_radioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Import Character - Google Drive"/>
-        <RadioButton
             android:enabled="false"
             android:textSize="16dp"
             android:id="@+id/export_database_radioButton"
@@ -51,29 +39,7 @@
         android:id="@+id/import_legacy_checkBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Enable Legacy Import/Export (Deprecated)"/>
-    <LinearLayout
-        android:orientation="horizontal"
-        android:id="@+id/file_name_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="15dp">
-        <TextView
-            android:textSize="14dp"
-            android:gravity="right"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="8dp"
-            android:text="File Name:"
-            android:layout_weight="1"/>
-        <EditText
-            android:id="@+id/file_name_editText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="character"
-            android:layout_weight="10"/>
-    </LinearLayout>
+        android:text="Enable Database Import/Export"/>
     <TextView
         android:textSize="14dp"
         android:gravity="center"
