@@ -1,7 +1,6 @@
 package io.github.arhor.dnd.companion.ui;
 
 import static android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
-import static android.widget.Toast.LENGTH_LONG;
 
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
@@ -21,7 +20,6 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -52,7 +50,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.TimeZone;
 
 import io.github.arhor.dnd.companion.R;
@@ -549,16 +546,17 @@ public class MainActivity extends AppCompatActivity {
         customWeaponSelectDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void updateSpellFragmentSpellName(int i, int i2) {
-        SpellsFragment spellsFragment = this.spells_fragment;
+    public void updateSpellFragmentSpellName(final int spellLevel) {
+        final SpellsFragment spellsFragment = spells_fragment;
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        this.spells_fragment.updateSpellNames(
-            i,
-            this.allData.spellList.getSlotsUsed(i),
-            this.allData.spellList.getLevelSpellNames(i),
-            this.allData.spellList.getLevelSpellsPrepared(i)
+        final CharacterSpells characterSpells = allData.spellList;
+        spells_fragment.updateSpellNames(
+            spellLevel,
+            characterSpells.getSlotsUsed(spellLevel),
+            characterSpells.getLevelSpellNames(spellLevel),
+            characterSpells.getLevelSpellsPrepared(spellLevel)
         );
         updateSpellMirror();
     }

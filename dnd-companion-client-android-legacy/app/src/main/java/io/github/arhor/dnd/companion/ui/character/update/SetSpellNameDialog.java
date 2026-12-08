@@ -95,7 +95,6 @@ public class SetSpellNameDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (this.newSlot) {
@@ -107,6 +106,6 @@ public class SetSpellNameDialog extends DialogFragment {
         } else {
             mainActivity.allData.spellList.removeSpell(this.spellLevel, this.spellSlot);
         }
-        mainActivity.updateSpellFragmentSpellName(this.spellLevel, this.spellSlot);
+        mainActivity.updateSpellFragmentSpellName(this.spellLevel);
     }
 }
