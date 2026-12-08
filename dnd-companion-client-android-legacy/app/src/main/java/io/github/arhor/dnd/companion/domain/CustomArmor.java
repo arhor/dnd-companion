@@ -1,12 +1,10 @@
 package io.github.arhor.dnd.companion.domain;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomArmor implements Comparable<CustomArmor> {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
     public String name = "";
     public String displayName = "";
     public int type = 0;
@@ -26,7 +24,7 @@ public class CustomArmor implements Comparable<CustomArmor> {
             return null;
         }
         CustomArmor customArmor = new CustomArmor();
-        String strOptString = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+        String strOptString = jSONObject.optString(NAME);
         customArmor.name = strOptString;
         if (strOptString.isEmpty()) {
             return null;
@@ -132,7 +130,7 @@ public class CustomArmor implements Comparable<CustomArmor> {
     public JSONObject getCustomArmorAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+            jSONObject.put(NAME, this.name);
             if (!this.displayName.isEmpty()) {
                 jSONObject.put("displayname", this.displayName);
             }

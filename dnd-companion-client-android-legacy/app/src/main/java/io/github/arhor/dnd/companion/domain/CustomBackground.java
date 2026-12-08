@@ -1,18 +1,15 @@
 package io.github.arhor.dnd.companion.domain;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomBackground implements Comparable<CustomBackground> {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
     public static String[] coins = {"cp", "sp", "ep", "gp", "pp"};
 
     public int[] currency;
@@ -28,28 +25,16 @@ public class CustomBackground implements Comparable<CustomBackground> {
     public CustomBackground() {
         this.name = "";
         this.displayName = "";
-        this.skills = new ArrayList();
-        this.tools = new ArrayList();
-        this.languages = new ArrayList();
-        this.equipment = new ArrayList();
+        this.skills = new ArrayList<>();
+        this.tools = new ArrayList<>();
+        this.languages = new ArrayList<>();
+        this.equipment = new ArrayList<>();
         this.currency = new int[]{0, 0, 0, 0, 0};
-        this.features = new ArrayList();
+        this.features = new ArrayList<>();
         this.defaultBackground = false;
     }
 
-    public CustomBackground(CustomBackground customBackground) {
-        this.name = customBackground.name;
-        this.displayName = customBackground.displayName;
-        this.skills = new ArrayList(customBackground.skills);
-        this.tools = new ArrayList(customBackground.tools);
-        this.languages = new ArrayList(customBackground.languages);
-        this.equipment = new ArrayList(customBackground.equipment);
-        this.features = new ArrayList(customBackground.features);
-        this.defaultBackground = customBackground.defaultBackground;
-        System.arraycopy(customBackground.currency, 0, this.currency, 0, 5);
-    }
-
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(CustomBackground customBackground) {
         if (customBackground == null) {
             return 0;
@@ -67,31 +52,31 @@ public class CustomBackground implements Comparable<CustomBackground> {
     public JSONObject getCustomBackgroundAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+            jSONObject.put(NAME, this.name);
             if (!this.displayName.isEmpty()) {
                 jSONObject.put("displayname", this.displayName);
             }
             if (this.defaultBackground) {
                 jSONObject.put("default", "true");
             }
-            if (this.skills.size() > 0) {
-                ArrayList arrayList = new ArrayList();
+            if (!this.skills.isEmpty()) {
+                ArrayList<String> skillNames = new ArrayList<>();
                 for (int i = 0; i < this.skills.size(); i++) {
-                    if (this.skills.get(i).intValue() >= 0 && this.skills.get(i).intValue() < CharacterSkills.skillNames.length) {
-                        arrayList.add(CharacterSkills.skillNames[this.skills.get(i).intValue()]);
+                    if (this.skills.get(i) >= 0 && this.skills.get(i) < CharacterSkills.skillNames.length) {
+                        skillNames.add(CharacterSkills.skillNames[this.skills.get(i)]);
                     }
                 }
-                Collections.sort(arrayList);
-                jSONObject.put("skills", new JSONArray((Collection) arrayList));
+                Collections.sort(skillNames);
+                jSONObject.put("skills", new JSONArray(skillNames));
             }
-            if (this.languages.size() > 0) {
-                jSONObject.put("languages", new JSONArray((Collection) this.languages));
+            if (!this.languages.isEmpty()) {
+                jSONObject.put("languages", new JSONArray(this.languages));
             }
-            if (this.tools.size() > 0) {
-                jSONObject.put("toolproficiencies", new JSONArray((Collection) this.tools));
+            if (!this.tools.isEmpty()) {
+                jSONObject.put("toolproficiencies", new JSONArray(this.tools));
             }
-            if (this.equipment.size() > 0) {
-                jSONObject.put("equipment", new JSONArray((Collection) this.equipment));
+            if (!this.equipment.isEmpty()) {
+                jSONObject.put("equipment", new JSONArray(this.equipment));
             }
             JSONObject jSONObject2 = new JSONObject();
             for (int i2 = 0; i2 < 5; i2++) {
@@ -103,30 +88,30 @@ public class CustomBackground implements Comparable<CustomBackground> {
             if (jSONObject2.length() > 0) {
                 jSONObject.put("currency", jSONObject2);
             }
-            if (this.features.size() > 0) {
+            if (!this.features.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
                 for (int i4 = 0; i4 < this.features.size(); i4++) {
                     jSONArray.put(this.features.get(i4).getCustomFeatureAsJSON());
                 }
                 jSONObject.put("features", jSONArray);
             }
-        } catch (JSONException unused) {
+        } catch (JSONException ignored) {
         }
         return jSONObject;
     }
 
-    public boolean importCustomBackgroundAsJSONObject(JSONObject jSONObject) throws JSONException {
-        this.skills = new ArrayList();
-        this.tools = new ArrayList();
-        this.languages = new ArrayList();
-        this.equipment = new ArrayList();
-        this.features = new ArrayList();
+    public void importCustomBackgroundAsJSONObject(JSONObject jSONObject) throws JSONException {
+        this.skills = new ArrayList<>();
+        this.tools = new ArrayList<>();
+        this.languages = new ArrayList<>();
+        this.equipment = new ArrayList<>();
+        this.features = new ArrayList<>();
         try {
             if (jSONObject.length() == 1 && jSONObject.has("license")) {
-                return true;
+                return;
             }
-            if (jSONObject.has(AppMeasurementSdk.ConditionalUserProperty.NAME)) {
-                this.name = jSONObject.getString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            if (jSONObject.has(NAME)) {
+                this.name = jSONObject.getString(NAME);
             }
             this.displayName = jSONObject.optString("displayname");
             this.defaultBackground = jSONObject.optBoolean("default", false);
@@ -135,14 +120,14 @@ public class CustomBackground implements Comparable<CustomBackground> {
                 if (obj instanceof String) {
                     int skillCodeFromName = CharacterSkills.getSkillCodeFromName((String) obj);
                     if (skillCodeFromName >= 0) {
-                        this.skills.add(Integer.valueOf(skillCodeFromName));
+                        this.skills.add(skillCodeFromName);
                     }
                 } else if (obj instanceof JSONArray) {
                     JSONArray jSONArray = jSONObject.getJSONArray("skills");
                     for (int i = 0; i < jSONArray.length(); i++) {
                         int skillCodeFromName2 = CharacterSkills.getSkillCodeFromName(jSONArray.getString(i));
                         if (skillCodeFromName2 >= 0) {
-                            this.skills.add(Integer.valueOf(skillCodeFromName2));
+                            this.skills.add(skillCodeFromName2);
                         }
                     }
                 }
@@ -197,11 +182,9 @@ public class CustomBackground implements Comparable<CustomBackground> {
                     }
                 }
             }
-            return false;
         } catch (JSONException e) {
             throw e;
-        } catch (Exception unused) {
-            return false;
+        } catch (Exception ignored) {
         }
     }
 }

@@ -2,13 +2,13 @@ package io.github.arhor.dnd.companion.domain;
 
 import androidx.room.FtsOptions;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomWeapon implements Comparable<CustomWeapon> {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+
     public String name = "";
     public String displayName = "";
     public String type = "";
@@ -39,7 +39,7 @@ public class CustomWeapon implements Comparable<CustomWeapon> {
             return null;
         }
         CustomWeapon customWeapon = new CustomWeapon();
-        String strOptString = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+        String strOptString = jSONObject.optString(NAME);
         customWeapon.name = strOptString;
         if (strOptString.isEmpty()) {
             return null;
@@ -138,7 +138,7 @@ public class CustomWeapon implements Comparable<CustomWeapon> {
     public JSONObject getCustomWeaponAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+            jSONObject.put(NAME, this.name);
             if (!this.displayName.isEmpty()) {
                 jSONObject.put("displayname", this.displayName);
             }

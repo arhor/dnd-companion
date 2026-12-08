@@ -2,7 +2,6 @@ package io.github.arhor.dnd.companion.domain;
 
 import android.util.Log;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import com.google.common.net.HttpHeaders;
 
 import org.json.JSONArray;
@@ -12,9 +11,13 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomFeature {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String VALUE = "AppMeasurementSdk.ConditionalUserProperty.VALUE";
+
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
     public static String[] skillStrings = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
     public static String[] currencyStrings = {"cp", "sp", "ep", "gp", "pp"};
@@ -249,7 +252,7 @@ public class CustomFeature {
                     if (objOpt19 instanceof String) {
                         customComplexOptionsFeature.addCustomFeature("displayname", new CustomFeature("displayname", (String) objOpt19));
                     }
-                    String strOptString = jSONObjectOptJSONObject9.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                    String strOptString = jSONObjectOptJSONObject9.optString(NAME);
                     if (customComplexOptionsFeature.complexOptions.size() <= 0 || strOptString.isEmpty()) {
                         return null;
                     }
@@ -260,7 +263,7 @@ public class CustomFeature {
                 JSONObject jSONObjectOptJSONObject10 = jSONObject.optJSONObject("modifyresource");
                 if (jSONObjectOptJSONObject10 != null) {
                     CustomAdvancedFeature objectIntoCustomAdvancedFeature4 = CustomAdvancedFeature.parseObjectIntoCustomAdvancedFeature("modifyresource", jSONObjectOptJSONObject10.opt("amount"));
-                    String strOptString2 = jSONObjectOptJSONObject10.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                    String strOptString2 = jSONObjectOptJSONObject10.optString(NAME);
                     if (objectIntoCustomAdvancedFeature4 == null || strOptString2.isEmpty()) {
                         return null;
                     }
@@ -313,11 +316,11 @@ public class CustomFeature {
                         JSONObject jSONObjectOptJSONObject13 = jSONObject.optJSONObject("addspell");
                         if (jSONObjectOptJSONObject13 != null) {
                             CustomComplexOptionsFeature customComplexOptionsFeature4 = new CustomComplexOptionsFeature();
-                            Object objOpt22 = jSONObjectOptJSONObject13.opt(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                            Object objOpt22 = jSONObjectOptJSONObject13.opt(NAME);
                             if (!(objOpt22 instanceof String)) {
                                 return null;
                             }
-                            customComplexOptionsFeature4.addCustomFeature(AppMeasurementSdk.ConditionalUserProperty.NAME, new CustomFeature(AppMeasurementSdk.ConditionalUserProperty.NAME, (String) objOpt22));
+                            customComplexOptionsFeature4.addCustomFeature(NAME, new CustomFeature(NAME, (String) objOpt22));
                             int iOptInt = jSONObjectOptJSONObject13.optInt("spelllevel", -1);
                             if (iOptInt >= 0 && iOptInt < 10) {
                                 customComplexOptionsFeature4.addCustomFeature("spelllevel", new CustomFeature("spelllevel", Integer.toString(iOptInt)));
@@ -364,7 +367,7 @@ public class CustomFeature {
                                 CustomComplexOptionsFeature customComplexOptionsFeature6 = new CustomComplexOptionsFeature();
                                 customComplexOptionsFeature6.name = str14;
                                 JSONObject jSONObject2 = (JSONObject) objOpt25;
-                                String strOptString3 = jSONObject2.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                                String strOptString3 = jSONObject2.optString(NAME);
                                 if (!strOptString3.isEmpty()) {
                                     customComplexOptionsFeature6.text = strOptString3;
                                     for (int i26 = 0; i26 < 3; i26++) {
@@ -392,7 +395,7 @@ public class CustomFeature {
                             String str16 = strArr18[i27];
                             JSONObject jSONObjectOptJSONObject15 = jSONObject.optJSONObject(str16);
                             if (jSONObjectOptJSONObject15 != null) {
-                                String strOptString5 = jSONObjectOptJSONObject15.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                                String strOptString5 = jSONObjectOptJSONObject15.optString(NAME);
                                 if (!strOptString5.isEmpty() && (objectIntoCustomCompoundFeature = CustomCompoundFeature.parseObjectIntoCustomCompoundFeature(str16, jSONObjectOptJSONObject15.opt("text"))) != null) {
                                     objectIntoCustomCompoundFeature.text = strOptString5;
                                     return objectIntoCustomCompoundFeature;
@@ -401,7 +404,7 @@ public class CustomFeature {
                         }
                         JSONObject jSONObjectOptJSONObject16 = jSONObject.optJSONObject("appendstoredstringwithseparator");
                         if (jSONObjectOptJSONObject16 != null) {
-                            Object objOpt26 = jSONObjectOptJSONObject16.opt(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                            Object objOpt26 = jSONObjectOptJSONObject16.opt(NAME);
                             if ((objOpt26 instanceof String) && (objectsIntoCustomDoubleCompoundFeature = CustomDoubleCompoundFeature.parseObjectsIntoCustomDoubleCompoundFeature("appendstoredstringwithseparator", jSONObjectOptJSONObject16.opt("text"), jSONObjectOptJSONObject16.opt("separator"))) != null) {
                                 objectsIntoCustomDoubleCompoundFeature.text = (String) objOpt26;
                                 return objectsIntoCustomDoubleCompoundFeature;
@@ -608,7 +611,7 @@ public class CustomFeature {
             Object objOpt2;
             CustomCompoundFeature objectIntoCustomCompoundFeature2;
             CustomMenu customMenu = new CustomMenu();
-            customMenu.name = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME, "");
+            customMenu.name = jSONObject.optString(NAME, "");
             String strOptString = jSONObject.optString("title");
             if (!strOptString.isEmpty()) {
                 customMenu.text = strOptString;
@@ -620,7 +623,7 @@ public class CustomFeature {
             Object objOpt3 = jSONObject.opt("storestring");
             if (objOpt3 instanceof JSONObject) {
                 JSONObject jSONObject2 = (JSONObject) objOpt3;
-                String strOptString2 = jSONObject2.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                String strOptString2 = jSONObject2.optString(NAME);
                 if (!strOptString2.isEmpty() && (objOpt2 = jSONObject2.opt("text")) != null && (objectIntoCustomCompoundFeature2 = CustomCompoundFeature.parseObjectIntoCustomCompoundFeature("storestring", objOpt2)) != null) {
                     objectIntoCustomCompoundFeature2.text = strOptString2;
                     customMenu.storeString.add(objectIntoCustomCompoundFeature2);
@@ -634,7 +637,7 @@ public class CustomFeature {
                     }
                     JSONObject jSONObjectOptJSONObject = jSONArray.optJSONObject(i);
                     if (jSONObjectOptJSONObject != null) {
-                        String strOptString3 = jSONObjectOptJSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                        String strOptString3 = jSONObjectOptJSONObject.optString(NAME);
                         if (!strOptString3.isEmpty() && (objOpt = jSONObjectOptJSONObject.opt("text")) != null && (objectIntoCustomCompoundFeature = CustomCompoundFeature.parseObjectIntoCustomCompoundFeature("storestring", objOpt)) != null) {
                             objectIntoCustomCompoundFeature.text = strOptString3;
                             customMenu.storeString.add(objectIntoCustomCompoundFeature);
@@ -679,7 +682,7 @@ public class CustomFeature {
             JSONObject jSONObject = new JSONObject();
             try {
                 if (!this.name.isEmpty()) {
-                    jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                    jSONObject.put(NAME, this.name);
                 }
                 if (!this.text.isEmpty()) {
                     jSONObject.put("title", this.text);
@@ -702,7 +705,7 @@ public class CustomFeature {
                     JSONArray jSONArray = new JSONArray();
                     for (int i3 = 0; i3 < this.storeString.size(); i3++) {
                         JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.storeString.get(i3).text);
+                        jSONObject2.put(NAME, this.storeString.get(i3).text);
                         jSONObject2.put("text", this.storeString.get(i3).complexString.getCustomFeatureAsObject());
                         jSONArray.put(jSONObject2);
                     }
@@ -805,7 +808,7 @@ public class CustomFeature {
             CustomCondition.CustomAndCondition objectIntoCustomAndCondition;
             CustomString objectIntoCustomString;
             CustomMenuEntry customMenuEntry = new CustomMenuEntry();
-            customMenuEntry.name = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            customMenuEntry.name = jSONObject.optString(NAME);
             customMenuEntry.displayName = jSONObject.optString("displayname");
             customMenuEntry.menuName = jSONObject.optString("menuname");
             if (customMenuEntry.name.isEmpty()) {
@@ -855,7 +858,7 @@ public class CustomFeature {
         public JSONObject getCustomMenuEntryAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                jSONObject.put(NAME, this.name);
                 if (!this.displayName.isEmpty()) {
                     jSONObject.put("displayname", this.displayName);
                 }
@@ -919,7 +922,7 @@ public class CustomFeature {
             CustomCondition.CustomAndCondition objectIntoCustomAndCondition;
             CustomString objectIntoCustomString;
             CustomFeat customFeat = new CustomFeat();
-            customFeat.name = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            customFeat.name = jSONObject.optString(NAME);
             customFeat.displayName = jSONObject.optString("displayname");
             if (customFeat.name.isEmpty()) {
                 Log.i("Parse Custom Feature", "NULL (No Name): " + jSONObject);
@@ -955,7 +958,7 @@ public class CustomFeature {
         public JSONObject getCustomFeatAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                jSONObject.put(NAME, this.name);
                 if (!this.displayName.isEmpty()) {
                     jSONObject.put("displayname", this.displayName);
                 }
@@ -1012,7 +1015,7 @@ public class CustomFeature {
                 if (!strOptString.isEmpty()) {
                     return parseObjectIntoCustomString(strOptString);
                 }
-                Object objOpt = jSONObject.opt(AppMeasurementSdk.ConditionalUserProperty.VALUE);
+                Object objOpt = jSONObject.opt(VALUE);
                 if (objOpt != null) {
                     return CustomStringValue.parseObjectIntoCustomStringValue(objOpt);
                 }
@@ -1182,7 +1185,7 @@ public class CustomFeature {
         public JSONObject getCustomFeatureAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.VALUE, this.stringValue.getCustomFeatureAsObject());
+                jSONObject.put(VALUE, this.stringValue.getCustomFeatureAsObject());
                 return jSONObject;
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -1226,7 +1229,7 @@ public class CustomFeature {
                 }
                 if (this.name.equalsIgnoreCase("modifyresource")) {
                     JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.text);
+                    jSONObject2.put(NAME, this.text);
                     jSONObject2.put("amount", customFeatureAsObject);
                     jSONObject.put(this.name, jSONObject2);
                     return jSONObject;
@@ -1563,7 +1566,7 @@ public class CustomFeature {
                     return jSONObject;
                 }
                 JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.text);
+                jSONObject2.put(NAME, this.text);
                 jSONObject2.put("text", this.complexString.getCustomFeatureAsObject());
                 jSONObject.put(this.name, jSONObject2);
                 return jSONObject;
@@ -1624,7 +1627,7 @@ public class CustomFeature {
             JSONObject jSONObject = new JSONObject();
             try {
                 JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.text);
+                jSONObject2.put(NAME, this.text);
                 jSONObject2.put("text", this.complexString.getCustomFeatureAsObject());
                 jSONObject2.put("separator", this.doubleString.getCustomFeatureAsObject());
                 jSONObject.put(this.name, jSONObject2);
@@ -1677,7 +1680,7 @@ public class CustomFeature {
         public JSONObject getCustomSharedFeatureAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                jSONObject.put(NAME, this.name);
                 JSONArray jSONArray = new JSONArray();
                 for (int i = 0; i < this.featureList.size(); i++) {
                     jSONArray.put(this.featureList.get(i).getCustomFeatureAsJSON());
@@ -1691,7 +1694,7 @@ public class CustomFeature {
         }
 
         public boolean importCustomSharedFeatureAsJSONObject(JSONObject jSONObject) {
-            this.name = jSONObject.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            this.name = jSONObject.optString(NAME);
             Object objOpt = jSONObject.opt("effects");
             if (objOpt instanceof JSONArray) {
                 int i = 0;
@@ -1719,7 +1722,7 @@ public class CustomFeature {
             try {
                 JSONObject jSONObject2 = new JSONObject();
                 if (!this.text.isEmpty()) {
-                    jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.text);
+                    jSONObject2.put(NAME, this.text);
                 }
                 for (String str : this.complexOptions.keySet()) {
                     if (this.complexOptions.get(str) instanceof CustomString) {
@@ -1894,12 +1897,12 @@ public class CustomFeature {
                     }
                 } else if (this.name.equalsIgnoreCase("addspell")) {
                     try {
-                        i = Integer.parseInt(this.complexOptions.get("spelllevel").text);
-                        string2 = this.complexOptions.get(AppMeasurementSdk.ConditionalUserProperty.NAME).text;
+                        i = Integer.parseInt(Objects.requireNonNull(this.complexOptions.get("spelllevel")).text);
+                        string2 = Objects.requireNonNull(this.complexOptions.get(NAME)).text;
                     } catch (Exception e) {
                         Log.i("AddSpell Exception", e.toString());
                     }
-                    if (i >= 0 && i < 10 && string2.length() > 0) {
+                    if (i >= 0 && i < 10 && !string2.isEmpty()) {
                         customManager.getCharacter().spellList.addSpell(i, string2);
                     }
                 } else if (this.name.equalsIgnoreCase("replacestringfromfeaturetext")) {

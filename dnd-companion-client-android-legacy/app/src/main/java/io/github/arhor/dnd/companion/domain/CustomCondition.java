@@ -2,8 +2,6 @@ package io.github.arhor.dnd.companion.domain;
 
 import android.util.Log;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -13,6 +11,8 @@ import java.util.List;
 
 
 public class CustomCondition extends CustomFeature {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String VALUE = "AppMeasurementSdk.ConditionalUserProperty.VALUE";
     public String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
 
     public CustomCondition() {
@@ -70,7 +70,7 @@ public class CustomCondition extends CustomFeature {
             Object objOpt5 = jSONObject.opt(strArr3[i3]);
             if (objOpt5 instanceof JSONObject) {
                 JSONObject jSONObject2 = (JSONObject) objOpt5;
-                String strOptString = jSONObject2.optString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+                String strOptString = jSONObject2.optString(NAME);
                 String strOptString2 = jSONObject2.optString("class");
                 if (strOptString.isEmpty()) {
                     return null;
@@ -487,7 +487,7 @@ public class CustomCondition extends CustomFeature {
         public CustomConditionValue(String str) {
             try {
                 this.value = Integer.parseInt(str);
-                this.name = AppMeasurementSdk.ConditionalUserProperty.VALUE;
+                this.name = VALUE;
             } catch (Exception unused) {
                 this.name = str;
             }
@@ -574,7 +574,7 @@ public class CustomCondition extends CustomFeature {
         public JSONObject getCustomFeatureAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                if (this.name.equals(AppMeasurementSdk.ConditionalUserProperty.VALUE)) {
+                if (this.name.equals(VALUE)) {
                     jSONObject.put(this.name, Integer.toString(this.value));
                     return jSONObject;
                 }
@@ -588,7 +588,7 @@ public class CustomCondition extends CustomFeature {
 
         @Override // io.github.arhor.dnd.companion.domain.CustomCondition
         public Object getCustomFeatureAsObject() {
-            if (this.name.equalsIgnoreCase(AppMeasurementSdk.ConditionalUserProperty.VALUE)) {
+            if (this.name.equalsIgnoreCase(VALUE)) {
                 return Integer.toString(this.value);
             }
             if (this.name.equalsIgnoreCase("classlevel")) {
@@ -600,7 +600,7 @@ public class CustomCondition extends CustomFeature {
         public int getIntValue(CustomManager customManager) {
             int i = 0;
             String[] strArr = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
-            if (this.name.equalsIgnoreCase(AppMeasurementSdk.ConditionalUserProperty.VALUE)) {
+            if (this.name.equalsIgnoreCase(VALUE)) {
                 return this.value;
             }
             for (int i2 = 0; i2 < 6; i2++) {
@@ -775,7 +775,7 @@ public class CustomCondition extends CustomFeature {
             JSONObject jSONObject = new JSONObject();
             try {
                 JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.text);
+                jSONObject2.put(NAME, this.text);
                 jSONObject2.put("class", this.advanced);
                 jSONObject.put(this.name, jSONObject2);
                 return jSONObject;

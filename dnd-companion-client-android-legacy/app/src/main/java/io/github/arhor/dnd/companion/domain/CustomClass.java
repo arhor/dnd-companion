@@ -4,8 +4,6 @@ import android.util.Log;
 
 import androidx.room.FtsOptions;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -15,8 +13,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomClass implements Comparable<CustomClass> {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
     public static String[] skillStrings = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
     public static String[] castStrings = {"full", "half", "third", "custom"};
@@ -26,26 +24,26 @@ public class CustomClass implements Comparable<CustomClass> {
     public String displayName = "";
     public boolean defaultClass = false;
     public int hitDie = 0;
-    public List<String> armor = new ArrayList();
-    public List<String> weapons = new ArrayList();
-    public List<String> tools = new ArrayList();
-    public List<String> languages = new ArrayList();
-    public List<Equipment> equipment = new ArrayList();
+    public List<String> armor = new ArrayList<>();
+    public List<String> weapons = new ArrayList<>();
+    public List<String> tools = new ArrayList<>();
+    public List<String> languages = new ArrayList<>();
+    public List<Equipment> equipment = new ArrayList<>();
     public boolean[] saves = {false, false, false, false, false, false};
-    public List<String> classSkills = new ArrayList();
+    public List<String> classSkills = new ArrayList<>();
     public int skillCount = 0;
     public int spellProgression = -1;
     public boolean spellRoundUp = false;
     public int spellcastingAbility = -1;
     public CustomCondition.CustomAndCondition multiclassAbilities = new CustomCondition.CustomAndCondition();
-    public List<String> multiclassArmor = new ArrayList();
-    public List<String> multiclassWeapons = new ArrayList();
-    public List<String> multiclassTools = new ArrayList();
-    public List<String> multiclassLanguages = new ArrayList();
+    public List<String> multiclassArmor = new ArrayList<>();
+    public List<String> multiclassWeapons = new ArrayList<>();
+    public List<String> multiclassTools = new ArrayList<>();
+    public List<String> multiclassLanguages = new ArrayList<>();
     public boolean[] multiclassSaves = {false, false, false, false, false, false};
-    public List<String> multiclassSkills = new ArrayList();
+    public List<String> multiclassSkills = new ArrayList<>();
     public int multiclassSkillCount = 0;
-    public List<ClassLevel> levels = new ArrayList();
+    public List<ClassLevel> levels = new ArrayList<>();
 
     public static void parseJSONObjectAndFillLevelsList(JSONObject jSONObject, List<ClassLevel> list) {
         int iOptInt = jSONObject.optInt("maxlevel", 20);
@@ -103,7 +101,7 @@ public class CustomClass implements Comparable<CustomClass> {
             if (jSONObject.length() == 1 && jSONObject.has("license")) {
                 return true;
             }
-            this.name = jSONObject.getString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            this.name = jSONObject.getString(NAME);
             this.displayName = jSONObject.optString("displayname");
             this.defaultClass = jSONObject.optBoolean("default", false);
             this.hitDie = jSONObject.optInt("hitdie", 8);
@@ -262,7 +260,7 @@ public class CustomClass implements Comparable<CustomClass> {
     public JSONObject getCustomClassAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+            jSONObject.put(NAME, this.name);
             if (!this.displayName.isEmpty()) {
                 jSONObject.put("displayname", this.displayName);
             }
@@ -478,7 +476,7 @@ public class CustomClass implements Comparable<CustomClass> {
             ArmorEquipment armorEquipment = new ArmorEquipment();
             armorEquipment.showOnlyIfProficient = jSONObject.optBoolean("checkforproficiency");
             armorEquipment.quantity = jSONObject.optInt("quantity", 1);
-            Object objOpt = jSONObject.opt(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            Object objOpt = jSONObject.opt(NAME);
             if (objOpt instanceof String) {
                 String str = (String) objOpt;
                 if (!str.isEmpty()) {
@@ -508,7 +506,7 @@ public class CustomClass implements Comparable<CustomClass> {
             try {
                 JSONObject jSONObject2 = new JSONObject();
                 if (this.type.isEmpty()) {
-                    jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                    jSONObject2.put(NAME, this.name);
                 } else {
                     jSONObject2.put("type", this.type);
                 }
@@ -541,7 +539,7 @@ public class CustomClass implements Comparable<CustomClass> {
             weaponEquipment.showOnlyIfProficient = jSONObject.optBoolean("checkforproficiency");
             boolean z2 = true;
             weaponEquipment.quantity = jSONObject.optInt("quantity", 1);
-            Object objOpt = jSONObject.opt(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            Object objOpt = jSONObject.opt(NAME);
             if (objOpt instanceof String) {
                 String str = (String) objOpt;
                 if (!str.isEmpty()) {
@@ -585,7 +583,7 @@ public class CustomClass implements Comparable<CustomClass> {
             try {
                 JSONObject jSONObject2 = new JSONObject();
                 if (this.type.isEmpty() && this.range.isEmpty()) {
-                    jSONObject2.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                    jSONObject2.put(NAME, this.name);
                 } else {
                     if (!this.type.isEmpty()) {
                         jSONObject2.put("type", this.type);
@@ -819,7 +817,7 @@ public class CustomClass implements Comparable<CustomClass> {
         public JSONObject getCustomArchetypeAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+                jSONObject.put(NAME, this.name);
                 if (!this.displayName.isEmpty()) {
                     jSONObject.put("displayname", this.displayName);
                 }

@@ -1,7 +1,5 @@
 package io.github.arhor.dnd.companion.domain;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -10,17 +8,17 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomRace implements Comparable<CustomRace> {
+    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
 
     public boolean basicScores = false;
     public String name = "";
     public String displayName = "";
-    public List<AbilityScoreBonus> abilityscores = new ArrayList();
+    public List<AbilityScoreBonus> abilityScores = new ArrayList<>();
     public int speed = 0;
-    public List<String> languages = new ArrayList();
-    public List<CustomClass.ClassLevel> levels = new ArrayList();
+    public List<String> languages = new ArrayList<>();
+    public List<CustomClass.ClassLevel> levels = new ArrayList<>();
     public boolean noArmor = false;
     public boolean defaultRace = false;
 
@@ -34,7 +32,7 @@ public class CustomRace implements Comparable<CustomRace> {
 
     public void addAbilityScoreBonus(AbilityScoreBonus abilityScoreBonus) {
         if (abilityScoreBonus != null) {
-            this.abilityscores.add(abilityScoreBonus);
+            this.abilityScores.add(abilityScoreBonus);
         }
     }
 
@@ -49,18 +47,18 @@ public class CustomRace implements Comparable<CustomRace> {
         if (this.basicScores) {
             return AbilityScoreBonus.getBasicScores();
         }
-        return this.abilityscores;
+        return this.abilityScores;
     }
 
     public boolean importCustomRaceAsJSONObject(JSONObject jSONObject) throws JSONException {
-        this.abilityscores = new ArrayList();
+        this.abilityScores = new ArrayList();
         this.languages = new ArrayList();
         this.levels = new ArrayList();
         try {
             if (jSONObject.length() == 1 && jSONObject.has("license")) {
                 return true;
             }
-            this.name = jSONObject.getString(AppMeasurementSdk.ConditionalUserProperty.NAME);
+            this.name = jSONObject.getString(NAME);
             this.displayName = jSONObject.optString("displayname");
             this.defaultRace = jSONObject.optBoolean("default", false);
             this.speed = jSONObject.optInt("speed");
@@ -114,7 +112,7 @@ public class CustomRace implements Comparable<CustomRace> {
     public JSONObject getCustomRaceAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, this.name);
+            jSONObject.put(NAME, this.name);
             if (!this.displayName.isEmpty()) {
                 jSONObject.put("displayname", this.displayName);
             }
@@ -123,10 +121,10 @@ public class CustomRace implements Comparable<CustomRace> {
             }
             if (this.basicScores) {
                 jSONObject.put("basicscores", "true");
-            } else if (this.abilityscores.size() > 0) {
+            } else if (this.abilityScores.size() > 0) {
                 JSONArray jSONArray = new JSONArray();
-                for (int i = 0; i < this.abilityscores.size(); i++) {
-                    jSONArray.put(this.abilityscores.get(i).getAbilityScoreBonusAsJSON());
+                for (int i = 0; i < this.abilityScores.size(); i++) {
+                    jSONArray.put(this.abilityScores.get(i).getAbilityScoreBonusAsJSON());
                 }
                 jSONObject.put("abilityscorebonuses", jSONArray);
             }
@@ -367,7 +365,7 @@ public class CustomRace implements Comparable<CustomRace> {
             JSONObject customRaceAsJSON = getCustomRaceAsJSON();
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put(AppMeasurementSdk.ConditionalUserProperty.NAME, customRaceAsJSON.get(AppMeasurementSdk.ConditionalUserProperty.NAME));
+                jSONObject.put(NAME, customRaceAsJSON.get(NAME));
                 if (customRaceAsJSON.has("displayname")) {
                     jSONObject.put("displayname", customRaceAsJSON.get("displayname"));
                 }
