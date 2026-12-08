@@ -8,7 +8,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "io.github.arhor.dnd.companion"
-        minSdk = 24
+        minSdk = 28
         targetSdk = 36
         versionCode = 170
         versionName = "1.84"
@@ -34,8 +34,6 @@ dependencies {
     implementation("androidx.window:window:1.5.1")
     implementation("androidx.room:room-runtime:2.8.5")
 
-    implementation("com.android.billingclient:billing:9.1.0")
-    implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     implementation("com.google.android.gms:play-services-measurement-api:20.1.2")
     implementation("com.google.guava:guava:33.5.0-android")
