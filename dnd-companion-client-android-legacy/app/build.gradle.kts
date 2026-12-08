@@ -5,13 +5,13 @@ plugins {
 
 android {
     namespace = "io.github.arhor.dnd.companion"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "io.github.arhor.dnd.companion"
         minSdk = 28
-        targetSdk = 36
-        versionCode = 170
-        versionName = "1.84"
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
