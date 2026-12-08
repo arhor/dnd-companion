@@ -178,7 +178,7 @@ public class SpellsFragment extends Fragment {
     @SuppressLint("SetTextI18n")
     public void updateSpellsPerLevel(Character characterVar, int[][] iArr) {
         SpellsFragment spellsFragment;
-        int[][] iArr2;
+        int[][] spellSlotTable;
         int iSpellSlotsThisLevel;
         int casterLevel = characterVar.spellList.getCasterLevel();
         int[] allSpellsRemaining = characterVar.spellList.getAllSpellsRemaining();
@@ -190,8 +190,8 @@ public class SpellsFragment extends Fragment {
             String string = Integer.toString(allSpellsRemaining[i]);
             if (spellProgression < 3) {
                 spellsFragment = this;
-                iArr2 = iArr;
-                iSpellSlotsThisLevel = spellsFragment.spellSlotsThisLevel(iArr2, spellProgression, casterLevel, i, zPrimaryClassRoundsUp);
+                spellSlotTable = iArr;
+                iSpellSlotsThisLevel = spellsFragment.spellSlotsThisLevel(spellSlotTable, spellProgression, casterLevel, i, zPrimaryClassRoundsUp);
             } else {
                 spellsFragment = this;
                 iSpellSlotsThisLevel = 0;
@@ -217,26 +217,32 @@ public class SpellsFragment extends Fragment {
         }
     }
 
-    private int spellSlotsThisLevel(int[][] iArr, int i, int i2, int i3, boolean z) {
-        if (i2 <= 0) {
+    private int spellSlotsThisLevel(
+        int[][] spellSlotsTable,
+        int spellProgression,
+        int casterLevel,
+        int spellLevel,
+        boolean allowLevelOne
+    ) {
+        if (casterLevel <= 0) {
             return 0;
         }
-        if (i2 > 20) {
-            i2 = 20;
+        if (casterLevel > 20) {
+            casterLevel = 20;
         }
-        if (i == 2) {
-            if (i2 < 3) {
+        if (spellProgression == 2) {
+            if (casterLevel < 3) {
                 return 0;
             }
-            return iArr[i3][((int) Math.floor((double) (i2 + 2) / 3)) - 1];
+            return spellSlotsTable[spellLevel][((int) Math.floor((double) (casterLevel + 2) / 3)) - 1];
         }
-        if (i != 1) {
-            return iArr[i3][i2 - 1];
+        if (spellProgression != 1) {
+            return spellSlotsTable[spellLevel][casterLevel - 1];
         }
-        if (i2 < 2 && !z) {
+        if (casterLevel < 2 && !allowLevelOne) {
             return 0;
         }
-        return iArr[i3][((int) Math.floor((double) (i2 + 1) / 2)) - 1];
+        return spellSlotsTable[spellLevel][((int) Math.floor((double) (casterLevel + 1) / 2)) - 1];
     }
 
     public void updateSpellNames(int i, int i2, String[] strArr, boolean[] zArr) {
