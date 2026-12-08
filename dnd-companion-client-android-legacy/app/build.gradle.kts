@@ -49,7 +49,6 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.5")
 
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
-    implementation("com.google.guava:guava:33.5.0-android")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.10")
 
     testImplementation("junit:junit:4.13.2")

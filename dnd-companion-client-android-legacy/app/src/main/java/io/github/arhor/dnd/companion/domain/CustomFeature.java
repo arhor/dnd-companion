@@ -2,8 +2,6 @@ package io.github.arhor.dnd.companion.domain;
 
 import android.util.Log;
 
-import com.google.common.net.HttpHeaders;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -13,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomFeature {
     public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
     public static final String VALUE = "AppMeasurementSdk.ConditionalUserProperty.VALUE";
@@ -32,9 +29,9 @@ public class CustomFeature {
         this.value = 0;
     }
 
-    public CustomFeature(String str, String str2) {
-        this.name = str;
-        this.text = str2;
+    public CustomFeature(final String name, final String text) {
+        this.name = name;
+        this.text = text;
         this.value = 0;
     }
 
@@ -2022,7 +2019,7 @@ public class CustomFeature {
     }
 
     public static class CustomFeatureDialog extends CustomFeature {
-        public String acceptText = HttpHeaders.ACCEPT;
+        public String acceptText = "Accept";
         public String declineText = "Decline";
         public List<CustomFeature> acceptFeatures = new ArrayList<>();
         public List<CustomFeature> declineFeatures = new ArrayList<>();
@@ -2077,7 +2074,7 @@ public class CustomFeature {
             return customFeatureDialog;
         }
 
-        @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+        @Override
         public JSONObject getCustomFeatureAsJSON() {
             JSONObject jSONObject = new JSONObject();
             try {
@@ -2085,7 +2082,7 @@ public class CustomFeature {
                 if (!this.text.isEmpty()) {
                     jSONObject2.put("title", this.text);
                 }
-                if (!this.acceptText.equals(HttpHeaders.ACCEPT)) {
+                if (!this.acceptText.equals("Accept")) {
                     jSONObject2.put("acceptbuttontext", this.acceptText);
                 }
                 if (!this.declineText.equals("Decline")) {
