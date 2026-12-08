@@ -41,7 +41,7 @@ kotlin {
 
 dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.activity:activity:1.8.0")
+    implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.fragment:fragment:1.5.4")
     implementation("androidx.viewpager:viewpager:1.0.0")
     implementation("androidx.core:core:1.15.0")
