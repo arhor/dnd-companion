@@ -2,6 +2,7 @@ package io.github.arhor.dnd.companion.ui;
 
 import android.annotation.SuppressLint;
 import android.content.res.Resources;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,7 +18,9 @@ import androidx.fragment.app.Fragment;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
+import io.github.arhor.dnd.companion.domain.CharacterSpells;
 
+@SuppressLint("DiscouragedApi")
 public class SpellsFragment extends Fragment {
     private static final int SPELL_LEVEL_COUNT = 10;
     private static final int SPELL_BUTTONS_PER_LEVEL = 26;
@@ -100,65 +103,97 @@ public class SpellsFragment extends Fragment {
     };
 
     @Override
-    public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View viewInflate = layoutInflater.inflate(R.layout.spells_fragment, viewGroup, false);
+    public View onCreateView(
+        final LayoutInflater inflater,
+        final ViewGroup container,
+        final Bundle savedInstanceState
+    ) {
+        final View viewInflate = inflater.inflate(R.layout.spells_fragment, container, false);
+
         this.selfReference = this;
-        MainActivity mainActivity = (MainActivity) getActivity();
-        for (int i = 0; i < SPELL_LEVEL_COUNT; i++) {
-            this.spellLevelButtons[i] = viewInflate.findViewById(getResources().getIdentifier("spell_level" + i + "_button", "id", getActivity().getPackageName()));
-            this.spellLevelButtons[i].setOnClickListener(this.spellLevelClickListener);
-            this.spellLevelLayouts[i] = viewInflate.findViewById(getResources().getIdentifier("spell_level" + i + "_layout", "id", getActivity().getPackageName()));
-            if (i > 0) {
-                this.spellsPerDayButton[i] = viewInflate.findViewById(getResources().getIdentifier("spell_level" + i + "_per_day_button", "id", getActivity().getPackageName()));
-                this.spellsPerDayButton[i].setOnClickListener(this.spellLevelPerDayClickListener);
-            }
-            int i2 = 0;
-            while (i2 < SPELL_BUTTONS_PER_LEVEL) {
-                int i3 = i2 + 1;
-                this.spellButtons[i][i2] = viewInflate.findViewById(getResources().getIdentifier("spell_level" + i + "_slot" + i3 + "_button", "id", getActivity().getPackageName()));
-                this.spellButtons[i][i2].setOnLongClickListener(this.spellNameLongClickListener);
-                if (i2 < SPELL_ENTRY_BUTTON_COUNT) {
-                    this.spellButtons[i][i2].setOnClickListener(this.spellPreparedClickListener);
+
+        if (getActivity() instanceof MainActivity activity) {
+            final Resources resources = getResources();
+            final String pkgName = activity.getPackageName();
+            final CharacterSpells charSpells = activity.allData.spellList;
+
+            for (int spellLvl = 0; spellLvl < SPELL_LEVEL_COUNT; spellLvl++) {
+                spellLevelButtons[spellLvl] = viewInflate.findViewById(resources.getIdentifier("spell_level" + spellLvl + "_button", "id", pkgName));
+                spellLevelButtons[spellLvl].setOnClickListener(spellLevelClickListener);
+                spellLevelLayouts[spellLvl] = viewInflate.findViewById(resources.getIdentifier("spell_level" + spellLvl + "_layout", "id", pkgName));
+
+                if (spellLvl > 0) {
+                    spellsPerDayButton[spellLvl] = viewInflate.findViewById(resources.getIdentifier("spell_level" + spellLvl + "_per_day_button", "id", pkgName));
+                    spellsPerDayButton[spellLvl].setOnClickListener(this.spellLevelPerDayClickListener);
                 }
-                i2 = i3;
+
+                int spellBtnIdx = 0;
+                while (spellBtnIdx < SPELL_BUTTONS_PER_LEVEL) {
+                    int spellSlotIdx = spellBtnIdx + 1;
+
+                    spellButtons[spellLvl][spellBtnIdx] = viewInflate.findViewById(resources.getIdentifier("spell_level" + spellLvl + "_slot" + spellSlotIdx + "_button", "id", pkgName));
+                    spellButtons[spellLvl][spellBtnIdx].setOnLongClickListener(spellNameLongClickListener);
+
+                    if (spellBtnIdx < SPELL_ENTRY_BUTTON_COUNT) {
+                        spellButtons[spellLvl][spellBtnIdx].setOnClickListener(spellPreparedClickListener);
+                    }
+                    spellBtnIdx = spellSlotIdx;
+                }
+                updateSpellNames(
+                    spellLvl,
+                    charSpells.getSlotsUsed(spellLvl),
+                    charSpells.getLevelSpellNames(spellLvl),
+                    charSpells.getLevelSpellsPrepared(spellLvl)
+                );
             }
-            updateSpellNames(i, mainActivity.allData.spellList.getSlotsUsed(i), mainActivity.allData.spellList.getLevelSpellNames(i), mainActivity.allData.spellList.getLevelSpellsPrepared(i));
-        }
-        updateSpellsPerLevel(mainActivity.allData, mainActivity.spellsPerLevel);
-        setAllSpellLevelButtons(mainActivity.allData.spellList.getAllSpellLevelsShown());
-        this.spell_attack_textView = viewInflate.findViewById(R.id.spell_attack_textView);
-        this.spell_dc_textView = viewInflate.findViewById(R.id.spell_dc_textView);
-        this.caster_level_textView = viewInflate.findViewById(R.id.caster_level_textView);
-        this.spell_attack_button = viewInflate.findViewById(R.id.spell_attack_button);
-        this.spell_dc_button = viewInflate.findViewById(R.id.spell_dc_button);
-        this.caster_level_button = viewInflate.findViewById(R.id.caster_level_button);
-        this.spell_attack_button.setOnLongClickListener(this.spellSettingsLongClickListener);
-        this.spell_dc_button.setOnLongClickListener(this.spellSettingsLongClickListener);
-        this.caster_level_button.setOnLongClickListener(this.spellSettingsLongClickListener);
-        mainActivity.setType(this.spell_attack_textView, 1);
-        mainActivity.setType(this.spell_dc_textView, 1);
-        mainActivity.setType(this.caster_level_textView, 1);
-        mainActivity.setType(this.spell_attack_button, 0);
-        mainActivity.setType(this.spell_dc_button, 0);
-        mainActivity.setType(this.caster_level_button, 0);
-        for (int i4 = 0; i4 < SPELL_LEVEL_COUNT; i4++) {
-            mainActivity.setType(this.spellLevelButtons[i4], 0);
-            if (i4 > 0) {
-                mainActivity.setType(this.spellsPerDayButton[i4], 1);
+
+            updateSpellsPerLevel(activity.allData, activity.spellsPerLevel);
+            setAllSpellLevelButtons(charSpells.getAllSpellLevelsShown());
+
+            spell_attack_textView = viewInflate.findViewById(R.id.spell_attack_textView);
+            activity.setTextStyle(spell_attack_textView, Typeface.BOLD);
+
+            spell_dc_textView = viewInflate.findViewById(R.id.spell_dc_textView);
+            activity.setTextStyle(spell_dc_textView, Typeface.BOLD);
+
+            caster_level_textView = viewInflate.findViewById(R.id.caster_level_textView);
+            activity.setTextStyle(caster_level_textView, Typeface.BOLD);
+
+            spell_attack_button = viewInflate.findViewById(R.id.spell_attack_button);
+            spell_attack_button.setOnLongClickListener(spellSettingsLongClickListener);
+            activity.setTextStyle(spell_attack_button, Typeface.NORMAL);
+
+            spell_dc_button = viewInflate.findViewById(R.id.spell_dc_button);
+            spell_dc_button.setOnLongClickListener(spellSettingsLongClickListener);
+            activity.setTextStyle(spell_dc_button, Typeface.NORMAL);
+
+            caster_level_button = viewInflate.findViewById(R.id.caster_level_button);
+            caster_level_button.setOnLongClickListener(spellSettingsLongClickListener);
+            activity.setTextStyle(caster_level_button, Typeface.NORMAL);
+
+            for (int spellLvl = 0; spellLvl < SPELL_LEVEL_COUNT; spellLvl++) {
+                final Button spellLvlBtn = spellLevelButtons[spellLvl];
+                if (spellLvlBtn != null) {
+                    activity.setTextStyle(spellLvlBtn, Typeface.NORMAL);
+                }
+
+                if (spellLvl > 0) {
+                    activity.setTextStyle(spellsPerDayButton[spellLvl], Typeface.BOLD);
+                }
+                for (int i5 = 0; i5 < SPELL_BUTTONS_PER_LEVEL; i5++) {
+                    activity.setTextStyle(spellButtons[spellLvl][i5], Typeface.NORMAL);
+                }
             }
-            for (int i5 = 0; i5 < SPELL_BUTTONS_PER_LEVEL; i5++) {
-                mainActivity.setType(this.spellButtons[i4][i5], 0);
-            }
-        }
-        initializeAttackButtons();
-        ScrollView scrollView = viewInflate.findViewById(R.id.spells_scrollView);
-        this.spells_scrollView = scrollView;
-        scrollView.getViewTreeObserver().addOnScrollChangedListener(this.spellsScrollListener);
-        if (bundle != null) {
-            boolean z = bundle.getBoolean("wrap_mirror");
-            this.wrap_mirror = z;
-            if (!z) {
-                mainActivity.spells_fragment = this;
+            initializeAttackButtons();
+            ScrollView scrollView = viewInflate.findViewById(R.id.spells_scrollView);
+            this.spells_scrollView = scrollView;
+            scrollView.getViewTreeObserver().addOnScrollChangedListener(this.spellsScrollListener);
+            if (savedInstanceState != null) {
+                boolean z = savedInstanceState.getBoolean("wrap_mirror");
+                this.wrap_mirror = z;
+                if (!z) {
+                    activity.spells_fragment = this;
+                }
             }
         }
         return viewInflate;

@@ -143,16 +143,16 @@ public class OffenseFragment extends Fragment {
         this.third_button.setOnLongClickListener(this.offenseAbilityLongClickListener);
         this.third_button.setOnClickListener(this.thirdButtonClickListener);
         this.new_attack_button.setOnClickListener(this.newWeaponClickListener);
-        mainActivity.setType(this.proficiency_bonus_textView, 0);
-        mainActivity.setType(this.attack_ability_mod_textView, 0);
-        mainActivity.setType(this.third_textView, 0);
-        mainActivity.setType(this.proficiency_bonus_button, 1);
-        mainActivity.setType(this.attack_ability_mod_button, 1);
-        mainActivity.setType(this.third_button, 1);
-        mainActivity.setType(this.new_attack_button, 0);
+        mainActivity.setTextStyle(this.proficiency_bonus_textView, 0);
+        mainActivity.setTextStyle(this.attack_ability_mod_textView, 0);
+        mainActivity.setTextStyle(this.third_textView, 0);
+        mainActivity.setTextStyle(this.proficiency_bonus_button, 1);
+        mainActivity.setTextStyle(this.attack_ability_mod_button, 1);
+        mainActivity.setTextStyle(this.third_button, 1);
+        mainActivity.setTextStyle(this.new_attack_button, 0);
         for (int i7 = 0; i7 < this.TOTAL_WEAPONS; i7++) {
             for (int i8 = 0; i8 < 6; i8++) {
-                mainActivity.setType(this.attackButtons[i7][i8], 0);
+                mainActivity.setTextStyle(this.attackButtons[i7][i8], 0);
             }
         }
         this.weaponHeight = (int) getResources().getDimension(R.dimen.weapon_button_height);

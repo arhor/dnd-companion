@@ -41,12 +41,12 @@ public class CreationWizardArmorDialog extends DialogFragment {
         this.useShieldCheckBox = viewInflate.findViewById(R.id.use_shield_checkBox);
         this.choose_textView = viewInflate.findViewById(R.id.choose_armor_textView);
         this.shield_textView = viewInflate.findViewById(R.id.use_shield_textView);
-        mainActivity.setType(this.leatherRadio, 0);
-        mainActivity.setType(this.scaleRadio, 0);
-        mainActivity.setType(this.chainRadio, 0);
-        mainActivity.setType(this.useShieldCheckBox, 0);
-        mainActivity.setType(this.choose_textView, 1);
-        mainActivity.setType(this.shield_textView, 1);
+        mainActivity.setTextStyle(this.leatherRadio, 0);
+        mainActivity.setTextStyle(this.scaleRadio, 0);
+        mainActivity.setTextStyle(this.chainRadio, 0);
+        mainActivity.setTextStyle(this.useShieldCheckBox, 0);
+        mainActivity.setTextStyle(this.choose_textView, 1);
+        mainActivity.setTextStyle(this.shield_textView, 1);
         int i = mainActivity.allData.classTracker.data.get(0).classCode;
         this.classCode = i;
         if (i == 0) {

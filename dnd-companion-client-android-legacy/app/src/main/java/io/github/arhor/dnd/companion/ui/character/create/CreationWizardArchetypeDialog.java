@@ -103,13 +103,13 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
         while (i < 9) {
             int i2 = i + 1;
             this.archetype_button[i] = viewInflate.findViewById(getResources().getIdentifier("archetype" + i2 + "_radioButton", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.archetype_button[i], 0);
+            mainActivity.setTextStyle(this.archetype_button[i], 0);
             i = i2;
         }
         TextView textView = viewInflate.findViewById(R.id.choose_title_textView);
         this.choose_archetype_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.archetype_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.archetype_info_textView, 0);
         setArchetypeLabels();
         this.archetype_radioGroup.check(this.archetype_button[0].getId());
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardArchetypeDialog.1

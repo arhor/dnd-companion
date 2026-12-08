@@ -135,16 +135,16 @@ public class SetWeaponDamageDialog extends DialogFragment {
             int i2 = i + 1;
             this.damage_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_amount_editText", "id", getActivity().getPackageName()));
             this.damage_die_number_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
-            mainActivity.setType(this.damage_die_number_editText[i], 0);
+            mainActivity.setTextStyle(this.damage_die_number_editText[i], 0);
             this.damage_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_size_editText", "id", getActivity().getPackageName()));
             this.damage_die_size_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
-            mainActivity.setType(this.damage_die_size_editText[i], 0);
+            mainActivity.setTextStyle(this.damage_die_size_editText[i], 0);
             this.damage_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_d_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.damage_die_d_textView[i], 0);
+            mainActivity.setTextStyle(this.damage_die_d_textView[i], 0);
             if (i < 3) {
                 this.damage_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i + 2) + "_checkBox", "id", getActivity().getPackageName()));
                 this.damage_die_checkBox[i].setOnCheckedChangeListener(this.extraDamageDieChangeListener);
-                mainActivity.setType(this.damage_die_checkBox[i], 0);
+                mainActivity.setTextStyle(this.damage_die_checkBox[i], 0);
             }
             i = i2;
         }
@@ -153,19 +153,19 @@ public class SetWeaponDamageDialog extends DialogFragment {
         this.misc_textView = (TextView) viewInflate.findViewById(R.id.misc_textView);
         this.category_textView = (TextView) viewInflate.findViewById(R.id.category_textView);
         this.weapon_damage_textView = (TextView) viewInflate.findViewById(R.id.weapon_damage_textView);
-        mainActivity.setType(this.damage_label_textView, 1);
-        mainActivity.setType(this.magic_textView, 0);
-        mainActivity.setType(this.misc_textView, 0);
-        mainActivity.setType(this.category_textView, 0);
-        mainActivity.setType(this.weapon_damage_textView, 0);
-        mainActivity.setType(this.weapon_damage_total_textView, 0);
-        mainActivity.setType(this.weapon_ability_mod_editText, 0);
-        mainActivity.setType(this.weapon_magic_bonus_editText, 0);
-        mainActivity.setType(this.weapon_misc_bonus_editText, 0);
-        mainActivity.setType(this.weapon_category_bonus_editText, 0);
-        mainActivity.setType(this.category_button, 0);
-        mainActivity.setType(this.weapon_ability_checkBox, 0);
-        mainActivity.setType(this.ability_textView, 0);
+        mainActivity.setTextStyle(this.damage_label_textView, 1);
+        mainActivity.setTextStyle(this.magic_textView, 0);
+        mainActivity.setTextStyle(this.misc_textView, 0);
+        mainActivity.setTextStyle(this.category_textView, 0);
+        mainActivity.setTextStyle(this.weapon_damage_textView, 0);
+        mainActivity.setTextStyle(this.weapon_damage_total_textView, 0);
+        mainActivity.setTextStyle(this.weapon_ability_mod_editText, 0);
+        mainActivity.setTextStyle(this.weapon_magic_bonus_editText, 0);
+        mainActivity.setTextStyle(this.weapon_misc_bonus_editText, 0);
+        mainActivity.setTextStyle(this.weapon_category_bonus_editText, 0);
+        mainActivity.setTextStyle(this.category_button, 0);
+        mainActivity.setTextStyle(this.weapon_ability_checkBox, 0);
+        mainActivity.setTextStyle(this.ability_textView, 0);
         final int rangeType = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).getRangeType();
         final int handedType = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).getHandedType();
         this.magicDamageBonus = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).damageMagicBonus;

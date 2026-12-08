@@ -69,16 +69,16 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = viewInflate.findViewById(R.id.wizard_disciplines_title_textView);
         this.disciplines_title_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         TextView textView2 = viewInflate.findViewById(R.id.wizard_disciplines_info_textView);
         this.disciplines_info_textView = textView2;
-        mainActivity.setType(textView2, 1);
+        mainActivity.setTextStyle(textView2, 1);
         int i = 0;
         while (i < 16) {
             int i2 = i + 1;
             this.disciplines_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("discipline" + i2 + "_checkBox", "id", getActivity().getPackageName()));
             this.disciplines_checkBox[i].setVisibility(8);
-            mainActivity.setType(this.disciplines_checkBox[i], 0);
+            mainActivity.setTextStyle(this.disciplines_checkBox[i], 0);
             i = i2;
         }
         this.chosen_disciplines = 0;

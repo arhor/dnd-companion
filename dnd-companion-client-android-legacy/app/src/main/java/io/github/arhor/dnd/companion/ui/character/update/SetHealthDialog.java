@@ -57,11 +57,11 @@ public class SetHealthDialog extends DialogFragment {
         this.show_death_saves_checkBox = (CheckBox) viewInflate.findViewById(R.id.show_death_saves_checkBox);
         this.hp_textView = (TextView) viewInflate.findViewById(R.id.hp_text);
         this.hp_label_textView = (TextView) viewInflate.findViewById(R.id.health_label_textView);
-        mainActivity.setType(this.hp_textView, 0);
-        mainActivity.setType(this.hp_label_textView, 0);
-        mainActivity.setType(this.hpButton, 0);
-        mainActivity.setType(this.hp_change_text, 0);
-        mainActivity.setType(this.show_death_saves_checkBox, 0);
+        mainActivity.setTextStyle(this.hp_textView, 0);
+        mainActivity.setTextStyle(this.hp_label_textView, 0);
+        mainActivity.setTextStyle(this.hpButton, 0);
+        mainActivity.setTextStyle(this.hp_change_text, 0);
+        mainActivity.setTextStyle(this.show_death_saves_checkBox, 0);
         this.healthChange = mainActivity.allData.maxHealth;
         updateCurrentHealthButton();
         this.show_death_saves_checkBox.setChecked(mainActivity.allData.showDeathSaves);

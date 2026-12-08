@@ -194,8 +194,8 @@ public class NotesFragment extends Fragment {
                 this.notes_editText[i].setKeyListener(null);
             }
             this.notes_buttons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("notes" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
-            this.main.setType(this.notes_editText[i], 0);
-            this.main.setType(this.notes_buttons[i], 1);
+            this.main.setTextStyle(this.notes_editText[i], 0);
+            this.main.setTextStyle(this.notes_buttons[i], 1);
             i = i2;
         }
         int i3 = 0;
@@ -209,14 +209,14 @@ public class NotesFragment extends Fragment {
                 this.notes_editText[i3].setKeyListener(null);
             }
             this.currency_buttons[i3] = (Button) viewInflate.findViewById(getResources().getIdentifier("currency" + Integer.toString(i4) + "_button", "id", getActivity().getPackageName()));
-            this.main.setType(this.currency_editText[i3], 0);
-            this.main.setType(this.currency_buttons[i3], 1);
+            this.main.setTextStyle(this.currency_editText[i3], 0);
+            this.main.setTextStyle(this.currency_buttons[i3], 1);
             i3 = i4;
         }
         this.experience_editText = (EditText) viewInflate.findViewById(R.id.experience_editText);
         this.experience_button = (Button) viewInflate.findViewById(R.id.experience_button);
-        this.main.setType(this.experience_editText, 0);
-        this.main.setType(this.experience_button, 1);
+        this.main.setTextStyle(this.experience_editText, 0);
+        this.main.setTextStyle(this.experience_button, 1);
         if (!this.wrap_mirror) {
             this.experience_editText.addTextChangedListener(this.currencyChangeListener);
             this.experience_editText.setOnClickListener(this.notesClickListener);

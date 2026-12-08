@@ -90,11 +90,11 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
         this.ability_checkBox[5] = (CheckBox) viewInflate.findViewById(R.id.charisma_increase_checkBox);
         TextView textView = (TextView) viewInflate.findViewById(R.id.increase_title_textView);
         this.increase_title_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         for (int i = 0; i < 6; i++) {
-            mainActivity.setType(this.ability_checkBox[i], 0);
-            mainActivity.setType(this.ability_boost_textView[i], 0);
-            mainActivity.setType(this.ability_scores_textView[i], 1);
+            mainActivity.setTextStyle(this.ability_checkBox[i], 0);
+            mainActivity.setTextStyle(this.ability_boost_textView[i], 0);
+            mainActivity.setTextStyle(this.ability_scores_textView[i], 1);
         }
         this.abilities_chosen = 0;
         this.ability_scores = mainActivity.allData.abilityScores.getAllScores();

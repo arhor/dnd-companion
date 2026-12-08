@@ -3522,12 +3522,12 @@ public class MainActivity extends AppCompatActivity {
         return Boolean.parseBoolean(str) || safeParseInt(str) > 0;
     }
 
-    public void setType(TextView textView, int i) {
-        textView.setTypeface(Typeface.create(Typeface.SANS_SERIF, i));
-        if (textView instanceof EditText) {
+    public void setTextStyle(final TextView view, final int style) {
+        view.setTypeface(Typeface.create(Typeface.SANS_SERIF, style));
+        if (view instanceof EditText) {
             return;
         }
-        textView.setAllCaps(false);
+        view.setAllCaps(false);
     }
 
     public void importCustomDataFromDrive() {

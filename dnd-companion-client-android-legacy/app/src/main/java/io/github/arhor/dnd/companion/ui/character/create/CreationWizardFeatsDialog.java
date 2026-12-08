@@ -114,7 +114,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
             radioButton.setId(this.baseID + i);
             radioButton.setText(this.feat_names[i]);
             radioButton.setHeight(iApplyDimension);
-            mainActivity.setType(radioButton, 0);
+            mainActivity.setTextStyle(radioButton, 0);
             if (checkRequirements(i)) {
                 this.feat_radioGroup.addView(radioButton);
             }
@@ -130,8 +130,8 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         }
         TextView textView = viewInflate.findViewById(R.id.choose_feat_textView);
         this.choose_feat_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.feat_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.feat_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFeatsDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i3) {

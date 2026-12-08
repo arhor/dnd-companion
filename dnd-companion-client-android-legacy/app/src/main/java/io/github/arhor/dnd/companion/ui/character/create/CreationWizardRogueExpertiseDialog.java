@@ -61,12 +61,12 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = viewInflate.findViewById(R.id.wizard_skills_title_textView);
         this.skills_title_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         int i = 0;
         while (i < 19) {
             int i2 = i + 1;
             this.skills_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("skill" + i2 + "_checkBox", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.skills_checkBox[i], 0);
+            mainActivity.setTextStyle(this.skills_checkBox[i], 0);
             i = i2;
         }
         this.total_skills = 2;

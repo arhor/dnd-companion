@@ -29,7 +29,7 @@ public class CreationWizardUseDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = viewInflate.findViewById(R.id.use_wizard_textView);
         this.use_wizard_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardUseDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

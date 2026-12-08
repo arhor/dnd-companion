@@ -106,14 +106,14 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         }
         TextView textView = viewInflate.findViewById(R.id.choose_style_textView);
         this.choose_style_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.archery_button, 0);
-        mainActivity.setType(this.defense_button, 0);
-        mainActivity.setType(this.dueling_button, 0);
-        mainActivity.setType(this.great_button, 0);
-        mainActivity.setType(this.protection_button, 0);
-        mainActivity.setType(this.two_button, 0);
-        mainActivity.setType(this.style_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.archery_button, 0);
+        mainActivity.setTextStyle(this.defense_button, 0);
+        mainActivity.setTextStyle(this.dueling_button, 0);
+        mainActivity.setTextStyle(this.great_button, 0);
+        mainActivity.setTextStyle(this.protection_button, 0);
+        mainActivity.setTextStyle(this.two_button, 0);
+        mainActivity.setTextStyle(this.style_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFighterStyleDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i4) {

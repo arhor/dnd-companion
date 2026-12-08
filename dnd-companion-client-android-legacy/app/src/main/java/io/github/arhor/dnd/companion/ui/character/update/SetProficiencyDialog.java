@@ -49,8 +49,8 @@ public class SetProficiencyDialog extends DialogFragment {
         this.proficiency_editText = (EditText) viewInflate.findViewById(R.id.proficiency_bonus_editText);
         TextView textView = (TextView) viewInflate.findViewById(R.id.proficiency_label_textView);
         this.label_textView = textView;
-        mainActivity.setType(textView, 0);
-        mainActivity.setType(this.proficiency_editText, 0);
+        mainActivity.setTextStyle(textView, 0);
+        mainActivity.setTextStyle(this.proficiency_editText, 0);
         int i = mainActivity.allData.proficiencyBonus;
         this.proficiencyBonus = i;
         this.proficiency_editText.setText(Integer.toString(i));

@@ -54,7 +54,7 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
         this.details = viewInflate.findViewById(R.id.variant_description_textView);
         this.spinnerOne = viewInflate.findViewById(R.id.variant1_spinner);
         this.spinnerTwo = viewInflate.findViewById(R.id.variant2_spinner);
-        mainActivity.setType(this.title, 1);
+        mainActivity.setTextStyle(this.title, 1);
         this.raceCode = mainActivity.allData.raceCode;
         this.variantList = new ArrayList();
         this.detailList = new ArrayList();

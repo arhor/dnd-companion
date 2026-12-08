@@ -69,16 +69,16 @@ public class CreationWizardSorcererMetamagicDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = viewInflate.findViewById(R.id.wizard_metamagic_title_textView);
         this.metamagic_title_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         TextView textView2 = viewInflate.findViewById(R.id.wizard_metamagic_info_textView);
         this.metamagic_info_textView = textView2;
-        mainActivity.setType(textView2, 1);
+        mainActivity.setTextStyle(textView2, 1);
         int i = 0;
         while (i < 8) {
             int i2 = i + 1;
             this.metamagic_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("metamagic" + i2 + "_checkBox", "id", getActivity().getPackageName()));
             this.metamagic_checkBox[i].setVisibility(8);
-            mainActivity.setType(this.metamagic_checkBox[i], 0);
+            mainActivity.setTextStyle(this.metamagic_checkBox[i], 0);
             i = i2;
         }
         this.chosen_metamagic = 0;

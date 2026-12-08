@@ -69,16 +69,16 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = viewInflate.findViewById(R.id.wizard_maneuvers_title_textView);
         this.maneuvers_title_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         TextView textView2 = viewInflate.findViewById(R.id.wizard_maneuvers_info_textView);
         this.maneuvers_info_textView = textView2;
-        mainActivity.setType(textView2, 1);
+        mainActivity.setTextStyle(textView2, 1);
         int i = 0;
         while (i < 16) {
             int i2 = i + 1;
             this.maneuvers_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("maneuver" + i2 + "_checkBox", "id", getActivity().getPackageName()));
             this.maneuvers_checkBox[i].setVisibility(8);
-            mainActivity.setType(this.maneuvers_checkBox[i], 0);
+            mainActivity.setTextStyle(this.maneuvers_checkBox[i], 0);
             i = i2;
         }
         this.chosen_maneuvers = 0;

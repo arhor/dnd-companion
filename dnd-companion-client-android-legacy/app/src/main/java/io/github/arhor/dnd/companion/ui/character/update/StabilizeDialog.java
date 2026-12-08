@@ -37,10 +37,10 @@ public class StabilizeDialog extends DialogFragment {
 
             final TextView textView = viewInflate.findViewById(R.id.stabilize_textView);
             stabilize_textView = textView;
-            mainActivity.setType(textView, 1);
+            mainActivity.setTextStyle(textView, 1);
 
             health_textView = viewInflate.findViewById(R.id.dying_hp_textView);
-            mainActivity.setType(health_textView, 1);
+            mainActivity.setTextStyle(health_textView, 1);
             health_textView.setText("0 / " + mainActivity.allData.maxHealth + " HP");
         }
 

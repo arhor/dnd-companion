@@ -85,14 +85,14 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
         while (i < 10) {
             int i2 = i + 1;
             this.ancestry_button[i] = viewInflate.findViewById(getResources().getIdentifier("ancestry" + i2 + "_radioButton", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.ancestry_button[i], 0);
+            mainActivity.setTextStyle(this.ancestry_button[i], 0);
             i = i2;
         }
         this.ancestry_radioGroup.check(this.ancestry_button[0].getId());
         TextView textView = viewInflate.findViewById(R.id.choose_ancestry_textView);
         this.choose_ancestry_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.ancestry_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.ancestry_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardDragonbornAncestryDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i3) {

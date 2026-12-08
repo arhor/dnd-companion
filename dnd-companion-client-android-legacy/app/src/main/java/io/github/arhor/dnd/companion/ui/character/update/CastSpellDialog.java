@@ -62,10 +62,10 @@ public class CastSpellDialog extends DialogFragment {
         } else {
             this.spell_cast_radioGroup.check(this.cast_radioButton.getId());
         }
-        mainActivity.setType(this.cast_radioButton, 0);
-        mainActivity.setType(this.reset_radioButton, 0);
-        mainActivity.setType(this.regain_radioButton, 0);
-        mainActivity.setType(this.reset_all_checkBox, 0);
+        mainActivity.setTextStyle(this.cast_radioButton, 0);
+        mainActivity.setTextStyle(this.reset_radioButton, 0);
+        mainActivity.setTextStyle(this.regain_radioButton, 0);
+        mainActivity.setTextStyle(this.reset_all_checkBox, 0);
         builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i) -> CastSpellDialog.this.setSpellsRemaining());
         builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> CastSpellDialog.this.cancelDialog());
         return builder.create();

@@ -103,23 +103,23 @@ public class SetHitDiceDialog extends DialogFragment {
             int i2 = i + 1;
             this.hit_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_amount_editText", "id", getActivity().getPackageName()));
             this.hit_die_number_editText[i].addTextChangedListener(this.hitDiceChangeListener);
-            mainActivity.setType(this.hit_die_number_editText[i], 0);
+            mainActivity.setTextStyle(this.hit_die_number_editText[i], 0);
             this.hit_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_size_editText", "id", getActivity().getPackageName()));
             this.hit_die_size_editText[i].addTextChangedListener(this.hitDiceChangeListener);
-            mainActivity.setType(this.hit_die_size_editText[i], 0);
+            mainActivity.setTextStyle(this.hit_die_size_editText[i], 0);
             this.hit_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_d_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.hit_die_d_textView[i], 0);
+            mainActivity.setTextStyle(this.hit_die_d_textView[i], 0);
             if (i < 3) {
                 this.hit_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i + 2) + "_checkBox", "id", getActivity().getPackageName()));
                 this.hit_die_checkBox[i].setOnCheckedChangeListener(this.extraHitDieChangeListener);
-                mainActivity.setType(this.hit_die_checkBox[i], 0);
+                mainActivity.setTextStyle(this.hit_die_checkBox[i], 0);
             }
             i = i2;
         }
         TextView textView = (TextView) viewInflate.findViewById(R.id.hit_dice_title_textView);
         this.hit_dice_title_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.additional_hit_dice_checkBox, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.additional_hit_dice_checkBox, 0);
         int iCount = mainActivity.allData.hitDiceList.count();
         this.totalHitDiceTypes = iCount;
         this.additionalHitDieSizes = iCount > 1;

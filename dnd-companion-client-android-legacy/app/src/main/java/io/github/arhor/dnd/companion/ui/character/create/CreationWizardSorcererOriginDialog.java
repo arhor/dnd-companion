@@ -52,11 +52,11 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
         this.origin_radioGroup.check(this.origin_button[0].getId());
         TextView textView = viewInflate.findViewById(R.id.choose_origin_textView);
         this.choose_origin_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.origin_button[0], 0);
-        mainActivity.setType(this.origin_button[1], 0);
-        mainActivity.setType(this.origin_button[2], 0);
-        mainActivity.setType(this.origin_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.origin_button[0], 0);
+        mainActivity.setTextStyle(this.origin_button[1], 0);
+        mainActivity.setTextStyle(this.origin_button[2], 0);
+        mainActivity.setTextStyle(this.origin_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardSorcererOriginDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

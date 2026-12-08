@@ -87,10 +87,10 @@ public class CustomCreationStartDialog extends DialogFragment {
         this.subrace_textView = viewInflate.findViewById(R.id.subrace_selection_textView);
         this.class_textView = viewInflate.findViewById(R.id.class_selection_textView);
         this.background_textView = viewInflate.findViewById(R.id.background_selection_textView);
-        mainActivity.setType(this.race_textView, 0);
-        mainActivity.setType(this.subrace_textView, 0);
-        mainActivity.setType(this.class_textView, 0);
-        mainActivity.setType(this.background_textView, 0);
+        mainActivity.setTextStyle(this.race_textView, 0);
+        mainActivity.setTextStyle(this.subrace_textView, 0);
+        mainActivity.setTextStyle(this.class_textView, 0);
+        mainActivity.setTextStyle(this.background_textView, 0);
         LinearLayout linearLayout = viewInflate.findViewById(R.id.subrace_layout);
         this.subrace_layout = linearLayout;
         linearLayout.setVisibility(0);

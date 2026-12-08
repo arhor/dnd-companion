@@ -170,7 +170,7 @@ public class CustomMenuDialog extends DialogFragment {
                     radioButton.setId(this.baseID + i3);
                     radioButton.setText(this.entryList.get(i3).getName());
                     radioButton.setHeight(iApplyDimension);
-                    mainActivity.setType(radioButton, 0);
+                    mainActivity.setTextStyle(radioButton, 0);
                     this.menu_radioGroup.addView(radioButton);
                     List<String> list = this.preselected;
                     if (list != null && list.contains(this.entryList.get(i3).name)) {
@@ -212,7 +212,7 @@ public class CustomMenuDialog extends DialogFragment {
                     if (!this.menuData.hidePreviewText) {
                         checkBox.setOnTouchListener(this.menuTouchListener);
                     }
-                    mainActivity.setType(checkBox, 0);
+                    mainActivity.setTextStyle(checkBox, 0);
                     this.checkBoxList.add(checkBox);
                     if (this.entryList.get(i4).prerequisites.areConditionsMet(this.customManager)) {
                         this.menu_layout.addView(checkBox);
@@ -246,8 +246,8 @@ public class CustomMenuDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.menu_title_textView);
         this.menu_title_textView = textView;
         textView.setText(str);
-        mainActivity.setType(this.menu_title_textView, 1);
-        mainActivity.setType(this.entry_info_textView, 0);
+        mainActivity.setTextStyle(this.menu_title_textView, 1);
+        mainActivity.setTextStyle(this.entry_info_textView, 0);
         if (this.preselected != null) {
             builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.1
                 @Override // android.content.DialogInterface.OnClickListener

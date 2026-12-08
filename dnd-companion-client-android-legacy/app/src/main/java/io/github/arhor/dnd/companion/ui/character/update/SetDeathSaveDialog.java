@@ -29,7 +29,7 @@ public class SetDeathSaveDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         TextView textView = (TextView) viewInflate.findViewById(R.id.death_result_textView);
         this.death_result_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         builder.setPositiveButton(R.string.alert_dialog_pass, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetDeathSaveDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

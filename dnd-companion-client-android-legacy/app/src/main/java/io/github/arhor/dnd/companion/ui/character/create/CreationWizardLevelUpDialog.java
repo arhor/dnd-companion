@@ -68,8 +68,8 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
         CustomAdapter customAdapter = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, resources.getTextArray(R.array.class_array));
         customAdapter.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
         this.levelUp_spinner.setAdapter(customAdapter);
-        mainActivity.setType(this.levelUp_textView, 1);
-        mainActivity.setType(this.primary_textView, 0);
+        mainActivity.setTextStyle(this.levelUp_textView, 1);
+        mainActivity.setTextStyle(this.primary_textView, 0);
         if (this.isLevelable) {
             this.class_names = resources.getStringArray(R.array.class_names_array);
             int iApplyDimension = (int) TypedValue.applyDimension(1, 26.0f, getResources().getDisplayMetrics());
@@ -78,7 +78,7 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
                     RadioButton radioButton = new RadioButton(viewInflate.getContext());
                     radioButton.setId(i + 2153);
                     radioButton.setHeight(iApplyDimension);
-                    mainActivity.setType(radioButton, 0);
+                    mainActivity.setTextStyle(radioButton, 0);
                     radioButton.setText(this.class_names[this.classes.get(i).intValue()]);
                     this.levelUp_radioGroup.addView(radioButton);
                 }
@@ -86,7 +86,7 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
             RadioButton radioButton2 = new RadioButton(viewInflate.getContext());
             radioButton2.setId(this.classes.size() + 2153);
             radioButton2.setHeight(iApplyDimension);
-            mainActivity.setType(radioButton2, 0);
+            mainActivity.setTextStyle(radioButton2, 0);
             radioButton2.setText("Multiclass");
             this.multiclass_button = radioButton2;
             this.levelUp_radioGroup.addView(radioButton2);

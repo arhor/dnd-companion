@@ -36,9 +36,9 @@ public class RestDialog extends DialogFragment {
         this.rest_radioGroup = (RadioGroup) viewInflate.findViewById(R.id.rest_radioGroup);
         this.short_radioButton = (RadioButton) viewInflate.findViewById(R.id.short_rest_radioButton);
         this.long_radioButton = (RadioButton) viewInflate.findViewById(R.id.long_rest_radioButton);
-        mainActivity.setType(this.rest_title_textView, 1);
-        mainActivity.setType(this.short_radioButton, 0);
-        mainActivity.setType(this.long_radioButton, 0);
+        mainActivity.setTextStyle(this.rest_title_textView, 1);
+        mainActivity.setTextStyle(this.short_radioButton, 0);
+        mainActivity.setTextStyle(this.long_radioButton, 0);
         this.rest_radioGroup.check(this.short_radioButton.getId());
         builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.RestDialog.1
             @Override // android.content.DialogInterface.OnClickListener

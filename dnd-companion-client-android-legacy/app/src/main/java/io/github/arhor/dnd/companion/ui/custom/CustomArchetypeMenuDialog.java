@@ -75,7 +75,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
                 radioButton.setId(this.baseID + i2);
                 radioButton.setText(this.archetypeList.get(i2).getName());
                 radioButton.setHeight(iApplyDimension);
-                mainActivity.setType(radioButton, 0);
+                mainActivity.setTextStyle(radioButton, 0);
                 this.menu_radioGroup.addView(radioButton);
                 CustomClass.CustomArchetype customArchetype = this.preselected;
                 if (customArchetype != null && customArchetype.name.equalsIgnoreCase(this.archetypeList.get(i2).name)) {
@@ -88,8 +88,8 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.menu_title_textView);
         this.menu_title_textView = textView;
         textView.setText("Select " + str2 + "Archetype");
-        mainActivity.setType(this.menu_title_textView, 1);
-        mainActivity.setType(this.entry_info_textView, 0);
+        mainActivity.setTextStyle(this.menu_title_textView, 1);
+        mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager != null && this.customManager.creationManager.creating) {
             builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.1

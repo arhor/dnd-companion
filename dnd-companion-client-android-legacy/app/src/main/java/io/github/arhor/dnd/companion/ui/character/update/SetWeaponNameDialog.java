@@ -159,12 +159,12 @@ public class SetWeaponNameDialog extends DialogFragment {
             this.ability_label_textView = viewInflate.findViewById(R.id.ability_label_textView);
             this.range_type_label_textView = viewInflate.findViewById(R.id.range_type_label_textView);
             this.handed_label_textView = viewInflate.findViewById(R.id.handed_label_textView);
-            mainActivity.setType(this.name_label_textView, 0);
-            mainActivity.setType(this.range_label_textView, 0);
-            mainActivity.setType(this.damage_type_label_textView, 0);
-            mainActivity.setType(this.ability_label_textView, 0);
-            mainActivity.setType(this.range_type_label_textView, 0);
-            mainActivity.setType(this.handed_label_textView, 0);
+            mainActivity.setTextStyle(this.name_label_textView, 0);
+            mainActivity.setTextStyle(this.range_label_textView, 0);
+            mainActivity.setTextStyle(this.damage_type_label_textView, 0);
+            mainActivity.setTextStyle(this.ability_label_textView, 0);
+            mainActivity.setTextStyle(this.range_type_label_textView, 0);
+            mainActivity.setTextStyle(this.handed_label_textView, 0);
             this.weapon_name = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).name;
             this.weapon_range = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).range;
 

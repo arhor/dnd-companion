@@ -55,12 +55,12 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
         this.patron_radioGroup.check(this.patron_button[0].getId());
         TextView textView = viewInflate.findViewById(R.id.choose_patron_textView);
         this.choose_patron_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.patron_button[0], 0);
-        mainActivity.setType(this.patron_button[1], 0);
-        mainActivity.setType(this.patron_button[2], 0);
-        mainActivity.setType(this.patron_button[3], 0);
-        mainActivity.setType(this.patron_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.patron_button[0], 0);
+        mainActivity.setTextStyle(this.patron_button[1], 0);
+        mainActivity.setTextStyle(this.patron_button[2], 0);
+        mainActivity.setTextStyle(this.patron_button[3], 0);
+        mainActivity.setTextStyle(this.patron_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockPatronDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

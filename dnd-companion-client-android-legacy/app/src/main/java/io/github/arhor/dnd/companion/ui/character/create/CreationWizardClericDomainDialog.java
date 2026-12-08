@@ -131,7 +131,7 @@ public class CreationWizardClericDomainDialog extends DialogFragment {
         while (i < 9) {
             int i2 = i + 1;
             this.domain_button[i] = viewInflate.findViewById(getResources().getIdentifier("domain" + i2 + "_radioButton", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.domain_button[i], 0);
+            mainActivity.setTextStyle(this.domain_button[i], 0);
             i = i2;
         }
         this.knowledge_layout = viewInflate.findViewById(R.id.knowledge_skills_layout);
@@ -140,11 +140,11 @@ public class CreationWizardClericDomainDialog extends DialogFragment {
         while (i3 < 4) {
             int i4 = i3 + 1;
             this.knowledge_skills_checkBox[i3] = viewInflate.findViewById(getResources().getIdentifier("knowledge" + i4 + "_checkBox", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.knowledge_skills_checkBox[i3], 0);
+            mainActivity.setTextStyle(this.knowledge_skills_checkBox[i3], 0);
             this.knowledge_skills_checkBox[i3].setOnCheckedChangeListener(this.knowledgeCheckedChangeListener);
             if (i3 < 3) {
                 this.nature_skills_checkBox[i3] = viewInflate.findViewById(getResources().getIdentifier("nature" + i4 + "_checkBox", "id", getActivity().getPackageName()));
-                mainActivity.setType(this.nature_skills_checkBox[i3], 0);
+                mainActivity.setTextStyle(this.nature_skills_checkBox[i3], 0);
                 this.nature_skills_checkBox[i3].setOnCheckedChangeListener(this.natureCheckedChangeListener);
             }
             i3 = i4;
@@ -152,8 +152,8 @@ public class CreationWizardClericDomainDialog extends DialogFragment {
         this.domain_radioGroup.check(this.domain_button[0].getId());
         TextView textView = viewInflate.findViewById(R.id.choose_domain_textView);
         this.choose_domain_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.domain_info_textView, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.domain_info_textView, 0);
         this.knowledge_skills = 0;
         this.nature_skills = 0;
         builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> CreationWizardClericDomainDialog.this.setDomain());

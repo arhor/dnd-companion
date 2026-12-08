@@ -43,7 +43,7 @@ public class CustomAlertDialog extends DialogFragment {
         }
         TextView textView = viewInflate.findViewById(R.id.replace_invocation_textView);
         this.replace_invocation_textView = textView;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         this.replace_invocation_textView.setText(str);
         builder.setPositiveButton(str2, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAlertDialog.1
             @Override // android.content.DialogInterface.OnClickListener

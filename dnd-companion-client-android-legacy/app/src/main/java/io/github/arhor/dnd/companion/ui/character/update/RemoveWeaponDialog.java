@@ -32,7 +32,7 @@ public class RemoveWeaponDialog extends DialogFragment {
         TextView textView = (TextView) viewInflate.findViewById(R.id.removed_weapon_name_textView);
         this.removed_textView = textView;
         textView.setText("Remove " + this.weaponName + "?");
-        mainActivity.setType(this.removed_textView, 1);
+        mainActivity.setTextStyle(this.removed_textView, 1);
         builder.setPositiveButton(R.string.alert_dialog_remove, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.RemoveWeaponDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

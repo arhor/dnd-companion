@@ -103,7 +103,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
                     checkBox.setEnabled(false);
                 }
                 checkBox.setOnCheckedChangeListener(this.menuCheckedChangeListener);
-                mainActivity.setType(checkBox, 0);
+                mainActivity.setTextStyle(checkBox, 0);
                 this.checkBoxList.add(checkBox);
                 if (this.availableSkills.contains(this.alphabeticalSkillList.get(i2).toLowerCase())) {
                     this.menu_layout.addView(checkBox);
@@ -123,8 +123,8 @@ public class CustomSkillMenuDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.menu_title_textView);
         this.menu_title_textView = textView;
         textView.setText("Select " + this.totalSelections + " Skills");
-        mainActivity.setType(this.menu_title_textView, 1);
-        mainActivity.setType(this.entry_info_textView, 0);
+        mainActivity.setTextStyle(this.menu_title_textView, 1);
+        mainActivity.setTextStyle(this.entry_info_textView, 0);
         builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i4) {

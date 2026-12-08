@@ -74,11 +74,11 @@ public class ModifyHitDiceDialog extends DialogFragment {
         this.die_size_radioButton[3] = (RadioButton) viewInflate.findViewById(R.id.hit_die_size4_radio);
         TextView textView = (TextView) viewInflate.findViewById(R.id.modify_hit_dice_title_textView);
         this.hit_dice_title_textView = textView;
-        mainActivity.setType(textView, 1);
-        mainActivity.setType(this.use_button, 0);
-        mainActivity.setType(this.regain_button, 0);
+        mainActivity.setTextStyle(textView, 1);
+        mainActivity.setTextStyle(this.use_button, 0);
+        mainActivity.setTextStyle(this.regain_button, 0);
         for (int i = 0; i < 4; i++) {
-            mainActivity.setType(this.die_size_radioButton[i], 0);
+            mainActivity.setTextStyle(this.die_size_radioButton[i], 0);
         }
         this.use_button.setTag(-1);
         this.regain_button.setTag(1);

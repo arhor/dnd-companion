@@ -37,9 +37,9 @@ public class SkillsFragment extends Fragment {
         while (i < 18) {
             int i2 = i + 1;
             this.skillTextViews[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("skills" + Integer.toString(i2) + "_text", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.skillTextViews[i], 0);
+            mainActivity.setTextStyle(this.skillTextViews[i], 0);
             this.skillButtons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("skills" + Integer.toString(i2) + "_btn", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.skillButtons[i], 0);
+            mainActivity.setTextStyle(this.skillButtons[i], 0);
             this.skillButtons[i].setOnLongClickListener(this.skillLongClickListener);
             i = i2;
         }
@@ -54,8 +54,8 @@ public class SkillsFragment extends Fragment {
         this.ability_mod_Buttons[3] = (Button) viewInflate.findViewById(R.id.wis_skills_btn);
         this.ability_mod_Buttons[4] = (Button) viewInflate.findViewById(R.id.cha_skills_btn);
         for (int i3 = 0; i3 < 5; i3++) {
-            mainActivity.setType(this.ability_mod_textViews[i3], 1);
-            mainActivity.setType(this.ability_mod_Buttons[i3], 1);
+            mainActivity.setTextStyle(this.ability_mod_textViews[i3], 1);
+            mainActivity.setTextStyle(this.ability_mod_Buttons[i3], 1);
         }
         for (int i4 = 0; i4 < 18; i4++) {
             if (i4 == 0) {

@@ -109,7 +109,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
                 }
                 checkBox.setOnCheckedChangeListener(this.menuCheckedChangeListener);
                 checkBox.setOnTouchListener(this.menuTouchListener);
-                mainActivity.setType(checkBox, 0);
+                mainActivity.setTextStyle(checkBox, 0);
                 this.checkBoxList.add(checkBox);
                 if (this.customManager.feats.get(i).prerequisites.areConditionsMet(this.customManager)) {
                     this.menu_layout.addView(checkBox);
@@ -128,8 +128,8 @@ public class CustomFeatMenuDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.menu_title_textView);
         this.menu_title_textView = textView;
         textView.setText(str);
-        mainActivity.setType(this.menu_title_textView, 1);
-        mainActivity.setType(this.entry_info_textView, 0);
+        mainActivity.setTextStyle(this.menu_title_textView, 1);
+        mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager.creating) {
             builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.1

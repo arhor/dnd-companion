@@ -34,7 +34,7 @@ public class DeleteCharacterDialog extends DialogFragment {
         TextView textView = (TextView) viewInflate.findViewById(R.id.delete_character_textView);
         this.delete_textView = textView;
         textView.setText("Delete " + this.characterName + "?");
-        mainActivity.setType(this.delete_textView, 1);
+        mainActivity.setTextStyle(this.delete_textView, 1);
         builder.setPositiveButton(R.string.alert_dialog_delete, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DeleteCharacterDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

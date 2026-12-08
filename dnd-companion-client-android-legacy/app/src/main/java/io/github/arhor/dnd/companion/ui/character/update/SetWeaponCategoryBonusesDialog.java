@@ -103,11 +103,11 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         this.range_type_label_textView = (TextView) viewInflate.findViewById(R.id.range_type_label_textView);
         this.handed_label_textView = (TextView) viewInflate.findViewById(R.id.handed_label_textView);
         this.bonus_textView = (TextView) viewInflate.findViewById(R.id.bonus_textView);
-        mainActivity.setType(this.title_textView, 0);
-        mainActivity.setType(this.range_type_label_textView, 0);
-        mainActivity.setType(this.handed_label_textView, 0);
-        mainActivity.setType(this.bonus_textView, 0);
-        mainActivity.setType(this.bonus_editText, 0);
+        mainActivity.setTextStyle(this.title_textView, 0);
+        mainActivity.setTextStyle(this.range_type_label_textView, 0);
+        mainActivity.setTextStyle(this.handed_label_textView, 0);
+        mainActivity.setTextStyle(this.bonus_textView, 0);
+        mainActivity.setTextStyle(this.bonus_editText, 0);
         this.globalBonus = new int[][][]{new int[][]{new int[]{0, 0, 0}, new int[]{0, 0, 0}, new int[]{0, 0, 0}}, new int[][]{new int[]{0, 0, 0}, new int[]{0, 0, 0}, new int[]{0, 0, 0}}};
         for (int i = 0; i < 3; i++) {
             for (int i2 = 0; i2 < 3; i2++) {

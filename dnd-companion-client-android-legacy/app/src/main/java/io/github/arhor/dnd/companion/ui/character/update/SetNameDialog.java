@@ -49,8 +49,8 @@ public class SetNameDialog extends DialogFragment {
         this.name_change_text = (EditText) viewInflate.findViewById(R.id.name_edittext);
         TextView textView = (TextView) viewInflate.findViewById(R.id.name_label_textView);
         this.label_textView = textView;
-        mainActivity.setType(textView, 0);
-        mainActivity.setType(this.name_change_text, 0);
+        mainActivity.setTextStyle(textView, 0);
+        mainActivity.setTextStyle(this.name_change_text, 0);
         String note = mainActivity.allData.noteList.getNote(15);
         this.nameChange = note;
         if (note.equals("Name")) {

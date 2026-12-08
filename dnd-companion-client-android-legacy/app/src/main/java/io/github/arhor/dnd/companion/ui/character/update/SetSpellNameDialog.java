@@ -66,8 +66,8 @@ public class SetSpellNameDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         this.name_change_text = (EditText) viewInflate.findViewById(R.id.name_edittext);
         this.remove_spell_checkBox = (CheckBox) viewInflate.findViewById(R.id.remove_spell_checkBox);
-        mainActivity.setType(this.name_change_text, 0);
-        mainActivity.setType(this.remove_spell_checkBox, 0);
+        mainActivity.setTextStyle(this.name_change_text, 0);
+        mainActivity.setTextStyle(this.remove_spell_checkBox, 0);
         String spellName = mainActivity.allData.spellList.getSpellName(this.spellLevel, this.spellSlot);
         this.nameChange = spellName;
         this.name_change_text.setText(spellName);

@@ -49,8 +49,8 @@ public class SetLevelDialog extends DialogFragment {
         this.level_change_text = (EditText) viewInflate.findViewById(R.id.level_edittext);
         TextView textView = (TextView) viewInflate.findViewById(R.id.level_label_textView);
         this.label_textView = textView;
-        mainActivity.setType(textView, 0);
-        mainActivity.setType(this.level_change_text, 0);
+        mainActivity.setTextStyle(textView, 0);
+        mainActivity.setTextStyle(this.level_change_text, 0);
         String note = mainActivity.allData.noteList.getNote(16);
         this.levelChange = note;
         if (note.equals("Level")) {

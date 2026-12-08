@@ -117,26 +117,26 @@ public class CharacterSettingsDialog extends DialogFragment {
         this.warning_textView = (TextView) viewInflate.findViewById(R.id.beta_warning_textView);
         this.maxBackups = (EditText) viewInflate.findViewById(R.id.max_backups_editText);
         this.betaFeatures = (CheckBox) viewInflate.findViewById(R.id.beta_features_checkBox);
-        mainActivity.setType(this.settings_title, 1);
-        mainActivity.setType(this.show_textView, 0);
-        mainActivity.setType(this.position_textView, 0);
-        mainActivity.setType(this.backup_title_textView, 1);
-        mainActivity.setType(this.advanced_settings_title_textView, 1);
-        mainActivity.setType(this.max_backup_textView, 0);
-        mainActivity.setType(this.maxBackups, 0);
-        mainActivity.setType(this.betaFeatures, 0);
+        mainActivity.setTextStyle(this.settings_title, 1);
+        mainActivity.setTextStyle(this.show_textView, 0);
+        mainActivity.setTextStyle(this.position_textView, 0);
+        mainActivity.setTextStyle(this.backup_title_textView, 1);
+        mainActivity.setTextStyle(this.advanced_settings_title_textView, 1);
+        mainActivity.setTextStyle(this.max_backup_textView, 0);
+        mainActivity.setTextStyle(this.maxBackups, 0);
+        mainActivity.setTextStyle(this.betaFeatures, 0);
         int i = 0;
         while (i < 5) {
             int i2 = i + 1;
             this.pageLayout[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("page_layout" + Integer.toString(i2) + "_checkBox", "id", getActivity().getPackageName()));
             this.pageLayout[i].setOnCheckedChangeListener(this.pageCheckedChangeListener);
-            mainActivity.setType(this.pageLayout[i], 0);
+            mainActivity.setTextStyle(this.pageLayout[i], 0);
             this.upArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_up" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
             this.upArrow[i].setOnClickListener(this.upArrowClickListener);
-            mainActivity.setType(this.upArrow[i], 0);
+            mainActivity.setTextStyle(this.upArrow[i], 0);
             this.downArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_down" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
             this.downArrow[i].setOnClickListener(this.downArrowClickListener);
-            mainActivity.setType(this.downArrow[i], 0);
+            mainActivity.setTextStyle(this.downArrow[i], 0);
             i = i2;
         }
         this.maxBackups.setText(Long.toString(mainActivity.MAX_BACKUP_ENTRIES));

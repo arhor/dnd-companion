@@ -29,7 +29,7 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
         TextView textView = viewInflate.findViewById(R.id.replace_invocation_textView);
         this.replace_invocation_textView = textView;
         textView.setText("Replace one of your current\nWarlock Invocations?");
-        mainActivity.setType(this.replace_invocation_textView, 1);
+        mainActivity.setTextStyle(this.replace_invocation_textView, 1);
         builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockReplaceInvocationDialog.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {

@@ -242,28 +242,28 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         while (i < 6) {
             int i2 = i + 1;
             this.custom_score_editText[i] = viewInflate.findViewById(getResources().getIdentifier("custom_score" + i2 + "_editText", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.custom_score_editText[i], 0);
+            mainActivity.setTextStyle(this.custom_score_editText[i], 0);
             this.simple_ability_textView[i] = viewInflate.findViewById(getResources().getIdentifier("simple_ability" + i2 + "_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.simple_ability_textView[i], 1);
+            mainActivity.setTextStyle(this.simple_ability_textView[i], 1);
             this.simple_score_textView[i] = viewInflate.findViewById(getResources().getIdentifier("simple_score" + i2 + "_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.simple_score_textView[i], 1);
+            mainActivity.setTextStyle(this.simple_score_textView[i], 1);
             this.simple_move_button[i] = viewInflate.findViewById(getResources().getIdentifier("simple_up" + i2 + "_button", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.simple_move_button[i], 0);
+            mainActivity.setTextStyle(this.simple_move_button[i], 0);
             this.simple_move_button[i].setOnClickListener(this.simpleClickListener);
             int i3 = i + 6;
             this.simple_move_button[i3] = viewInflate.findViewById(getResources().getIdentifier("simple_down" + i2 + "_button", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.simple_move_button[i3], 0);
+            mainActivity.setTextStyle(this.simple_move_button[i3], 0);
             this.simple_move_button[i3].setOnClickListener(this.simpleClickListener);
             this.buy_ability_textView[i] = viewInflate.findViewById(getResources().getIdentifier("point_buy_ability" + i2 + "_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.buy_ability_textView[i], 1);
+            mainActivity.setTextStyle(this.buy_ability_textView[i], 1);
             this.buy_score_textView[i] = viewInflate.findViewById(getResources().getIdentifier("point_buy_score" + i2 + "_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.buy_score_textView[i], 1);
+            mainActivity.setTextStyle(this.buy_score_textView[i], 1);
             this.buy_change_button[i] = viewInflate.findViewById(getResources().getIdentifier("point_buy_up" + i2 + "_button", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.buy_change_button[i], 0);
+            mainActivity.setTextStyle(this.buy_change_button[i], 0);
             this.buy_change_button[i].setOnClickListener(this.buyClickListener);
             this.buy_change_button[i3] = viewInflate.findViewById(getResources().getIdentifier("point_buy_down" + i2 + "_button", "id", getActivity().getPackageName()));
             this.buy_change_button[i3].setEnabled(false);
-            mainActivity.setType(this.buy_change_button[i3], 0);
+            mainActivity.setTextStyle(this.buy_change_button[i3], 0);
             this.buy_change_button[i3].setOnClickListener(this.buyClickListener);
             i = i2;
         }
@@ -286,24 +286,24 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         this.racial_title_textView = viewInflate.findViewById(R.id.racial_title_textView);
         this.buy_points_title_textView = viewInflate.findViewById(R.id.buy_points_title_textView);
         this.buy_remaining_textView = viewInflate.findViewById(R.id.buy_points_remaining_textView);
-        mainActivity.setType(this.racial_bonus_textView, 0);
-        mainActivity.setType(this.ability_title_textView, 1);
-        mainActivity.setType(this.racial_title_textView, 1);
-        mainActivity.setType(this.buy_points_title_textView, 1);
-        mainActivity.setType(this.buy_remaining_textView, 1);
-        mainActivity.setType(this.roll_button, 0);
+        mainActivity.setTextStyle(this.racial_bonus_textView, 0);
+        mainActivity.setTextStyle(this.ability_title_textView, 1);
+        mainActivity.setTextStyle(this.racial_title_textView, 1);
+        mainActivity.setTextStyle(this.buy_points_title_textView, 1);
+        mainActivity.setTextStyle(this.buy_remaining_textView, 1);
+        mainActivity.setTextStyle(this.roll_button, 0);
         this.racial_bonus_textView.setVisibility(8);
         for (int i4 = 0; i4 < 4; i4++) {
-            mainActivity.setType(this.method_radioButton[i4], 0);
+            mainActivity.setTextStyle(this.method_radioButton[i4], 0);
             if (i4 < 2) {
-                mainActivity.setType(this.dice_count_radioButton[i4], 0);
+                mainActivity.setTextStyle(this.dice_count_radioButton[i4], 0);
             }
         }
         int i5 = 0;
         while (i5 < 6) {
             int i6 = i5 + 1;
             this.ability_names_textView[i5] = viewInflate.findViewById(getResources().getIdentifier("score" + i6 + "_textView", "id", getActivity().getPackageName()));
-            mainActivity.setType(this.ability_names_textView[i5], 0);
+            mainActivity.setTextStyle(this.ability_names_textView[i5], 0);
             i5 = i6;
         }
         this.ability_names = getResources().getStringArray(R.array.ability_array);

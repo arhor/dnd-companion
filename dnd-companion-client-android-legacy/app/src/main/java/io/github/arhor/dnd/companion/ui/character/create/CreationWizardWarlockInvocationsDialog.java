@@ -72,16 +72,16 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.wizard_invocations_title_textView);
         this.invocations_title_textView = textView;
         boolean z = true;
-        mainActivity.setType(textView, 1);
+        mainActivity.setTextStyle(textView, 1);
         TextView textView2 = viewInflate.findViewById(R.id.wizard_invocations_info_textView);
         this.invocations_info_textView = textView2;
-        mainActivity.setType(textView2, 1);
+        mainActivity.setTextStyle(textView2, 1);
         int i = 0;
         while (i < 32) {
             int i2 = i + 1;
             this.invocations_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("invocation" + i2 + "_checkBox", "id", getActivity().getPackageName()));
             this.invocations_checkBox[i].setVisibility(8);
-            mainActivity.setType(this.invocations_checkBox[i], 0);
+            mainActivity.setTextStyle(this.invocations_checkBox[i], 0);
             i = i2;
         }
         this.chosen_invocations = 0;
