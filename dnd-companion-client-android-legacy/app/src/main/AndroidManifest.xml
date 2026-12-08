@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Disabled split requirement from the Play-distributed APK:
-    android:requiredSplitTypes="base__density"
-    android:splitTypes=""
-    These made local single-APK installs fail with INSTALL_FAILED_MISSING_SPLIT.
--->
-<!-- CANDIDATE: version and build attributes are configured by Gradle. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="170"
-    android:versionName="1.84">
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="io.github.arhor.dnd.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
+    <permission
+        android:name="io.github.arhor.dnd.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
 
     <queries>
         <!-- CANDIDATE: verify whether app link handling needs HTTPS visibility. -->
@@ -23,12 +23,7 @@
             <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
     </queries>
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <permission
-        android:name="io.github.arhor.dnd.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-        android:protectionLevel="signature" />
-    <uses-permission android:name="io.github.arhor.dnd.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
     <application
         android:allowBackup="true"
         android:appCategory="game"
@@ -38,12 +33,11 @@
         android:icon="@drawable/d20icon"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
+
         <activity
             android:name="io.github.arhor.dnd.companion.ui.MainActivity"
             android:configChanges="keyboardHidden"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:screenOrientation="user">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
