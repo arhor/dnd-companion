@@ -8,7 +8,7 @@ android {
     compileSdk = 37
     defaultConfig {
         applicationId = "io.github.arhor.dnd.companion"
-        minSdk = 28
+        minSdk = 33
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
