@@ -7,7 +7,7 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomWeapon implements Comparable<CustomWeapon> {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String NAME = "name";
 
     public String name = "";
     public String displayName = "";

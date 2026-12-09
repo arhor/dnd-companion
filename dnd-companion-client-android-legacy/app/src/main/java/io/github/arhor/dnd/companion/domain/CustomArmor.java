@@ -4,7 +4,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class CustomArmor implements Comparable<CustomArmor> {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String NAME = "name";
     public String name = "";
     public String displayName = "";
     public int type = 0;

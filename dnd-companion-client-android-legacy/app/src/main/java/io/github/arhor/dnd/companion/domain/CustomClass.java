@@ -14,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class CustomClass implements Comparable<CustomClass> {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String NAME = "name";
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
     public static String[] skillStrings = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
     public static String[] castStrings = {"full", "half", "third", "custom"};

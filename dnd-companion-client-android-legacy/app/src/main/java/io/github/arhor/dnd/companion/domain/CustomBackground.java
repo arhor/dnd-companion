@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class CustomBackground implements Comparable<CustomBackground> {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String NAME = "name";
     public static String[] coins = {"cp", "sp", "ep", "gp", "pp"};
 
     public int[] currency;

@@ -11,8 +11,8 @@ import java.util.List;
 
 
 public class CustomCondition extends CustomFeature {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
-    public static final String VALUE = "AppMeasurementSdk.ConditionalUserProperty.VALUE";
+    public static final String NAME = "name";
+    public static final String VALUE = "value";
     public String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
 
     public CustomCondition() {

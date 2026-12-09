@@ -9,7 +9,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class CustomRace implements Comparable<CustomRace> {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
+    public static final String NAME = "name";
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
 
     public boolean basicScores = false;

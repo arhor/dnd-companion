@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class CustomFeature {
-    public static final String NAME = "AppMeasurementSdk.ConditionalUserProperty.NAME";
-    public static final String VALUE = "AppMeasurementSdk.ConditionalUserProperty.VALUE";
+    public static final String NAME = "name";
+    public static final String VALUE = "value";
 
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
     public static String[] skillStrings = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
