@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
@@ -40,16 +40,16 @@ kotlin {
 }
 
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.activity:activity:1.13.0")
-    implementation("androidx.fragment:fragment:1.9.1")
-    implementation("androidx.viewpager:viewpager:1.1.0")
-    implementation("androidx.core:core:1.15.0")
-    implementation("androidx.window:window:1.5.1")
-    implementation("androidx.room:room-runtime:2.8.5")
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.viewpager)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.room.runtime)
 
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.10")
+    implementation(libs.ump)
+    implementation(libs.kotlin.stdlib)
 
-    testImplementation("junit:junit:4.13.2")
+    testImplementation(libs.junit)
 }
