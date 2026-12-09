@@ -264,44 +264,40 @@ public class SpellsFragment extends Fragment {
         caster_level_button.setText("C Level");
     }
 
-    public void updateSpellsPerLevel(Character characterVar, int[][] iArr) {
-        SpellsFragment spellsFragment;
-        int[][] spellSlotTable;
-        int iSpellSlotsThisLevel;
-        int casterLevel = characterVar.spellList.getCasterLevel();
-        int[] allSpellsRemaining = characterVar.spellList.getAllSpellsRemaining();
-        int[] allCustomSlots = characterVar.spellList.getAllCustomSlots();
-        int spellProgression = characterVar.spellList.getSpellProgression();
-        boolean zPrimaryClassRoundsUp = characterVar.customData.primaryClassRoundsUp();
-        int i = 1;
-        while (i < SPELL_LEVEL_COUNT) {
-            String string = Integer.toString(allSpellsRemaining[i]);
-            if (spellProgression < 3) {
-                spellsFragment = this;
-                spellSlotTable = iArr;
-                iSpellSlotsThisLevel = spellsFragment.spellSlotsThisLevel(spellSlotTable, spellProgression, casterLevel, i, zPrimaryClassRoundsUp);
+    public void updateSpellsPerLevel(final Character character, final int[][] spellsPerLevel) {
+        final CharacterSpells spells = character.spellList;
+        final int casterLevel = spells.getCasterLevel();
+        final int[] allSpellsRemaining = spells.getAllSpellsRemaining();
+        final int[] allCustomSlots = spells.getAllCustomSlots();
+        final int spellProgression = spells.getSpellProgression();
+        final boolean doesPrimaryClassRoundUp = character.customData.primaryClassRoundsUp();
+
+        for (int spellLvl = 1; spellLvl < SPELL_LEVEL_COUNT; spellLvl++) {
+            final int spellsRemaining = allSpellsRemaining[spellLvl];
+            final int customSlotCount = allCustomSlots[spellLvl - 1];
+
+            int spellSlotsCount =
+                spellProgression < 3
+                    ? spellSlotsThisLevel(spellsPerLevel, spellProgression, casterLevel, spellLvl, doesPrimaryClassRoundUp)
+                    : 0;
+
+            if (customSlotCount > 0) {
+                spellSlotsCount += customSlotCount;
+            }
+
+            spells.max_spell_slots[spellLvl] = spellSlotsCount;
+
+            if (spellSlotsCount > 0) {
+                spellsPerDayButton[spellLvl].setText(spellsRemaining + " / " + spellSlotsCount);
+                spellLevelButtons[spellLvl].setVisibility(View.VISIBLE);
+                spellsPerDayButton[spellLvl].setVisibility(View.VISIBLE);
+            } else if (customSlotCount == -1) {
+                spellLevelButtons[spellLvl].setVisibility(android.view.View.VISIBLE);
+                spellsPerDayButton[spellLvl].setVisibility(View.GONE);
             } else {
-                spellsFragment = this;
-                iSpellSlotsThisLevel = 0;
+                spellLevelButtons[spellLvl].setVisibility(View.GONE);
+                spellsPerDayButton[spellLvl].setVisibility(android.view.View.GONE);
             }
-            int i2 = i - 1;
-            int i3 = allCustomSlots[i2];
-            if (i3 > 0) {
-                iSpellSlotsThisLevel += i3;
-            }
-            characterVar.spellList.max_spell_slots[i] = iSpellSlotsThisLevel;
-            if (iSpellSlotsThisLevel > 0) {
-                spellsFragment.spellsPerDayButton[i].setText(string + " / " + iSpellSlotsThisLevel);
-                spellsFragment.spellLevelButtons[i].setVisibility(View.VISIBLE);
-                spellsFragment.spellsPerDayButton[i].setVisibility(View.VISIBLE);
-            } else if (allCustomSlots[i2] == -1) {
-                spellsFragment.spellLevelButtons[i].setVisibility(android.view.View.VISIBLE);
-                spellsFragment.spellsPerDayButton[i].setVisibility(View.GONE);
-            } else {
-                spellsFragment.spellLevelButtons[i].setVisibility(View.GONE);
-                spellsFragment.spellsPerDayButton[i].setVisibility(android.view.View.GONE);
-            }
-            i++;
         }
     }
 
