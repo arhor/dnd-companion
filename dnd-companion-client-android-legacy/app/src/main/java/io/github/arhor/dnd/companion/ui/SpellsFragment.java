@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,12 +17,15 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
+import java.util.Objects;
+
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
 
 @SuppressLint({"DiscouragedApi", "SetTextI18n"})
 public class SpellsFragment extends Fragment {
+    private static final String TAG = "SpellsFragment";
     private static final int SPELL_LEVEL_COUNT = 10;
     private static final int SPELL_BUTTONS_PER_LEVEL = 26;
     private static final int SPELL_ENTRY_BUTTON_COUNT = SPELL_BUTTONS_PER_LEVEL - 1;
@@ -206,14 +210,31 @@ public class SpellsFragment extends Fragment {
         bundle.putInt("wrap_position", this.wrap_position);
     }
 
-    public void setAllSpellLevelButtons(boolean[] zArr) {
-        for (int i = 0; i < SPELL_LEVEL_COUNT; i++) {
-            this.spellLevelLayouts[i].setVisibility(zArr[i] ? View.VISIBLE : View.GONE);
+    public void setAllSpellLevelButtons(final boolean[] visibilityFlags) {
+        final var levelCount = spellLevelLayouts.length;
+        final var flagsCount = visibilityFlags.length;
+
+        if (levelCount != flagsCount) {
+            Log.e(TAG, "Expected " + levelCount + " visibility flags, but got " + flagsCount + ".");
+        }
+
+        for (int i = 0; i < levelCount; i++) {
+            final var layout = spellLevelLayouts[i];
+            if (layout != null) {
+                final var isVisible = visibilityFlags[i];
+
+                layout.setVisibility(isVisible ? View.VISIBLE : View.GONE);
+            }
         }
     }
 
-    public void toggleLevelButtons(int i, int i2) {
-        this.spellLevelLayouts[i].setVisibility(i2);
+    public void toggleLevelButtons(final int spellLvl, final int visibility) {
+        final var index = Objects.checkIndex(spellLvl, spellLevelLayouts.length);
+        final var layout = spellLevelLayouts[index];
+
+        if (layout != null) {
+            layout.setVisibility(visibility);
+        }
     }
 
     public void updateSpellStats(final Character character) {
