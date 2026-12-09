@@ -5,8 +5,9 @@ appcompat = "1.8.0"
 core = "1.15.0"
 fragment = "1.9.1"
 junit = "4.13.2"
-kotlin = "2.2.20"
-kotlinStdlib = "2.4.10"
+kotlin = "2.5.0"
+kotlinxCoroutinesAndroid = "1.11.0"
+kotlinxSerializationJson = "1.13.0"
 room = "2.8.5"
 viewpager = "1.1.0"
 
@@ -18,7 +19,10 @@ androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "frag
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-viewpager = { module = "androidx.viewpager:viewpager", version.ref = "viewpager" }
 junit = { module = "junit:junit", version.ref = "junit" }
-kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlinStdlib" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesAndroid" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesAndroid" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
