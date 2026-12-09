@@ -20,7 +20,7 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
 
-@SuppressLint("DiscouragedApi")
+@SuppressLint({"DiscouragedApi", "SetTextI18n"})
 public class SpellsFragment extends Fragment {
     private static final int SPELL_LEVEL_COUNT = 10;
     private static final int SPELL_BUTTONS_PER_LEVEL = 26;
@@ -216,29 +216,41 @@ public class SpellsFragment extends Fragment {
         this.spellLevelLayouts[i].setVisibility(i2);
     }
 
-    public void setSpellAttackButtons(String str, String str2, String str3, String str4) {
-        this.spell_attack_textView.setText(str);
-        this.spell_dc_textView.setText(str2);
-        this.caster_level_textView.setText(str3);
-        this.caster_level_button.setText(str4);
+
+    public void setSpellAttackButtons(
+        final String spellAttack,
+        final String spellDc,
+        final String casterLevel
+    ) {
+        this.spell_attack_textView.setText(spellAttack);
+        this.spell_dc_textView.setText(spellDc);
+        this.caster_level_textView.setText(casterLevel);
+        this.caster_level_button.setText("C Level");
     }
 
     public void initializeAttackButtons() {
-        String string;
-        MainActivity mainActivity = (MainActivity) getActivity();
-        int mod = mainActivity.allData.abilityScores.getMod(mainActivity.allData.castingStatCode);
-        int i = mainActivity.allData.proficiencyBonus + mod + mainActivity.allData.miscSpellAttackBonus;
-        int i2 = mainActivity.allData.proficiencyBonus + 8 + mod + mainActivity.allData.miscSpellDCBonus;
-        String string2 = Integer.toString(i);
-        if (i > 0) {
-            string2 = "+" + string2;
+        if (getActivity() instanceof MainActivity activity) {
+            final Character character = activity.allData;
+            final int spellAbilityMod = character.abilityScores.getMod(character.castingStatCode);
+            final int spellAttackBonus = character.proficiencyBonus + spellAbilityMod + character.miscSpellAttackBonus;
+            final int spellDc = character.proficiencyBonus + 8 + spellAbilityMod + character.miscSpellDCBonus;
+
+            final String attackBonusText;
+            if (spellAttackBonus > 0) {
+                attackBonusText = "+" + spellAttackBonus;
+            } else if (spellAttackBonus < 0) {
+                attackBonusText = "-" + spellAttackBonus;
+            } else {
+                attackBonusText = Integer.toString(spellAttackBonus);
+            }
+
+            final String casterLvl =
+                character.spellList.getCasterLevel() >= 0
+                    ? Integer.toString(character.spellList.getCasterLevel())
+                    : "";
+
+            setSpellAttackButtons(attackBonusText, Integer.toString(spellDc), casterLvl);
         }
-        if (mainActivity.allData.spellList.getCasterLevel() < 0) {
-            string = "";
-        } else {
-            string = Integer.toString(mainActivity.allData.spellList.getCasterLevel());
-        }
-        setSpellAttackButtons(string2, Integer.toString(i2), string, "C Level");
     }
 
     @SuppressLint("SetTextI18n")

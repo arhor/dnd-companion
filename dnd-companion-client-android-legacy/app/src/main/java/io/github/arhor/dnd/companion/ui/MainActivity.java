@@ -579,7 +579,7 @@ public class MainActivity extends AppCompatActivity {
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        this.spells_fragment.setSpellAttackButtons(string2, Integer.toString(i2), string, "C Level");
+        this.spells_fragment.setSpellAttackButtons(string2, Integer.toString(i2), string);
         this.spells_fragment.updateSpellsPerLevel(this.allData, this.spellsPerLevel);
         updateSpellMirror();
     }
