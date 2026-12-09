@@ -40,7 +40,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.lang.reflect.Array;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
@@ -151,7 +150,7 @@ public class MainActivity extends AppCompatActivity {
     public int pageWidth = 0;
     public int pageHeight = 0;
     public int MAX_SPELL_TYPES = 25;
-    public int[][] spellsPerLevel = (int[][]) Array.newInstance(Integer.TYPE, 10, 20);
+    public int[][] spellsPerLevel = new int[10][20];
     public boolean waitForInput = false;
     public long MAX_BACKUP_ENTRIES = 20;
     public ActivityResultLauncher<Intent> openCustomDataFileActivityResultLauncher = registerForActivityResult(
@@ -562,25 +561,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void updateSpellFragmentAttackTotal() {
-        String string;
-        int mod = this.allData.abilityScores.getMod(this.allData.castingStatCode);
-        int i = this.allData.proficiencyBonus + mod + this.allData.miscSpellAttackBonus;
-        int i2 = this.allData.proficiencyBonus + 8 + mod + this.allData.miscSpellDCBonus;
-        String string2 = Integer.toString(i);
-        if (i > 0) {
-            string2 = "+" + string2;
-        }
-        if (this.allData.spellList.getCasterLevel() < 0) {
-            string = "";
-        } else {
-            string = Integer.toString(this.allData.spellList.getCasterLevel());
-        }
-        SpellsFragment spellsFragment = this.spells_fragment;
+        final SpellsFragment spellsFragment = spells_fragment;
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        this.spells_fragment.setSpellAttackButtons(string2, Integer.toString(i2), string);
-        this.spells_fragment.updateSpellsPerLevel(this.allData, this.spellsPerLevel);
+        final Character character = allData;
+
+        spellsFragment.updateSpellStats(character);
+        spellsFragment.updateSpellsPerLevel(character, spellsPerLevel);
+
         updateSpellMirror();
     }
 

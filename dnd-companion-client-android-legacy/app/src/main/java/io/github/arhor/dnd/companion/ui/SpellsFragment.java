@@ -184,7 +184,7 @@ public class SpellsFragment extends Fragment {
                     activity.setTextStyle(spellButtons[spellLvl][i5], Typeface.NORMAL);
                 }
             }
-            initializeAttackButtons();
+            updateSpellStats(activity.allData);
             ScrollView scrollView = viewInflate.findViewById(R.id.spells_scrollView);
             this.spells_scrollView = scrollView;
             scrollView.getViewTreeObserver().addOnScrollChangedListener(this.spellsScrollListener);
@@ -216,44 +216,33 @@ public class SpellsFragment extends Fragment {
         this.spellLevelLayouts[i].setVisibility(i2);
     }
 
+    public void updateSpellStats(final Character character) {
+        final int spellAbilityMod = character.abilityScores.getMod(character.castingStatCode);
+        final int spellAttackBonus = character.proficiencyBonus + spellAbilityMod + character.miscSpellAttackBonus;
+        final int spellDc = character.proficiencyBonus + 8 + spellAbilityMod + character.miscSpellDCBonus;
 
-    public void setSpellAttackButtons(
-        final String spellAttack,
-        final String spellDc,
-        final String casterLevel
-    ) {
-        this.spell_attack_textView.setText(spellAttack);
-        this.spell_dc_textView.setText(spellDc);
-        this.caster_level_textView.setText(casterLevel);
-        this.caster_level_button.setText("C Level");
-    }
-
-    public void initializeAttackButtons() {
-        if (getActivity() instanceof MainActivity activity) {
-            final Character character = activity.allData;
-            final int spellAbilityMod = character.abilityScores.getMod(character.castingStatCode);
-            final int spellAttackBonus = character.proficiencyBonus + spellAbilityMod + character.miscSpellAttackBonus;
-            final int spellDc = character.proficiencyBonus + 8 + spellAbilityMod + character.miscSpellDCBonus;
-
-            final String attackBonusText;
-            if (spellAttackBonus > 0) {
-                attackBonusText = "+" + spellAttackBonus;
-            } else if (spellAttackBonus < 0) {
-                attackBonusText = "-" + spellAttackBonus;
-            } else {
-                attackBonusText = Integer.toString(spellAttackBonus);
-            }
-
-            final String casterLvl =
-                character.spellList.getCasterLevel() >= 0
-                    ? Integer.toString(character.spellList.getCasterLevel())
-                    : "";
-
-            setSpellAttackButtons(attackBonusText, Integer.toString(spellDc), casterLvl);
+        final String attackBonusText;
+        if (spellAttackBonus > 0) {
+            attackBonusText = "+" + spellAttackBonus;
+        } else if (spellAttackBonus < 0) {
+            attackBonusText = "-" + spellAttackBonus;
+        } else {
+            attackBonusText = Integer.toString(spellAttackBonus);
         }
+
+        final String spellDcText = Integer.toString(spellDc);
+
+        final String casterLvlText =
+            character.spellList.getCasterLevel() >= 0
+                ? Integer.toString(character.spellList.getCasterLevel())
+                : "";
+
+        spell_attack_textView.setText(attackBonusText);
+        spell_dc_textView.setText(spellDcText);
+        caster_level_textView.setText(casterLvlText);
+        caster_level_button.setText("C Level");
     }
 
-    @SuppressLint("SetTextI18n")
     public void updateSpellsPerLevel(Character characterVar, int[][] iArr) {
         SpellsFragment spellsFragment;
         int[][] spellSlotTable;
