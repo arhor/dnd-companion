@@ -47,7 +47,7 @@ dependencies {
     implementation(libs.androidx.viewpager)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.stdlib)
-    implementation(libs.ump)
+//    implementation(libs.ump)
 
     testImplementation(libs.junit)
 }
