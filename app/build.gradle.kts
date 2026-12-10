@@ -42,6 +42,64 @@ kotlin {
     }
 }
 
+//android {
+//    namespace = "io.github.arhor.dnd.companion"
+//    compileSdk = 37
+//
+//    defaultConfig {
+//        applicationId = "io.github.arhor.dnd.companion"
+//        minSdk = 33
+//        targetSdk = 37
+//        versionCode = 1
+//        versionName = "1.0"
+//    }
+//
+//    buildTypes {
+//        release {
+//            isMinifyEnabled = true
+//            isShrinkResources = true
+//            proguardFiles(
+//                getDefaultProguardFile("proguard-android-optimize.txt"),
+//                "proguard-rules.pro",
+//            )
+//        }
+//    }
+//
+//    compileOptions {
+//        sourceCompatibility = JavaVersion.VERSION_17
+//        targetCompatibility = JavaVersion.VERSION_17
+//    }
+//
+//    buildFeatures {
+//        compose = true
+//    }
+//
+//    sourceSets {
+//        getByName("debug").assets.srcDir("$projectDir/schemas")
+//    }
+//
+//    testOptions {
+//        unitTests.isIncludeAndroidResources = true
+//        unitTests.all {
+//            it.jvmArgs(
+//                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+//                "--add-opens=java.base/java.util=ALL-UNNAMED",
+//                "--add-opens=java.base/java.io=ALL-UNNAMED",
+//                "--add-opens=java.base/java.net=ALL-UNNAMED",
+//                "--add-opens=java.base/java.security=ALL-UNNAMED",
+//                "--add-opens=java.base/java.text=ALL-UNNAMED",
+//                "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED",
+//                "--add-opens=java.desktop/java.awt.font=ALL-UNNAMED",
+//                "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+//            )
+//        }
+//    }
+//}
+//
+//ksp {
+//    arg("room.schemaLocation", "$projectDir/schemas")
+//}
+
 dependencies {
     ksp(libs.hilt.android.compiler)
     ksp(libs.androidx.room.compiler)
@@ -70,4 +128,42 @@ dependencies {
     testImplementation(libs.hilt.android.testing)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.ui.test.junit4)
+
+    ///
+
+//    implementation(platform(libs.androidx.compose.bom))
+//    implementation(libs.androidx.activity.compose)
+//    implementation(libs.androidx.core.ktx)
+//    implementation(libs.androidx.core.splashscreen)
+//    implementation(libs.androidx.datastore.preferences)
+//    implementation(libs.androidx.hilt.navigation.compose)
+//    implementation(libs.androidx.lifecycle.runtime.ktx)
+//    implementation(libs.androidx.material.icons.extended)
+//    implementation(libs.androidx.material3)
+//    implementation(libs.androidx.navigation.compose)
+//    implementation(libs.androidx.room.ktx)
+//    implementation(libs.androidx.room.runtime)
+//    implementation(libs.androidx.ui)
+//    implementation(libs.androidx.ui.graphics)
+//    implementation(libs.androidx.ui.tooling.preview)
+//    implementation(libs.hilt.android)
+//    implementation(libs.javax.inject)
+//    implementation(libs.kotlin.reflect)
+//    implementation(libs.kotlinx.coroutines.core)
+//    implementation(libs.kotlinx.coroutines.android)
+//    implementation(libs.kotlinx.serialization.json)
+//
+//    testImplementation(platform(libs.androidx.compose.bom))
+//    testImplementation(libs.androidx.junit)
+//    testImplementation(libs.androidx.room.testing)
+//    testImplementation(libs.androidx.espresso.core)
+//    testImplementation(libs.androidx.ui.test.junit4)
+//    testImplementation(libs.hilt.android.testing)
+//    testImplementation(libs.junit)
+//    testImplementation(libs.truth)
+//    testImplementation(libs.mockk)
+//    testImplementation(libs.kotlinx.coroutines.test)
+//
+//    debugImplementation(libs.androidx.ui.tooling)
+//    debugImplementation(libs.androidx.ui.test.manifest)
 }
