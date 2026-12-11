@@ -10,24 +10,18 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
@@ -114,24 +108,16 @@ import io.github.arhor.dnd.companion.ui.custom.CustomWeaponSelectDialog;
 
 @SuppressLint("SetTextI18n")
 public class MainActivity extends AppCompatActivity {
-    private final ViewPager.OnPageChangeListener mainPageChangeListener = new ViewPager.OnPageChangeListener() {
-        @Override
-        public void onPageScrolled(int i, float f, int i2) {
-        }
-
-        @Override
-        public void onPageSelected(int i) {
-        }
-
+    private final ViewPager.OnPageChangeListener mainPageChangeListener = new ViewPager.SimpleOnPageChangeListener() {
         @Override
         public void onPageScrollStateChanged(int i) {
             if (i == 0) {
-                if (MainActivity.this.mPager.getCurrentItem() == 0) {
-                    MainActivity.this.mPager.setCurrentItem(MainActivity.this.fragmentLayout.size(), false);
-                } else if (MainActivity.this.mPager.getCurrentItem() == MainActivity.this.fragmentLayout.size() + 1) {
-                    MainActivity.this.mPager.setCurrentItem(1, false);
+                if (mPager.getCurrentItem() == 0) {
+                    mPager.setCurrentItem(fragmentLayout.size(), false);
+                } else if (mPager.getCurrentItem() == fragmentLayout.size() + 1) {
+                    mPager.setCurrentItem(1, false);
                 }
-                ((InputMethodManager) MainActivity.this.getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(MainActivity.this.mPager.getWindowToken(), 0);
+                ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(mPager.getWindowToken(), 0);
             }
         }
     };
@@ -152,23 +138,6 @@ public class MainActivity extends AppCompatActivity {
     public int[][] spellsPerLevel = new int[10][20];
     public boolean waitForInput = false;
     public long MAX_BACKUP_ENTRIES = 20;
-    public ActivityResultLauncher<Intent> openCustomDataFileActivityResultLauncher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        result -> {
-            if (result.getResultCode() != -1 || result.getData() == null || result.getData().getData() == null)
-                return;
-            StringBuilder contents = new StringBuilder();
-            try (InputStream in = MainActivity.this.getContentResolver().openInputStream(result.getData().getData());
-                 BufferedReader reader = new BufferedReader(new InputStreamReader(Objects.requireNonNull(in)))) {
-                String line;
-                while ((line = reader.readLine()) != null) contents.append(line);
-            } catch (Exception ignored) {
-                return;
-            }
-            MainActivity.this.customManager.importJSONObjectFromString(contents.toString());
-            MainActivity.this.customManager.processDuplicateLists();
-        }
-    );
     public ViewPager mPager;
     public FragmentStatePagerAdapter mPagerAdapter;
 
@@ -188,7 +157,6 @@ public class MainActivity extends AppCompatActivity {
         }
         initializeManagerData();
         int[] listInfo = this.dbTools.getListInfo();
-        new CustomContentStatus(this.customManager).check();
         int i5 = listInfo[0];
         if (i5 >= 0) {
             this.allData.characterNumber = i5;
@@ -220,19 +188,14 @@ public class MainActivity extends AppCompatActivity {
         this.mPager.setCurrentItem(1);
         this.mPager.setOnPageChangeListener(this.mainPageChangeListener);
         this.mPager.getViewTreeObserver().addOnGlobalLayoutListener(MainActivity.this::m220x44f46fe5);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), MainActivity.this::m226xfa59f7a5);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (view, windowInsetsCompat) -> {
+            m220x44f46fe5();
+            return windowInsetsCompat;
+        });
         m220x44f46fe5();
         if (getResources().getBoolean(R.bool.portrait_only)) {
             setRequestedOrientation(SCREEN_ORIENTATION_PORTRAIT);
         }
-    }
-
-    WindowInsetsCompat m226xfa59f7a5(View view, WindowInsetsCompat windowInsetsCompat) {
-        float f = getResources().getDisplayMetrics().density;
-        Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars());
-        Insets insets2 = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.displayCutout());
-        m220x44f46fe5();
-        return windowInsetsCompat;
     }
 
     @Override
@@ -2635,18 +2598,20 @@ public class MainActivity extends AppCompatActivity {
         creationWizardWarlockReplaceInvocationDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void characterWarlockInvocation(int i) {
-        FragmentManager supportFragmentManager = getSupportFragmentManager();
-        CreationWizardWarlockInvocationsDialog creationWizardWarlockInvocationsDialog = new CreationWizardWarlockInvocationsDialog();
-        creationWizardWarlockInvocationsDialog.setLevel(i);
-        creationWizardWarlockInvocationsDialog.show(supportFragmentManager, "fragment_edit_name");
+    public void characterWarlockInvocation(final int level) {
+        final var fragmentManager = getSupportFragmentManager();
+        final var dialog = new CreationWizardWarlockInvocationsDialog();
+
+        dialog.setLevel(level);
+        dialog.show(fragmentManager, "fragment_edit_name");
     }
 
     public void characterFeatManeuver() {
-        FragmentManager supportFragmentManager = getSupportFragmentManager();
-        CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
-        creationWizardFighterManeuversDialog.setStartingVariables(this.allData.classTracker.getClassLevel(1), 1);
-        creationWizardFighterManeuversDialog.show(supportFragmentManager, "fragment_edit_name");
+        final var fragmentManager = getSupportFragmentManager();
+        final var dialog = new CreationWizardFighterManeuversDialog();
+
+        dialog.setStartingVariables(allData.classTracker.getClassLevel(1), 1);
+        dialog.show(fragmentManager, "fragment_edit_name");
     }
 
     public void characterFeatSkills() {
@@ -3129,30 +3094,6 @@ public class MainActivity extends AppCompatActivity {
         dialog.show(getSupportFragmentManager(), "fragment_edit_name");
     }
 
-    public void openPlayStoreReview() {
-        try {
-            Uri uri = Uri.parse("market://details?id=" + getPackageName());
-            Intent intent = new Intent();
-            intent.setAction("android.intent.action.VIEW");
-            intent.setData(uri);
-            startActivity(intent);
-        } catch (Exception e) {
-            Log.w("", e);
-        }
-    }
-
-    public void openPlayStoreSecondEdition() {
-        try {
-            Uri uri = Uri.parse("market://details?id=com.wgkammerer.second_character_sheet");
-            Intent intent = new Intent();
-            intent.setAction("android.intent.action.VIEW");
-            intent.setData(uri);
-            startActivity(intent);
-        } catch (Exception e) {
-            Log.w("", e);
-        }
-    }
-
     public void askToLoadBackup(int i, String str, DialogInterface.OnDismissListener onDismissListener) {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         LoadBackupDialog loadBackupDialog = new LoadBackupDialog();
@@ -3516,13 +3457,6 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         view.setAllCaps(false);
-    }
-
-    public void importCustomDataFromDrive() {
-        Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
-        intent.addCategory("android.intent.category.OPENABLE");
-        intent.setType("*/*");
-        this.openCustomDataFileActivityResultLauncher.launch(intent);
     }
 
     @Override

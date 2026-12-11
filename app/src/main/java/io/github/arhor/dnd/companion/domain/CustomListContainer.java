@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomListContainer {
     public boolean repeat = false;
     public int version = 0;
@@ -258,16 +257,16 @@ public class CustomListContainer {
 
     public boolean isEmpty() {
         return this.backgrounds.isEmpty() &&
-                this.races.isEmpty() &&
-                this.subraces.isEmpty() &&
-                this.classes.isEmpty() &&
-                this.archetypes.isEmpty() &&
-                this.sharedFeatures.isEmpty() &&
-                this.sharedFeatureMenus.isEmpty() &&
-                this.menuEntries.isEmpty() &&
-                this.feats.isEmpty() &&
-                this.weapons.isEmpty() &&
-                this.armor.isEmpty();
+            this.races.isEmpty() &&
+            this.subraces.isEmpty() &&
+            this.classes.isEmpty() &&
+            this.archetypes.isEmpty() &&
+            this.sharedFeatures.isEmpty() &&
+            this.sharedFeatureMenus.isEmpty() &&
+            this.menuEntries.isEmpty() &&
+            this.feats.isEmpty() &&
+            this.weapons.isEmpty() &&
+            this.armor.isEmpty();
     }
 
     public int getFirstCode() {

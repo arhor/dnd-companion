@@ -1,9 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
 import android.app.AlertDialog;
-import android.app.ProgressDialog;
 import android.content.DialogInterface;
-import android.os.AsyncTask;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
 
@@ -34,7 +32,6 @@ import io.github.arhor.dnd.companion.ui.custom.CustomCreationStartDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomEquipmentMenuDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog;
-import io.github.arhor.dnd.companion.ui.custom.CustomImportDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomLevelUpDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog;
@@ -118,9 +115,6 @@ public class CustomManager extends CustomListContainer {
             return i;
         }
         return 0;
-    }
-
-    public void logBackgrounds() {
     }
 
     public void loadImportedJSONObject(JSONObject jSONObject) {
@@ -417,30 +411,6 @@ public class CustomManager extends CustomListContainer {
         }
     }
 
-    public String removeTrailingCommas(String str) {
-        ArrayList arrayList = new ArrayList();
-        boolean z = false;
-        int i = 0;
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            char cCharAt = str.charAt(i2);
-            if (cCharAt != '}') {
-                if (cCharAt == ',') {
-                    i = i2;
-                    z = true;
-                } else if (cCharAt == ' ' || cCharAt == '\t' || cCharAt == '\n' || cCharAt == '\r') {
-                }
-            } else if (z) {
-                arrayList.add(Integer.valueOf(i));
-            }
-            z = false;
-        }
-        StringBuilder sb = new StringBuilder(str);
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            sb.deleteCharAt(((Integer) arrayList.get(size)).intValue());
-        }
-        return sb.toString();
-    }
-
     public void startCreationProcess() {
         Log.i("Creating", "Start");
         CharacterCreationManager characterCreationManager = new CharacterCreationManager(this);
@@ -451,16 +421,6 @@ public class CustomManager extends CustomListContainer {
         createCharacterProgressFunction();
     }
 
-    /* JADX WARN: Type inference fix 'apply assigned field type' failed
-    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
-    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
-    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
-    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
-     */
     public void createCharacterProgressFunction() {
         this.creationManager.addCharacter();
         Log.i("Data", "" + getCharacter().customData.classList.size());
@@ -595,7 +555,7 @@ public class CustomManager extends CustomListContainer {
             CustomClass customClassByName2 = getCustomClassByName(this.creationManager.className);
             if (customClassByName2 != null) {
                 List<CustomFeature> featuresForLevel3 = getFeaturesForLevel(customClassByName2.levels, 1);
-                if (featuresForLevel3 != null && featuresForLevel3.size() > 0) {
+                if (featuresForLevel3 != null && !featuresForLevel3.isEmpty()) {
                     pushFeatureListToStack(featuresForLevel3);
                     processFeatureStack();
                     return;
@@ -616,7 +576,7 @@ public class CustomManager extends CustomListContainer {
             this.creationManager.getCharacter().setArchetypeForClass(this.creationManager.getCharacter().creationArchetype);
             this.creationManager.getCharacter().updateCasterLevel();
             List<CustomFeature> featuresForLevel4 = getFeaturesForLevel(this.creationManager.getCharacter().creationArchetype.levels, 1);
-            if (featuresForLevel4 != null && featuresForLevel4.size() > 0) {
+            if (featuresForLevel4 != null && !featuresForLevel4.isEmpty()) {
                 pushFeatureListToStack(featuresForLevel4);
                 processFeatureStack();
                 return;
@@ -663,21 +623,19 @@ public class CustomManager extends CustomListContainer {
             } catch (Throwable unused) {
             }
             getCharacter().spellList.updateSpellsPerLevelAndChangeRemaining(z);
-            new AlertDialog.Builder(new ContextThemeWrapper(this.fragmentActivity, R.style.CharacterDialog)).setTitle("Finish Creation?").setMessage(str).setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.6
-                @Override // android.content.DialogInterface.OnClickListener
-                public void onClick(DialogInterface dialogInterface, int i4) {
-                    CustomManager.this.characterData.updateCharacter(CustomManager.this.creationManager.getCharacter());
-                    CustomManager.this.creationManager.creating = false;
-                    if (CustomManager.this.fragmentActivity != null) {
-                        ((MainActivity) CustomManager.this.fragmentActivity).characterWizardSetName();
+            new AlertDialog.Builder(new ContextThemeWrapper(fragmentActivity, R.style.CharacterDialog))
+                .setTitle("Finish Creation?")
+                .setMessage(str)
+                .setPositiveButton(R.string.alert_dialog_ok, (dialog, which) -> {
+                    characterData.updateCharacter(creationManager.getCharacter());
+                    creationManager.creating = false;
+
+                    if (fragmentActivity != null) {
+                        ((MainActivity) fragmentActivity).characterWizardSetName();
                     }
-                }
-            }).setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.5
-                @Override // android.content.DialogInterface.OnClickListener
-                public void onClick(DialogInterface dialogInterface, int i4) {
-                    CustomManager.this.goBackToLastCreationStep();
-                }
-            }).show();
+                })
+                .setNegativeButton(R.string.alert_dialog_back, (dialog, which) -> goBackToLastCreationStep())
+                .show();
         }
     }
 
@@ -740,20 +698,12 @@ public class CustomManager extends CustomListContainer {
         finishedCreationStep();
     }
 
-    public List<Integer> getCreationAbilityScoreChoicesList(int i) {
-        return new ArrayList();
-    }
-
     public CustomRace getCreationRace() {
         return getCustomRaceByName(this.creationManager.getCharacter().customData.race);
     }
 
     public CustomRace.CustomSubRace getCreationSubrace() {
         return getCustomSubraceByName(this.creationManager.getCharacter().customData.subRace, this.creationManager.getCharacter().customData.race);
-    }
-
-    public CustomClass getCreationClass() {
-        return getCustomClassByName(this.creationManager.className);
     }
 
     public void setStartingArmor(String str) {
@@ -964,24 +914,6 @@ public class CustomManager extends CustomListContainer {
         return customClass.multiclassSkillCount > 0;
     }
 
-    public void featureStackLog() {
-        if (this.featureStack != null) {
-            for (int i = 0; i < this.featureStack.size(); i++) {
-                FeatureTracker featureTracker = this.featureStack.get(i);
-                if (featureTracker != null) {
-                    if (featureTracker.featureList != null && featureTracker.featureList.size() > 0) {
-                        for (int i2 = 0; i2 < featureTracker.featureList.size(); i2++) {
-                            Log.i("Stack" + i, featureTracker.featureList.get(i2).name + " : " + featureTracker.position);
-                        }
-                    } else {
-                        Log.i("Stack" + i, "Empty:" + featureTracker.position);
-                    }
-                }
-            }
-        }
-        Log.i("StackEnd", "_");
-    }
-
     public boolean performNextFeatureOnStack() {
         Stack<FeatureTracker> stack = this.featureStack;
         if (stack == null || stack.size() <= 0) {
@@ -1030,11 +962,6 @@ public class CustomManager extends CustomListContainer {
         this.processing = false;
         if (this.featureStack.isEmpty() && this.creationManager.creating) {
             finishedCreationStep();
-        }
-    }
-
-    public void performStartingFeatures(String str, String str2, String str3, String str4) {
-        while (performNextFeatureOnStack()) {
         }
     }
 
@@ -1505,27 +1432,6 @@ public class CustomManager extends CustomListContainer {
         return this.characterData;
     }
 
-    public List<CustomRace.AbilityScoreBonus> getAbilityScoreBonusesforRaceAndSubrace(String str, String str2) {
-        ArrayList arrayList = new ArrayList();
-        int size = 0;
-        int size2 = 0;
-        while (size2 < this.races.size()) {
-            if (this.races.get(size2).name.equalsIgnoreCase(str)) {
-                arrayList.addAll(this.races.get(size2).getAbilityScores());
-                size2 = this.races.size();
-            }
-            size2++;
-        }
-        while (size < this.subraces.size()) {
-            if (this.subraces.get(size).name.equalsIgnoreCase(str2) && this.subraces.get(size).race.equalsIgnoreCase(str)) {
-                arrayList.addAll(this.subraces.get(size).getAbilityScores());
-                size = this.subraces.size();
-            }
-            size++;
-        }
-        return arrayList;
-    }
-
     public String getSharedVariable(String str) {
         if (this.sharedVariableStack.size() > 0 && this.sharedVariableStack.peek().containsKey(str)) {
             return this.sharedVariableStack.peek().get(str);
@@ -1663,25 +1569,6 @@ public class CustomManager extends CustomListContainer {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:168:0x0452 A[PHI: r5 r7 r9 r10 r11 r12
-      0x0452: PHI (r5v45 int) = (r5v32 int), (r5v33 int), (r5v47 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]
-      0x0452: PHI (r7v78 int) = (r7v59 int), (r7v60 int), (r7v80 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]
-      0x0452: PHI (r9v28 int) = (r9v8 int), (r9v23 int), (r9v30 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]
-      0x0452: PHI (r10v27 int) = (r10v22 int), (r10v23 int), (r10v29 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]
-      0x0452: PHI (r11v11 int) = (r11v8 int), (r11v9 int), (r11v12 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]
-      0x0452: PHI (r12v9 int) = (r12v19 int), (r12v20 int), (r12v11 int) binds: [B:215:0x05a8, B:208:0x0589, B:167:0x044a] A[DONT_GENERATE, DONT_INLINE]] */
-    /* JADX WARN: Code duplicated, block: B:246:0x070b  */
-    /* JADX WARN: Code duplicated, block: B:247:0x070d  */
-    /* JADX WARN: Code duplicated, block: B:250:0x0712  */
-    /* JADX WARN: Code duplicated, block: B:253:0x0718  */
-    /* JADX WARN: Code duplicated, block: B:256:0x071e  */
-    /* JADX WARN: Code duplicated, block: B:260:0x0728  */
-    /* JADX WARN: Code duplicated, block: B:262:0x072c  */
-    /* JADX WARN: Code duplicated, block: B:263:0x0733 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:264:0x0735  */
-    /* JADX WARN: Code duplicated, block: B:265:0x073c  */
-    /* JADX WARN: Code duplicated, block: B:267:0x073f  */
-    /* JADX WARN: Code duplicated, block: B:268:0x0746  */
     public void updateCharacterToUseCustomData() {
         int i;
         int i2;
@@ -2340,27 +2227,6 @@ public class CustomManager extends CustomListContainer {
         return "";
     }
 
-    public String simpleEncode() {
-        return simpleEncode(19);
-    }
-
-    public String simpleEncode(int i) {
-        StringWriter stringWriter = new StringWriter();
-        try (InputStream input = this.fragmentActivity.getResources().openRawResource(R.raw.simple);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8))) {
-            char[] buffer = new char[1024];
-            int count;
-            while ((count = reader.read(buffer)) != -1) {
-                stringWriter.write(buffer, 0, count);
-            }
-        } catch (Exception e) {
-            Log.e("SIMPLECONTENT", "Unable to read simple content", e);
-        }
-        String result = orderContentUpdateString(i, codeContentUpdateString(i, stringWriter.toString(), true), true);
-        Log.i("SIMPLECONTENT", result);
-        return result;
-    }
-
     public void stuff() {
         InputStream inputStreamOpenRawResource = this.fragmentActivity.getResources().openRawResource(R.raw.custom_master_list);
         StringWriter stringWriter = new StringWriter();
@@ -2403,53 +2269,6 @@ public class CustomManager extends CustomListContainer {
         }
         Log.i("CHARTEST", "-= " + arrayList2);
         Log.i("CHARTEST", "-{ ~, ");
-    }
-
-    public void buildContentUpdateString(int i, int i2, String str) {
-        if (i <= getContentVersion()) {
-            return;
-        }
-        String strCodeContentUpdateString = codeContentUpdateString(i2, orderContentUpdateString(i2, str, false), false);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject = new JSONObject(strCodeContentUpdateString);
-        } catch (Exception unused) {
-            Log.i("", "");
-        }
-        addJSONObjectToContentUpdate(jSONObject);
-    }
-
-    public String codeContentUpdateString(int i, String str, boolean z) {
-        PolicyContent policyContent = new PolicyContent(i, getPolicy());
-        StringBuilder sb = new StringBuilder();
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            sb.append(policyContent.getNextChar(str.charAt(i2), z));
-        }
-        return sb.toString();
-    }
-
-    public String orderContentUpdateString(int i, String str, boolean z) {
-        int length = ((i * 2) + 2) % str.length();
-        if (!z) {
-            length = str.length() - length;
-        }
-        return str.substring(length) + str.substring(0, length);
-    }
-
-    public void addJSONObjectToContentUpdate(JSONObject jSONObject) {
-        CustomListContainer customListContainer = new CustomListContainer();
-        customListContainer.importCustomDataAsJSONObject(jSONObject);
-        this.contentUpdateLists.mergeLists(customListContainer);
-        this.contentUpdateLists.version = customListContainer.version;
-        FragmentActivity fragmentActivity = this.fragmentActivity;
-        if (fragmentActivity != null) {
-            ((MainActivity) fragmentActivity).dbTools.updateContentUpdateJSONString(this.contentUpdateLists.getListContainerAsJSONObject().toString());
-        }
-        combineCustomLists();
-    }
-
-    public int getContentVersion() {
-        return Math.max(hardcodedLists.version, contentUpdateLists.version);
     }
 
     public static class FeatureTracker {
@@ -2788,14 +2607,6 @@ public class CustomManager extends CustomListContainer {
             return new ArrayList();
         }
 
-        public boolean progressHasSteps(int i) {
-            if (i == 0 || i == 4 || i == 5 || i == 9) {
-                return true;
-            }
-            List<MenuTracker> menuListByProgress = getMenuListByProgress(i);
-            return menuListByProgress != null && menuListByProgress.size() > 0;
-        }
-
         public void goBackToLastStep() {
             Log.i("Back", "" + this.characterList.size());
             int i = this.menuCount;
@@ -2837,134 +2648,6 @@ public class CustomManager extends CustomListContainer {
 
             public MenuTracker(CharacterCreationManager characterCreationManager, String str, List<String> list) {
                 this(str, list, new ArrayList());
-            }
-        }
-    }
-
-    private static class PolicyContent {
-        private final int base;
-        private final String policy;
-        private int current = 0;
-
-        public PolicyContent(int i, String str) {
-            this.base = i;
-            this.policy = str;
-        }
-
-        private char charDecode(char c) {
-            int i;
-            if (c <= 127) {
-                return c;
-            }
-            if (c <= 129) {
-                i = c + '=';
-            } else {
-                if (c > 139) {
-                    return (char) 0;
-                }
-                i = c + 8087;
-            }
-            return (char) i;
-        }
-
-        private char charEncode(char c) {
-            int i;
-            if (c <= 127) {
-                return c;
-            }
-            if (c >= 189 && c <= 190) {
-                i = c - '=';
-            } else {
-                if (c < 8217 || c > 8226) {
-                    return (char) 0;
-                }
-                i = c - 8087;
-            }
-            return (char) i;
-        }
-
-        private char getCurrentPolicy() {
-            int length = (this.base + this.current) % this.policy.length();
-            this.current++;
-            return this.policy.charAt(length);
-        }
-
-        public char getNextChar(char c) {
-            return getNextChar(c, false);
-        }
-
-        public char getNextChar(char c, boolean z) {
-            Bound bound = new Bound(this, getCurrentPolicy());
-            Bound bound2 = new Bound(this, c);
-            if (z) {
-                bound2.addOffset(bound.getOffsetValue());
-            } else {
-                bound2.subtractOffset(bound.getOffsetValue());
-            }
-            return bound2.getChar();
-        }
-
-        private class Bound {
-            int offset;
-            int value;
-
-            public Bound(int i) {
-                setValue(i);
-                this.offset = 0;
-            }
-
-            public Bound(PolicyContent policyContent, char c) {
-                this(c);
-            }
-
-            public void setValue(int i) {
-                if (i < 32) {
-                    this.value = 0;
-                    return;
-                }
-                if (i < 128) {
-                    this.value = i - 31;
-                    return;
-                }
-                if (i >= 189 && i <= 190) {
-                    this.value = i - 92;
-                } else {
-                    if (i < 8217 || i > 8226) {
-                        return;
-                    }
-                    this.value = i - 8118;
-                }
-            }
-
-            public int getOffsetValue() {
-                return ((this.value + this.offset) + 109) % 109;
-            }
-
-            public char getChar() {
-                int i;
-                int offsetValue = getOffsetValue();
-                if (offsetValue == 0) {
-                    return '\n';
-                }
-                if (offsetValue <= 96) {
-                    i = offsetValue + 31;
-                } else if (offsetValue <= 98) {
-                    i = offsetValue + 92;
-                } else {
-                    if (offsetValue > 108) {
-                        return '\n';
-                    }
-                    i = offsetValue + 8118;
-                }
-                return (char) i;
-            }
-
-            public void addOffset(int i) {
-                this.offset = i;
-            }
-
-            public void subtractOffset(int i) {
-                addOffset(i * (-1));
             }
         }
     }
