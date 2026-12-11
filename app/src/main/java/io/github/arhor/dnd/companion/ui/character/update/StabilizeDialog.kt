@@ -1,57 +1,112 @@
-package io.github.arhor.dnd.companion.ui.character.update;
+package io.github.arhor.dnd.companion.ui.character.update
 
-import android.annotation.SuppressLint;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.TextView;
+import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.app.Dialog
+import android.os.Bundle
+import android.view.ContextThemeWrapper
+import android.view.ViewGroup
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.fragment.app.DialogFragment
+import io.github.arhor.dnd.companion.R
+import io.github.arhor.dnd.companion.ui.MainActivity
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.DialogFragment;
+@SuppressLint("SetTextI18n")
+class StabilizeDialog : DialogFragment() {
+    override fun onCreateDialog(bundle: Bundle?): Dialog {
+        val activity = getActivity()
+        val builder = AlertDialog.Builder(ContextThemeWrapper(activity, R.style.CharacterDialog))
 
-import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.ui.MainActivity;
-
-@SuppressLint({"SetTextI18n"})
-public class StabilizeDialog extends DialogFragment {
-
-    @NonNull
-    @Override
-    public Dialog onCreateDialog(final Bundle bundle) {
-        final var activity = getActivity();
-        final var builder = new AlertDialog.Builder(new ContextThemeWrapper(activity, R.style.CharacterDialog));
-
-        if (activity instanceof MainActivity mainActivity) {
-            final View viewInflate = activity.getLayoutInflater().inflate(R.layout.stabilize_dialog, null);
-
-            builder.setView(viewInflate);
-
-            TextView stabilizeTextView = viewInflate.findViewById(R.id.stabilize_textView);
-            mainActivity.setTextStyle(stabilizeTextView, 1);
-
-            TextView healthTextView = viewInflate.findViewById(R.id.dying_hp_textView);
-            mainActivity.setTextStyle(healthTextView, 1);
-            healthTextView.setText("0 / " + mainActivity.allData.maxHealth + " HP");
+        if (activity is MainActivity) {
+            builder.setView(
+                ComposeView(activity).apply {
+                    setContent {
+                        StabilizeDialogContent(
+                            maxHealth = activity.allData.maxHealth,
+                        )
+                    }
+                    layoutParams = ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                    )
+                }
+            )
         }
 
-        builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i) -> stabilize());
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
+        builder.setPositiveButton(R.string.alert_dialog_apply) { _, _ -> stabilize() }
+        builder.setNegativeButton(R.string.alert_dialog_cancel) { _, _ -> }
 
-        return builder.create();
+        return builder.create()
     }
 
-    public void stabilize() {
-        if (getActivity() instanceof MainActivity activity) {
-            final var character = activity.allData;
-
-            character.deathSaveSuccesses = 0;
-            character.deathSaveFailures = 0;
-            character.currentHealth = 1;
-            character.saveToDB |= 18;
-
-            activity.updateDefenseFragment(true);
+    fun stabilize() {
+        (activity as? MainActivity)?.run {
+            allData.also { character ->
+                character.deathSaveSuccesses = 0
+                character.deathSaveFailures = 0
+                character.currentHealth = 1
+                character.saveToDB = character.saveToDB or 18
+            }
+            updateDefenseFragment(true)
         }
+    }
+}
+
+@Composable
+fun StabilizeDialogContent(maxHealth: Int) {
+    val healthText = "0 / $maxHealth HP"
+    val titleText = "Stabilize Character?"
+    val style = TextStyle(
+        color = Color.Black,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Bold,
+    )
+    val measurer = rememberTextMeasurer()
+
+    val health = measurer.measure(healthText, style = style)
+    val title = measurer.measure(titleText, style = style)
+
+    val horizontalMargin = 10.dp
+    val verticalSpace = 4.dp + 10.dp + 4.dp + 10.dp
+
+    Layout(
+        content = {},
+        modifier = Modifier
+            .drawBehind {
+                drawText(
+                    textLayoutResult = health,
+                    topLeft = Offset(
+                        x = (size.width - health.size.width) / 2f,
+                        y = 4.dp.toPx(),
+                    ),
+                )
+                drawText(
+                    textLayoutResult = title,
+                    topLeft = Offset(
+                        x = (size.width - title.size.width) / 2f,
+                        y = 4.dp.toPx() + health.size.height + 4.dp.toPx() + 10.dp.toPx(),
+                    ),
+                )
+            },
+    ) { _, constraints ->
+        val desiredW = maxOf(health.size.width, title.size.width) + (horizontalMargin * 2f).roundToPx()
+        val desiredH = health.size.height + title.size.height + verticalSpace.roundToPx()
+
+        val actualW = desiredW.coerceIn(constraints.minWidth, constraints.maxWidth)
+        val actualH = desiredH.coerceIn(constraints.minHeight, constraints.maxHeight)
+
+        layout(width = actualW, height = actualH) {}
     }
 }
