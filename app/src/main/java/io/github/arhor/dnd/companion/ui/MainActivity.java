@@ -481,7 +481,7 @@ public class MainActivity extends AppCompatActivity {
     public void onOffenseWeaponNameButtonPress(int i) {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         SetWeaponNameDialog setWeaponNameDialog = new SetWeaponNameDialog();
-        setWeaponNameDialog.weaponNumber = i;
+        setWeaponNameDialog.setWeaponNumber(i);
         setWeaponNameDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 

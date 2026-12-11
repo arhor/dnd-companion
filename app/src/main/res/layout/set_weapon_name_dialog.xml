@@ -14,7 +14,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
             <EditText
-                android:textSize="18dp"
+                android:textSize="18sp"
                 android:gravity="center"
                 android:id="@+id/weapon_name_editText"
                 android:layout_width="160dp"
@@ -22,7 +22,7 @@
                 android:inputType="textCapWords"
                 android:imeOptions="actionDone"/>
             <TextView
-                android:textSize="14dp"
+                android:textSize="14sp"
                 android:id="@+id/name_label_textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
