@@ -431,7 +431,7 @@ public class MainActivity extends AppCompatActivity {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         CastSpellDialog castSpellDialog = new CastSpellDialog();
         castSpellDialog.spellLevel = i;
-        castSpellDialog.max_spell_slots = i2;
+        castSpellDialog.maxSpellSlots = i2;
         castSpellDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 

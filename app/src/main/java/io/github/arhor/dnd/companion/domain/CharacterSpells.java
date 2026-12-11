@@ -424,7 +424,7 @@ public class CharacterSpells {
         return this.spells_known.get(i).size();
     }
 
-    public int getSpellsRemaining(int i) {
+    public int getSpellSlotsRemaining(int i) {
         if (i < 0 || i > 9) {
             return -1;
         }
