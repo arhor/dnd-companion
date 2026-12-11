@@ -10,7 +10,6 @@ import android.view.ContextThemeWrapper;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -25,7 +24,6 @@ import java.util.List;
 import java.util.Stack;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.data.HTTPDataHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 import io.github.arhor.dnd.companion.ui.custom.CustomAbilityIncreaseDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog;
@@ -41,8 +39,6 @@ import io.github.arhor.dnd.companion.ui.custom.CustomLevelUpDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog;
 
-
-/* JADX INFO: loaded from: classes.dex */
 public class CustomManager extends CustomListContainer {
     public String activeClass;
     public Character characterData;
@@ -69,15 +65,15 @@ public class CustomManager extends CustomListContainer {
         this.contentUpdateLists = new CustomListContainer();
         this.importedLists = new CustomListContainer();
         this.duplicateLists = new CustomListContainer();
-        this.backgrounds = new ArrayList();
-        this.races = new ArrayList();
-        this.subraces = new ArrayList();
-        this.classes = new ArrayList();
-        this.archetypes = new ArrayList();
-        this.sharedFeatures = new ArrayList();
-        this.sharedFeatureMenus = new ArrayList();
-        this.feats = new ArrayList();
-        this.weapons = new ArrayList();
+        this.backgrounds = new ArrayList<>();
+        this.races = new ArrayList<>();
+        this.subraces = new ArrayList<>();
+        this.classes = new ArrayList<>();
+        this.archetypes = new ArrayList<>();
+        this.sharedFeatures = new ArrayList<>();
+        this.sharedFeatureMenus = new ArrayList<>();
+        this.feats = new ArrayList<>();
+        this.weapons = new ArrayList<>();
         this.prelevelConMod = 0;
         this.prelevelMiscHPMod = 0;
         this.activeClass = "";
@@ -382,23 +378,6 @@ public class CustomManager extends CustomListContainer {
         customControlDialog.container = this.importedLists;
         customControlDialog.customManager = this;
         customControlDialog.show(supportFragmentManager, "custom_control_dialog");
-    }
-
-    public void showCustomImportDialog() {
-        FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
-        final CustomImportDialog customImportDialog = new CustomImportDialog();
-        customImportDialog.manager = this;
-        customImportDialog.dismissListener = new DialogInterface.OnDismissListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.4
-            @Override // android.content.DialogInterface.OnDismissListener
-            public void onDismiss(DialogInterface dialogInterface) {
-                if (!customImportDialog.useDrive) {
-                    new ProcessJSON().execute(CustomManager.this.downloadURL);
-                } else if (CustomManager.this.fragmentActivity instanceof MainActivity) {
-                    ((MainActivity) CustomManager.this.fragmentActivity).importCustomDataFromDrive();
-                }
-            }
-        };
-        customImportDialog.show(supportFragmentManager, "custom_import_dialog");
     }
 
     public void combineCustomLists() {
@@ -2470,39 +2449,12 @@ public class CustomManager extends CustomListContainer {
     }
 
     public int getContentVersion() {
-        return Math.max(this.hardcodedLists.version, this.contentUpdateLists.version);
-    }
-
-    public void showDownloadContentUpdateDialog(final JSONArray jSONArray) {
-        new AlertDialog.Builder(new ContextThemeWrapper(this.fragmentActivity, R.style.CharacterDialog)).setTitle("Content Update Available").setMessage("Download content update?").setPositiveButton("Download", new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.8
-            @Override // android.content.DialogInterface.OnClickListener
-            public void onClick(DialogInterface dialogInterface, int i) {
-                new CustomContentStatus(CustomManager.this).update(jSONArray);
-            }
-        }).setNegativeButton("Cancel", new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.7
-            @Override // android.content.DialogInterface.OnClickListener
-            public void onClick(DialogInterface dialogInterface, int i) {
-            }
-        }).create().show();
-    }
-
-    public void logSplit(String str, String str2) {
-        if (str2.length() > 4000) {
-            Log.i(str, str2.substring(0, 4000));
-            logSplit(str, str2.substring(4000));
-        } else {
-            Log.i(str, str2);
-        }
+        return Math.max(hardcodedLists.version, contentUpdateLists.version);
     }
 
     public static class FeatureTracker {
         List<CustomFeature> featureList;
         int position;
-
-        public FeatureTracker() {
-            this.featureList = null;
-            this.position = 0;
-        }
 
         public FeatureTracker(List<CustomFeature> list) {
             this.featureList = list;
@@ -2516,16 +2468,16 @@ public class CustomManager extends CustomListContainer {
         public int raceSelection;
         public int subraceSelection;
         public Stack<Character> characterList = new Stack<>();
-        public List<MenuTracker> raceMenuSelections = new ArrayList();
-        public List<MenuTracker> subraceMenuSelections = new ArrayList();
-        public List<MenuTracker> backgroundMenuSelections = new ArrayList();
-        public List<MenuTracker> classMenuSelections = new ArrayList();
-        public List<MenuTracker> archetypeMenuSelections = new ArrayList();
-        public List<MenuTracker> featMenuSelections = new ArrayList();
-        public List<List<Integer>> racialAbilityBonusSelections = new ArrayList();
-        public List<String> classSkillSelections = new ArrayList();
-        public List<Integer> gearMenuSelections = new ArrayList();
-        public List<String> gearWeaponSelections = new ArrayList();
+        public List<MenuTracker> raceMenuSelections = new ArrayList<>();
+        public List<MenuTracker> subraceMenuSelections = new ArrayList<>();
+        public List<MenuTracker> backgroundMenuSelections = new ArrayList<>();
+        public List<MenuTracker> classMenuSelections = new ArrayList<>();
+        public List<MenuTracker> archetypeMenuSelections = new ArrayList<>();
+        public List<MenuTracker> featMenuSelections = new ArrayList<>();
+        public List<List<Integer>> racialAbilityBonusSelections = new ArrayList<>();
+        public List<String> classSkillSelections = new ArrayList<>();
+        public List<Integer> gearMenuSelections = new ArrayList<>();
+        public List<String> gearWeaponSelections = new ArrayList<>();
         public int abilityScoreMethod = -1;
         public int[] abilityScores = {8, 8, 8, 8, 8, 8};
         public int hitPointsHitDieValue = -11;
@@ -2889,85 +2841,7 @@ public class CustomManager extends CustomListContainer {
         }
     }
 
-    private class ProcessJSON extends AsyncTask<String, Void, String> {
-        private ProgressDialog dialog;
-
-        private ProcessJSON() {
-        }
-
-        @Override // android.os.AsyncTask
-        protected void onPreExecute() {
-            super.onPreExecute();
-            this.dialog = ProgressDialog.show(CustomManager.this.fragmentActivity, "", "Loading. Please wait...", true);
-        }
-
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
-        public String doInBackground(String... strArr) {
-            String str = strArr[0];
-            HTTPDataHandler hTTPDataHandler = new HTTPDataHandler();
-            String strGetHTTPData = hTTPDataHandler.getHttpData(str);
-            if (strGetHTTPData != null) {
-                Log.i("JSON", strGetHTTPData);
-                String strRemoveTrailingCommas = CustomManager.this.removeTrailingCommas(strGetHTTPData);
-                if (CustomManager.this.importJSONObjectFromString(strRemoveTrailingCommas) == 0) {
-                    this.dialog.dismiss();
-                    return strRemoveTrailingCommas;
-                }
-                String str2 = "";
-                if (str.toLowerCase().contains("google.com")) {
-                    if (str.toLowerCase().contains("google.com/open?id")) {
-                        str2 = str.substring(str.toLowerCase().indexOf("open?id=") + 8);
-                    } else {
-                        int iIndexOf = str.toLowerCase().indexOf("/file/d/") + 8;
-                        int iIndexOf2 = str.toLowerCase().indexOf("/view");
-                        if (iIndexOf >= 0 && iIndexOf2 >= 0) {
-                            str2 = str.substring(iIndexOf, iIndexOf2);
-                        }
-                    }
-                    str2 = "https://drive.google.com/uc?export=download&id=" + str2;
-                } else if (str.toLowerCase().contains("dropbox.com") && str.length() > 5 && str.endsWith("?dl=0")) {
-                    str2 = str.substring(0, str.length() - 1) + "1";
-                }
-                if (str2.length() <= 1) {
-                    return strRemoveTrailingCommas;
-                }
-                String strGetHTTPData2 = hTTPDataHandler.getHttpData(str2);
-                if (strGetHTTPData2 != null) {
-                    strGetHTTPData2 = CustomManager.this.removeTrailingCommas(strGetHTTPData2);
-                }
-                if (CustomManager.this.importJSONObjectFromString(strGetHTTPData2) == 0) {
-                    this.dialog.dismiss();
-                    return strGetHTTPData2;
-                }
-                return "PARSE_FILE_ERROR";
-            }
-            return "DOWNLOAD_FILE_ERROR";
-        }
-
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
-        public void onPostExecute(String str) {
-            this.dialog.dismiss();
-            if (str.equals("PARSE_FILE_ERROR")) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(CustomManager.this.fragmentActivity);
-                builder.setMessage("Couldn't Parse File");
-                builder.setPositiveButton("Okay", null);
-                builder.show();
-                return;
-            }
-            if (str.equals("DOWNLOAD_FILE_ERROR")) {
-                AlertDialog.Builder builder2 = new AlertDialog.Builder(CustomManager.this.fragmentActivity);
-                builder2.setMessage("Couldn't Download File");
-                builder2.setPositiveButton("Okay", null);
-                builder2.show();
-                return;
-            }
-            CustomManager.this.processDuplicateLists();
-        }
-    }
-
-    private class PolicyContent {
+    private static class PolicyContent {
         private final int base;
         private final String policy;
         private int current = 0;

@@ -15,7 +15,6 @@
     <string name="alert_dialog_delete">Delete</string>
     <string name="alert_dialog_fail">Fail</string>
     <string name="alert_dialog_feat">Choose Feat</string>
-    <string name="alert_dialog_import">Import</string>
     <string name="alert_dialog_new">New Character</string>
     <string name="alert_dialog_next">Next</string>
     <string name="alert_dialog_ok">Done</string>

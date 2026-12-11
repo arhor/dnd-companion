@@ -63,7 +63,6 @@ import io.github.arhor.dnd.companion.domain.CharacterResources;
 import io.github.arhor.dnd.companion.domain.CharacterSkills;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
 import io.github.arhor.dnd.companion.domain.CharacterStats;
-import io.github.arhor.dnd.companion.domain.CustomContentStatus;
 import io.github.arhor.dnd.companion.domain.CustomData;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.MulticlassData;

@@ -437,50 +437,50 @@ public class CustomListContainer {
         return "";
     }
 
-    public void removeObjectOfTypeAndPosition(int i, int i2) {
-        if (i == 0 && this.backgrounds.size() > i2) {
-            this.backgrounds.remove(i2);
+    public void removeObjectOfTypeAndPosition(final int type, final int position) {
+        if (type == 0 && this.backgrounds.size() > position) {
+            this.backgrounds.remove(position);
             return;
         }
-        if (i == 1 && this.races.size() > i2) {
-            this.races.remove(i2);
+        if (type == 1 && this.races.size() > position) {
+            this.races.remove(position);
             return;
         }
-        if (i == 2 && this.subraces.size() > i2) {
-            this.subraces.remove(i2);
+        if (type == 2 && this.subraces.size() > position) {
+            this.subraces.remove(position);
             return;
         }
-        if (i == 3 && this.classes.size() > i2) {
-            this.classes.remove(i2);
+        if (type == 3 && this.classes.size() > position) {
+            this.classes.remove(position);
             return;
         }
-        if (i == 4 && this.archetypes.size() > i2) {
-            this.archetypes.remove(i2);
+        if (type == 4 && this.archetypes.size() > position) {
+            this.archetypes.remove(position);
             return;
         }
-        if (i == 5 && this.sharedFeatures.size() > i2) {
-            this.sharedFeatures.remove(i2);
+        if (type == 5 && this.sharedFeatures.size() > position) {
+            this.sharedFeatures.remove(position);
             return;
         }
-        if (i == 6 && this.sharedFeatureMenus.size() > i2) {
-            this.sharedFeatureMenus.remove(i2);
+        if (type == 6 && this.sharedFeatureMenus.size() > position) {
+            this.sharedFeatureMenus.remove(position);
             return;
         }
-        if (i == 7 && this.menuEntries.size() > i2) {
-            this.menuEntries.remove(i2);
+        if (type == 7 && this.menuEntries.size() > position) {
+            this.menuEntries.remove(position);
             return;
         }
-        if (i == 8 && this.feats.size() > i2) {
-            this.feats.remove(i2);
+        if (type == 8 && this.feats.size() > position) {
+            this.feats.remove(position);
             return;
         }
-        if (i == 9 && this.weapons.size() > i2) {
-            this.weapons.remove(i2);
+        if (type == 9 && this.weapons.size() > position) {
+            this.weapons.remove(position);
         } else {
-            if (i != 10 || this.armor.size() <= i2) {
+            if (type != 10 || this.armor.size() <= position) {
                 return;
             }
-            this.armor.remove(i2);
+            this.armor.remove(position);
         }
     }
 
