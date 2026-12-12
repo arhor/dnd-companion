@@ -32,9 +32,7 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -3489,7 +3487,6 @@ public class MainActivity extends AppCompatActivity {
         calendar.setTimeInMillis(timestamp.getTime());
         calendar.add(14, timeZone.getOffset(calendar.getTimeInMillis()));
         calendar.getTime();
-        new SimpleDateFormat("EEE MMM dd HH:mm:ss 'GMT' yyyy").setTimeZone(TimeZone.getDefault());
         return new SimpleDateFormat("MMM dd, yyyy h:mm a").format(calendar.getTime());
     }
 
@@ -3497,44 +3494,62 @@ public class MainActivity extends AppCompatActivity {
         this.dbTools.deleteBackup(characterNumber);
     }
 
+    // >>>
     public void initializeManagerData() {
-        StringBuilder rawJson = new StringBuilder();
-        try (InputStream input = getResources().openRawResource(R.raw.custom_master_list);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) rawJson.append(line);
-        } catch (IOException error) {
-            Log.e("CustomData", "Unable to read built-in content", error);
+        final var json = new StringBuilder();
+        final var resources = getResources();
+
+        try (
+            final var reader = new BufferedReader(
+                new InputStreamReader(
+                    resources.openRawResource(
+                        R.raw.custom_master_list
+                    )
+                )
+            )
+        ) {
+            reader.lines().forEach(json::append);
+        } catch (IOException e) {
+            Log.e("CustomData", "Unable to read built-in content", e);
             return;
         }
+
         try {
-            this.customManager.hardcodedLists.importCustomDataAsJSONObject(new JSONObject(rawJson.toString()));
-            String customJson = this.dbTools.getCustomJSONString();
+            customManager.hardcodedLists.importCustomDataAsJSONObject(
+                new JSONObject(
+                    json.toString()
+                )
+            );
+
+            String customJson = dbTools.getCustomJSONString();
             if ("TABLE_IS_EMPTY".equals(customJson)) {
-                this.dbTools.setCustomJSONString("");
+                dbTools.setCustomJSONString("");
             } else if (customJson != null && !customJson.isEmpty()) {
                 try {
-                    this.customManager.importedLists.importCustomDataAsJSONObject(new JSONObject(customJson));
-                } catch (JSONException error) {
+                    customManager.importedLists.importCustomDataAsJSONObject(new JSONObject(customJson));
+                } catch (JSONException e) {
                     Log.i("JSON Table", "Custom data is invalid");
                 }
             }
-            String updateJson = this.dbTools.getContentUpdateJSONString();
+
+            String updateJson = dbTools.getContentUpdateJSONString();
             if ("TABLE_IS_EMPTY".equals(updateJson)) {
-                this.dbTools.setContentUpdateJSONString("");
+                dbTools.setContentUpdateJSONString("");
             } else if (updateJson != null && !updateJson.isEmpty()) {
                 try {
-                    this.customManager.contentUpdateLists.importCustomDataAsJSONObject(new JSONObject(updateJson));
-                } catch (JSONException error) {
+                    customManager.contentUpdateLists.importCustomDataAsJSONObject(new JSONObject(updateJson));
+                } catch (JSONException e) {
                     Log.i("JSON Table", "Content update data is invalid");
                 }
             }
-            this.customManager.combineCustomLists();
-            this.customManager.initialized = true;
-        } catch (JSONException error) {
-            Log.e("External Error", "Invalid built-in custom data", error);
+
+            customManager.combineCustomLists();
+            customManager.initialized = true;
+        } catch (JSONException e) {
+            Log.e("External Error", "Invalid built-in custom data", e);
         }
     }
+    // <<<
 
     public class FragmentTracker {
         public int fragment_number;
