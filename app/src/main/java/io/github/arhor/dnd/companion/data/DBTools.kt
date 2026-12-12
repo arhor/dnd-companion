@@ -57,14 +57,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             )
             """.trimIndent()
         )
-        db.execSQL(
-            """
-            CREATE TABLE contentupdatedata (
-                dataId     INTEGER PRIMARY KEY,
-                jsonString TEXT    NOT NULL DEFAULT ''
-            )
-            """.trimIndent()
-        )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -300,7 +292,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                 db.execSQL("CREATE TABLE customimportdata ( dataId INTEGER PRIMARY KEY, jsonString TEXT NOT NULL DEFAULT '')")
             }
             if (oldVersion <= 12) {
-                db.execSQL("CREATE TABLE contentupdatedata ( dataId INTEGER PRIMARY KEY, jsonString TEXT NOT NULL DEFAULT '')")
                 return
             }
             return
@@ -562,6 +553,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             }
         }
 
+    // >>>
     var customJSONString: String?
         get() = readableDatabase.use { db ->
             db.rawQuery("SELECT * FROM customimportdata where dataId='1'", null).use {
@@ -585,32 +577,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             val contentValues = ContentValues()
             contentValues.put("jsonString", jsonString)
             db.update("customimportdata", contentValues, "dataId = '1'", null)
-        }
-    }
-
-    var contentUpdateJSONString: String?
-        get() = readableDatabase.use { db ->
-            db.rawQuery("SELECT * FROM contentupdatedata where dataId='1'", null).use {
-                if (it.moveToFirst()) {
-                    it.getString(1)
-                } else {
-                    "TABLE_IS_EMPTY"
-                }
-            }
-        }
-        set(jsonString) {
-            readableDatabase.use { db ->
-                val contentValues = ContentValues()
-                contentValues.put("jsonString", jsonString)
-                db.insert("contentupdatedata", null, contentValues)
-            }
-        }
-
-    fun updateContentUpdateJSONString(jsonString: String?) {
-        readableDatabase.use { db ->
-            val contentValues = ContentValues()
-            contentValues.put("jsonString", jsonString)
-            db.update("contentupdatedata", contentValues, "dataId = '1'", null)
         }
     }
 

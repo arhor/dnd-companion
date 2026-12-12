@@ -39,7 +39,6 @@ import io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog;
 public class CustomManager extends CustomListContainer {
     public String activeClass;
     public Character characterData;
-    public CustomListContainer contentUpdateLists;
     public CharacterCreationManager creationManager;
     public String downloadURL;
     public CustomListContainer duplicateLists;
@@ -59,7 +58,6 @@ public class CustomManager extends CustomListContainer {
         this.initialized = false;
         this.processcount = 0;
         this.hardcodedLists = new CustomListContainer();
-        this.contentUpdateLists = new CustomListContainer();
         this.importedLists = new CustomListContainer();
         this.duplicateLists = new CustomListContainer();
         this.backgrounds = new ArrayList<>();
@@ -375,39 +373,33 @@ public class CustomManager extends CustomListContainer {
     }
 
     public void combineCustomLists() {
-        FragmentActivity fragmentActivity;
-        CustomListContainer customListContainer = new CustomListContainer();
-        customListContainer.mergeLists(this.hardcodedLists);
-        if (this.contentUpdateLists.version > this.hardcodedLists.version) {
-            customListContainer.mergeLists(this.contentUpdateLists);
-        } else if (this.contentUpdateLists.version > 0 && (fragmentActivity = this.fragmentActivity) != null) {
-            ((MainActivity) fragmentActivity).dbTools.updateContentUpdateJSONString("");
-        }
-        customListContainer.mergeLists(this.importedLists);
-        this.backgrounds = customListContainer.backgrounds;
-        this.races = customListContainer.races;
-        this.subraces = customListContainer.subraces;
-        this.classes = customListContainer.classes;
-        this.archetypes = customListContainer.archetypes;
-        this.sharedFeatures = customListContainer.sharedFeatures;
-        this.sharedFeatureMenus = customListContainer.sharedFeatureMenus;
-        this.menuEntries = customListContainer.menuEntries;
-        this.feats = customListContainer.feats;
-        this.weapons = customListContainer.weapons;
-        this.armor = customListContainer.armor;
+        final var container = new CustomListContainer();
+
+        container.mergeLists(hardcodedLists);
+        container.mergeLists(importedLists);
+
+        backgrounds = container.backgrounds;
+        races = container.races;
+        subraces = container.subraces;
+        classes = container.classes;
+        archetypes = container.archetypes;
+        sharedFeatures = container.sharedFeatures;
+        sharedFeatureMenus = container.sharedFeatureMenus;
+        menuEntries = container.menuEntries;
+        feats = container.feats;
+        weapons = container.weapons;
+        armor = container.armor;
     }
 
-    public int importJSONObjectFromString(String str) {
+    public void importJSONObjectFromString(String str) {
         if (str.length() < 2) {
-            return -2;
+            return;
         }
         try {
             JSONObject jSONObject = new JSONObject(str);
             this.importedObject = jSONObject;
             loadImportedJSONObject(jSONObject);
-            return 0;
         } catch (Exception unused) {
-            return -1;
         }
     }
 

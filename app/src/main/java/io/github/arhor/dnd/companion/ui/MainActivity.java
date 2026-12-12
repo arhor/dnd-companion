@@ -3532,17 +3532,6 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            String updateJson = dbTools.getContentUpdateJSONString();
-            if ("TABLE_IS_EMPTY".equals(updateJson)) {
-                dbTools.setContentUpdateJSONString("");
-            } else if (updateJson != null && !updateJson.isEmpty()) {
-                try {
-                    customManager.contentUpdateLists.importCustomDataAsJSONObject(new JSONObject(updateJson));
-                } catch (JSONException e) {
-                    Log.i("JSON Table", "Content update data is invalid");
-                }
-            }
-
             customManager.combineCustomLists();
             customManager.initialized = true;
         } catch (JSONException e) {
