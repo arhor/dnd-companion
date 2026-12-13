@@ -49,14 +49,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             )
             """.trimIndent()
         )
-        db.execSQL(
-            """
-            CREATE TABLE customimportdata (
-                dataId     INTEGER PRIMARY KEY,
-                jsonString TEXT    NOT NULL DEFAULT ''
-            )
-            """.trimIndent()
-        )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -288,9 +280,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                     """.trimIndent()
                 )
             }
-            if (oldVersion <= 11) {
-                db.execSQL("CREATE TABLE customimportdata ( dataId INTEGER PRIMARY KEY, jsonString TEXT NOT NULL DEFAULT '')")
-            }
             if (oldVersion <= 12) {
                 return
             }
@@ -326,7 +315,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         )
     }
 
-    fun insertData(data: java.util.HashMap<String?, String?>) {
+    fun insertData(data: Map<String?, String?>) {
         writableDatabase.use { db ->
             val values = ContentValues()
             data.forEach { (key, value) -> values.put(key, value) }
@@ -334,39 +323,39 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         }
     }
 
-    fun updateData(data: java.util.HashMap<String?, String?>) {
+    fun updateData(data: Map<String?, String?>) {
         writableDatabase.use { db ->
             val values = ContentValues()
-            data.forEach { (key: String?, value: String?) -> values.put(key, value) }
+            data.forEach { (key, value) -> values.put(key, value) }
             db.update("characterdata", values, "dataId = ?", arrayOf(data["dataId"]))
         }
     }
 
-    val allData: ArrayList<HashMap<String?, String?>?>
-        get() {
-            val result = java.util.ArrayList<java.util.HashMap<String?, String?>?>()
+    val allData: MutableList<MutableMap<String, String?>>
+        get() = ArrayList<MutableMap<String, String?>>().apply {
             writableDatabase.use { db ->
                 db.rawQuery("SELECT * FROM characterdata", null).use { cursor ->
                     if (cursor.moveToFirst()) {
                         do {
-                            val map = HashMap<String?, String?>()
-                            map["dataId"] = cursor.getString(0)
-                            map["charNumber"] = cursor.getString(1)
-                            map["varName"] = cursor.getString(2)
-                            map["varValue"] = cursor.getString(3)
-                            result.add(map)
+                            add(
+                                HashMap<String, String?>(4).apply {
+                                    put("dataId", cursor.getString(0))
+                                    put("charNumber", cursor.getString(1))
+                                    put("varName", cursor.getString(2))
+                                    put("varValue", cursor.getString(3))
+                                }
+                            )
                         } while (cursor.moveToNext())
                     }
                 }
             }
-            return result
         }
 
     fun getCharacterInfo(
         characterNumber: String?,
         tableName: String?
-    ): java.util.HashMap<String?, String?> {
-        val result = java.util.HashMap<String?, String?>()
+    ): MutableMap<String, String?> {
+        val result = HashMap<String, String?>()
         readableDatabase.use { db ->
             db.rawQuery(
                 "SELECT * FROM $tableName where dataId='$characterNumber'",
@@ -422,19 +411,19 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         return result
     }
 
-    fun getDataInfo(characterNumber: String?): java.util.HashMap<String?, String?> {
+    fun getDataInfo(characterNumber: String?): MutableMap<String, String?> {
         return getCharacterInfo(characterNumber, "characterdata")
     }
 
     fun deleteCharacter(characterNumber: Int) {
         writableDatabase.use { db ->
-            db.execSQL("DELETE FROM  characterdata where dataId='$characterNumber'")
+            db.execSQL("DELETE FROM  characterdata WHERE dataId='$characterNumber'")
         }
     }
 
     fun changeCharacterNumber(characterNumber: Int) {
         writableDatabase.use { db ->
-            db.execSQL("UPDATE characterdata SET dataId = dataId - 1 where dataId>'$characterNumber'")
+            db.execSQL("UPDATE characterdata SET dataId = dataId - 1 WHERE dataId>'$characterNumber'")
         }
     }
 
@@ -503,15 +492,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         }
     }
 
-    fun updateBackground(colorCode: Int) {
-        readableDatabase.use { db ->
-            val values = ContentValues().apply {
-                put("backgroundColor", colorCode.toString())
-            }
-            db.update("characterlist", values, "dataId = '1'", null)
-        }
-    }
-
     fun insertBackup(data: MutableMap<String?, String?>, maxBackupEntries: Long) {
         writableDatabase.use { db ->
             val values = ContentValues().apply {
@@ -530,7 +510,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         }
     }
 
-    fun getBackupInfo(characterNumber: String?): java.util.HashMap<String?, String?> {
+    fun getBackupInfo(characterNumber: String?): MutableMap<String, String?> {
         return getCharacterInfo(characterNumber, "characterbackups")
     }
 
@@ -552,33 +532,6 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
                 }.toMutableList()
             }
         }
-
-    // >>>
-    var customJSONString: String?
-        get() = readableDatabase.use { db ->
-            db.rawQuery("SELECT * FROM customimportdata where dataId='1'", null).use {
-                if (it.moveToFirst()) {
-                    it.getString(1)
-                } else {
-                    "TABLE_IS_EMPTY"
-                }
-            }
-        }
-        set(jsonString) {
-            readableDatabase.use { db ->
-                val contentValues = ContentValues()
-                contentValues.put("jsonString", jsonString)
-                db.insert("customimportdata", null, contentValues)
-            }
-        }
-
-    fun updateCustomJSONString(jsonString: String?) {
-        readableDatabase.use { db ->
-            val contentValues = ContentValues()
-            contentValues.put("jsonString", jsonString)
-            db.update("customimportdata", contentValues, "dataId = '1'", null)
-        }
-    }
 
     companion object {
         private val commonCharacterColumns = """

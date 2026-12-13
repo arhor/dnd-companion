@@ -45,7 +45,6 @@ public class CustomManager extends CustomListContainer {
     public Stack<FeatureTracker> featureStack;
     public FragmentActivity fragmentActivity;
     public CustomListContainer hardcodedLists;
-    public CustomListContainer importedLists;
     public JSONObject importedObject;
     public boolean initialized;
     public int prelevelConMod;
@@ -58,7 +57,6 @@ public class CustomManager extends CustomListContainer {
         this.initialized = false;
         this.processcount = 0;
         this.hardcodedLists = new CustomListContainer();
-        this.importedLists = new CustomListContainer();
         this.duplicateLists = new CustomListContainer();
         this.backgrounds = new ArrayList<>();
         this.races = new ArrayList<>();
@@ -115,209 +113,11 @@ public class CustomManager extends CustomListContainer {
         return 0;
     }
 
-    public void loadImportedJSONObject(JSONObject jSONObject) {
-        CustomListContainer customListContainer = new CustomListContainer();
-        customListContainer.importCustomDataAsJSONObject(jSONObject);
-        CustomListContainer.CustomHashmapContainer customHashmapContainer = new CustomListContainer.CustomHashmapContainer();
-        if (customListContainer.backgrounds.size() > 0) {
-            if (this.importedLists.backgrounds.size() == 0) {
-                this.importedLists.backgrounds = customListContainer.backgrounds;
-            } else {
-                for (int i = 0; i < this.importedLists.backgrounds.size(); i++) {
-                    customHashmapContainer.backgrounds.put(this.importedLists.backgrounds.get(i).name.toLowerCase(), this.importedLists.backgrounds.get(i));
-                }
-                for (int i2 = 0; i2 < customListContainer.backgrounds.size(); i2++) {
-                    if (customHashmapContainer.backgrounds.containsKey(customListContainer.backgrounds.get(i2).name.toLowerCase())) {
-                        this.duplicateLists.backgrounds.add(customListContainer.backgrounds.get(i2));
-                    } else {
-                        customHashmapContainer.backgrounds.put(customListContainer.backgrounds.get(i2).name.toLowerCase(), customListContainer.backgrounds.get(i2));
-                        this.importedLists.backgrounds.add(customListContainer.backgrounds.get(i2));
-                    }
-                }
-            }
-        }
-        if (customListContainer.races.size() > 0) {
-            if (this.importedLists.races.size() == 0) {
-                this.importedLists.races = customListContainer.races;
-            } else {
-                for (int i3 = 0; i3 < this.importedLists.races.size(); i3++) {
-                    customHashmapContainer.races.put(this.importedLists.races.get(i3).name.toLowerCase(), this.importedLists.races.get(i3));
-                }
-                for (int i4 = 0; i4 < customListContainer.races.size(); i4++) {
-                    if (customHashmapContainer.races.containsKey(customListContainer.races.get(i4).name.toLowerCase())) {
-                        this.duplicateLists.races.add(customListContainer.races.get(i4));
-                    } else {
-                        customHashmapContainer.races.put(customListContainer.races.get(i4).name.toLowerCase(), customListContainer.races.get(i4));
-                        this.importedLists.races.add(customListContainer.races.get(i4));
-                    }
-                }
-            }
-        }
-        if (customListContainer.subraces.size() > 0) {
-            if (this.importedLists.subraces.size() == 0) {
-                this.importedLists.subraces = customListContainer.subraces;
-            } else {
-                for (int i5 = 0; i5 < this.importedLists.subraces.size(); i5++) {
-                    customHashmapContainer.subraces.put(this.importedLists.subraces.get(i5).name.toLowerCase(), this.importedLists.subraces.get(i5));
-                }
-                for (int i6 = 0; i6 < customListContainer.subraces.size(); i6++) {
-                    if (customHashmapContainer.subraces.containsKey(customListContainer.subraces.get(i6).name.toLowerCase())) {
-                        this.duplicateLists.subraces.add(customListContainer.subraces.get(i6));
-                    } else {
-                        customHashmapContainer.subraces.put(customListContainer.subraces.get(i6).name.toLowerCase(), customListContainer.subraces.get(i6));
-                        this.importedLists.subraces.add(customListContainer.subraces.get(i6));
-                    }
-                }
-            }
-        }
-        if (customListContainer.classes.size() > 0) {
-            if (this.importedLists.classes.size() == 0) {
-                this.importedLists.classes = customListContainer.classes;
-            } else {
-                for (int i7 = 0; i7 < this.importedLists.classes.size(); i7++) {
-                    customHashmapContainer.classes.put(this.importedLists.classes.get(i7).name.toLowerCase(), this.importedLists.classes.get(i7));
-                }
-                for (int i8 = 0; i8 < customListContainer.classes.size(); i8++) {
-                    if (customHashmapContainer.classes.containsKey(customListContainer.classes.get(i8).name.toLowerCase())) {
-                        this.duplicateLists.classes.add(customListContainer.classes.get(i8));
-                    } else {
-                        customHashmapContainer.classes.put(customListContainer.classes.get(i8).name.toLowerCase(), customListContainer.classes.get(i8));
-                        this.importedLists.classes.add(customListContainer.classes.get(i8));
-                    }
-                }
-            }
-        }
-        if (customListContainer.archetypes.size() > 0) {
-            if (this.importedLists.archetypes.size() == 0) {
-                this.importedLists.archetypes = customListContainer.archetypes;
-            } else {
-                for (int i9 = 0; i9 < this.importedLists.archetypes.size(); i9++) {
-                    customHashmapContainer.archetypes.put(this.importedLists.archetypes.get(i9).name.toLowerCase(), this.importedLists.archetypes.get(i9));
-                }
-                for (int i10 = 0; i10 < customListContainer.archetypes.size(); i10++) {
-                    if (customHashmapContainer.archetypes.containsKey(customListContainer.archetypes.get(i10).name.toLowerCase())) {
-                        this.duplicateLists.archetypes.add(customListContainer.archetypes.get(i10));
-                    } else {
-                        customHashmapContainer.archetypes.put(customListContainer.archetypes.get(i10).name.toLowerCase(), customListContainer.archetypes.get(i10));
-                        this.importedLists.archetypes.add(customListContainer.archetypes.get(i10));
-                    }
-                }
-            }
-        }
-        if (customListContainer.sharedFeatures.size() > 0) {
-            if (this.importedLists.sharedFeatures.size() == 0) {
-                this.importedLists.sharedFeatures = customListContainer.sharedFeatures;
-            } else {
-                for (int i11 = 0; i11 < this.importedLists.sharedFeatures.size(); i11++) {
-                    customHashmapContainer.sharedFeatures.put(this.importedLists.sharedFeatures.get(i11).name.toLowerCase(), this.importedLists.sharedFeatures.get(i11));
-                }
-                for (int i12 = 0; i12 < customListContainer.sharedFeatures.size(); i12++) {
-                    if (customHashmapContainer.sharedFeatures.containsKey(customListContainer.sharedFeatures.get(i12).name.toLowerCase())) {
-                        this.duplicateLists.sharedFeatures.add(customListContainer.sharedFeatures.get(i12));
-                    } else {
-                        customHashmapContainer.sharedFeatures.put(customListContainer.sharedFeatures.get(i12).name.toLowerCase(), customListContainer.sharedFeatures.get(i12));
-                        this.importedLists.sharedFeatures.add(customListContainer.sharedFeatures.get(i12));
-                    }
-                }
-            }
-        }
-        if (customListContainer.sharedFeatureMenus.size() > 0) {
-            if (this.importedLists.sharedFeatureMenus.size() == 0) {
-                this.importedLists.sharedFeatureMenus = customListContainer.sharedFeatureMenus;
-            } else {
-                for (int i13 = 0; i13 < this.importedLists.sharedFeatureMenus.size(); i13++) {
-                    customHashmapContainer.sharedFeatureMenus.put(this.importedLists.sharedFeatureMenus.get(i13).name.toLowerCase(), this.importedLists.sharedFeatureMenus.get(i13));
-                }
-                for (int i14 = 0; i14 < customListContainer.sharedFeatureMenus.size(); i14++) {
-                    if (customHashmapContainer.sharedFeatureMenus.containsKey(customListContainer.sharedFeatureMenus.get(i14).name.toLowerCase())) {
-                        this.duplicateLists.sharedFeatureMenus.add(customListContainer.sharedFeatureMenus.get(i14));
-                    } else {
-                        customHashmapContainer.sharedFeatureMenus.put(customListContainer.sharedFeatureMenus.get(i14).name.toLowerCase(), customListContainer.sharedFeatureMenus.get(i14));
-                        this.importedLists.sharedFeatureMenus.add(customListContainer.sharedFeatureMenus.get(i14));
-                    }
-                }
-            }
-        }
-        if (customListContainer.menuEntries.size() > 0) {
-            if (this.importedLists.menuEntries.size() == 0) {
-                this.importedLists.menuEntries = customListContainer.menuEntries;
-            } else {
-                for (int i15 = 0; i15 < this.importedLists.menuEntries.size(); i15++) {
-                    customHashmapContainer.menuEntries.put(this.importedLists.menuEntries.get(i15).menuName.toLowerCase() + this.importedLists.menuEntries.get(i15).name.toLowerCase(), this.importedLists.menuEntries.get(i15));
-                }
-                for (int i16 = 0; i16 < customListContainer.menuEntries.size(); i16++) {
-                    if (customHashmapContainer.sharedFeatureMenus.containsKey(customListContainer.menuEntries.get(i16).menuName.toLowerCase() + customListContainer.menuEntries.get(i16).name.toLowerCase())) {
-                        this.duplicateLists.menuEntries.add(customListContainer.menuEntries.get(i16));
-                    } else {
-                        customHashmapContainer.menuEntries.put(customListContainer.menuEntries.get(i16).menuName.toLowerCase() + customListContainer.menuEntries.get(i16).name.toLowerCase(), customListContainer.menuEntries.get(i16));
-                        this.importedLists.menuEntries.add(customListContainer.menuEntries.get(i16));
-                    }
-                }
-            }
-        }
-        if (customListContainer.feats.size() > 0) {
-            if (this.importedLists.feats.size() == 0) {
-                this.importedLists.feats = customListContainer.feats;
-            } else {
-                for (int i17 = 0; i17 < this.importedLists.feats.size(); i17++) {
-                    customHashmapContainer.feats.put(this.importedLists.feats.get(i17).name.toLowerCase(), this.importedLists.feats.get(i17));
-                }
-                for (int i18 = 0; i18 < customListContainer.feats.size(); i18++) {
-                    if (customHashmapContainer.feats.containsKey(customListContainer.feats.get(i18).name.toLowerCase())) {
-                        this.duplicateLists.feats.add(customListContainer.feats.get(i18));
-                    } else {
-                        customHashmapContainer.feats.put(customListContainer.feats.get(i18).name.toLowerCase(), customListContainer.feats.get(i18));
-                        this.importedLists.feats.add(customListContainer.feats.get(i18));
-                    }
-                }
-            }
-        }
-        if (customListContainer.weapons.size() > 0) {
-            if (this.importedLists.weapons.size() == 0) {
-                this.importedLists.weapons = customListContainer.weapons;
-            } else {
-                for (int i19 = 0; i19 < this.importedLists.weapons.size(); i19++) {
-                    customHashmapContainer.weapons.put(this.importedLists.weapons.get(i19).name.toLowerCase(), this.importedLists.weapons.get(i19));
-                }
-                for (int i20 = 0; i20 < customListContainer.weapons.size(); i20++) {
-                    if (customHashmapContainer.weapons.containsKey(customListContainer.weapons.get(i20).name.toLowerCase())) {
-                        this.duplicateLists.weapons.add(customListContainer.weapons.get(i20));
-                    } else {
-                        customHashmapContainer.weapons.put(customListContainer.weapons.get(i20).name.toLowerCase(), customListContainer.weapons.get(i20));
-                        this.importedLists.weapons.add(customListContainer.weapons.get(i20));
-                    }
-                }
-            }
-        }
-        if (customListContainer.armor.size() > 0) {
-            if (this.importedLists.armor.size() == 0) {
-                this.importedLists.armor = customListContainer.armor;
-                return;
-            }
-            for (int i21 = 0; i21 < this.importedLists.armor.size(); i21++) {
-                customHashmapContainer.armor.put(this.importedLists.armor.get(i21).name.toLowerCase(), this.importedLists.armor.get(i21));
-            }
-            for (int i22 = 0; i22 < customListContainer.armor.size(); i22++) {
-                if (customHashmapContainer.armor.containsKey(customListContainer.armor.get(i22).name.toLowerCase())) {
-                    this.duplicateLists.armor.add(customListContainer.armor.get(i22));
-                } else {
-                    customHashmapContainer.armor.put(customListContainer.armor.get(i22).name.toLowerCase(), customListContainer.armor.get(i22));
-                    this.importedLists.armor.add(customListContainer.armor.get(i22));
-                }
-            }
-        }
-    }
-
     public void processDuplicateLists() {
-        if (!this.duplicateLists.isEmpty()) {
-            showCustomDuplicateDialog();
+        if (duplicateLists.isEmpty()) {
             return;
         }
-        FragmentActivity fragmentActivity = this.fragmentActivity;
-        if (fragmentActivity != null) {
-            ((MainActivity) fragmentActivity).dbTools.updateCustomJSONString(this.importedLists.getListContainerAsJSONObject().toString());
-        }
-        combineCustomLists();
+        showCustomDuplicateDialog();
     }
 
     public void replaceDuplicate(boolean z, boolean z2) {
@@ -327,9 +127,6 @@ public class CustomManager extends CustomListContainer {
                 replaceDuplicate(z, true);
             }
         } else {
-            if (z) {
-                this.importedLists.replaceCustomObject(this.duplicateLists.getFirst());
-            }
             this.duplicateLists.removeFirstCustomObject();
             if (z2) {
                 return;
@@ -341,66 +138,40 @@ public class CustomManager extends CustomListContainer {
     public void showCustomDuplicateDialog() {
         String[] strArr = {"Background", "Race", "Subrace", "Class", "Archetype", "SharedClassFeature", "SharedClassFeatureMenu", "MenuEntry", "Feat", "Weapon", "Armor"};
         CharSequence[] charSequenceArr = {"Do this for remaining duplicates"};
-        new ArrayList();
         int firstCode = this.duplicateLists.getFirstCode();
         if (firstCode < 0 || firstCode >= 11) {
             return;
         }
-        new AlertDialog.Builder(new ContextThemeWrapper(this.fragmentActivity, R.style.CharacterDialog)).setTitle("Duplicate Custom " + strArr[firstCode]).setMessage(this.duplicateLists.getFirstName() + " already exists").setMultiChoiceItems(charSequenceArr, null, new DialogInterface.OnMultiChoiceClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.3
-            @Override // android.content.DialogInterface.OnMultiChoiceClickListener
-            public void onClick(DialogInterface dialogInterface, int i, boolean z) {
-                CustomManager.this.duplicateLists.repeat = z;
-            }
-        }).setPositiveButton("Replace", new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.2
-            @Override // android.content.DialogInterface.OnClickListener
-            public void onClick(DialogInterface dialogInterface, int i) {
-                CustomManager.this.replaceDuplicate(true, false);
-            }
-        }).setNegativeButton("Skip", new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.domain.CustomManager.1
-            @Override // android.content.DialogInterface.OnClickListener
-            public void onClick(DialogInterface dialogInterface, int i) {
-                CustomManager.this.replaceDuplicate(false, false);
-            }
-        }).create().show();
+        new AlertDialog.Builder(new ContextThemeWrapper(fragmentActivity, R.style.CharacterDialog))
+            .setTitle("Duplicate Custom " + strArr[firstCode])
+            .setMessage(duplicateLists.getFirstName() + " already exists")
+            .setMultiChoiceItems(charSequenceArr, null, (dialogInterface, i, z) -> duplicateLists.repeat = z)
+            .setPositiveButton("Replace", (dialogInterface, i) -> replaceDuplicate(true, false))
+            .setNegativeButton("Skip", (dialogInterface, i) -> replaceDuplicate(false, false))
+            .create()
+            .show();
     }
 
     public void showCustomControlDialog() {
         FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
         CustomControlDialog customControlDialog = new CustomControlDialog();
-        customControlDialog.container = this.importedLists;
+        customControlDialog.container = new CustomListContainer();
         customControlDialog.customManager = this;
         customControlDialog.show(supportFragmentManager, "custom_control_dialog");
     }
 
     public void combineCustomLists() {
-        final var container = new CustomListContainer();
-
-        container.mergeLists(hardcodedLists);
-        container.mergeLists(importedLists);
-
-        backgrounds = container.backgrounds;
-        races = container.races;
-        subraces = container.subraces;
-        classes = container.classes;
-        archetypes = container.archetypes;
-        sharedFeatures = container.sharedFeatures;
-        sharedFeatureMenus = container.sharedFeatureMenus;
-        menuEntries = container.menuEntries;
-        feats = container.feats;
-        weapons = container.weapons;
-        armor = container.armor;
-    }
-
-    public void importJSONObjectFromString(String str) {
-        if (str.length() < 2) {
-            return;
-        }
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            this.importedObject = jSONObject;
-            loadImportedJSONObject(jSONObject);
-        } catch (Exception unused) {
-        }
+        backgrounds = hardcodedLists.backgrounds;
+        races = hardcodedLists.races;
+        subraces = hardcodedLists.subraces;
+        classes = hardcodedLists.classes;
+        archetypes = hardcodedLists.archetypes;
+        sharedFeatures = hardcodedLists.sharedFeatures;
+        sharedFeatureMenus = hardcodedLists.sharedFeatureMenus;
+        menuEntries = hardcodedLists.menuEntries;
+        feats = hardcodedLists.feats;
+        weapons = hardcodedLists.weapons;
+        armor = hardcodedLists.armor;
     }
 
     public void startCreationProcess() {
@@ -1153,8 +924,7 @@ public class CustomManager extends CustomListContainer {
                 }
             } else if (customClass.equipment.get(i2) instanceof CustomClass.ArmorEquipment) {
                 arrayList2.add(customClass.equipment.get(i2));
-            } else if (customClass.equipment.get(i2) instanceof CustomClass.SelectEquipment) {
-                CustomClass.SelectEquipment selectEquipment = (CustomClass.SelectEquipment) customClass.equipment.get(i2);
+            } else if (customClass.equipment.get(i2) instanceof CustomClass.SelectEquipment selectEquipment) {
                 for (int i3 = 0; i3 < selectEquipment.entries.size(); i3++) {
                     if (selectEquipment.entries.get(i3) instanceof CustomClass.WeaponEquipment) {
                         if (list.size() > i2 && list.get(i2).intValue() == i3) {
@@ -1164,8 +934,7 @@ public class CustomManager extends CustomListContainer {
                                 i++;
                             }
                         }
-                    } else if (selectEquipment.entries.get(i3) instanceof CustomClass.SelectEquipment) {
-                        CustomClass.SelectEquipment selectEquipment2 = (CustomClass.SelectEquipment) selectEquipment.entries.get(i3);
+                    } else if (selectEquipment.entries.get(i3) instanceof CustomClass.SelectEquipment selectEquipment2) {
                         for (int i4 = 0; i4 < selectEquipment2.entries.size(); i4++) {
                             if (selectEquipment2.entries.get(i4) instanceof CustomClass.WeaponEquipment) {
                                 if (list.size() > i2 && list.get(i2).intValue() == i3) {

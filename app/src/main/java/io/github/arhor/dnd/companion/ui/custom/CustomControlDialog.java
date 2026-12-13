@@ -39,7 +39,6 @@ public class CustomControlDialog extends DialogFragment {
     public CustomManager customManager;
 
     private CustomAdapter customAdapter;
-    private boolean change = false;
     private final List<DataString> customList = new ArrayList<>();
 
     public final View.OnClickListener deleteDataClickListener = view -> {
@@ -75,23 +74,8 @@ public class CustomControlDialog extends DialogFragment {
         return builder.create();
     }
 
-    @Override
-    public void onDismiss(@NonNull final DialogInterface dialog) {
-        if (change && customManager != null) {
-            if (customManager.fragmentActivity instanceof MainActivity activity) {
-                Optional.ofNullable(customManager.importedLists)
-                    .map(CustomListContainer::getListContainerAsJSONObject)
-                    .map(JSONObject::toString)
-                    .ifPresent(activity.dbTools::updateCustomJSONString);
-            }
-            customManager.combineCustomLists();
-        }
-        super.onDismiss(dialog);
-    }
-
     private void onAlertDialogRemoveClick(final int type, final int position) {
         container.removeObjectOfTypeAndPosition(type, position);
-        change = true;
         buildCustomList();
         customAdapter.notifyDataSetChanged();
     }

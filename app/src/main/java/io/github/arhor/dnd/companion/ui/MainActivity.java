@@ -3457,19 +3457,6 @@ public class MainActivity extends AppCompatActivity {
         view.setAllCaps(false);
     }
 
-    @Override
-    protected void onActivityResult(int i, int i2, Intent intent) {
-        if (i == 55) {
-            if (i2 == -1 && intent.hasExtra("result")) {
-                this.customManager.importJSONObjectFromString(Objects.requireNonNull(intent.getStringExtra("result")));
-                this.customManager.processDuplicateLists();
-                return;
-            }
-            return;
-        }
-        super.onActivityResult(i, i2, intent);
-    }
-
     public int getVersion() {
         try {
             if (Build.VERSION.SDK_INT >= 33) {
@@ -3520,17 +3507,6 @@ public class MainActivity extends AppCompatActivity {
                     json.toString()
                 )
             );
-
-            String customJson = dbTools.getCustomJSONString();
-            if ("TABLE_IS_EMPTY".equals(customJson)) {
-                dbTools.setCustomJSONString("");
-            } else if (customJson != null && !customJson.isEmpty()) {
-                try {
-                    customManager.importedLists.importCustomDataAsJSONObject(new JSONObject(customJson));
-                } catch (JSONException e) {
-                    Log.i("JSON Table", "Custom data is invalid");
-                }
-            }
 
             customManager.combineCustomLists();
             customManager.initialized = true;
