@@ -153,14 +153,6 @@ public class Character {
         this.saveToDB = 4095;
     }
 
-    public boolean hasClassFeature(String str, String str2) {
-        return true;
-    }
-
-    public boolean setOffenseResource(int i, int i2) {
-        return true;
-    }
-
     public void updateCharacter(Character characterVar) {
         this.characterNumber = characterVar.characterNumber;
         this.proficiencyBonus = characterVar.proficiencyBonus;
@@ -231,14 +223,6 @@ public class Character {
         return false;
     }
 
-    /* JADX WARN: Code duplicated, block: B:12:0x0029  */
-    /* JADX WARN: Code duplicated, block: B:42:0x005e  */
-    /* JADX WARN: Code duplicated, block: B:45:0x0065  */
-    /* JADX WARN: Code duplicated, block: B:47:0x0073  */
-    /* JADX WARN: Code duplicated, block: B:55:0x0080  */
-    /* JADX WARN: Code duplicated, block: B:67:0x0097 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:68:0x0099  */
-    /* JADX WARN: Code duplicated, block: B:93:0x009a A[SYNTHETIC] */
     public int getMaxArmor() {
         int i;
         int i2;
@@ -345,19 +329,6 @@ public class Character {
         return i;
     }
 
-    public void forceFullSave() {
-        this.featCode.saveData = true;
-        this.classTracker.saveData = true;
-        this.weaponList.saveData = true;
-        this.abilityScores.saveData = true;
-        this.skillInfo.saveData = true;
-        this.spellList.saveData = true;
-        this.noteList.saveData = true;
-        this.hitDiceList.saveData = true;
-        this.classResource.saveData = true;
-        this.saveToDB = 4095;
-    }
-
     public boolean isClass(String str) {
         return this.customData.isClass(str);
     }
@@ -384,10 +355,6 @@ public class Character {
 
     public String getArchetypeNameForClass(String str) {
         return this.customData.getArchetypeNameForClass(str);
-    }
-
-    public boolean hasArchetypeForClass(String str) {
-        return this.customData.hasArchetypeForClass(str);
     }
 
     public boolean hasClassFeature(String str) {
@@ -587,7 +554,6 @@ public class Character {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:10:0x0044  */
     public void updateFeatCodesAndCustomData(String str) {
         String str2;
         String strSubstring = "";
@@ -642,48 +608,6 @@ public class Character {
         return z;
     }
 
-    public int getResourceRemaining(int i) {
-        CustomData.ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i));
-        if (resourceByName == null) {
-            return 0;
-        }
-        return resourceByName.current;
-    }
-
-    public boolean setResourceRemaining(int i, int i2) {
-        boolean z;
-        String resourceNameByCode = getResourceNameByCode(i);
-        if (this.customData.hasResource(resourceNameByCode)) {
-            z = true;
-        } else {
-            this.customData.addResource(resourceNameByCode);
-            z = false;
-        }
-        this.customData.getResourceByName(resourceNameByCode).current = i2;
-        return z;
-    }
-
-    public boolean setResourceRemainingToMax(int i) {
-        boolean z;
-        String resourceNameByCode = getResourceNameByCode(i);
-        if (this.customData.hasResource(resourceNameByCode)) {
-            z = true;
-        } else {
-            this.customData.addResource(resourceNameByCode);
-            z = false;
-        }
-        this.customData.getResourceByName(resourceNameByCode).setCurrentToMax();
-        return z;
-    }
-
-    public int getResourceExtra(int i) {
-        CustomData.ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i));
-        if (resourceByName == null) {
-            return 0;
-        }
-        return resourceByName.dieSize;
-    }
-
     public boolean setResourceExtra(int i, int i2) {
         boolean z;
         String resourceNameByCode = getResourceNameByCode(i);
@@ -697,34 +621,9 @@ public class Character {
         return z;
     }
 
-    public String getResourceName(int i) {
-        CustomData.ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i));
-        if (resourceByName == null) {
-            return "";
-        }
-        return resourceByName.getDisplayName();
-    }
-
-    public boolean setResourceName(int i, String str) {
-        return this.classResource.setName(i, str);
-    }
-
     public boolean getResourceWithDisplayCodeIsSpendable(int i) {
         CustomData.ResourceEntry resourceEntryWithDisplayCode = this.customData.getResourceEntryWithDisplayCode(i);
         return resourceEntryWithDisplayCode != null && resourceEntryWithDisplayCode.typeCode == 0;
-    }
-
-    public int getOffenseResource(int i) {
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = this.customData.getResourceEntryWithDisplayCode(i + 301);
-        if (resourceEntryWithDisplayCode == null) {
-            return 0;
-        }
-        for (int i2 = 1; i2 < 13; i2++) {
-            if (getResourceNameByCode(i2).equalsIgnoreCase(resourceEntryWithDisplayCode.name)) {
-                return i2;
-            }
-        }
-        return 0;
     }
 
     public boolean setOffenseResourceWithRemaining(int i, int i2, int i3) {
