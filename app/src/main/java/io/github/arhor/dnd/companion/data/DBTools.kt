@@ -132,80 +132,32 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             if (oldVersion <= 6) {
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN featCode TEXT DEFAULT ''")
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN multiclassFeatures TEXT DEFAULT ''")
-                val str =
-                    StringBuilder("currentLevel || ',' || classCode || ',' || archetypeCode || ',10,10'")
-
-                for (i20 in 0..9) {
-                    str.append(" || ',' || classFeaturesA").append(i20)
-                }
-                for (i21 in 0..9) {
-                    str.append(" || ',' || classFeaturesB").append(i21)
-                }
-                db.execSQL("UPDATE characterdata SET multiclassFeatures = $str")
+                db.execSQL(
+                    "UPDATE characterdata SET multiclassFeatures = currentLevel || ',' || classCode || ',' || archetypeCode || ',10,10' || ',' || classFeaturesA0 || ',' || classFeaturesA1 || ',' || classFeaturesA2 || ',' || classFeaturesA3 || ',' || classFeaturesA4 || ',' || classFeaturesA5 || ',' || classFeaturesA6 || ',' || classFeaturesA7 || ',' || classFeaturesA8 || ',' || classFeaturesA9 || ',' || classFeaturesB0 || ',' || classFeaturesB1 || ',' || classFeaturesB2 || ',' || classFeaturesB3 || ',' || classFeaturesB4 || ',' || classFeaturesB5 || ',' || classFeaturesB6 || ',' || classFeaturesB7 || ',' || classFeaturesB8 || ',' || classFeaturesB9"
+                )
             }
-            val str2 = StringBuilder()
             if (oldVersion <= 7) {
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN weaponList TEXT DEFAULT ''")
-                val str3 = StringBuilder("totalWeapons || '00'")
-                for (i22 in 0..9) {
-                    str3.append(" || '⊠' || weaponName").append(i22)
-                        .append(" || '⊠' || weaponRange").append(i22)
-                        .append(" || '⊠' || weaponCrit").append(i22)
-                        .append(" || '⊠' || weaponAbility").append(i22)
-                        .append(" || '⊠' || weaponAttackMagicBonus").append(i22)
-                        .append(" || '⊠' || weaponAttackMiscBonus").append(i22)
-                        .append(" || '⊠' || weaponDamageMagicBonus").append(i22)
-                        .append(" || '⊠' || weaponDamageMiscBonus").append(i22)
-                        .append(" || '⊠' || weaponProficient").append(i22)
-                        .append(" || '⊠' || weaponDamageAddAbility").append(i22)
-                        .append(" || '⊠' || weaponDamageTotalDice").append(i22)
-                    for (i23 in 0..3) {
-                        str3.append(" || '⊠' || weaponDamageDiceNumber").append(i22).append("_")
-                            .append(i23).append(" || '⊠' || weaponDamageDiceSize").append(i22)
-                            .append("_").append(i23)
-                    }
-                }
-                db.execSQL("UPDATE characterdata SET weaponList = $str3")
+                db.execSQL(WEAPON_LIST_MIGRATION)
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN abilityScores TEXT DEFAULT ''")
-                val str4 =
-                    StringBuilder("strScore || '⊠' || dexScore || '⊠' || conScore || '⊠' || intScore || '⊠' || wisScore || '⊠' || chaScore")
-                for (i24 in 0..5) {
-                    str4.append(" || '⊠' || saveProficiency").append(i24)
-                }
-                for (i25 in 0..5) {
-                    str4.append(" || '⊠' || miscSaveBonus").append(i25)
-                }
-                db.execSQL("UPDATE characterdata SET abilityScores = " + str4.append(" || '⊠' || auraOfProtection"))
+                db.execSQL(
+                    "UPDATE characterdata SET abilityScores = strScore || '⊠' || dexScore || '⊠' || conScore || '⊠' || intScore || '⊠' || wisScore || '⊠' || chaScore || '⊠' || saveProficiency0 || '⊠' || saveProficiency1 || '⊠' || saveProficiency2 || '⊠' || saveProficiency3 || '⊠' || saveProficiency4 || '⊠' || saveProficiency5 || '⊠' || miscSaveBonus0 || '⊠' || miscSaveBonus1 || '⊠' || miscSaveBonus2 || '⊠' || miscSaveBonus3 || '⊠' || miscSaveBonus4 || '⊠' || miscSaveBonus5 || '⊠' || auraOfProtection"
+                )
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN skillInfo TEXT DEFAULT ''")
-                val str5 = StringBuilder("proficientSkills0")
-                for (i26 in 1..17) {
-                    str5.append(" || '⊠' || proficientSkills").append(i26)
-                }
-                for (i27 in 0..17) {
-                    str5.append(" || '⊠' || miscSkillBonus").append(i27)
-                }
-                for (i28 in 0..17) {
-                    str5.append(" || '⊠' || doubleSkillProficiency").append(i28)
-                }
-                for (i29 in 0..17) {
-                    str5.append(" || '⊠' || halfSkillProficiency").append(i29)
-                }
-                for (i30 in 0..17) {
-                    str5.append(" || '⊠' || roundUpHalfSkillProficiency").append(i30)
-                }
-                db.execSQL("UPDATE characterdata SET skillInfo = $str5")
+                db.execSQL(
+                    "UPDATE characterdata SET skillInfo = proficientSkills0 || '⊠' || proficientSkills1 || '⊠' || proficientSkills2 || '⊠' || proficientSkills3 || '⊠' || proficientSkills4 || '⊠' || proficientSkills5 || '⊠' || proficientSkills6 || '⊠' || proficientSkills7 || '⊠' || proficientSkills8 || '⊠' || proficientSkills9 || '⊠' || proficientSkills10 || '⊠' || proficientSkills11 || '⊠' || proficientSkills12 || '⊠' || proficientSkills13 || '⊠' || proficientSkills14 || '⊠' || proficientSkills15 || '⊠' || proficientSkills16 || '⊠' || proficientSkills17" +
+                        " || '⊠' || miscSkillBonus0 || '⊠' || miscSkillBonus1 || '⊠' || miscSkillBonus2 || '⊠' || miscSkillBonus3 || '⊠' || miscSkillBonus4 || '⊠' || miscSkillBonus5 || '⊠' || miscSkillBonus6 || '⊠' || miscSkillBonus7 || '⊠' || miscSkillBonus8 || '⊠' || miscSkillBonus9 || '⊠' || miscSkillBonus10 || '⊠' || miscSkillBonus11 || '⊠' || miscSkillBonus12 || '⊠' || miscSkillBonus13 || '⊠' || miscSkillBonus14 || '⊠' || miscSkillBonus15 || '⊠' || miscSkillBonus16 || '⊠' || miscSkillBonus17" +
+                        " || '⊠' || doubleSkillProficiency0 || '⊠' || doubleSkillProficiency1 || '⊠' || doubleSkillProficiency2 || '⊠' || doubleSkillProficiency3 || '⊠' || doubleSkillProficiency4 || '⊠' || doubleSkillProficiency5 || '⊠' || doubleSkillProficiency6 || '⊠' || doubleSkillProficiency7 || '⊠' || doubleSkillProficiency8 || '⊠' || doubleSkillProficiency9 || '⊠' || doubleSkillProficiency10 || '⊠' || doubleSkillProficiency11 || '⊠' || doubleSkillProficiency12 || '⊠' || doubleSkillProficiency13 || '⊠' || doubleSkillProficiency14 || '⊠' || doubleSkillProficiency15 || '⊠' || doubleSkillProficiency16 || '⊠' || doubleSkillProficiency17" +
+                        " || '⊠' || halfSkillProficiency0 || '⊠' || halfSkillProficiency1 || '⊠' || halfSkillProficiency2 || '⊠' || halfSkillProficiency3 || '⊠' || halfSkillProficiency4 || '⊠' || halfSkillProficiency5 || '⊠' || halfSkillProficiency6 || '⊠' || halfSkillProficiency7 || '⊠' || halfSkillProficiency8 || '⊠' || halfSkillProficiency9 || '⊠' || halfSkillProficiency10 || '⊠' || halfSkillProficiency11 || '⊠' || halfSkillProficiency12 || '⊠' || halfSkillProficiency13 || '⊠' || halfSkillProficiency14 || '⊠' || halfSkillProficiency15 || '⊠' || halfSkillProficiency16 || '⊠' || halfSkillProficiency17" +
+                        " || '⊠' || roundUpHalfSkillProficiency0 || '⊠' || roundUpHalfSkillProficiency1 || '⊠' || roundUpHalfSkillProficiency2 || '⊠' || roundUpHalfSkillProficiency3 || '⊠' || roundUpHalfSkillProficiency4 || '⊠' || roundUpHalfSkillProficiency5 || '⊠' || roundUpHalfSkillProficiency6 || '⊠' || roundUpHalfSkillProficiency7 || '⊠' || roundUpHalfSkillProficiency8 || '⊠' || roundUpHalfSkillProficiency9 || '⊠' || roundUpHalfSkillProficiency10 || '⊠' || roundUpHalfSkillProficiency11 || '⊠' || roundUpHalfSkillProficiency12 || '⊠' || roundUpHalfSkillProficiency13 || '⊠' || roundUpHalfSkillProficiency14 || '⊠' || roundUpHalfSkillProficiency15 || '⊠' || roundUpHalfSkillProficiency16 || '⊠' || roundUpHalfSkillProficiency17"
+                )
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN spellList TEXT DEFAULT ''")
-                val str6 = StringBuilder()
-                for (i31 in 0..9) {
-                    str6.append("spellsRemainingToday").append(i31).append(" || '⊠' || ")
-                }
-                for (i32 in 0..9) {
-                    str6.append("showSpellLevelSpells").append(i32).append(" || '⊠' || ")
-                }
-                for (i33 in 0..8) {
-                    str6.append("customSpellsPerLevel").append(i33).append(" || '⊠' || ")
-                }
-                db.execSQL("UPDATE characterdata SET spellList = " + (str6.toString() + "spellSlotProgression || '⊠' || casterLevel || '⊠' || hideCantrips"))
+                db.execSQL(
+                    "UPDATE characterdata SET spellList = spellsRemainingToday0 || '⊠' || spellsRemainingToday1 || '⊠' || spellsRemainingToday2 || '⊠' || spellsRemainingToday3 || '⊠' || spellsRemainingToday4 || '⊠' || spellsRemainingToday5 || '⊠' || spellsRemainingToday6 || '⊠' || spellsRemainingToday7 || '⊠' || spellsRemainingToday8 || '⊠' || spellsRemainingToday9 || '⊠' || " +
+                        "showSpellLevelSpells0 || '⊠' || showSpellLevelSpells1 || '⊠' || showSpellLevelSpells2 || '⊠' || showSpellLevelSpells3 || '⊠' || showSpellLevelSpells4 || '⊠' || showSpellLevelSpells5 || '⊠' || showSpellLevelSpells6 || '⊠' || showSpellLevelSpells7 || '⊠' || showSpellLevelSpells8 || '⊠' || showSpellLevelSpells9 || '⊠' || " +
+                        "customSpellsPerLevel0 || '⊠' || customSpellsPerLevel1 || '⊠' || customSpellsPerLevel2 || '⊠' || customSpellsPerLevel3 || '⊠' || customSpellsPerLevel4 || '⊠' || customSpellsPerLevel5 || '⊠' || customSpellsPerLevel6 || '⊠' || customSpellsPerLevel7 || '⊠' || customSpellsPerLevel8 || '⊠' || " +
+                        "spellSlotProgression || '⊠' || casterLevel || '⊠' || hideCantrips"
+                )
                 for (i34 in 0..9) {
                     val str7 = StringBuilder("spellList || '")
                     for (i35 in 0..24) {
@@ -220,33 +172,17 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
             if (oldVersion <= 8) {
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN noteList TEXT DEFAULT ''")
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN hitDiceList TEXT DEFAULT ''")
-                for (i36 in 0..14) {
-                    str2.append("notesEntry").append(i36).append(" || '⊠' || ")
-                }
-                val str8 =
-                    StringBuilder((str2.toString() + "characterName || '⊠' || ") + "characterLevel || '⊠' || ")
-                for (i37 in 0..4) {
-                    str8.append("coinCurrency").append(i37).append(" || '⊠' || ")
-                }
-                db.execSQL("UPDATE characterdata SET noteList = " + (str8.toString() + "experience"))
-                val str9 = StringBuilder("totalHitDiceTypes")
-                for (i38 in 0..3) {
-                    str9.append(" || '⊠' || hitDieDiceNumber").append(i38)
-                        .append(" || '⊠' || hitDieDiceSize").append(i38)
-                        .append(" || '⊠' || hitDieDiceNumber").append(i38)
-                }
-                db.execSQL("UPDATE characterdata SET hitDiceList = $str9")
+                db.execSQL(
+                    "UPDATE characterdata SET noteList = notesEntry0 || '⊠' || notesEntry1 || '⊠' || notesEntry2 || '⊠' || notesEntry3 || '⊠' || notesEntry4 || '⊠' || notesEntry5 || '⊠' || notesEntry6 || '⊠' || notesEntry7 || '⊠' || notesEntry8 || '⊠' || notesEntry9 || '⊠' || notesEntry10 || '⊠' || notesEntry11 || '⊠' || notesEntry12 || '⊠' || notesEntry13 || '⊠' || notesEntry14 || '⊠' || characterName || '⊠' || characterLevel || '⊠' || coinCurrency0 || '⊠' || coinCurrency1 || '⊠' || coinCurrency2 || '⊠' || coinCurrency3 || '⊠' || coinCurrency4 || '⊠' || experience"
+                )
+                db.execSQL(
+                    "UPDATE characterdata SET hitDiceList = totalHitDiceTypes || '⊠' || hitDieDiceNumber0 || '⊠' || hitDieDiceSize0 || '⊠' || hitDieDiceNumber0 || '⊠' || hitDieDiceNumber1 || '⊠' || hitDieDiceSize1 || '⊠' || hitDieDiceNumber1 || '⊠' || hitDieDiceNumber2 || '⊠' || hitDieDiceSize2 || '⊠' || hitDieDiceNumber2 || '⊠' || hitDieDiceNumber3 || '⊠' || hitDieDiceSize3 || '⊠' || hitDieDiceNumber3"
+                )
                 db.execSQL("ALTER TABLE characterdata ADD COLUMN classResource TEXT DEFAULT ''")
                 db.execSQL("ALTER TABLE characterdata RENAME TO old_data")
                 db.createCharacterDataTable()
-                val str10 =
-                    StringBuilder("INSERT INTO characterdata SELECT dataId, initMiscMod, improvedInitiative, currentHealth, maxHealth, currentTempHP, armorBonus, shieldBonus, miscArmorBonus, maxDex, proficiencyBonus, miscSpellAttackBonus, miscSpellDCBonus, castingStatCode, offenseAbilityDisplay, deathSaveSuccesses, deathSaveFailures, showDeathSaves, baseSpeed, speedMiscMod, movementMode, raceCode, subraceCode, backgroundCode")
-                for (i39 in 0..4) {
-                    str10.append(", pagePosition").append(i39)
-                }
                 db.execSQL(
-                    str10.append(", unarmoredDefense, featCode, multiclassFeatures, weaponList, abilityScores, skillInfo, spellList, noteList, hitDiceList, classResource FROM old_data")
-                        .toString()
+                    "INSERT INTO characterdata SELECT dataId, initMiscMod, improvedInitiative, currentHealth, maxHealth, currentTempHP, armorBonus, shieldBonus, miscArmorBonus, maxDex, proficiencyBonus, miscSpellAttackBonus, miscSpellDCBonus, castingStatCode, offenseAbilityDisplay, deathSaveSuccesses, deathSaveFailures, showDeathSaves, baseSpeed, speedMiscMod, movementMode, raceCode, subraceCode, backgroundCode, pagePosition0, pagePosition1, pagePosition2, pagePosition3, pagePosition4, unarmoredDefense, featCode, multiclassFeatures, weaponList, abilityScores, skillInfo, spellList, noteList, hitDiceList, classResource FROM old_data"
                 )
                 db.execSQL("DROP TABLE IF EXISTS old_data")
             } else if (oldVersion == 9) {
@@ -292,17 +228,23 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
 
     private fun migrateFrom2to3(db: SQLiteDatabase) {
         db.execSQL("ALTER TABLE characterdata ADD COLUMN spellSlotProgression TEXT DEFAULT '0'")
-        for (i4 in 0..8) {
-            db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel$i4 TEXT DEFAULT '0'")
-        }
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel0 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel1 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel2 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel3 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel4 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel5 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel6 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel7 TEXT DEFAULT '0'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN customSpellsPerLevel8 TEXT DEFAULT '0'")
     }
 
     private fun migrateFrom1to2(db: SQLiteDatabase) {
-        repeat(5) {
-            db.execSQL(
-                "ALTER TABLE characterdata ADD COLUMN pagePosition$it TEXT DEFAULT '${it + 1}'"
-            )
-        }
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN pagePosition0 TEXT DEFAULT '1'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN pagePosition1 TEXT DEFAULT '2'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN pagePosition2 TEXT DEFAULT '3'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN pagePosition3 TEXT DEFAULT '4'")
+        db.execSQL("ALTER TABLE characterdata ADD COLUMN pagePosition4 TEXT DEFAULT '5'")
     }
 
     private fun SQLiteDatabase.createCharacterDataTable() {
@@ -357,10 +299,12 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
     ): MutableMap<String, String?> {
         val result = HashMap<String, String?>()
         readableDatabase.use { db ->
-            db.rawQuery(
-                "SELECT * FROM $tableName where dataId='$characterNumber'",
-                null
-            ).use { cursor ->
+            val query = when (tableName) {
+                "characterdata" -> SELECT_CHARACTER_DATA_BY_ID
+                "characterbackups" -> SELECT_CHARACTER_BACKUP_BY_ID
+                else -> throw IllegalArgumentException("Unsupported character table: $tableName")
+            }
+            db.rawQuery(query, arrayOf(characterNumber)).use { cursor ->
                 if (cursor.moveToFirst()) {
                     do {
                         var i = 0
@@ -417,13 +361,16 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
 
     fun deleteCharacter(characterNumber: Int) {
         writableDatabase.use { db ->
-            db.execSQL("DELETE FROM  characterdata WHERE dataId='$characterNumber'")
+            db.execSQL("DELETE FROM characterdata WHERE dataId=?", arrayOf(characterNumber))
         }
     }
 
     fun changeCharacterNumber(characterNumber: Int) {
         writableDatabase.use { db ->
-            db.execSQL("UPDATE characterdata SET dataId = dataId - 1 WHERE dataId>'$characterNumber'")
+            db.execSQL(
+                "UPDATE characterdata SET dataId = dataId - 1 WHERE dataId>?",
+                arrayOf(characterNumber)
+            )
         }
     }
 
@@ -506,7 +453,7 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
 
     fun deleteBackup(characterNumber: Int) {
         writableDatabase.use { db ->
-            db.execSQL("DELETE FROM  characterbackups where dataId='$characterNumber'")
+            db.execSQL("DELETE FROM characterbackups WHERE dataId=?", arrayOf(characterNumber))
         }
     }
 
@@ -534,6 +481,24 @@ class DBTools(context: Context?) : SQLiteOpenHelper(context, "charactersheetdata
         }
 
     companion object {
+        private const val SELECT_CHARACTER_DATA_BY_ID =
+            "SELECT * FROM characterdata WHERE dataId=?"
+
+        private const val SELECT_CHARACTER_BACKUP_BY_ID =
+            "SELECT * FROM characterbackups WHERE dataId=?"
+
+        private const val WEAPON_LIST_MIGRATION =
+            "UPDATE characterdata SET weaponList = totalWeapons || '00' || '⊠' || weaponName0 || '⊠' || weaponRange0 || '⊠' || weaponCrit0 || '⊠' || weaponAbility0 || '⊠' || weaponAttackMagicBonus0 || '⊠' || weaponAttackMiscBonus0 || '⊠' || weaponDamageMagicBonus0 || '⊠' || weaponDamageMiscBonus0 || '⊠' || weaponProficient0 || '⊠' || weaponDamageAddAbility0 || '⊠' || weaponDamageTotalDice0 || '⊠' || weaponDamageDiceNumber0_0 || '⊠' || weaponDamageDiceSize0_0 || '⊠' || weaponDamageDiceNumber0_1 || '⊠' || weaponDamageDiceSize0_1 || '⊠' || weaponDamageDiceNumber0_2 || '⊠' || weaponDamageDiceSize0_2 || '⊠' || weaponDamageDiceNumber0_3 || '⊠' || weaponDamageDiceSize0_3" +
+                " || '⊠' || weaponName1 || '⊠' || weaponRange1 || '⊠' || weaponCrit1 || '⊠' || weaponAbility1 || '⊠' || weaponAttackMagicBonus1 || '⊠' || weaponAttackMiscBonus1 || '⊠' || weaponDamageMagicBonus1 || '⊠' || weaponDamageMiscBonus1 || '⊠' || weaponProficient1 || '⊠' || weaponDamageAddAbility1 || '⊠' || weaponDamageTotalDice1 || '⊠' || weaponDamageDiceNumber1_0 || '⊠' || weaponDamageDiceSize1_0 || '⊠' || weaponDamageDiceNumber1_1 || '⊠' || weaponDamageDiceSize1_1 || '⊠' || weaponDamageDiceNumber1_2 || '⊠' || weaponDamageDiceSize1_2 || '⊠' || weaponDamageDiceNumber1_3 || '⊠' || weaponDamageDiceSize1_3" +
+                " || '⊠' || weaponName2 || '⊠' || weaponRange2 || '⊠' || weaponCrit2 || '⊠' || weaponAbility2 || '⊠' || weaponAttackMagicBonus2 || '⊠' || weaponAttackMiscBonus2 || '⊠' || weaponDamageMagicBonus2 || '⊠' || weaponDamageMiscBonus2 || '⊠' || weaponProficient2 || '⊠' || weaponDamageAddAbility2 || '⊠' || weaponDamageTotalDice2 || '⊠' || weaponDamageDiceNumber2_0 || '⊠' || weaponDamageDiceSize2_0 || '⊠' || weaponDamageDiceNumber2_1 || '⊠' || weaponDamageDiceSize2_1 || '⊠' || weaponDamageDiceNumber2_2 || '⊠' || weaponDamageDiceSize2_2 || '⊠' || weaponDamageDiceNumber2_3 || '⊠' || weaponDamageDiceSize2_3" +
+                " || '⊠' || weaponName3 || '⊠' || weaponRange3 || '⊠' || weaponCrit3 || '⊠' || weaponAbility3 || '⊠' || weaponAttackMagicBonus3 || '⊠' || weaponAttackMiscBonus3 || '⊠' || weaponDamageMagicBonus3 || '⊠' || weaponDamageMiscBonus3 || '⊠' || weaponProficient3 || '⊠' || weaponDamageAddAbility3 || '⊠' || weaponDamageTotalDice3 || '⊠' || weaponDamageDiceNumber3_0 || '⊠' || weaponDamageDiceSize3_0 || '⊠' || weaponDamageDiceNumber3_1 || '⊠' || weaponDamageDiceSize3_1 || '⊠' || weaponDamageDiceNumber3_2 || '⊠' || weaponDamageDiceSize3_2 || '⊠' || weaponDamageDiceNumber3_3 || '⊠' || weaponDamageDiceSize3_3" +
+                " || '⊠' || weaponName4 || '⊠' || weaponRange4 || '⊠' || weaponCrit4 || '⊠' || weaponAbility4 || '⊠' || weaponAttackMagicBonus4 || '⊠' || weaponAttackMiscBonus4 || '⊠' || weaponDamageMagicBonus4 || '⊠' || weaponDamageMiscBonus4 || '⊠' || weaponProficient4 || '⊠' || weaponDamageAddAbility4 || '⊠' || weaponDamageTotalDice4 || '⊠' || weaponDamageDiceNumber4_0 || '⊠' || weaponDamageDiceSize4_0 || '⊠' || weaponDamageDiceNumber4_1 || '⊠' || weaponDamageDiceSize4_1 || '⊠' || weaponDamageDiceNumber4_2 || '⊠' || weaponDamageDiceSize4_2 || '⊠' || weaponDamageDiceNumber4_3 || '⊠' || weaponDamageDiceSize4_3" +
+                " || '⊠' || weaponName5 || '⊠' || weaponRange5 || '⊠' || weaponCrit5 || '⊠' || weaponAbility5 || '⊠' || weaponAttackMagicBonus5 || '⊠' || weaponAttackMiscBonus5 || '⊠' || weaponDamageMagicBonus5 || '⊠' || weaponDamageMiscBonus5 || '⊠' || weaponProficient5 || '⊠' || weaponDamageAddAbility5 || '⊠' || weaponDamageTotalDice5 || '⊠' || weaponDamageDiceNumber5_0 || '⊠' || weaponDamageDiceSize5_0 || '⊠' || weaponDamageDiceNumber5_1 || '⊠' || weaponDamageDiceSize5_1 || '⊠' || weaponDamageDiceNumber5_2 || '⊠' || weaponDamageDiceSize5_2 || '⊠' || weaponDamageDiceNumber5_3 || '⊠' || weaponDamageDiceSize5_3" +
+                " || '⊠' || weaponName6 || '⊠' || weaponRange6 || '⊠' || weaponCrit6 || '⊠' || weaponAbility6 || '⊠' || weaponAttackMagicBonus6 || '⊠' || weaponAttackMiscBonus6 || '⊠' || weaponDamageMagicBonus6 || '⊠' || weaponDamageMiscBonus6 || '⊠' || weaponProficient6 || '⊠' || weaponDamageAddAbility6 || '⊠' || weaponDamageTotalDice6 || '⊠' || weaponDamageDiceNumber6_0 || '⊠' || weaponDamageDiceSize6_0 || '⊠' || weaponDamageDiceNumber6_1 || '⊠' || weaponDamageDiceSize6_1 || '⊠' || weaponDamageDiceNumber6_2 || '⊠' || weaponDamageDiceSize6_2 || '⊠' || weaponDamageDiceNumber6_3 || '⊠' || weaponDamageDiceSize6_3" +
+                " || '⊠' || weaponName7 || '⊠' || weaponRange7 || '⊠' || weaponCrit7 || '⊠' || weaponAbility7 || '⊠' || weaponAttackMagicBonus7 || '⊠' || weaponAttackMiscBonus7 || '⊠' || weaponDamageMagicBonus7 || '⊠' || weaponDamageMiscBonus7 || '⊠' || weaponProficient7 || '⊠' || weaponDamageAddAbility7 || '⊠' || weaponDamageTotalDice7 || '⊠' || weaponDamageDiceNumber7_0 || '⊠' || weaponDamageDiceSize7_0 || '⊠' || weaponDamageDiceNumber7_1 || '⊠' || weaponDamageDiceSize7_1 || '⊠' || weaponDamageDiceNumber7_2 || '⊠' || weaponDamageDiceSize7_2 || '⊠' || weaponDamageDiceNumber7_3 || '⊠' || weaponDamageDiceSize7_3" +
+                " || '⊠' || weaponName8 || '⊠' || weaponRange8 || '⊠' || weaponCrit8 || '⊠' || weaponAbility8 || '⊠' || weaponAttackMagicBonus8 || '⊠' || weaponAttackMiscBonus8 || '⊠' || weaponDamageMagicBonus8 || '⊠' || weaponDamageMiscBonus8 || '⊠' || weaponProficient8 || '⊠' || weaponDamageAddAbility8 || '⊠' || weaponDamageTotalDice8 || '⊠' || weaponDamageDiceNumber8_0 || '⊠' || weaponDamageDiceSize8_0 || '⊠' || weaponDamageDiceNumber8_1 || '⊠' || weaponDamageDiceSize8_1 || '⊠' || weaponDamageDiceNumber8_2 || '⊠' || weaponDamageDiceSize8_2 || '⊠' || weaponDamageDiceNumber8_3 || '⊠' || weaponDamageDiceSize8_3" +
+                " || '⊠' || weaponName9 || '⊠' || weaponRange9 || '⊠' || weaponCrit9 || '⊠' || weaponAbility9 || '⊠' || weaponAttackMagicBonus9 || '⊠' || weaponAttackMiscBonus9 || '⊠' || weaponDamageMagicBonus9 || '⊠' || weaponDamageMiscBonus9 || '⊠' || weaponProficient9 || '⊠' || weaponDamageAddAbility9 || '⊠' || weaponDamageTotalDice9 || '⊠' || weaponDamageDiceNumber9_0 || '⊠' || weaponDamageDiceSize9_0 || '⊠' || weaponDamageDiceNumber9_1 || '⊠' || weaponDamageDiceSize9_1 || '⊠' || weaponDamageDiceNumber9_2 || '⊠' || weaponDamageDiceSize9_2 || '⊠' || weaponDamageDiceNumber9_3 || '⊠' || weaponDamageDiceSize9_3"
+
         private val commonCharacterColumns = """
             dataId                INTEGER PRIMARY KEY,
             initMiscMod           TEXT    NOT NULL DEFAULT '',
