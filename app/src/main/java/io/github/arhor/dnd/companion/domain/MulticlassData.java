@@ -12,62 +12,8 @@ public class MulticlassData {
     public int totalClasses;
     public int totalLevel;
 
-    public static class SingleClass {
-        public int archetypeCode;
-        public int classCode;
-        public List<Integer> featureA;
-        public List<Integer> featureB;
-        public int level;
-
-        public SingleClass(int i) {
-            this.level = 1;
-            this.classCode = i;
-            this.archetypeCode = -1;
-            this.featureA = new ArrayList<>();
-            this.featureB = new ArrayList<>();
-        }
-
-        public SingleClass(int i, boolean z) {
-            this.level = -1;
-            this.classCode = i;
-            this.archetypeCode = -1;
-            this.featureA = new ArrayList<>();
-            this.featureB = new ArrayList<>();
-        }
-
-        public SingleClass(int i, int i2, int i3, int i4, int i5, List<String> list, List<String> list2) {
-            this.level = i;
-            this.classCode = i2;
-            this.archetypeCode = i3;
-            this.featureA = new ArrayList<>();
-            this.featureB = new ArrayList<>();
-            for (int i6 = 0; i6 < i4; i6++) {
-                int i7 = Integer.parseInt(list.get(i6));
-                if (i7 >= 0) {
-                    this.featureA.add(i7);
-                }
-            }
-            for (int i8 = 0; i8 < i5; i8++) {
-                int i9 = Integer.parseInt(list2.get(i8));
-                if (i9 >= 0) {
-                    this.featureB.add(i9);
-                }
-            }
-        }
-
-        public String printLevel(String[] strArr) {
-            if (this.level < 1) {
-                return "";
-            }
-            return strArr[this.classCode] + " " + Integer.toString(this.level);
-        }
-    }
-
     public MulticlassData() {
-        this.totalClasses = 0;
-        this.totalLevel = 0;
-        this.data = new ArrayList<>();
-        this.saveData = true;
+        this(null);
     }
 
     public MulticlassData(String str) {
@@ -150,14 +96,13 @@ public class MulticlassData {
         return this.data.get(iFindClass).level;
     }
 
-    public boolean addEmptyClass(int i) {
-        if (findClass(i) >= 0) {
-            return false;
+    public void addEmptyClass(final int classCode) {
+        if (findClass(classCode) >= 0) {
+            return;
         }
-        this.data.add(new SingleClass(i, true));
+        this.data.add(new SingleClass(classCode));
         this.totalClasses++;
         this.saveData = true;
-        return true;
     }
 
     public boolean setArchetype(int i, int i2) {
