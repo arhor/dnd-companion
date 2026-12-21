@@ -3259,7 +3259,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateCharacterData(int i) {
-        HashMap<String, String> dataInfo = this.dbTools.getDataInfo(Integer.toString(i));
+        var dataInfo = this.dbTools.getDataInfo(Integer.toString(i));
         this.allData.initMiscMod = safeParseInt(dataInfo.get("initMiscMod"));
         this.allData.improvedInitiative = safeParseInt(dataInfo.get("improvedInitiative"));
         this.allData.currentHealth = safeParseInt(dataInfo.get("currentHealth"));
@@ -3430,7 +3430,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void loadCharacterBackup(int characterNumber) {
-        HashMap<String, String> backupInfo = this.dbTools.getBackupInfo(Integer.toString(characterNumber));
+        var backupInfo = this.dbTools.getBackupInfo(Integer.toString(characterNumber));
         backupInfo.put("dataId", Integer.toString(this.allData.totalCharacters + 1));
         this.allData.totalCharacters++;
         this.dbTools.insertData(backupInfo);
