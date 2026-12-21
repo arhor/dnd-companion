@@ -16,103 +16,118 @@ public class MulticlassData {
         this(null);
     }
 
-    public MulticlassData(String str) {
+    public MulticlassData(final String rawData) {
         this.totalClasses = 0;
         this.totalLevel = 0;
-        if (str != null) {
-            List<String> listAsList = new ArrayList<>(Arrays.asList(str.split("\\s*,\\s*")));
+
+        if (rawData != null) {
+            final var listAsList = new ArrayList<>(Arrays.asList(rawData.split("\\s*,\\s*")));
+
             this.data = new ArrayList<>();
             this.totalClasses = 0;
             this.totalLevel = 0;
+
             int i = 0;
             while (listAsList.size() - i >= 5) {
-                int i2 = Integer.parseInt(listAsList.get(i));
-                int i3 = Integer.parseInt(listAsList.get(i + 1));
-                int i4 = Integer.parseInt(listAsList.get(i + 2));
+                int level = Integer.parseInt(listAsList.get(i));
+                int classCode = Integer.parseInt(listAsList.get(i + 1));
+                int archetypeCode = Integer.parseInt(listAsList.get(i + 2));
+
                 int i5 = Integer.parseInt(listAsList.get(i + 3));
                 int i6 = Integer.parseInt(listAsList.get(i + 4));
                 int i7 = i + 5;
                 int i8 = i7 + i5;
                 int i9 = i8 + i6;
-                this.totalClasses++;
-                if (i2 > 0) {
-                    this.totalLevel += i2;
+                totalClasses++;
+                if (level > 0) {
+                    totalLevel += level;
                 }
-                this.data.add(new SingleClass(i2, i3, i4, i5, i6, listAsList.subList(i7, i8), listAsList.subList(i8, i9)));
+                data.add(
+                    new SingleClass(
+                        level,
+                        classCode,
+                        archetypeCode,
+                        i5,
+                        i6,
+                        listAsList.subList(i7, i8),
+                        listAsList.subList(i8, i9)
+                    )
+                );
                 i = i9;
             }
-            this.saveData = false;
+            saveData = false;
             return;
         }
-        this.totalClasses = 0;
-        this.totalLevel = 0;
-        this.data = new ArrayList<>();
-        this.saveData = true;
+        totalClasses = 0;
+        totalLevel = 0;
+        data = new ArrayList<>();
+        saveData = true;
     }
 
-    public boolean newClass(int i) {
-        int iFindClass = findClass(i);
-        if (iFindClass >= 0 && this.data.get(iFindClass).level > 0) {
-            return false;
+    public void newClass(final int classCode) {
+        final var classIdx = findClass(classCode);
+        if (classIdx >= 0 && (classIdx >= data.size())) {
+            return;
         }
-        if (iFindClass >= 0) {
-            this.data.get(iFindClass).level = 1;
+
+        final var singleClass = data.get(classIdx);
+        if (singleClass.level > 0) {
+            return;
+        }
+        if (classIdx >= 0) {
+            singleClass.level = 1;
         } else {
-            this.data.add(new SingleClass(i));
-            this.totalClasses++;
+            data.add(new SingleClass(classCode));
+            totalClasses++;
         }
-        this.totalLevel++;
-        this.saveData = true;
-        return true;
+        totalLevel++;
+        saveData = true;
     }
 
-    public int getClass(int i) {
-        if (this.totalClasses <= i) {
+    public int getClass(final int classIdx) {
+        if (totalClasses > classIdx) {
+            SingleClass singleClass = data.get(classIdx);
+            if (singleClass != null) {
+                return singleClass.classCode;
+            }
+        }
+        return -1;
+    }
+
+    public void levelUpClass(final int classCode) {
+        int iFindClass = findClass(classCode);
+        if (iFindClass < 0) {
+            return;
+        }
+        data.get(iFindClass).level++;
+        totalLevel++;
+        saveData = true;
+    }
+
+    public int getClassLevel(final int classCode) {
+        int classIdx = findClass(classCode);
+        if (classIdx < 0) {
             return -1;
         }
-        return this.data.get(i).classCode;
-    }
-
-    public int getTotalLevel() {
-        return this.totalLevel;
-    }
-
-    public boolean levelUpClass(int i) {
-        int iFindClass = findClass(i);
-        if (iFindClass < 0) {
-            return false;
-        }
-        this.data.get(iFindClass).level++;
-        this.totalLevel++;
-        this.saveData = true;
-        return true;
-    }
-
-    public int getClassLevel(int i) {
-        int iFindClass = findClass(i);
-        if (iFindClass < 0) {
-            return -1;
-        }
-        return this.data.get(iFindClass).level;
+        return data.get(classIdx).level;
     }
 
     public void addEmptyClass(final int classCode) {
         if (findClass(classCode) >= 0) {
             return;
         }
-        this.data.add(new SingleClass(classCode));
-        this.totalClasses++;
-        this.saveData = true;
+        data.add(new SingleClass(classCode));
+        totalClasses++;
+        saveData = true;
     }
 
-    public boolean setArchetype(int i, int i2) {
+    public void setArchetype(int i, int i2) {
         int iFindClass = findClass(i);
         if (iFindClass < 0) {
-            return false;
+            return;
         }
-        this.data.get(iFindClass).archetypeCode = i2;
-        this.saveData = true;
-        return true;
+        data.get(iFindClass).archetypeCode = i2;
+        saveData = true;
     }
 
     public int getArchetype(int i) {
@@ -120,21 +135,20 @@ public class MulticlassData {
         if (iFindClass < 0) {
             return -1;
         }
-        return this.data.get(iFindClass).archetypeCode;
+        return data.get(iFindClass).archetypeCode;
     }
 
-    public boolean addFeature(int i, int i2, int i3) {
+    public void addFeature(int i, int i2, int i3) {
         int iFindClass = findClass(i);
         if (iFindClass < 0) {
-            return false;
+            return;
         }
         if (i2 == 0) {
-            this.data.get(iFindClass).featureA.add(i3);
+            data.get(iFindClass).featureA.add(i3);
         } else {
-            this.data.get(iFindClass).featureB.add(i3);
+            data.get(iFindClass).featureB.add(i3);
         }
-        this.saveData = true;
-        return true;
+        saveData = true;
     }
 
     public int getFeature(int i, int i2, int i3) {
@@ -143,29 +157,29 @@ public class MulticlassData {
             return -1;
         }
         if (i2 == 0) {
-            if (this.data.get(iFindClass).featureA.size() <= i3) {
+            if (data.get(iFindClass).featureA.size() <= i3) {
                 return -1;
             }
-            return this.data.get(iFindClass).featureA.get(i3);
+            return data.get(iFindClass).featureA.get(i3);
         }
-        if (this.data.get(iFindClass).featureB.size() <= i3) {
+        if (data.get(iFindClass).featureB.size() <= i3) {
             return -1;
         }
-        return this.data.get(iFindClass).featureB.get(i3);
+        return data.get(iFindClass).featureB.get(i3);
     }
 
     public void removeFeature(int i, int i2, int i3) {
         int iFindClass = findClass(i);
         if (iFindClass >= 0) {
-            List<Integer> featureA = this.data.get(iFindClass).featureA;
-            List<Integer> featureB = this.data.get(iFindClass).featureB;
+            List<Integer> featureA = data.get(iFindClass).featureA;
+            List<Integer> featureB = data.get(iFindClass).featureB;
 
             if (i2 == 0 && featureA.contains(i3)) {
                 featureA.remove((Integer) i3);
-                this.saveData = true;
+                saveData = true;
             } else if (i2 == 1 && featureB.contains(i3)) {
                 featureB.remove((Integer) i3);
-                this.saveData = true;
+                saveData = true;
             }
         }
     }
@@ -176,9 +190,9 @@ public class MulticlassData {
             return new ArrayList<>();
         }
         if (i2 == 0) {
-            return this.data.get(iFindClass).featureA;
+            return data.get(iFindClass).featureA;
         }
-        return this.data.get(iFindClass).featureB;
+        return data.get(iFindClass).featureB;
     }
 
     public boolean hasFeature(int i, int i2, int i3) {
@@ -187,15 +201,17 @@ public class MulticlassData {
             return false;
         }
         if (i2 == 0) {
-            return this.data.get(iFindClass).featureA.contains(i3);
+            return data.get(iFindClass).featureA.contains(i3);
         }
-        return this.data.get(iFindClass).featureB.contains(i3);
+        return data.get(iFindClass).featureB.contains(i3);
     }
 
-    public int findClass(int i) {
-        for (int i2 = 0; i2 < this.data.size(); i2++) {
-            if (this.data.get(i2).classCode == i) {
-                return i2;
+    public int findClass(final int classCode) {
+        for (int i = 0; i < data.size(); i++) {
+            final var singleClass = data.get(i);
+
+            if (singleClass != null && singleClass.classCode == classCode) {
+                return i;
             }
         }
         return -1;
@@ -203,9 +219,9 @@ public class MulticlassData {
 
     public List<Integer> getClassList() {
         List<Integer> arrayList = new ArrayList<>();
-        for (int i = 0; i < this.data.size(); i++) {
-            if (this.data.get(i).level > 0) {
-                arrayList.add(this.data.get(i).classCode);
+        for (int i = 0; i < data.size(); i++) {
+            if (data.get(i).level > 0) {
+                arrayList.add(data.get(i).classCode);
             }
         }
         return arrayList;
@@ -213,20 +229,20 @@ public class MulticlassData {
 
     public String print(boolean z) {
         if (z) {
-            this.saveData = false;
+            saveData = false;
         }
         StringBuilder result = new StringBuilder();
-        for (int i = 0; i < this.data.size(); i++) {
-            SingleClass singleClass = this.data.get(i);
+        for (int i = 0; i < data.size(); i++) {
+            SingleClass singleClass = data.get(i);
             result.append(singleClass.level)
-                    .append(",")
-                    .append(singleClass.classCode)
-                    .append(",")
-                    .append(singleClass.archetypeCode)
-                    .append(",")
-                    .append(singleClass.featureA.size())
-                    .append(",")
-                    .append(singleClass.featureB.size());
+                .append(",")
+                .append(singleClass.classCode)
+                .append(",")
+                .append(singleClass.archetypeCode)
+                .append(",")
+                .append(singleClass.featureA.size())
+                .append(",")
+                .append(singleClass.featureB.size());
 
             if (!singleClass.featureA.isEmpty()) {
                 result.append(",").append(TextUtils.join(",", singleClass.featureA));
@@ -234,7 +250,7 @@ public class MulticlassData {
             if (!singleClass.featureB.isEmpty()) {
                 result.append(",").append(TextUtils.join(",", singleClass.featureB));
             }
-            if (i < this.data.size() - 1) {
+            if (i < data.size() - 1) {
                 result.append(",");
             }
         }
@@ -243,8 +259,8 @@ public class MulticlassData {
 
     public String getLevelString(String[] strArr) {
         StringBuilder result = new StringBuilder();
-        for (int i = 0; i < this.totalClasses; i++) {
-            SingleClass singleClass = this.data.get(i);
+        for (int i = 0; i < totalClasses; i++) {
+            SingleClass singleClass = data.get(i);
 
             if (singleClass.level > 0) {
                 if (result.length() > 1) {
