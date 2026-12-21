@@ -7,6 +7,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class MulticlassData {
+    private static final int CLASS_RECORD_HEADER_SIZE = 5;
+
     public List<SingleClass> data;
     public boolean saveData;
     public int totalClasses;
@@ -21,23 +23,25 @@ public class MulticlassData {
         this.totalLevel = 0;
 
         if (rawData != null) {
-            final var listAsList = new ArrayList<>(Arrays.asList(rawData.split("\\s*,\\s*")));
+            final var lines = new ArrayList<>(Arrays.asList(rawData.split("\\s*,\\s*")));
 
             this.data = new ArrayList<>();
             this.totalClasses = 0;
             this.totalLevel = 0;
 
             int i = 0;
-            while (listAsList.size() - i >= 5) {
-                int level = Integer.parseInt(listAsList.get(i));
-                int classCode = Integer.parseInt(listAsList.get(i + 1));
-                int archetypeCode = Integer.parseInt(listAsList.get(i + 2));
+            while (lines.size() - i >= CLASS_RECORD_HEADER_SIZE) {
+                int level = Integer.parseInt(lines.get(i));
+                int classCode = Integer.parseInt(lines.get(i + 1));
+                int archetypeCode = Integer.parseInt(lines.get(i + 2));
 
-                int i5 = Integer.parseInt(listAsList.get(i + 3));
-                int i6 = Integer.parseInt(listAsList.get(i + 4));
-                int i7 = i + 5;
-                int i8 = i7 + i5;
-                int i9 = i8 + i6;
+                int featureACount = Integer.parseInt(lines.get(i + 3));
+                int featureBCount = Integer.parseInt(lines.get(i + 4));
+
+                int featureAStartIdx = i + CLASS_RECORD_HEADER_SIZE;
+                int featureBStartIdx = featureAStartIdx + featureACount;
+                int currRecordEndIdx = featureBStartIdx + featureBCount;
+
                 totalClasses++;
                 if (level > 0) {
                     totalLevel += level;
@@ -47,13 +51,13 @@ public class MulticlassData {
                         level,
                         classCode,
                         archetypeCode,
-                        i5,
-                        i6,
-                        listAsList.subList(i7, i8),
-                        listAsList.subList(i8, i9)
+                        featureACount,
+                        featureBCount,
+                        lines.subList(featureAStartIdx, featureBStartIdx),
+                        lines.subList(featureBStartIdx, currRecordEndIdx)
                     )
                 );
-                i = i9;
+                i = currRecordEndIdx;
             }
             saveData = false;
             return;
