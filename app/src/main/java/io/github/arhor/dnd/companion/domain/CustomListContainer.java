@@ -25,224 +25,88 @@ public class CustomListContainer {
     public List<CustomWeapon> weapons = new ArrayList<>();
     public List<CustomArmor> armor = new ArrayList<>();
 
-    public void importCustomDataAsJSONObject(JSONObject jSONObject) {
-        CustomMenu jSONObjectIntoCustomMenu;
-        CustomMenuEntry jSONObjectIntoCustomMenuEntry;
-        CustomFeat jSONObjectIntoCustomFeat;
-        CustomWeapon jsonObjectIntoCustomWeapon;
-        CustomArmor jsonObjectIntoCustomArmor;
-        version = jSONObject.optInt("version");
-        Object objOpt = jSONObject.opt("backgrounds");
-        if (objOpt instanceof JSONArray) {
-            for (int i = 0; i < ((JSONArray) objOpt).length(); i++) {
-                CustomBackground customBackground = new CustomBackground();
-                try {
-                    customBackground.importCustomBackgroundAsJSONObject(((JSONArray) objOpt).optJSONObject(i));
-                    if (!customBackground.name.isEmpty()) {
-                        backgrounds.add(customBackground);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
+    public void importCustomDataAsJSONObject(JSONObject jsonObject) {
+        version = jsonObject.optInt("version");
+
+        importItems(jsonObject, "backgrounds", item -> {
+            CustomBackground background = new CustomBackground();
+            background.importCustomBackgroundAsJSONObject(item);
+            return background.name.isEmpty() ? null : background;
+        }, backgrounds);
+        importItems(jsonObject, "races", item -> {
+            CustomRace race = new CustomRace();
+            race.importCustomRaceAsJSONObject(item);
+            return race.name.isEmpty() ? null : race;
+        }, races);
+        importItems(jsonObject, "subraces", item -> {
+            CustomSubRace subrace = new CustomSubRace();
+            subrace.importCustomSubRaceAsJSONObject(item);
+            return subrace.name.isEmpty() ? null : subrace;
+        }, subraces);
+        importItems(jsonObject, "classes", item -> {
+            CustomClass customClass = new CustomClass();
+            customClass.importCustomClassAsJSONObject(item);
+            return customClass.name.isEmpty() ? null : customClass;
+        }, classes);
+        importItems(jsonObject, "archetypes", item -> {
+            CustomArchetype archetype = new CustomArchetype();
+            archetype.importCustomArchetypeAsJSONObject(item);
+            return archetype.name.isEmpty() ? null : archetype;
+        }, archetypes);
+        importItems(jsonObject, "sharedclassfeatures", item -> {
+            CustomSharedFeature sharedFeature = new CustomSharedFeature();
+            sharedFeature.importCustomSharedFeatureAsJSONObject(item);
+            return sharedFeature.name.isEmpty() ? null : sharedFeature;
+        }, sharedFeatures);
+        importItems(jsonObject, "sharedclassfeaturemenus", item -> {
+            CustomMenu menu = CustomMenu.parseJSONObjectIntoCustomMenu(item);
+            if (menu != null) {
+                menu.sharedClassFeatureMenu = true;
             }
-        } else if (objOpt instanceof JSONObject) {
-            CustomBackground customBackground2 = new CustomBackground();
+            return menu;
+        }, sharedFeatureMenus);
+        importItems(jsonObject, "menuentries", CustomMenuEntry::parseJSONObjectIntoCustomMenuEntry, menuEntries);
+        importItems(jsonObject, "feats", CustomFeat::parseJSONObjectIntoCustomFeat, feats);
+        importItems(jsonObject, "weapons", CustomWeapon::parseJsonObjectIntoCustomWeapon, weapons);
+        importItems(jsonObject, "armor", CustomArmor::parseJsonObjectIntoCustomArmor, armor);
+    }
+
+    private <T> void importItems(JSONObject source, String key, JSONItemParser<T> parser, List<T> target) {
+        forEachJSONObject(key, source.opt(key), item -> {
             try {
-                customBackground2.importCustomBackgroundAsJSONObject((JSONObject) objOpt);
-                if (!customBackground2.name.isEmpty()) {
-                    backgrounds.add(customBackground2);
+                T parsed = parser.parse(item);
+                if (parsed != null) {
+                    target.add(parsed);
                 }
             } catch (Exception e) {
                 Log.w(TAG, e);
             }
+        });
+    }
+
+    private void forEachJSONObject(String key, Object value, JSONObjectConsumer consumer) {
+        if (value instanceof JSONArray jsonArray) {
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject item = jsonArray.optJSONObject(i);
+                if (item == null) {
+                    Log.w(TAG, "Skipping non-object entry in '" + key + "' at index " + i);
+                } else {
+                    consumer.accept(item);
+                }
+            }
+        } else if (value instanceof JSONObject jsonObject) {
+            consumer.accept(jsonObject);
         }
-        Object objOpt2 = jSONObject.opt("races");
-        if (objOpt2 instanceof JSONArray) {
-            for (int i2 = 0; i2 < ((JSONArray) objOpt2).length(); i2++) {
-                CustomRace customRace = new CustomRace();
-                try {
-                    customRace.importCustomRaceAsJSONObject(((JSONArray) objOpt2).optJSONObject(i2));
-                    if (!customRace.name.isEmpty()) {
-                        races.add(customRace);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
-            }
-        } else if (objOpt2 instanceof JSONObject) {
-            CustomRace customRace2 = new CustomRace();
-            try {
-                customRace2.importCustomRaceAsJSONObject((JSONObject) objOpt2);
-                if (!customRace2.name.isEmpty()) {
-                    races.add(customRace2);
-                }
-            } catch (Exception e) {
-                Log.w(TAG, e);
-            }
-        }
-        Object objOpt3 = jSONObject.opt("subraces");
-        if (objOpt3 instanceof JSONArray) {
-            for (int i3 = 0; i3 < ((JSONArray) objOpt3).length(); i3++) {
-                CustomSubRace customSubRace = new CustomSubRace();
-                try {
-                    customSubRace.importCustomSubRaceAsJSONObject(((JSONArray) objOpt3).optJSONObject(i3));
-                    if (!customSubRace.name.isEmpty()) {
-                        subraces.add(customSubRace);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
-            }
-        } else if (objOpt3 instanceof JSONObject) {
-            CustomSubRace customSubRace2 = new CustomSubRace();
-            try {
-                customSubRace2.importCustomSubRaceAsJSONObject((JSONObject) objOpt3);
-                if (!customSubRace2.name.isEmpty()) {
-                    subraces.add(customSubRace2);
-                }
-            } catch (Exception e) {
-                Log.w(TAG, e);
-            }
-        }
-        Object objOpt4 = jSONObject.opt("classes");
-        if (objOpt4 instanceof JSONArray) {
-            for (int i4 = 0; i4 < ((JSONArray) objOpt4).length(); i4++) {
-                CustomClass customClass = new CustomClass();
-                try {
-                    customClass.importCustomClassAsJSONObject(((JSONArray) objOpt4).optJSONObject(i4));
-                    if (!customClass.name.isEmpty()) {
-                        classes.add(customClass);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
-            }
-        } else if (objOpt4 instanceof JSONObject) {
-            CustomClass customClass2 = new CustomClass();
-            try {
-                customClass2.importCustomClassAsJSONObject((JSONObject) objOpt4);
-                if (!customClass2.name.isEmpty()) {
-                    classes.add(customClass2);
-                }
-            } catch (Exception e) {
-                Log.w(TAG, e);
-            }
-        }
-        Object objOpt5 = jSONObject.opt("archetypes");
-        if (objOpt5 instanceof JSONArray) {
-            for (int i5 = 0; i5 < ((JSONArray) objOpt5).length(); i5++) {
-                CustomArchetype customArchetype = new CustomArchetype();
-                try {
-                    customArchetype.importCustomArchetypeAsJSONObject(((JSONArray) objOpt5).optJSONObject(i5));
-                    if (!customArchetype.name.isEmpty()) {
-                        archetypes.add(customArchetype);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
-            }
-        } else if (objOpt5 instanceof JSONObject) {
-            CustomArchetype customArchetype2 = new CustomArchetype();
-            try {
-                customArchetype2.importCustomArchetypeAsJSONObject((JSONObject) objOpt5);
-                if (!customArchetype2.name.isEmpty()) {
-                    archetypes.add(customArchetype2);
-                }
-            } catch (Exception e) {
-                Log.w(TAG, e);
-            }
-        }
-        Object objOpt6 = jSONObject.opt("sharedclassfeatures");
-        if (objOpt6 instanceof JSONArray) {
-            for (int i6 = 0; i6 < ((JSONArray) objOpt6).length(); i6++) {
-                CustomSharedFeature customSharedFeature = new CustomSharedFeature();
-                try {
-                    customSharedFeature.importCustomSharedFeatureAsJSONObject(((JSONArray) objOpt6).optJSONObject(i6));
-                    if (!customSharedFeature.name.isEmpty()) {
-                        sharedFeatures.add(customSharedFeature);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, e);
-                }
-            }
-        } else if (objOpt6 instanceof JSONObject) {
-            CustomSharedFeature customSharedFeature2 = new CustomSharedFeature();
-            try {
-                customSharedFeature2.importCustomSharedFeatureAsJSONObject((JSONObject) objOpt6);
-                if (!customSharedFeature2.name.isEmpty()) {
-                    sharedFeatures.add(customSharedFeature2);
-                }
-            } catch (Exception e) {
-                Log.w(TAG, e);
-            }
-        }
-        Object objOpt7 = jSONObject.opt("sharedclassfeaturemenus");
-        if (objOpt7 instanceof JSONArray jSONArray) {
-            int i7 = 0;
-            while (i7 < jSONArray.length()) {
-                CustomMenu jSONObjectIntoCustomMenu2 = CustomMenu.parseJSONObjectIntoCustomMenu(jSONArray.optJSONObject(i7));
-                if (jSONObjectIntoCustomMenu2 != null) {
-                    jSONObjectIntoCustomMenu2.sharedClassFeatureMenu = true;
-                    sharedFeatureMenus.add(jSONObjectIntoCustomMenu2);
-                }
-                i7++;
-            }
-        } else if ((objOpt7 instanceof JSONObject) && (jSONObjectIntoCustomMenu = CustomMenu.parseJSONObjectIntoCustomMenu((JSONObject) objOpt7)) != null) {
-            jSONObjectIntoCustomMenu.sharedClassFeatureMenu = true;
-            sharedFeatureMenus.add(jSONObjectIntoCustomMenu);
-        }
-        Object objOpt8 = jSONObject.opt("menuentries");
-        if (objOpt8 instanceof JSONArray jSONArray2) {
-            int i8 = 0;
-            while (i8 < jSONArray2.length()) {
-                CustomMenuEntry jSONObjectIntoCustomMenuEntry2 = CustomMenuEntry.parseJSONObjectIntoCustomMenuEntry(jSONArray2.optJSONObject(i8));
-                if (jSONObjectIntoCustomMenuEntry2 != null) {
-                    menuEntries.add(jSONObjectIntoCustomMenuEntry2);
-                }
-                i8++;
-            }
-        } else if ((objOpt8 instanceof JSONObject) && (jSONObjectIntoCustomMenuEntry = CustomMenuEntry.parseJSONObjectIntoCustomMenuEntry((JSONObject) objOpt8)) != null) {
-            menuEntries.add(jSONObjectIntoCustomMenuEntry);
-        }
-        Object objOpt9 = jSONObject.opt("feats");
-        if (objOpt9 instanceof JSONArray jSONArray3) {
-            int i9 = 0;
-            while (i9 < jSONArray3.length()) {
-                CustomFeat jSONObjectIntoCustomFeat2 = CustomFeat.parseJSONObjectIntoCustomFeat(jSONArray3.optJSONObject(i9));
-                if (jSONObjectIntoCustomFeat2 != null) {
-                    feats.add(jSONObjectIntoCustomFeat2);
-                }
-                i9++;
-            }
-        } else if ((objOpt9 instanceof JSONObject) && (jSONObjectIntoCustomFeat = CustomFeat.parseJSONObjectIntoCustomFeat((JSONObject) objOpt9)) != null) {
-            feats.add(jSONObjectIntoCustomFeat);
-        }
-        Object objOpt10 = jSONObject.opt("weapons");
-        if (objOpt10 instanceof JSONArray jSONArray4) {
-            int i10 = 0;
-            while (i10 < jSONArray4.length()) {
-                CustomWeapon jsonObjectIntoCustomWeapon2 = CustomWeapon.parseJsonObjectIntoCustomWeapon(jSONArray4.optJSONObject(i10));
-                if (jsonObjectIntoCustomWeapon2 != null) {
-                    weapons.add(jsonObjectIntoCustomWeapon2);
-                }
-                i10++;
-            }
-        } else if ((objOpt10 instanceof JSONObject) && (jsonObjectIntoCustomWeapon = CustomWeapon.parseJsonObjectIntoCustomWeapon((JSONObject) objOpt10)) != null) {
-            weapons.add(jsonObjectIntoCustomWeapon);
-        }
-        Object objOpt11 = jSONObject.opt("armor");
-        if (objOpt11 instanceof JSONArray jSONArray5) {
-            int i11 = 0;
-            while (i11 < jSONArray5.length()) {
-                CustomArmor jsonObjectIntoCustomArmor2 = CustomArmor.parseJsonObjectIntoCustomArmor(jSONArray5.optJSONObject(i11));
-                if (jsonObjectIntoCustomArmor2 != null) {
-                    armor.add(jsonObjectIntoCustomArmor2);
-                }
-                i11++;
-            }
-        } else if ((objOpt11 instanceof JSONObject) && (jsonObjectIntoCustomArmor = CustomArmor.parseJsonObjectIntoCustomArmor((JSONObject) objOpt11)) != null) {
-            armor.add(jsonObjectIntoCustomArmor);
-        }
+    }
+
+    @FunctionalInterface
+    private interface JSONObjectConsumer {
+        void accept(JSONObject jsonObject);
+    }
+
+    @FunctionalInterface
+    private interface JSONItemParser<T> {
+        T parse(JSONObject item) throws Exception;
     }
 
     public boolean isEmpty() {
@@ -682,7 +546,7 @@ public class CustomListContainer {
     public List<CustomMenuEntry> getMenuEntryListForMenu(String str) {
         ArrayList<CustomMenuEntry> arrayList = new ArrayList<>();
         Log.i("CUSTOM JSON", "Total Entries: " + menuEntries.size());
-        for (CustomMenuEntry customMenuEntry :menuEntries) {
+        for (CustomMenuEntry customMenuEntry : menuEntries) {
             if (customMenuEntry.menuName.equalsIgnoreCase(str)) {
                 arrayList.add(customMenuEntry);
             }
