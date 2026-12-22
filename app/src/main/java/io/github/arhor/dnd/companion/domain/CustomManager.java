@@ -211,7 +211,7 @@ public class CustomManager extends CustomListContainer {
                 }
                 this.creationManager.getCharacter().addLanguagesKnown(customRaceByName.languages);
                 List<CustomFeature> featuresForLevel = getFeaturesForLevel(customRaceByName.levels, 1);
-                if (featuresForLevel != null && featuresForLevel.size() > 0) {
+                if (featuresForLevel != null && !featuresForLevel.isEmpty()) {
                     pushFeatureListToStack(featuresForLevel);
                 }
                 processFeatureStack();
@@ -239,7 +239,7 @@ public class CustomManager extends CustomListContainer {
                 }
                 this.creationManager.getCharacter().addLanguagesKnown(customSubraceByName.languages);
                 List<CustomFeature> featuresForLevel2 = getFeaturesForLevel(customSubraceByName.levels, 1);
-                if (featuresForLevel2 != null && featuresForLevel2.size() > 0) {
+                if (featuresForLevel2 != null && !featuresForLevel2.isEmpty()) {
                     pushFeatureListToStack(featuresForLevel2);
                 }
                 processFeatureStack();
@@ -257,7 +257,7 @@ public class CustomManager extends CustomListContainer {
                 this.creationManager.getCharacter().addLanguagesKnown(customBackgroundByName.languages);
                 this.creationManager.getCharacter().addCurrency(customBackgroundByName.currency);
                 for (int i = 0; i < customBackgroundByName.skills.size(); i++) {
-                    this.creationManager.getCharacter().skillInfo.setSkill(customBackgroundByName.skills.get(i).intValue(), true);
+                    this.creationManager.getCharacter().skillInfo.setSkill(customBackgroundByName.skills.get(i), true);
                 }
                 pushFeatureListToStack(customBackgroundByName.features);
                 processFeatureStack();
@@ -350,7 +350,7 @@ public class CustomManager extends CustomListContainer {
         if (this.creationManager.progress == 8) {
             for (int i3 = 0; i3 < this.creationManager.getCharacter().creationFeatSelections; i3++) {
                 CustomFeature customFeature = new CustomFeature("selectfeat", "");
-                ArrayList arrayList = new ArrayList();
+                ArrayList<CustomFeature> arrayList = new ArrayList<>();
                 arrayList.add(customFeature);
                 pushFeatureListToStack(arrayList);
             }
@@ -527,8 +527,8 @@ public class CustomManager extends CustomListContainer {
     }
 
     public void setStartingWeapons(List<String> list) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
+        ArrayList<CustomWeapon> arrayList = new ArrayList<>();
+        ArrayList<CustomWeapon> arrayList2 = new ArrayList<>();
         for (int i = 0; i < getCharacter().customData.classWeaponsUseUnarmedDamage.size(); i++) {
             List<CustomWeapon> listOfClassWeapons = getListOfClassWeapons(getCustomClassByName(getCharacter().customData.classWeaponsUseUnarmedDamage.get(i)));
             for (int i2 = 0; i2 < listOfClassWeapons.size(); i2++) {
@@ -606,11 +606,11 @@ public class CustomManager extends CustomListContainer {
             this.characterData.proficiencyBonus++;
         }
         CustomSubRace customSubraceByName = getCustomSubraceByName(this.characterData.customData.subRace, this.characterData.customData.race);
-        if (customSubraceByName != null && (featuresForLevel2 = getFeaturesForLevel(customSubraceByName.levels, totalLevel)) != null && featuresForLevel2.size() > 0) {
+        if (customSubraceByName != null && (featuresForLevel2 = getFeaturesForLevel(customSubraceByName.levels, totalLevel)) != null && !featuresForLevel2.isEmpty()) {
             pushFeatureListToStack(featuresForLevel2);
         }
         CustomRace customRaceByName = getCustomRaceByName(this.characterData.customData.race);
-        if (customRaceByName != null && (featuresForLevel = getFeaturesForLevel(customRaceByName.levels, totalLevel)) != null && featuresForLevel.size() > 0) {
+        if (customRaceByName != null && (featuresForLevel = getFeaturesForLevel(customRaceByName.levels, totalLevel)) != null && !featuresForLevel.isEmpty()) {
             pushFeatureListToStack(featuresForLevel);
         }
         if (this.characterData.getArchetypeNameForClass(str).isEmpty()) {
@@ -621,12 +621,12 @@ public class CustomManager extends CustomListContainer {
             addArchetypeFeaturesForActiveClassToStack();
         }
         List<CustomFeature> featuresForLevel3 = getFeaturesForLevel(customClassByName.levels, iIncrementClassLevel);
-        if (featuresForLevel3 != null && featuresForLevel3.size() > 0) {
+        if (featuresForLevel3 != null && !featuresForLevel3.isEmpty()) {
             pushFeatureListToStack(featuresForLevel3);
         }
         if (zApplyMulticlass) {
             CustomSkillMenu customSkillMenu = new CustomSkillMenu();
-            if (customClassByName.multiclassSkills != null && customClassByName.multiclassSkills.size() > 0) {
+            if (customClassByName.multiclassSkills != null && !customClassByName.multiclassSkills.isEmpty()) {
                 customSkillMenu.skills = customClassByName.multiclassSkills;
             } else {
                 customSkillMenu.skills = customClassByName.classSkills;
@@ -692,7 +692,7 @@ public class CustomManager extends CustomListContainer {
             if (featureTrackerPeek.position < 0) {
                 if (featureTrackerPeek.position == -1234) {
                     Stack<HashMap<String, String>> stack2 = this.sharedVariableStack;
-                    if (stack2 != null && stack2.size() > 0) {
+                    if (stack2 != null && !stack2.isEmpty()) {
                         this.sharedVariableStack.pop();
                         return performNextFeatureOnStack();
                     }
@@ -746,7 +746,7 @@ public class CustomManager extends CustomListContainer {
         int size = 0;
         while (size < this.sharedFeatureMenus.size()) {
             if (this.sharedFeatureMenus.get(size).name.equalsIgnoreCase(str)) {
-                ArrayList arrayList = new ArrayList();
+                ArrayList<CustomFeature> arrayList = new ArrayList<>();
                 arrayList.add(this.sharedFeatureMenus.get(size));
                 if (map != null) {
                     this.sharedVariableStack.push(map);
@@ -779,14 +779,14 @@ public class CustomManager extends CustomListContainer {
         for (int i = 0; i < list.size(); i++) {
             arrayList.add(list.get(i));
             CustomMenuEntry entryForCustomMenu = getEntryForCustomMenu(customMenu, list.get(i));
-            if (entryForCustomMenu != null && entryForCustomMenu.features.size() > 0) {
+            if (entryForCustomMenu != null && !entryForCustomMenu.features.isEmpty()) {
                 pushFeatureListToStack(entryForCustomMenu.features);
             }
         }
         for (int i2 = 0; i2 < list2.size(); i2++) {
             arrayList.remove(list2.get(i2));
             CustomMenuEntry entryForCustomMenu2 = getEntryForCustomMenu(customMenu, list2.get(i2));
-            if (entryForCustomMenu2 != null && entryForCustomMenu2.replacementActions.size() > 0) {
+            if (entryForCustomMenu2 != null && !entryForCustomMenu2.replacementActions.isEmpty()) {
                 pushFeatureListToStack(entryForCustomMenu2.replacementActions);
             }
         }
@@ -888,7 +888,7 @@ public class CustomManager extends CustomListContainer {
         Character character = this.characterData;
         if (this.creationManager.creating) {
             character = this.creationManager.getCharacter();
-            if (list.size() > 0) {
+            if (!list.isEmpty()) {
                 this.creationManager.addFeatMenuSelection(list.get(0), false);
             }
         }
@@ -896,7 +896,7 @@ public class CustomManager extends CustomListContainer {
             character.customData.feats.add(list.get(0));
             CustomFeat customFeatByName = getCustomFeatByName(list.get(0));
             if (customFeatByName != null) {
-                if (customFeatByName.features.size() > 0) {
+                if (!customFeatByName.features.isEmpty()) {
                     pushFeatureListToStack(customFeatByName.features);
                 }
                 if (customFeatByName.previewAsFeatureText) {
@@ -918,7 +918,7 @@ public class CustomManager extends CustomListContainer {
             if (customClass.equipment.get(i2) instanceof WeaponEquipment) {
                 arrayList.add(customClass.equipment.get(i2));
                 if (((WeaponEquipment) customClass.equipment.get(i2)).weaponChoice()) {
-                    arrayList4.add(Integer.valueOf(i));
+                    arrayList4.add(i);
                     i++;
                 }
             } else if (customClass.equipment.get(i2) instanceof ArmorEquipment) {
@@ -929,7 +929,7 @@ public class CustomManager extends CustomListContainer {
                         if (list.size() > i2 && list.get(i2).intValue() == i3) {
                             arrayList.add(selectEquipment.entries.get(i3));
                             if (((WeaponEquipment) selectEquipment.entries.get(i3)).weaponChoice()) {
-                                arrayList4.add(Integer.valueOf(i));
+                                arrayList4.add(i);
                                 i++;
                             }
                         }
@@ -939,7 +939,7 @@ public class CustomManager extends CustomListContainer {
                                 if (list.size() > i2 && list.get(i2).intValue() == i3) {
                                     arrayList.add(selectEquipment2.entries.get(i4));
                                     if (((WeaponEquipment) selectEquipment2.entries.get(i4)).weaponChoice()) {
-                                        arrayList4.add(Integer.valueOf(i));
+                                        arrayList4.add(i);
                                         i++;
                                     }
                                 }
@@ -973,14 +973,14 @@ public class CustomManager extends CustomListContainer {
             }
             size++;
         }
-        if (arrayList2.size() >= 1 && getCharacter().creationArmor) {
+        if (!arrayList2.isEmpty() && getCharacter().creationArmor) {
             setStartingArmor(((ArmorEquipment) arrayList2.get(0)).name);
         }
         if (armorEquipment != null) {
             getCharacter().shieldBonus = 2;
         }
-        ArrayList arrayList5 = new ArrayList();
-        ArrayList arrayList6 = new ArrayList();
+        ArrayList<String> arrayList5 = new ArrayList<>();
+        ArrayList<String> arrayList6 = new ArrayList<>();
         int i5 = 0;
         for (int i6 = 0; i6 < arrayList.size(); i6++) {
             if (((WeaponEquipment) arrayList.get(i6)).weaponChoice()) {
@@ -1193,7 +1193,7 @@ public class CustomManager extends CustomListContainer {
     }
 
     public String getSharedVariable(String str) {
-        if (this.sharedVariableStack.size() > 0 && this.sharedVariableStack.peek().containsKey(str)) {
+        if (!this.sharedVariableStack.isEmpty() && this.sharedVariableStack.peek().containsKey(str)) {
             return this.sharedVariableStack.peek().get(str);
         }
         return "";
@@ -1228,7 +1228,7 @@ public class CustomManager extends CustomListContainer {
     }
 
     public List<CustomFeature> getFeaturesForLevel(List<ClassLevel> list, int i) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<CustomFeature> arrayList = new ArrayList<>();
         if (list != null) {
             Collections.sort(list);
             Log.i("LevelList", "Size " + list.size());
@@ -1242,7 +1242,7 @@ public class CustomManager extends CustomListContainer {
                 }
                 size++;
             }
-            if (list.size() > 0 && list.get(0).level == -1) {
+            if (!list.isEmpty() && list.get(0).level == -1) {
                 arrayList.addAll(list.get(0).features);
             }
             return arrayList;
@@ -1299,7 +1299,7 @@ public class CustomManager extends CustomListContainer {
         for (int i = 0; i < getCharacter().customData.classList.size(); i++) {
             int i2 = getCharacter().customData.classList.get(i).level;
             if (i2 > 0 && (customClassByName = getCustomClassByName(getCharacter().customData.classList.get(i).className)) != null) {
-                if (str.length() > 0) {
+                if (!str.isEmpty()) {
                     str = str + ", ";
                 }
                 str = str + customClassByName.getName() + " " + i2;
@@ -1483,7 +1483,7 @@ public class CustomManager extends CustomListContainer {
                                         arrayList.add(strArr[featureList.get(i20).intValue()]);
                                     }
                                 }
-                                if (arrayList.size() > 0) {
+                                if (!arrayList.isEmpty()) {
                                     character.customData.menuSelections.put("expertise", arrayList);
                                 }
                             } else {
@@ -1956,7 +1956,7 @@ public class CustomManager extends CustomListContainer {
                 arrayList.add(strArr[featureList.get(i3).intValue()]);
             }
         }
-        if (arrayList.size() > 0) {
+        if (arrayList != null && !arrayList.isEmpty()) {
             character.customData.menuSelections.put(str, arrayList);
         }
     }
@@ -1970,7 +1970,7 @@ public class CustomManager extends CustomListContainer {
     }
 
     public List<CustomArchetype> getUnsortedListOfBaseArchetypesForClass(String str) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<CustomArchetype> arrayList = new ArrayList<>();
         for (int i = 0; i < this.archetypes.size(); i++) {
             if (this.archetypes.get(i).className.equalsIgnoreCase(str)) {
                 arrayList.add(this.archetypes.get(i));
