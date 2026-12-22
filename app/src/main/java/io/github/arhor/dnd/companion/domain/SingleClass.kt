@@ -1,94 +1,47 @@
-package io.github.arhor.dnd.companion.domain;
+package io.github.arhor.dnd.companion.domain
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+class SingleClass(
+    var level: Int,
+    var classCode: Int,
+    var archetypeCode: Int,
+    featureACodesCount: Int,
+    featureBCodesCount: Int,
+    featureACodes: MutableList<String>,
+    featureBCodes: MutableList<String>
+) {
+    val featureA: MutableList<Int?> = ArrayList()
+    val featureB: MutableList<Int?> = ArrayList()
 
-public class SingleClass {
-    private int archetypeCode;
-    private int classCode;
-    private List<Integer> featureA;
-    private List<Integer> featureB;
-    private int level;
+    constructor(classCode: Int) : this(
+        level = 1,
+        classCode = classCode,
+        archetypeCode = -1,
+        featureACodesCount = 0,
+        featureBCodesCount = 0,
+        featureACodes = mutableListOf<String>(),
+        featureBCodes = mutableListOf<String>(),
+    )
 
-    public SingleClass(final int classCode) {
-        this(1, classCode, -1, 0, 0, Collections.emptyList(), Collections.emptyList());
-    }
-
-    public SingleClass(
-        final int level,
-        final int classCode,
-        final int archetypeCode,
-        final int featureACodesCount,
-        final int featureBCodesCount,
-        final List<String> featureACodes,
-        final List<String> featureBCodes
-    ) {
-        this.level = level;
-        this.classCode = classCode;
-        this.archetypeCode = archetypeCode;
-        this.featureA = new ArrayList<>();
-        this.featureB = new ArrayList<>();
-
-        for (int i = 0; i < featureACodesCount; i++) {
-            int featureACode = Integer.parseInt(featureACodes.get(i));
+    init {
+        for (i in 0..<featureACodesCount) {
+            val featureACode = featureACodes.getOrNull(i)?.toIntOrNull() ?: -1
             if (featureACode >= 0) {
-                this.featureA.add(featureACode);
+                featureA.add(featureACode)
             }
         }
 
-        for (int i = 0; i < featureBCodesCount; i++) {
-            int featureBCode = Integer.parseInt(featureBCodes.get(i));
+        for (i in 0..<featureBCodesCount) {
+            val featureBCode = featureBCodes.getOrNull(i)?.toIntOrNull() ?: -1
             if (featureBCode >= 0) {
-                this.featureB.add(featureBCode);
+                featureB.add(featureBCode)
             }
         }
     }
 
-    public int getArchetypeCode() {
-        return archetypeCode;
-    }
-
-    public void setArchetypeCode(int archetypeCode) {
-        this.archetypeCode = archetypeCode;
-    }
-
-    public int getClassCode() {
-        return classCode;
-    }
-
-    public void setClassCode(int classCode) {
-        this.classCode = classCode;
-    }
-
-    public List<Integer> getFeatureA() {
-        return featureA;
-    }
-
-    public void setFeatureA(List<Integer> featureA) {
-        this.featureA = featureA;
-    }
-
-    public List<Integer> getFeatureB() {
-        return featureB;
-    }
-
-    public void setFeatureB(List<Integer> featureB) {
-        this.featureB = featureB;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
-
-    public String printLevel(final String[] classNames) {
-        if (level < 1) {
-            return "";
+    fun printLevel(classNames: Array<String?>): String =
+        if (level >= 1) {
+            "${classNames[classCode]} $level"
+        } else {
+            ""
         }
-        return classNames[classCode] + " " + level;
-    }
 }
