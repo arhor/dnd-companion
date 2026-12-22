@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -15,7 +16,7 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.CustomData;
+import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -79,7 +80,7 @@ public class ModifyResourceDialog extends DialogFragment {
     TextView current_value_textView;
     int maxValue;
     int resourceChange;
-    CustomData.ResourceEntry resourceEntry;
+    ResourceEntry resourceEntry;
     int resourceId;
     Button resourceMax;
     Button resourceMinus;
@@ -113,7 +114,7 @@ public class ModifyResourceDialog extends DialogFragment {
         mainActivity.setTextStyle(this.resourceUse, 1);
         mainActivity.setTextStyle(this.resourceRegain, 1);
         this.resourceChange = 1;
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
         this.resourceEntry = resourceEntryWithDisplayCode;
         if (resourceEntryWithDisplayCode != null) {
             this.maxValue = resourceEntryWithDisplayCode.max;
@@ -155,7 +156,7 @@ public class ModifyResourceDialog extends DialogFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void changeResource() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        CustomData.ResourceEntry resourceEntry = this.resourceEntry;
+        ResourceEntry resourceEntry = this.resourceEntry;
         if (resourceEntry != null) {
             resourceEntry.current = this.currentValue;
         }

@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -29,7 +30,7 @@ import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
-import io.github.arhor.dnd.companion.domain.CustomData;
+import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -51,7 +52,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
 
         @Override // android.widget.AdapterView.OnItemSelectedListener
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
-            CustomData.ResourceEntry resourceEntry;
+            ResourceEntry resourceEntry;
             SetOffenseAbilityDialog.this.resourceCode = i;
             int i2 = SetOffenseAbilityDialog.this.resourceCode - 1;
             Log.i("Adapter", i + ": " + i2);
@@ -175,11 +176,11 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             }
         }
     };
+    public Character allData;
     int abilityModCode;
     Spinner ability_spinner;
     TextView ability_title;
     ImageButton add_resource_button;
-    public Character allData;
     String customName;
     int diceSize;
     EditText dice_editText;
@@ -220,7 +221,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
     RadioButton spendable_button;
     RadioButton static_button;
     List<String> resourceNames = new ArrayList();
-    List<CustomData.ResourceEntry> entryList = new ArrayList();
+    List<ResourceEntry> entryList = new ArrayList();
 
     @Override // androidx.fragment.app.DialogFragment
     public Dialog onCreateDialog(Bundle bundle) {
@@ -297,7 +298,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.abilityModCode = i;
         this.ability_spinner.setSelection(i);
         this.resource_spinner.setOnItemSelectedListener(this.resourceItemSelectedListener);
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
         if (resourceEntryWithDisplayCode != null) {
             this.maxValue = resourceEntryWithDisplayCode.max;
             this.diceSize = resourceEntryWithDisplayCode.dieSize;
@@ -429,13 +430,13 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             this.entryList.get(this.resourceCode - 1).restoreLong = this.longRest;
             this.entryList.get(this.resourceCode - 1).reset = this.resetType;
             this.entryList.get(this.resourceCode - 1).typeCode = this.spendableCode;
-            CustomData.ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+            ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
             if (resourceEntryWithDisplayCode != null) {
                 resourceEntryWithDisplayCode.displayCode = -1;
             }
             this.entryList.get(this.resourceCode - 1).displayCode = 303;
         } else {
-            CustomData.ResourceEntry resourceEntryWithDisplayCode2 = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+            ResourceEntry resourceEntryWithDisplayCode2 = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
             if (resourceEntryWithDisplayCode2 != null) {
                 resourceEntryWithDisplayCode2.displayCode = -1;
             }

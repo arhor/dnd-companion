@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.create;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;

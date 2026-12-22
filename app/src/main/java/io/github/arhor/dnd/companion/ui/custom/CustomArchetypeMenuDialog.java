@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -19,13 +20,14 @@ import androidx.fragment.app.DialogFragment;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.domain.CustomArchetype;
 import io.github.arhor.dnd.companion.domain.CustomClass;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomArchetypeMenuDialog extends DialogFragment {
-    public List<CustomClass.CustomArchetype> archetypeList;
+    public List<CustomArchetype> archetypeList;
     public String className;
     public CustomManager customManager;
     public TextView entry_info_textView;
@@ -33,7 +35,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
     public RadioGroup menu_radioGroup;
     public TextView menu_title_textView;
     public int baseID = 2227;
-    public CustomClass.CustomArchetype preselected = null;
+    public CustomArchetype preselected = null;
     public RadioGroup.OnCheckedChangeListener menuChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.4
         @Override // android.widget.RadioGroup.OnCheckedChangeListener
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
@@ -77,7 +79,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
                 radioButton.setHeight(iApplyDimension);
                 mainActivity.setTextStyle(radioButton, 0);
                 this.menu_radioGroup.addView(radioButton);
-                CustomClass.CustomArchetype customArchetype = this.preselected;
+                CustomArchetype customArchetype = this.preselected;
                 if (customArchetype != null && customArchetype.name.equalsIgnoreCase(this.archetypeList.get(i2).name)) {
                     i = this.baseID + i2;
                 }
@@ -119,7 +121,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    private CustomClass.CustomArchetype getSelectedArchetype() {
+    private CustomArchetype getSelectedArchetype() {
         int checkedRadioButtonId;
         if (this.customManager == null || this.archetypeList == null || (checkedRadioButtonId = this.menu_radioGroup.getCheckedRadioButtonId() - this.baseID) < 0 || checkedRadioButtonId >= this.archetypeList.size()) {
             return null;

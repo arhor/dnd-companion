@@ -16,7 +16,7 @@ public class Character {
     public int characterNumber;
     public CharacterResources classResource;
     public MulticlassData classTracker;
-    public CustomClass.CustomArchetype creationArchetype;
+    public CustomArchetype creationArchetype;
     public boolean creationArmor;
     public int creationFeatSelections;
     public int currentHealth;
@@ -430,7 +430,7 @@ public class Character {
         return false;
     }
 
-    public void setArchetypeForClass(CustomClass.CustomArchetype customArchetype) {
+    public void setArchetypeForClass(CustomArchetype customArchetype) {
         this.customData.setArchetypeForClass(customArchetype);
     }
 
@@ -588,7 +588,7 @@ public class Character {
     }
 
     public int getResourceValue(int i) {
-        CustomData.ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i));
+        ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i));
         if (resourceByName == null) {
             return 0;
         }
@@ -622,7 +622,7 @@ public class Character {
     }
 
     public boolean getResourceWithDisplayCodeIsSpendable(int i) {
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = this.customData.getResourceEntryWithDisplayCode(i);
+        ResourceEntry resourceEntryWithDisplayCode = this.customData.getResourceEntryWithDisplayCode(i);
         return resourceEntryWithDisplayCode != null && resourceEntryWithDisplayCode.typeCode == 0;
     }
 
@@ -637,7 +637,7 @@ public class Character {
         if (!this.customData.hasResource(resourceNameByCode)) {
             this.customData.addResource(resourceNameByCode);
         }
-        CustomData.ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i2));
+        ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i2));
         if (resourceByName == null) {
             return false;
         }
@@ -697,8 +697,8 @@ public class Character {
         }
         String resourceNameByCode = "";
         for (int i = 0; i < this.classResource.data.size(); i++) {
-            CharacterResources.Resource resourceVar = this.classResource.data.get(i);
-            CustomData.ResourceEntry resourceEntry = new CustomData.ResourceEntry();
+            Resource resourceVar = this.classResource.data.get(i);
+            ResourceEntry resourceEntry = new ResourceEntry();
             if (resourceVar.id > 0 && resourceVar.id < 13) {
                 resourceEntry.name = getResourceNameByCode(resourceVar.id);
                 if (resourceVar.id == 11) {

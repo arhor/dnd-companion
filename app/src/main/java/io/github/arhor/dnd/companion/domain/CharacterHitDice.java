@@ -14,30 +14,6 @@ public class CharacterHitDice {
     boolean saveData;
     char separator = 8864;
 
-    public static class HitDie {
-        int number;
-        int remaining;
-        int size;
-
-        public HitDie(final int number, final int size) {
-            this.number = number;
-            this.size = size;
-            this.remaining = number;
-        }
-
-        public HitDie(final List<String> rawValues) {
-            if (rawValues.size() == 3) {
-                this.number = safeParseInt(rawValues.get(0));
-                this.size = safeParseInt(rawValues.get(1));
-                this.remaining = safeParseInt(rawValues.get(2));
-            }
-        }
-
-        public String print(final char delimiter) {
-            return Integer.toString(number) + delimiter + size + delimiter + remaining;
-        }
-    }
-
     public CharacterHitDice() {
         this.hitDice = new ArrayList<>(Collections.singletonList(new HitDie(1, 8)));
         this.saveData = true;
@@ -68,6 +44,14 @@ public class CharacterHitDice {
         }
         this.hitDice = new ArrayList<>(Collections.singletonList(new HitDie(1, 8)));
         this.saveData = true;
+    }
+
+    public static int safeParseInt(final String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException unused) {
+            return 0;
+        }
     }
 
     public void addDie(final int count, final int sides) {
@@ -255,13 +239,5 @@ public class CharacterHitDice {
             }
         }
         return result.toString();
-    }
-
-    public static int safeParseInt(final String value) {
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException unused) {
-            return 0;
-        }
     }
 }

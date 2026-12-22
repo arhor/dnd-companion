@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -21,8 +22,8 @@ import java.util.Collections;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.CustomFeature;
 import io.github.arhor.dnd.companion.domain.CustomManager;
+import io.github.arhor.dnd.companion.domain.CustomSkillMenu;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -58,7 +59,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
     public List<String> alphabeticalSkillList;
     public CustomManager customManager;
     public TextView entry_info_textView;
-    public CustomFeature.CustomSkillMenu menuData;
+    public CustomSkillMenu menuData;
     public LinearLayout menu_layout;
     public TextView menu_title_textView;
     public List<String> skillList;
@@ -80,7 +81,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
         this.menu_layout = viewInflate.findViewById(R.id.menu_layout);
         this.entry_info_textView.setMovementMethod(new ScrollingMovementMethod());
         int iApplyDimension = (int) TypedValue.applyDimension(1, 26.0f, getResources().getDisplayMetrics());
-        CustomFeature.CustomSkillMenu customSkillMenu = this.menuData;
+        CustomSkillMenu customSkillMenu = this.menuData;
         if (customSkillMenu != null && this.customManager != null) {
             this.totalSelections = customSkillMenu.selections.getIntValue(this.customManager);
             this.entry_info_textView.setVisibility(8);

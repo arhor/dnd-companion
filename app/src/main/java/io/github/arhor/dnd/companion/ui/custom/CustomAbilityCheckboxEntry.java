@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.content.Context;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.CustomRace;
+import io.github.arhor.dnd.companion.domain.AbilityScoreBonus;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomAbilityCheckboxEntry extends LinearLayout {
@@ -21,7 +22,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     CheckBox[] abilityCheckbox;
     LinearLayout abilityLayout1;
     LinearLayout abilityLayout2;
-    CustomRace.AbilityScoreBonus abilityScoreBonus;
+    AbilityScoreBonus abilityScoreBonus;
     int selections;
     TextView title;
 
@@ -99,7 +100,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
         }
     }
 
-    public void setAbilityScoreBonus(CustomRace.AbilityScoreBonus abilityScoreBonus) {
+    public void setAbilityScoreBonus(AbilityScoreBonus abilityScoreBonus) {
         if (abilityScoreBonus != null) {
             this.abilityScoreBonus = abilityScoreBonus;
             this.abilityLayout1.setVisibility(abilityScoreBonus.choices > 0 ? 0 : 8);
@@ -118,7 +119,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     }
 
     public void updateTitle() {
-        CustomRace.AbilityScoreBonus abilityScoreBonus = this.abilityScoreBonus;
+        AbilityScoreBonus abilityScoreBonus = this.abilityScoreBonus;
         if (abilityScoreBonus == null || abilityScoreBonus.isEmpty()) {
             return;
         }

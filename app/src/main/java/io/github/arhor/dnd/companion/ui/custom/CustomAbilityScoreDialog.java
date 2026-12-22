@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -25,8 +26,9 @@ import java.util.List;
 import java.util.Random;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.domain.AbilityScoreBonus;
+import io.github.arhor.dnd.companion.domain.CharacterCreationManager;
 import io.github.arhor.dnd.companion.domain.CustomManager;
-import io.github.arhor.dnd.companion.domain.CustomRace;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -95,8 +97,8 @@ public class CustomAbilityScoreDialog extends DialogFragment {
     public int bonusChosen;
     public TextView buy_points_title_textView;
     public TextView buy_remaining_textView;
-    public List<CustomRace.AbilityScoreBonus> combinedAbilityList;
-    public CustomManager.CharacterCreationManager creationManager;
+    public List<AbilityScoreBonus> combinedAbilityList;
+    public CharacterCreationManager creationManager;
     public CustomManager customManager;
     public RadioGroup dice_radioGroup;
     public int method;
@@ -315,15 +317,15 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             if (this.customManager.getCreationSubrace() != null) {
                 arrayList.addAll(this.customManager.getCreationSubrace().getAbilityScores());
             }
-            CustomRace.AbilityScoreBonus abilityScoreBonus = new CustomRace.AbilityScoreBonus();
+            AbilityScoreBonus abilityScoreBonus = new AbilityScoreBonus();
             for (int i7 = 0; i7 < arrayList.size(); i7++) {
                 Log.i("Bonus Loop", "" + i7);
-                if (((CustomRace.AbilityScoreBonus) arrayList.get(i7)).choices == 0) {
+                if (((AbilityScoreBonus) arrayList.get(i7)).choices == 0) {
                     Log.i("Bonus Choice 0", "" + i7);
-                    abilityScoreBonus.combine((CustomRace.AbilityScoreBonus) arrayList.get(i7));
+                    abilityScoreBonus.combine((AbilityScoreBonus) arrayList.get(i7));
                 } else {
                     Log.i("Bonus Choice !0", "" + i7);
-                    this.combinedAbilityList.add((CustomRace.AbilityScoreBonus) arrayList.get(i7));
+                    this.combinedAbilityList.add((AbilityScoreBonus) arrayList.get(i7));
                 }
             }
             if (!abilityScoreBonus.isEmpty()) {
@@ -333,7 +335,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
                 CustomAbilityCheckboxEntry customAbilityCheckboxEntry = new CustomAbilityCheckboxEntry(viewInflate.getContext());
                 customAbilityCheckboxEntry.setAbilityScoreBonus(this.combinedAbilityList.get(i8));
                 this.abilityCheckboxList.add(customAbilityCheckboxEntry);
-                CustomManager.CharacterCreationManager characterCreationManager = this.creationManager;
+                CharacterCreationManager characterCreationManager = this.creationManager;
                 if (characterCreationManager != null && characterCreationManager.racialAbilityBonusSelections != null && this.creationManager.racialAbilityBonusSelections.size() == this.combinedAbilityList.size()) {
                     customAbilityCheckboxEntry.setSelections(this.creationManager.racialAbilityBonusSelections.get(i8));
                 }
@@ -343,7 +345,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         this.roll_button.setOnClickListener(this.rollDiceListener);
         this.method_radioGroup.setOnCheckedChangeListener(this.scoreMethodChangeListener);
         this.method = 0;
-        CustomManager.CharacterCreationManager characterCreationManager2 = this.creationManager;
+        CharacterCreationManager characterCreationManager2 = this.creationManager;
         if (characterCreationManager2 != null) {
             int i9 = characterCreationManager2.abilityScoreMethod;
             this.method = i9;

@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui;
 
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,8 +16,8 @@ import androidx.fragment.app.Fragment;
 import java.lang.reflect.Array;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.AttackPane;
-import io.github.arhor.dnd.companion.domain.CustomData;
+import io.github.arhor.dnd.companion.domain.ResourceEntry;
+import io.github.arhor.dnd.companion.domain.Weapon;
 
 /* JADX INFO: loaded from: classes.dex */
 public class OffenseFragment extends Fragment {
@@ -163,7 +164,7 @@ public class OffenseFragment extends Fragment {
         this.weaponAttackWidth2 = (int) getResources().getDimension(R.dimen.weapon_attack_width2);
         initializeOffenseButtons();
         updateOffenseButtons(mainActivity.allData.proficiencyBonus, mainActivity.allData.offenseAbilityDisplay, mainActivity.allData.abilityScores.getMod(mainActivity.allData.offenseAbilityDisplay));
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
         if (resourceEntryWithDisplayCode == null) {
             displayName = "";
             i = 0;
@@ -337,7 +338,7 @@ public class OffenseFragment extends Fragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         int i = mainActivity.allData.weaponList.weaponCount;
         for (int i2 = 0; i2 < i; i2++) {
-            AttackPane.Weapon weapon = mainActivity.allData.weaponList.getWeapon(i2);
+            Weapon weapon = mainActivity.allData.weaponList.getWeapon(i2);
             if (weapon == null) {
                 return;
             }

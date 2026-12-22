@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
+
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -19,15 +20,6 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 
 @SuppressLint({"RestrictedApi", "SetTextI18n"})
 public class CastSpellDialog extends DialogFragment {
-    private int selectedActionId;
-    public int maxSpellSlots;
-    public int spellLevel;
-
-    private RadioButton castSpellRadioButton;
-    private RadioButton regainSpellRadioButton;
-    private CheckBox resetAllSpellLevelsCheckBox;
-    private RadioButton resetSpellsRadioButton;
-
     private final RadioGroup.OnCheckedChangeListener spellCastCheckedChangeListener = (group, checkedId) -> {
         selectedActionId = checkedId;
         boolean resetSelected = selectedActionId == resetSpellsRadioButton.getId();
@@ -36,6 +28,13 @@ public class CastSpellDialog extends DialogFragment {
         }
         resetAllSpellLevelsCheckBox.setVisibility(resetSelected ? View.VISIBLE : View.INVISIBLE);
     };
+    public int maxSpellSlots;
+    public int spellLevel;
+    private int selectedActionId;
+    private RadioButton castSpellRadioButton;
+    private RadioButton regainSpellRadioButton;
+    private CheckBox resetAllSpellLevelsCheckBox;
+    private RadioButton resetSpellsRadioButton;
 
     @NonNull
     @Override

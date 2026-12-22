@@ -22,64 +22,10 @@ public class CharacterSpells {
     public List<List<Spell>> spells_known;
     public String subdivider;
 
-    public class Spell {
-        public String casting_time;
-        public int color;
-        public String duration;
-        public int level;
-        public String name;
-        public boolean prepared;
-        public String range;
-        public String save;
-        public String text;
-
-        public Spell() {
-            this.name = "";
-            this.range = "";
-            this.casting_time = "";
-            this.save = "";
-            this.duration = "";
-            this.text = "";
-            this.prepared = true;
-            this.level = 0;
-            this.color = 0;
-        }
-
-        public Spell(int i, String str) {
-            this.name = str;
-            this.range = "";
-            this.casting_time = "";
-            this.save = "";
-            this.duration = "";
-            this.text = "";
-            this.prepared = true;
-            this.level = i;
-            this.color = 0;
-        }
-
-        public Spell(List<String> list) {
-            if (list.size() != 9) {
-                return;
-            }
-            this.level = CharacterSpells.this.safeParseInt(list.get(0));
-            this.name = list.get(1);
-            this.range = list.get(2);
-            this.casting_time = list.get(3);
-            this.save = list.get(4);
-            this.duration = list.get(5);
-            this.text = list.get(6);
-            this.prepared = CharacterSpells.this.fullParseBoolean(list.get(7));
-            this.color = CharacterSpells.this.safeParseInt(list.get(8));
-        }
-
-        public String print(char c) {
-            return Integer.toString(this.level) + c + this.name + c + this.range + c + this.casting_time + c + this.save + c + this.duration + c + this.text + c + Boolean.toString(this.prepared) + c + Integer.toString(this.color);
-        }
-    }
 
     public CharacterSpells() {
         this.max_spell_slots = new int[10];
-        this.spellsPerLevel = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 10, 20);
+        this.spellsPerLevel = (int[][]) Array.newInstance(Integer.TYPE, 10, 20);
         this.separator = (char) 8864;
         this.subdivider = "⊡";
         this.spelldivider = "⊟";
@@ -102,7 +48,7 @@ public class CharacterSpells {
     public CharacterSpells(String str) {
         this.max_spell_slots = new int[10];
         int i = 0;
-        this.spellsPerLevel = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 10, 20);
+        this.spellsPerLevel = (int[][]) Array.newInstance(Integer.TYPE, 10, 20);
         this.separator = (char) 8864;
         this.subdivider = "⊡";
         this.spelldivider = "⊟";
@@ -119,7 +65,7 @@ public class CharacterSpells {
         if (str != null) {
             ArrayList arrayList = new ArrayList(Arrays.asList(str.split(String.valueOf(this.separator))));
             if (arrayList.size() > 0) {
-                if (((String) arrayList.get(0)).equals("v1.1") && arrayList.size() == 9) {
+                if (arrayList.get(0).equals("v1.1") && arrayList.size() == 9) {
                     ArrayList arrayList2 = new ArrayList(Arrays.asList(((String) arrayList.get(1)).split(this.subdivider)));
                     if (arrayList2.size() == 10) {
                         for (int i3 = 0; i3 < 10; i3++) {
@@ -200,6 +146,20 @@ public class CharacterSpells {
             i++;
         }
         this.saveData = true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int safeParseInt(String str) {
+        try {
+            return Integer.parseInt(str);
+        } catch (NumberFormatException unused) {
+            return 0;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static boolean fullParseBoolean(String str) {
+        return Boolean.parseBoolean(str) || safeParseInt(str) > 0;
     }
 
     private boolean validSlot(int i, int i2) {
@@ -593,21 +553,21 @@ public class CharacterSpells {
         }
         String str = this.currentStorageVersion + this.separator;
         for (int i = 0; i < 10; i++) {
-            str = str + Integer.toString(this.remaining[i]) + this.subdivider;
+            str = str + this.remaining[i] + this.subdivider;
         }
         String str2 = str + this.separator;
         for (int i2 = 0; i2 < 10; i2++) {
-            str2 = str2 + Boolean.toString(this.show_level[i2]) + this.subdivider;
+            str2 = str2 + this.show_level[i2] + this.subdivider;
         }
         String str3 = str2 + this.separator;
         for (int i3 = 0; i3 < 9; i3++) {
-            str3 = str3 + Integer.toString(this.custom_slots[i3]) + this.subdivider;
+            str3 = str3 + this.custom_slots[i3] + this.subdivider;
         }
         String str4 = str3 + this.separator;
         for (int i4 = 0; i4 < 9; i4++) {
-            str4 = str4 + Integer.toString(this.custom_restore_on_rest[i4]) + this.subdivider;
+            str4 = str4 + this.custom_restore_on_rest[i4] + this.subdivider;
         }
-        String str5 = str4 + this.separator + Integer.toString(this.progression) + this.separator + Integer.toString(this.caster_level) + this.separator + Boolean.toString(this.hide_cantrips) + this.separator;
+        String str5 = str4 + this.separator + this.progression + this.separator + this.caster_level + this.separator + this.hide_cantrips + this.separator;
         String str6 = "";
         for (int i5 = 0; i5 < 10; i5++) {
             for (int i6 = 0; i6 < this.spells_known.get(i5).size(); i6++) {
@@ -618,20 +578,6 @@ public class CharacterSpells {
             return str5 + str6;
         }
         return str5 + this.spelldivider;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int safeParseInt(String str) {
-        try {
-            return Integer.parseInt(str);
-        } catch (NumberFormatException unused) {
-            return 0;
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public boolean fullParseBoolean(String str) {
-        return Boolean.parseBoolean(str) || safeParseInt(str) > 0;
     }
 
     private void setSpellsPerLevel() {
@@ -725,9 +671,7 @@ public class CharacterSpells {
 
     public void updateSpellsPerLevelAndChangeRemaining(boolean z) {
         int[] iArr = new int[10];
-        for (int i = 0; i < 10; i++) {
-            iArr[i] = this.max_spell_slots[i];
-        }
+        System.arraycopy(this.max_spell_slots, 0, iArr, 0, 10);
         updateSpellsPerLevel(z);
         for (int i2 = 0; i2 < 10; i2++) {
             int[] iArr2 = this.max_spell_slots;

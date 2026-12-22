@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -24,6 +25,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.domain.CharacterCreationManager;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.CustomRace;
 import io.github.arhor.dnd.companion.ui.MainActivity;
@@ -63,7 +65,7 @@ public class CustomCreationStartDialog extends DialogFragment {
     public TextView background_textView;
     public Spinner class_spinner;
     public TextView class_textView;
-    public CustomManager.CharacterCreationManager creationManager;
+    public CharacterCreationManager creationManager;
     public CustomManager customManager;
     public List<CustomRace> raceList;
     public Spinner race_spinner;
@@ -99,7 +101,7 @@ public class CustomCreationStartDialog extends DialogFragment {
         this.class_spinner = viewInflate.findViewById(R.id.class_spinner);
         this.background_spinner = viewInflate.findViewById(R.id.background_spinner);
         if (this.customManager != null) {
-            CustomManager.CharacterCreationManager characterCreationManager = this.creationManager;
+            CharacterCreationManager characterCreationManager = this.creationManager;
             if (characterCreationManager != null) {
                 this.raceCode = characterCreationManager.raceSelection;
                 this.subraceCode = this.creationManager.subraceSelection;

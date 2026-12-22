@@ -1,10 +1,10 @@
 package io.github.arhor.dnd.companion.ui;
 
+
 import static android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
 
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -40,7 +40,6 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 import java.util.TimeZone;
 
 import io.github.arhor.dnd.companion.R;
@@ -55,9 +54,10 @@ import io.github.arhor.dnd.companion.domain.CharacterResources;
 import io.github.arhor.dnd.companion.domain.CharacterSkills;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
 import io.github.arhor.dnd.companion.domain.CharacterStats;
-import io.github.arhor.dnd.companion.domain.CustomData;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.MulticlassData;
+import io.github.arhor.dnd.companion.domain.ResourceEntry;
+import io.github.arhor.dnd.companion.domain.Weapon;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArchetypeDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArmorDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardClericDomainDialog;
@@ -587,7 +587,7 @@ public class MainActivity extends AppCompatActivity {
         int i2;
         String displayName;
         int i3;
-        AttackPane.Weapon weapon;
+        Weapon weapon;
         StringBuilder strSubstring;
         OffenseFragment offenseFragment = this.offense_fragment;
         if (offenseFragment == null || !offenseFragment.isVisible()) {
@@ -649,7 +649,7 @@ public class MainActivity extends AppCompatActivity {
             this.allData.offenseAbilityDisplay,
             this.allData.abilityScores.getMod(this.allData.offenseAbilityDisplay)
         );
-        CustomData.ResourceEntry resourceEntryWithDisplayCode = this.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = this.allData.customData.getResourceEntryWithDisplayCode(303);
         if (resourceEntryWithDisplayCode == null) {
             i = 0;
             i2 = 0;
@@ -836,7 +836,7 @@ public class MainActivity extends AppCompatActivity {
         int i2;
         int i3 = 0;
         while (i3 < this.allData.customData.resourceList.size()) {
-            CustomData.ResourceEntry resourceEntry = this.allData.customData.resourceList.get(i3);
+            ResourceEntry resourceEntry = this.allData.customData.resourceList.get(i3);
             if (resourceEntry.reset == 0) {
                 i2 = z ? resourceEntry.restoreLong : resourceEntry.restoreShort;
             } else if (resourceEntry.reset == 1) {

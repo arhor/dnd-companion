@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -26,8 +27,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.CustomFeature;
 import io.github.arhor.dnd.companion.domain.CustomManager;
+import io.github.arhor.dnd.companion.domain.CustomMenu;
+import io.github.arhor.dnd.companion.domain.CustomMenuEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -91,9 +93,9 @@ public class CustomMenuDialog extends DialogFragment {
         }
     };
     public CustomManager customManager;
-    public List<CustomFeature.CustomMenuEntry> entryList;
+    public List<CustomMenuEntry> entryList;
     public TextView entry_info_textView;
-    public CustomFeature.CustomMenu menuData;
+    public CustomMenu menuData;
     public LinearLayout menu_layout;
     public RadioGroup menu_radioGroup;
     public TextView menu_title_textView;
@@ -132,7 +134,7 @@ public class CustomMenuDialog extends DialogFragment {
         this.entry_info_textView.setMovementMethod(new ScrollingMovementMethod());
         this.entryList = new ArrayList();
         int iApplyDimension = (int) TypedValue.applyDimension(1, 26.0f, getResources().getDisplayMetrics());
-        CustomFeature.CustomMenu customMenu = this.menuData;
+        CustomMenu customMenu = this.menuData;
         if (customMenu == null || this.customManager == null) {
             str = "";
         } else {
@@ -158,7 +160,7 @@ public class CustomMenuDialog extends DialogFragment {
             ArrayList arrayList2 = new ArrayList();
             this.entryList.addAll(this.menuData.entries);
             Log.i("CUSTOM JSON", "Entry Check");
-            List<CustomFeature.CustomMenuEntry> menuEntryListForMenu = this.customManager.getMenuEntryListForMenu(this.menuData.name);
+            List<CustomMenuEntry> menuEntryListForMenu = this.customManager.getMenuEntryListForMenu(this.menuData.name);
             Log.i("CUSTOM JSON", "Entry Count: " + menuEntryListForMenu.size());
             mergeEntryLists(menuEntryListForMenu);
             if (this.singleSelectionMode) {
@@ -276,21 +278,21 @@ public class CustomMenuDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    private void mergeEntryLists(List<CustomFeature.CustomMenuEntry> list) {
+    private void mergeEntryLists(List<CustomMenuEntry> list) {
         if (this.entryList == null || list == null) {
             return;
         }
-        for (CustomFeature.CustomMenuEntry customMenuEntry : list) {
+        for (CustomMenuEntry customMenuEntry : list) {
             if (this.entryList.contains(customMenuEntry)) {
-                List<CustomFeature.CustomMenuEntry> list2 = this.entryList;
+                List<CustomMenuEntry> list2 = this.entryList;
                 list2.set(list2.indexOf(customMenuEntry), customMenuEntry);
             } else {
                 this.entryList.add(customMenuEntry);
             }
         }
-        Collections.sort(this.entryList, new Comparator<CustomFeature.CustomMenuEntry>() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.4
+        Collections.sort(this.entryList, new Comparator<CustomMenuEntry>() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.4
             @Override // java.util.Comparator
-            public int compare(CustomFeature.CustomMenuEntry customMenuEntry2, CustomFeature.CustomMenuEntry customMenuEntry3) {
+            public int compare(CustomMenuEntry customMenuEntry2, CustomMenuEntry customMenuEntry3) {
                 return customMenuEntry2.getName().compareToIgnoreCase(customMenuEntry3.getName());
             }
         });

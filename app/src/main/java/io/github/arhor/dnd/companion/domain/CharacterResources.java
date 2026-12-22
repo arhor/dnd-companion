@@ -12,67 +12,6 @@ public class CharacterResources {
     char separator;
     int[] spells;
 
-    public class Resource {
-        int extra;
-        int id;
-        String name;
-        int remaining;
-        int value;
-
-        public Resource() {
-            this.id = -1;
-            this.value = 0;
-            this.remaining = 0;
-            this.extra = 0;
-            this.name = "";
-        }
-
-        public Resource(int i, int i2) {
-            this.id = i;
-            this.value = i2;
-            this.remaining = i2;
-            this.extra = 0;
-            this.name = "";
-        }
-
-        public Resource(int i, int i2, int i3) {
-            this.id = i;
-            this.value = i2;
-            this.remaining = i3;
-            this.extra = 0;
-            this.name = "";
-        }
-
-        public Resource(int i, int i2, int i3, int i4) {
-            this.id = i;
-            this.value = i2;
-            this.remaining = i3;
-            this.extra = i4;
-            this.name = "";
-        }
-
-        public Resource(int i, int i2, int i3, int i4, String str) {
-            this.id = i;
-            this.value = i2;
-            this.remaining = i3;
-            this.extra = i4;
-            this.name = str;
-        }
-
-        public Resource(List<String> list) {
-            if (list.size() == 5) {
-                this.id = CharacterResources.this.safeParseInt(list.get(0));
-                this.value = CharacterResources.this.safeParseInt(list.get(1));
-                this.name = list.get(2);
-                this.remaining = CharacterResources.this.safeParseInt(list.get(3));
-                this.extra = CharacterResources.this.safeParseInt(list.get(4));
-            }
-        }
-
-        public String print(char c) {
-            return Integer.toString(this.id) + c + this.value + c + this.name + c + this.remaining + c + this.extra;
-        }
-    }
 
     public CharacterResources() {
         this.separator = (char) 8864;
@@ -114,6 +53,14 @@ public class CharacterResources {
         this.offense = new int[]{1, 2, 1000};
         this.spells = new int[]{3, 4, 5};
         this.saveData = true;
+    }
+
+    public static int safeParseInt(String str) {
+        try {
+            return Integer.parseInt(str);
+        } catch (NumberFormatException unused) {
+            return 0;
+        }
     }
 
     public boolean addResource(int i, int i2) {
@@ -280,13 +227,5 @@ public class CharacterResources {
             str.append(this.separator).append(this.data.get(i3).print(this.separator));
         }
         return str.toString();
-    }
-
-    public int safeParseInt(String str) {
-        try {
-            return Integer.parseInt(str);
-        } catch (NumberFormatException unused) {
-            return 0;
-        }
     }
 }

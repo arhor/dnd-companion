@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -24,8 +25,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.domain.ArmorEquipment;
 import io.github.arhor.dnd.companion.domain.CustomClass;
 import io.github.arhor.dnd.companion.domain.CustomManager;
+import io.github.arhor.dnd.companion.domain.Equipment;
+import io.github.arhor.dnd.companion.domain.SelectEquipment;
+import io.github.arhor.dnd.companion.domain.WeaponEquipment;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomEquipmentMenuDialog extends DialogFragment {
@@ -52,7 +57,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                 customWeaponSelectDialog.customManager = CustomEquipmentMenuDialog.this.customManager;
                 customWeaponSelectDialog.creation = true;
                 Button button = (Button) view;
-                CustomClass.WeaponEquipment weaponEquipmentForButton = CustomEquipmentMenuDialog.this.getWeaponEquipmentForButton(button);
+                WeaponEquipment weaponEquipmentForButton = CustomEquipmentMenuDialog.this.getWeaponEquipmentForButton(button);
                 if (weaponEquipmentForButton == null || !weaponEquipmentForButton.name.isEmpty()) {
                     return;
                 }
@@ -79,7 +84,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
     public List<Integer> preselected = null;
     public List<String> prebuttons = null;
 
-    private boolean validWeaponNameForEquipment(String str, CustomClass.WeaponEquipment weaponEquipment) {
+    private boolean validWeaponNameForEquipment(String str, WeaponEquipment weaponEquipment) {
         return true;
     }
 
@@ -106,12 +111,12 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
             if (customManager.creationManager.gearClassName.equalsIgnoreCase(this.customClass.name)) {
                 int i = 0;
                 for (int i2 = 0; i2 < this.customClass.equipment.size(); i2++) {
-                    if (this.customClass.equipment.get(i2) instanceof CustomClass.WeaponEquipment) {
-                        if (((CustomClass.WeaponEquipment) this.customClass.equipment.get(i2)).weaponChoice()) {
+                    if (this.customClass.equipment.get(i2) instanceof WeaponEquipment) {
+                        if (((WeaponEquipment) this.customClass.equipment.get(i2)).weaponChoice()) {
                             i++;
                         }
-                    } else if (this.customClass.equipment.get(i2) instanceof CustomClass.SelectEquipment) {
-                        i += ((CustomClass.SelectEquipment) this.customClass.equipment.get(i2)).totalWeaponChoices();
+                    } else if (this.customClass.equipment.get(i2) instanceof SelectEquipment) {
+                        i += ((SelectEquipment) this.customClass.equipment.get(i2)).totalWeaponChoices();
                     }
                 }
                 if (this.customClass.equipment.size() == this.customManager.creationManager.gearMenuSelections.size() && i == this.customManager.creationManager.gearWeaponSelections.size()) {
@@ -129,7 +134,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                 ArrayList arrayList = new ArrayList();
                 int i5 = this.baseID + (this.baseStep * i3);
                 boolean zMeetsEquipmentRequirements = meetsEquipmentRequirements(this.customClass.equipment.get(i3));
-                if (this.customClass.equipment.get(i3) instanceof CustomClass.WeaponEquipment) {
+                if (this.customClass.equipment.get(i3) instanceof WeaponEquipment) {
                     TextView textView = new TextView(viewInflate.getContext());
                     textView.setHeight(iApplyDimension);
                     textView.setTextSize(18.0f);
@@ -138,13 +143,13 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                     if (zMeetsEquipmentRequirements) {
                         this.menu_layout.addView(textView);
                     }
-                    if (((CustomClass.WeaponEquipment) this.customClass.equipment.get(i3)).weaponChoice()) {
+                    if (((WeaponEquipment) this.customClass.equipment.get(i3)).weaponChoice()) {
                         Button button = new Button(viewInflate.getContext());
                         button.setAllCaps(z);
                         button.setHeight(iApplyDimension);
                         button.setId(i3 + 7000);
                         List<String> list = this.prebuttons;
-                        if (list != null && validWeaponNameForEquipment(list.get(i4), (CustomClass.WeaponEquipment) this.customClass.equipment.get(i3))) {
+                        if (list != null && validWeaponNameForEquipment(list.get(i4), (WeaponEquipment) this.customClass.equipment.get(i3))) {
                             button.setText(this.prebuttons.get(i4));
                             i4++;
                         } else {
@@ -160,7 +165,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                             this.menu_layout.addView(textView2);
                         }
                     }
-                } else if (this.customClass.equipment.get(i3) instanceof CustomClass.ArmorEquipment) {
+                } else if (this.customClass.equipment.get(i3) instanceof ArmorEquipment) {
                     TextView textView3 = new TextView(viewInflate.getContext());
                     textView3.setHeight(iApplyDimension);
                     textView3.setTextSize(18.0f);
@@ -169,9 +174,8 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                     if (zMeetsEquipmentRequirements) {
                         this.menu_layout.addView(textView3);
                     }
-                } else if (this.customClass.equipment.get(i3) instanceof CustomClass.SelectEquipment) {
+                } else if (this.customClass.equipment.get(i3) instanceof SelectEquipment selectEquipment) {
                     RadioGroup radioGroup = new RadioGroup(viewInflate.getContext());
-                    CustomClass.SelectEquipment selectEquipment = (CustomClass.SelectEquipment) this.customClass.equipment.get(i3);
                     int i6 = z ? 1 : 0;
                     while (i6 < selectEquipment.entries.size()) {
                         RadioButton radioButton = new RadioButton(viewInflate.getContext());
@@ -185,12 +189,12 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                             if (list2 != null && i3 < list2.size() && this.preselected.get(i3).intValue() == i6) {
                                 i5 = this.baseID + (this.baseStep * i3) + i6;
                             }
-                            if ((selectEquipment.entries.get(i6) instanceof CustomClass.WeaponEquipment) && ((CustomClass.WeaponEquipment) selectEquipment.entries.get(i6)).weaponChoice()) {
+                            if ((selectEquipment.entries.get(i6) instanceof WeaponEquipment) && ((WeaponEquipment) selectEquipment.entries.get(i6)).weaponChoice()) {
                                 Button button2 = new Button(viewInflate.getContext());
                                 button2.setHeight(iApplyDimension);
                                 button2.setId((i6 * 100) + 8000);
                                 List<String> list3 = this.prebuttons;
-                                if (list3 != null && validWeaponNameForEquipment(list3.get(i4), (CustomClass.WeaponEquipment) selectEquipment.entries.get(i6))) {
+                                if (list3 != null && validWeaponNameForEquipment(list3.get(i4), (WeaponEquipment) selectEquipment.entries.get(i6))) {
                                     button2.setText(this.prebuttons.get(i4));
                                     i4++;
                                 } else {
@@ -199,15 +203,14 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                                 button2.setOnClickListener(this.buttonClickListener);
                                 arrayList.add(button2);
                                 radioGroup.addView(button2);
-                            } else if (selectEquipment.entries.get(i6) instanceof CustomClass.SelectEquipment) {
-                                CustomClass.SelectEquipment selectEquipment2 = (CustomClass.SelectEquipment) selectEquipment.entries.get(i6);
+                            } else if (selectEquipment.entries.get(i6) instanceof SelectEquipment selectEquipment2) {
                                 for (int nestedIndex = 0; nestedIndex < selectEquipment2.entries.size(); nestedIndex++) {
-                                    if ((selectEquipment2.entries.get(nestedIndex) instanceof CustomClass.WeaponEquipment) && ((CustomClass.WeaponEquipment) selectEquipment2.entries.get(nestedIndex)).weaponChoice()) {
+                                    if ((selectEquipment2.entries.get(nestedIndex) instanceof WeaponEquipment) && ((WeaponEquipment) selectEquipment2.entries.get(nestedIndex)).weaponChoice()) {
                                         Button button3 = new Button(viewInflate.getContext());
                                         button3.setHeight(iApplyDimension);
                                         button3.setId((i6 * 100) + 8000 + nestedIndex);
                                         List<String> list4 = this.prebuttons;
-                                        if (list4 != null && validWeaponNameForEquipment(list4.get(i4), (CustomClass.WeaponEquipment) selectEquipment2.entries.get(nestedIndex))) {
+                                        if (list4 != null && validWeaponNameForEquipment(list4.get(i4), (WeaponEquipment) selectEquipment2.entries.get(nestedIndex))) {
                                             button3.setText(this.prebuttons.get(i4));
                                             i4++;
                                         } else {
@@ -280,10 +283,9 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    private boolean meetsEquipmentRequirements(CustomClass.Equipment equipment) {
+    private boolean meetsEquipmentRequirements(Equipment equipment) {
         Log.i("Check", "Check");
-        if (equipment instanceof CustomClass.WeaponEquipment) {
-            CustomClass.WeaponEquipment weaponEquipment = (CustomClass.WeaponEquipment) equipment;
+        if (equipment instanceof WeaponEquipment weaponEquipment) {
             if (weaponEquipment.showOnlyIfProficient) {
                 Log.i("Check", "Weapon");
                 if (weaponEquipment.getType() == 1) {
@@ -295,7 +297,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                 return this.customManager.getCharacter().hasWeaponProficiency(equipment.name, this.customManager);
             }
         }
-        if (!(equipment instanceof CustomClass.ArmorEquipment) || !((CustomClass.ArmorEquipment) equipment).showOnlyIfProficient) {
+        if (!(equipment instanceof ArmorEquipment) || !((ArmorEquipment) equipment).showOnlyIfProficient) {
             return true;
         }
         Log.i("Check", "Armor");
@@ -303,31 +305,29 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public CustomClass.WeaponEquipment getWeaponEquipmentForButton(Button button) {
+    public WeaponEquipment getWeaponEquipmentForButton(Button button) {
         if (this.customClass == null) {
             return null;
         }
         int id = button.getId();
         if (id < 8000) {
             int i = id - 7000;
-            if (i >= 0 && i < this.customClass.equipment.size() && (this.customClass.equipment.get(i) instanceof CustomClass.WeaponEquipment)) {
-                return (CustomClass.WeaponEquipment) this.customClass.equipment.get(i);
+            if (i >= 0 && i < this.customClass.equipment.size() && (this.customClass.equipment.get(i) instanceof WeaponEquipment)) {
+                return (WeaponEquipment) this.customClass.equipment.get(i);
             }
         } else {
             int i2 = (id / 100) - 80;
             for (int i3 = 0; i3 < this.buttonList.size(); i3++) {
                 if (this.buttonList.get(i3).contains(button)) {
-                    if (i3 < this.customClass.equipment.size() && (this.customClass.equipment.get(i3) instanceof CustomClass.SelectEquipment)) {
-                        CustomClass.SelectEquipment selectEquipment = (CustomClass.SelectEquipment) this.customClass.equipment.get(i3);
+                    if (i3 < this.customClass.equipment.size() && (this.customClass.equipment.get(i3) instanceof SelectEquipment selectEquipment)) {
                         if (i2 >= 0 && i2 < selectEquipment.entries.size()) {
-                            if (selectEquipment.entries.get(i2) instanceof CustomClass.WeaponEquipment) {
-                                return (CustomClass.WeaponEquipment) selectEquipment.entries.get(i2);
+                            if (selectEquipment.entries.get(i2) instanceof WeaponEquipment) {
+                                return (WeaponEquipment) selectEquipment.entries.get(i2);
                             }
-                            if (selectEquipment.entries.get(i2) instanceof CustomClass.SelectEquipment) {
-                                CustomClass.SelectEquipment selectEquipment2 = (CustomClass.SelectEquipment) selectEquipment.entries.get(i2);
+                            if (selectEquipment.entries.get(i2) instanceof SelectEquipment selectEquipment2) {
                                 int i4 = id % 100;
-                                if (i4 >= 0 && i4 < selectEquipment2.entries.size() && (selectEquipment2.entries.get(i4) instanceof CustomClass.WeaponEquipment)) {
-                                    return (CustomClass.WeaponEquipment) selectEquipment2.entries.get(i4);
+                                if (i4 >= 0 && i4 < selectEquipment2.entries.size() && (selectEquipment2.entries.get(i4) instanceof WeaponEquipment)) {
+                                    return (WeaponEquipment) selectEquipment2.entries.get(i4);
                                 }
                             }
                         }

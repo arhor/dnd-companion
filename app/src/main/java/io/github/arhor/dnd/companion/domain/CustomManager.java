@@ -1,7 +1,6 @@
 package io.github.arhor.dnd.companion.domain;
 
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
 
@@ -227,7 +226,7 @@ public class CustomManager extends CustomListContainer {
                 finishedCreationStep();
                 return;
             }
-            CustomRace.CustomSubRace customSubraceByName = getCustomSubraceByName(this.creationManager.subraceName, this.creationManager.raceName);
+            CustomSubRace customSubraceByName = getCustomSubraceByName(this.creationManager.subraceName, this.creationManager.raceName);
             if (customSubraceByName != null) {
                 if (!customSubraceByName.useRaceName) {
                     this.creationManager.getCharacter().noteList.setNote(8, customSubraceByName.getName());
@@ -302,9 +301,9 @@ public class CustomManager extends CustomListContainer {
                     this.creationManager.getCharacter().castingStatCode = customClassByName.spellcastingAbility;
                 }
                 if (customClassByName.skillCount > 0) {
-                    CustomFeature.CustomSkillMenu customSkillMenu = new CustomFeature.CustomSkillMenu();
+                    CustomSkillMenu customSkillMenu = new CustomSkillMenu();
                     customSkillMenu.skills = customClassByName.classSkills;
-                    customSkillMenu.selections = new CustomCondition.CustomConditionValue(Integer.toString(customClassByName.skillCount));
+                    customSkillMenu.selections = new CustomConditionValue(Integer.toString(customClassByName.skillCount));
                     showSkillMenu(customSkillMenu);
                     return;
                 }
@@ -414,7 +413,7 @@ public class CustomManager extends CustomListContainer {
             this.creationManager.raceName = sortedListOfCustomRaces.get(i).name;
             this.creationManager.getCharacter().customData.race = sortedListOfCustomRaces.get(i).name;
         }
-        List<CustomRace.CustomSubRace> sortedListOfCustomSubracesForRace = getSortedListOfCustomSubracesForRace(this.creationManager.raceName);
+        List<CustomSubRace> sortedListOfCustomSubracesForRace = getSortedListOfCustomSubracesForRace(this.creationManager.raceName);
         if (sortedListOfCustomSubracesForRace != null && i2 >= 0 && sortedListOfCustomSubracesForRace.size() > i2) {
             this.creationManager.subraceName = sortedListOfCustomSubracesForRace.get(i2).name;
             this.creationManager.getCharacter().customData.subRace = sortedListOfCustomSubracesForRace.get(i2).name;
@@ -438,7 +437,7 @@ public class CustomManager extends CustomListContainer {
         finishedCreationStep();
     }
 
-    public void setCreationAbilityScoreChoices(int i, int[] iArr, List<List<Integer>> list, List<CustomRace.AbilityScoreBonus> list2) {
+    public void setCreationAbilityScoreChoices(int i, int[] iArr, List<List<Integer>> list, List<AbilityScoreBonus> list2) {
         for (int i2 : iArr) {
             Log.i("Ability", "" + i2);
         }
@@ -465,7 +464,7 @@ public class CustomManager extends CustomListContainer {
         return getCustomRaceByName(this.creationManager.getCharacter().customData.race);
     }
 
-    public CustomRace.CustomSubRace getCreationSubrace() {
+    public CustomSubRace getCreationSubrace() {
         return getCustomSubraceByName(this.creationManager.getCharacter().customData.subRace, this.creationManager.getCharacter().customData.race);
     }
 
@@ -606,7 +605,7 @@ public class CustomManager extends CustomListContainer {
         if (totalLevel > 1 && (totalLevel - 1) % 4 == 0) {
             this.characterData.proficiencyBonus++;
         }
-        CustomRace.CustomSubRace customSubraceByName = getCustomSubraceByName(this.characterData.customData.subRace, this.characterData.customData.race);
+        CustomSubRace customSubraceByName = getCustomSubraceByName(this.characterData.customData.subRace, this.characterData.customData.race);
         if (customSubraceByName != null && (featuresForLevel2 = getFeaturesForLevel(customSubraceByName.levels, totalLevel)) != null && featuresForLevel2.size() > 0) {
             pushFeatureListToStack(featuresForLevel2);
         }
@@ -626,13 +625,13 @@ public class CustomManager extends CustomListContainer {
             pushFeatureListToStack(featuresForLevel3);
         }
         if (zApplyMulticlass) {
-            CustomFeature.CustomSkillMenu customSkillMenu = new CustomFeature.CustomSkillMenu();
+            CustomSkillMenu customSkillMenu = new CustomSkillMenu();
             if (customClassByName.multiclassSkills != null && customClassByName.multiclassSkills.size() > 0) {
                 customSkillMenu.skills = customClassByName.multiclassSkills;
             } else {
                 customSkillMenu.skills = customClassByName.classSkills;
             }
-            customSkillMenu.selections = new CustomCondition.CustomConditionValue(Integer.toString(customClassByName.multiclassSkillCount));
+            customSkillMenu.selections = new CustomConditionValue(Integer.toString(customClassByName.multiclassSkillCount));
             List<CustomFeature> arrayList = new ArrayList<>();
             arrayList.add(customSkillMenu);
             pushFeatureListToStack(arrayList);
@@ -642,7 +641,7 @@ public class CustomManager extends CustomListContainer {
 
     public boolean addArchetypeFeaturesForActiveClassToStack() {
         List<CustomFeature> featuresForLevel;
-        CustomClass.CustomArchetype customArchetypeByName = getCustomArchetypeByName(this.characterData.getArchetypeNameForClass(this.activeClass), this.activeClass);
+        CustomArchetype customArchetypeByName = getCustomArchetypeByName(this.characterData.getArchetypeNameForClass(this.activeClass), this.activeClass);
         int classLevel = getCharacter().customData.getClassLevel(this.activeClass);
         getCharacter().updateCasterLevel();
         if (customArchetypeByName == null || classLevel <= 0 || (featuresForLevel = getFeaturesForLevel(customArchetypeByName.levels, classLevel)) == null || featuresForLevel.size() <= 0) {
@@ -766,7 +765,7 @@ public class CustomManager extends CustomListContainer {
         this.featureStack.push(new FeatureTracker(list));
     }
 
-    public void applyCustomMenuSelections(CustomFeature.CustomMenu customMenu, List<String> list, List<String> list2) {
+    public void applyCustomMenuSelections(CustomMenu customMenu, List<String> list, List<String> list2) {
         Character character = this.characterData;
         if (this.creationManager.creating) {
             character = this.creationManager.getCharacter();
@@ -779,14 +778,14 @@ public class CustomManager extends CustomListContainer {
         }
         for (int i = 0; i < list.size(); i++) {
             arrayList.add(list.get(i));
-            CustomFeature.CustomMenuEntry entryForCustomMenu = getEntryForCustomMenu(customMenu, list.get(i));
+            CustomMenuEntry entryForCustomMenu = getEntryForCustomMenu(customMenu, list.get(i));
             if (entryForCustomMenu != null && entryForCustomMenu.features.size() > 0) {
                 pushFeatureListToStack(entryForCustomMenu.features);
             }
         }
         for (int i2 = 0; i2 < list2.size(); i2++) {
             arrayList.remove(list2.get(i2));
-            CustomFeature.CustomMenuEntry entryForCustomMenu2 = getEntryForCustomMenu(customMenu, list2.get(i2));
+            CustomMenuEntry entryForCustomMenu2 = getEntryForCustomMenu(customMenu, list2.get(i2));
             if (entryForCustomMenu2 != null && entryForCustomMenu2.replacementActions.size() > 0) {
                 pushFeatureListToStack(entryForCustomMenu2.replacementActions);
             }
@@ -800,7 +799,7 @@ public class CustomManager extends CustomListContainer {
                 if (i3 >= list.size()) {
                     break;
                 }
-                CustomFeature.CustomMenuEntry entryForCustomMenu3 = getEntryForCustomMenu(customMenu, list.get(i3));
+                CustomMenuEntry entryForCustomMenu3 = getEntryForCustomMenu(customMenu, list.get(i3));
                 if (entryForCustomMenu3 != null) {
                     String str = customMenu.useBullet ? "• " : "";
                     if (customMenu.prefixWithEntryName) {
@@ -812,7 +811,7 @@ public class CustomManager extends CustomListContainer {
             }
             if (customMenu.removeFeatureTextIfReplaced) {
                 for (int i4 = 0; i4 < list2.size(); i4++) {
-                    CustomFeature.CustomMenuEntry entryForCustomMenu4 = getEntryForCustomMenu(customMenu, list2.get(i4));
+                    CustomMenuEntry entryForCustomMenu4 = getEntryForCustomMenu(customMenu, list2.get(i4));
                     if (entryForCustomMenu4 != null) {
                         String str2 = customMenu.useBullet ? "• " : "";
                         if (customMenu.prefixWithEntryName) {
@@ -826,7 +825,7 @@ public class CustomManager extends CustomListContainer {
         processFeatureStack();
     }
 
-    public void applyCustomSkillMenuSelections(CustomFeature.CustomSkillMenu customSkillMenu, List<String> list) {
+    public void applyCustomSkillMenuSelections(CustomSkillMenu customSkillMenu, List<String> list) {
         String[] strArr = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
         Character character = this.characterData;
         if (this.creationManager.creating) {
@@ -844,7 +843,7 @@ public class CustomManager extends CustomListContainer {
         processFeatureStack();
     }
 
-    public void addArchetype(CustomClass.CustomArchetype customArchetype) {
+    public void addArchetype(CustomArchetype customArchetype) {
         if (customArchetype != null) {
             if (this.creationManager.creating) {
                 this.creationManager.addArchetypeSelection(customArchetype.name, customArchetype.className, false);
@@ -858,7 +857,7 @@ public class CustomManager extends CustomListContainer {
         Log.i("Add Archetype", "Archetype is NULL");
     }
 
-    public void applyCustomAlertDialogChoice(CustomFeature.CustomFeatureDialog customFeatureDialog, boolean z) {
+    public void applyCustomAlertDialogChoice(CustomFeatureDialog customFeatureDialog, boolean z) {
         if (this.creationManager.creating) {
             this.creationManager.addFeatureDialogChoice(customFeatureDialog.text, z);
         }
@@ -895,7 +894,7 @@ public class CustomManager extends CustomListContainer {
         }
         if (list.size() == 1) {
             character.customData.feats.add(list.get(0));
-            CustomFeature.CustomFeat customFeatByName = getCustomFeatByName(list.get(0));
+            CustomFeat customFeatByName = getCustomFeatByName(list.get(0));
             if (customFeatByName != null) {
                 if (customFeatByName.features.size() > 0) {
                     pushFeatureListToStack(customFeatByName.features);
@@ -916,44 +915,44 @@ public class CustomManager extends CustomListContainer {
         ArrayList arrayList4 = new ArrayList();
         int i = 0;
         for (int i2 = 0; i2 < customClass.equipment.size(); i2++) {
-            if (customClass.equipment.get(i2) instanceof CustomClass.WeaponEquipment) {
+            if (customClass.equipment.get(i2) instanceof WeaponEquipment) {
                 arrayList.add(customClass.equipment.get(i2));
-                if (((CustomClass.WeaponEquipment) customClass.equipment.get(i2)).weaponChoice()) {
+                if (((WeaponEquipment) customClass.equipment.get(i2)).weaponChoice()) {
                     arrayList4.add(Integer.valueOf(i));
                     i++;
                 }
-            } else if (customClass.equipment.get(i2) instanceof CustomClass.ArmorEquipment) {
+            } else if (customClass.equipment.get(i2) instanceof ArmorEquipment) {
                 arrayList2.add(customClass.equipment.get(i2));
-            } else if (customClass.equipment.get(i2) instanceof CustomClass.SelectEquipment selectEquipment) {
+            } else if (customClass.equipment.get(i2) instanceof SelectEquipment selectEquipment) {
                 for (int i3 = 0; i3 < selectEquipment.entries.size(); i3++) {
-                    if (selectEquipment.entries.get(i3) instanceof CustomClass.WeaponEquipment) {
+                    if (selectEquipment.entries.get(i3) instanceof WeaponEquipment) {
                         if (list.size() > i2 && list.get(i2).intValue() == i3) {
                             arrayList.add(selectEquipment.entries.get(i3));
-                            if (((CustomClass.WeaponEquipment) selectEquipment.entries.get(i3)).weaponChoice()) {
+                            if (((WeaponEquipment) selectEquipment.entries.get(i3)).weaponChoice()) {
                                 arrayList4.add(Integer.valueOf(i));
                                 i++;
                             }
                         }
-                    } else if (selectEquipment.entries.get(i3) instanceof CustomClass.SelectEquipment selectEquipment2) {
+                    } else if (selectEquipment.entries.get(i3) instanceof SelectEquipment selectEquipment2) {
                         for (int i4 = 0; i4 < selectEquipment2.entries.size(); i4++) {
-                            if (selectEquipment2.entries.get(i4) instanceof CustomClass.WeaponEquipment) {
+                            if (selectEquipment2.entries.get(i4) instanceof WeaponEquipment) {
                                 if (list.size() > i2 && list.get(i2).intValue() == i3) {
                                     arrayList.add(selectEquipment2.entries.get(i4));
-                                    if (((CustomClass.WeaponEquipment) selectEquipment2.entries.get(i4)).weaponChoice()) {
+                                    if (((WeaponEquipment) selectEquipment2.entries.get(i4)).weaponChoice()) {
                                         arrayList4.add(Integer.valueOf(i));
                                         i++;
                                     }
                                 }
                             } else if (list.size() > i2 && list.get(i2).intValue() == i3) {
-                                if (selectEquipment2.entries.get(i4) instanceof CustomClass.ArmorEquipment) {
+                                if (selectEquipment2.entries.get(i4) instanceof ArmorEquipment) {
                                     arrayList2.add(selectEquipment2.entries.get(i4));
-                                } else if (!(selectEquipment2.entries.get(i4) instanceof CustomClass.SelectEquipment) && selectEquipment2.entries.get(i4) != null) {
+                                } else if (!(selectEquipment2.entries.get(i4) instanceof SelectEquipment) && selectEquipment2.entries.get(i4) != null) {
                                     arrayList3.add(selectEquipment2.entries.get(i4));
                                 }
                             }
                         }
                     } else if (list.size() > i2 && list.get(i2).intValue() == i3) {
-                        if (selectEquipment.entries.get(i3) instanceof CustomClass.ArmorEquipment) {
+                        if (selectEquipment.entries.get(i3) instanceof ArmorEquipment) {
                             arrayList2.add(selectEquipment.entries.get(i3));
                         } else if (selectEquipment.entries.get(i3) != null) {
                             arrayList3.add(selectEquipment.entries.get(i3));
@@ -964,18 +963,18 @@ public class CustomManager extends CustomListContainer {
                 arrayList3.add(customClass.equipment.get(i2));
             }
         }
-        CustomClass.ArmorEquipment armorEquipment = null;
+        ArmorEquipment armorEquipment = null;
         int size = 0;
         while (size < arrayList2.size()) {
-            if (((CustomClass.ArmorEquipment) arrayList2.get(size)).name.toLowerCase().contains("shield")) {
-                armorEquipment = (CustomClass.ArmorEquipment) arrayList2.get(size);
+            if (((ArmorEquipment) arrayList2.get(size)).name.toLowerCase().contains("shield")) {
+                armorEquipment = (ArmorEquipment) arrayList2.get(size);
                 arrayList2.remove(size);
                 size = arrayList2.size();
             }
             size++;
         }
         if (arrayList2.size() >= 1 && getCharacter().creationArmor) {
-            setStartingArmor(((CustomClass.ArmorEquipment) arrayList2.get(0)).name);
+            setStartingArmor(((ArmorEquipment) arrayList2.get(0)).name);
         }
         if (armorEquipment != null) {
             getCharacter().shieldBonus = 2;
@@ -984,7 +983,7 @@ public class CustomManager extends CustomListContainer {
         ArrayList arrayList6 = new ArrayList();
         int i5 = 0;
         for (int i6 = 0; i6 < arrayList.size(); i6++) {
-            if (((CustomClass.WeaponEquipment) arrayList.get(i6)).weaponChoice()) {
+            if (((WeaponEquipment) arrayList.get(i6)).weaponChoice()) {
                 if (i5 < arrayList4.size() && ((Integer) arrayList4.get(i5)).intValue() < list2.size()) {
                     arrayList5.add(list2.get(((Integer) arrayList4.get(i5)).intValue()));
                     arrayList6.add(list2.get(((Integer) arrayList4.get(i5)).intValue()));
@@ -993,13 +992,13 @@ public class CustomManager extends CustomListContainer {
                 }
                 i5++;
             } else {
-                arrayList5.add(((CustomClass.WeaponEquipment) arrayList.get(i6)).name);
-                arrayList6.add(((CustomClass.WeaponEquipment) arrayList.get(i6)).getName());
+                arrayList5.add(((WeaponEquipment) arrayList.get(i6)).name);
+                arrayList6.add(((WeaponEquipment) arrayList.get(i6)).getName());
             }
         }
         setStartingWeapons(arrayList5);
         for (int i7 = 0; i7 < arrayList2.size(); i7++) {
-            this.creationManager.getCharacter().noteList.appendNote(5, ((CustomClass.ArmorEquipment) arrayList2.get(i7)).getName() + "\n");
+            this.creationManager.getCharacter().noteList.appendNote(5, ((ArmorEquipment) arrayList2.get(i7)).getName() + "\n");
         }
         if (armorEquipment != null) {
             this.creationManager.getCharacter().noteList.appendNote(5, armorEquipment.getName() + "\n");
@@ -1008,7 +1007,7 @@ public class CustomManager extends CustomListContainer {
             this.creationManager.getCharacter().noteList.appendNote(5, arrayList6.get(i8) + "\n");
         }
         for (int i9 = 0; i9 < arrayList3.size(); i9++) {
-            this.creationManager.getCharacter().noteList.appendNote(5, ((CustomClass.Equipment) arrayList3.get(i9)).getName() + "\n");
+            this.creationManager.getCharacter().noteList.appendNote(5, ((Equipment) arrayList3.get(i9)).getName() + "\n");
         }
         CustomBackground customBackgroundByName = getCustomBackgroundByName(this.creationManager.backgroundName);
         if (customBackgroundByName != null) {
@@ -1030,14 +1029,14 @@ public class CustomManager extends CustomListContainer {
         processFeatureStack();
     }
 
-    public boolean showCustomMenu(CustomFeature.CustomMenu customMenu) {
+    public boolean showCustomMenu(CustomMenu customMenu) {
         FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
         CustomMenuDialog customMenuDialog = new CustomMenuDialog();
         customMenuDialog.customManager = this;
         customMenuDialog.menuData = customMenu;
         Log.i("Menu", "Start");
         if (this.creationManager.creating) {
-            List<CharacterCreationManager.MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
+            List<MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
             if (currentMenuList == null) {
                 return false;
             }
@@ -1062,7 +1061,7 @@ public class CustomManager extends CustomListContainer {
         return false;
     }
 
-    public boolean showSkillMenu(CustomFeature.CustomSkillMenu customSkillMenu) {
+    public boolean showSkillMenu(CustomSkillMenu customSkillMenu) {
         FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
         CustomSkillMenuDialog customSkillMenuDialog = new CustomSkillMenuDialog();
         customSkillMenuDialog.customManager = this;
@@ -1088,7 +1087,7 @@ public class CustomManager extends CustomListContainer {
         customArchetypeMenuDialog.customManager = this;
         customArchetypeMenuDialog.className = this.activeClass;
         if (this.creationManager.creating) {
-            List<CharacterCreationManager.MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
+            List<MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
             if (currentMenuList == null) {
                 return false;
             }
@@ -1104,13 +1103,13 @@ public class CustomManager extends CustomListContainer {
         return false;
     }
 
-    public boolean showCustomAlertDialog(CustomFeature.CustomFeatureDialog customFeatureDialog) {
+    public boolean showCustomAlertDialog(CustomFeatureDialog customFeatureDialog) {
         FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
         CustomAlertDialog customAlertDialog = new CustomAlertDialog();
         customAlertDialog.customManager = this;
         customAlertDialog.customFeatureDialog = customFeatureDialog;
         if (this.creationManager.creating) {
-            List<CharacterCreationManager.MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
+            List<MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
             if (currentMenuList == null) {
                 return false;
             }
@@ -1142,7 +1141,7 @@ public class CustomManager extends CustomListContainer {
                 this.creationManager.getCharacter().creationFeatSelections++;
                 return true;
             }
-            List<CharacterCreationManager.MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
+            List<MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
             if (currentMenuList == null) {
                 return false;
             }
@@ -1228,7 +1227,7 @@ public class CustomManager extends CustomListContainer {
         return i;
     }
 
-    public List<CustomFeature> getFeaturesForLevel(List<CustomClass.ClassLevel> list, int i) {
+    public List<CustomFeature> getFeaturesForLevel(List<ClassLevel> list, int i) {
         ArrayList arrayList = new ArrayList();
         if (list != null) {
             Collections.sort(list);
@@ -1429,7 +1428,7 @@ public class CustomManager extends CustomListContainer {
                 if (classList.get(i18).intValue() < stringArray3.length) {
                     CustomClass customClassByName = getCustomClassByName(stringArray3[classList.get(i18).intValue()]);
                     if (customClassByName != null) {
-                        List<CustomClass.CustomArchetype> unsortedListOfBaseArchetypesForClass = getUnsortedListOfBaseArchetypesForClass(customClassByName.name);
+                        List<CustomArchetype> unsortedListOfBaseArchetypesForClass = getUnsortedListOfBaseArchetypesForClass(customClassByName.name);
                         character.customData.addClass(customClassByName);
                         i2 = i12;
                         int classLevel = character.classTracker.getClassLevel(classList.get(i18).intValue());
@@ -1970,7 +1969,7 @@ public class CustomManager extends CustomListContainer {
         convertClassFeatureToCustomDataUsingList(1, 1, new String[]{"Commander's Strike", "Disarming Attack", "Distracting Strike", "Evasive Footwork", "Feinting Attack", "Goading Attack", "Lunging Attack", "Maneuvering Attack", "Menacing Attack", "Parry", "Precision Attack", "Pushing Attack", "Rally", "Riposte", "Sweeping Attack", "Trip Attack"}, "combat superiority maneuvers");
     }
 
-    public List<CustomClass.CustomArchetype> getUnsortedListOfBaseArchetypesForClass(String str) {
+    public List<CustomArchetype> getUnsortedListOfBaseArchetypesForClass(String str) {
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < this.archetypes.size(); i++) {
             if (this.archetypes.get(i).className.equalsIgnoreCase(str)) {
@@ -2032,384 +2031,5 @@ public class CustomManager extends CustomListContainer {
         Log.i("CHARTEST", "-{ ~, ");
     }
 
-    public static class FeatureTracker {
-        List<CustomFeature> featureList;
-        int position;
 
-        public FeatureTracker(List<CustomFeature> list) {
-            this.featureList = list;
-            this.position = 0;
-        }
-    }
-
-    public static class CharacterCreationManager {
-        public int backgroundSelection;
-        public int classSelection;
-        public int raceSelection;
-        public int subraceSelection;
-        public Stack<Character> characterList = new Stack<>();
-        public List<MenuTracker> raceMenuSelections = new ArrayList<>();
-        public List<MenuTracker> subraceMenuSelections = new ArrayList<>();
-        public List<MenuTracker> backgroundMenuSelections = new ArrayList<>();
-        public List<MenuTracker> classMenuSelections = new ArrayList<>();
-        public List<MenuTracker> archetypeMenuSelections = new ArrayList<>();
-        public List<MenuTracker> featMenuSelections = new ArrayList<>();
-        public List<List<Integer>> racialAbilityBonusSelections = new ArrayList<>();
-        public List<String> classSkillSelections = new ArrayList<>();
-        public List<Integer> gearMenuSelections = new ArrayList<>();
-        public List<String> gearWeaponSelections = new ArrayList<>();
-        public int abilityScoreMethod = -1;
-        public int[] abilityScores = {8, 8, 8, 8, 8, 8};
-        public int hitPointsHitDieValue = -11;
-        public int hitPointsMiscBonusValue = -11;
-        public String raceName = "";
-        public String subraceName = "";
-        public String className = "";
-        public String backgroundName = "";
-        public String gearClassName = "";
-        public int progress = 0;
-        public int menuCount = 0;
-        public int targetMenu = 0;
-        public boolean creating = false;
-
-        public CharacterCreationManager(CustomManager customManager) {
-            setSelectionsToDefault(customManager);
-        }
-
-        private void setSelectionsToDefault(CustomManager customManager) {
-            String str;
-            int i = 0;
-            this.raceSelection = 0;
-            this.subraceSelection = 0;
-            this.classSelection = 0;
-            this.backgroundSelection = 0;
-            if (customManager != null) {
-                List<CustomBackground> sortedListOfCustomBackgrounds = customManager.getSortedListOfCustomBackgrounds();
-                List<CustomClass> sortedListOfCustomClasses = customManager.getSortedListOfCustomClasses();
-                List<CustomRace> sortedListOfCustomRaces = customManager.getSortedListOfCustomRaces();
-                for (int i2 = 0; i2 < sortedListOfCustomBackgrounds.size(); i2++) {
-                    if (sortedListOfCustomBackgrounds.get(i2).defaultBackground) {
-                        this.backgroundSelection = i2;
-                        break;
-                    }
-                }
-                for (int i3 = 0; i3 < sortedListOfCustomClasses.size(); i3++) {
-                    if (sortedListOfCustomClasses.get(i3).defaultClass) {
-                        this.classSelection = i3;
-                        break;
-                    }
-                }
-                while (true) {
-                    if (i >= sortedListOfCustomRaces.size()) {
-                        str = "";
-                        break;
-                    } else {
-                        if (sortedListOfCustomRaces.get(i).defaultRace) {
-                            this.raceSelection = i;
-                            str = sortedListOfCustomRaces.get(i).name;
-                            break;
-                        }
-                        i++;
-                    }
-                }
-                if (str.isEmpty()) {
-                    return;
-                }
-                this.subraceSelection = customManager.getDefaultSubraceIndexForRace(str);
-            }
-        }
-
-        public Character getCharacter() {
-            if (this.characterList.size() > 0) {
-                return this.characterList.peek();
-            }
-            return null;
-        }
-
-        public void addCharacter() {
-            this.characterList.push(new Character(getCharacter()));
-        }
-
-        public int[] getStandardArrayPositions() {
-            int[] iArr = new int[6];
-            iArr[0] = 0;
-            iArr[1] = 1;
-            iArr[2] = 2;
-            iArr[3] = 3;
-            iArr[4] = 4;
-            iArr[5] = 5;
-            int[] iArr2 = {15, 14, 13, 12, 10, 8};
-            boolean[] zArr = new boolean[6];
-            zArr[0] = true;
-            zArr[1] = true;
-            zArr[2] = true;
-            zArr[3] = true;
-            zArr[4] = true;
-            zArr[5] = true;
-            for (int i = 0; i < 6; i++) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 6 && !z; i2++) {
-                    if (this.abilityScores[i] == iArr2[i2] && zArr[i2]) {
-                        zArr[i2] = false;
-                        iArr[i] = i2;
-                        z = true;
-                    }
-                }
-                if (!z) {
-                    return new int[]{0, 1, 2, 3, 4, 5};
-                }
-            }
-            return iArr;
-        }
-
-        public void addMenuSelections(String str, List<String> list, List<String> list2, boolean z) {
-            List<MenuTracker> currentMenuList = getCurrentMenuList();
-            if (currentMenuList == null) {
-                return;
-            }
-            if (this.menuCount < currentMenuList.size()) {
-                if (!currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase(str) || !currentMenuList.get(this.menuCount).selections.equals(list)) {
-                    currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
-                }
-                currentMenuList.set(this.menuCount, new MenuTracker(str, list, list2));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-                return;
-            }
-            if (this.menuCount == currentMenuList.size()) {
-                currentMenuList.add(new MenuTracker(str, list, list2));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-            }
-        }
-
-        public void addSkillMenuSelections(List<String> list, boolean z) {
-            if (this.progress == 5) {
-                this.classSkillSelections = list;
-                return;
-            }
-            List<MenuTracker> currentMenuList = getCurrentMenuList();
-            if (currentMenuList == null) {
-                return;
-            }
-            if (this.menuCount < currentMenuList.size()) {
-                if (!currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase("skillmenu")) {
-                    currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
-                }
-                currentMenuList.set(this.menuCount, new MenuTracker(this, "skillmenu", list));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-                return;
-            }
-            if (this.menuCount == currentMenuList.size()) {
-                currentMenuList.add(new MenuTracker(this, "skillmenu", list));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-            }
-        }
-
-        public void addArchetypeSelection(String str, String str2, boolean z) {
-            if (this.progress == 6) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(str);
-                String str3 = "archetype_" + str2;
-                if (this.menuCount < this.classMenuSelections.size()) {
-                    if (!this.classMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase(str3) || this.classMenuSelections.get(this.menuCount).selections.size() != 1 || !this.classMenuSelections.get(this.menuCount).selections.get(0).equalsIgnoreCase(str)) {
-                        this.classMenuSelections = this.classMenuSelections.subList(0, this.menuCount + 1);
-                    }
-                    this.classMenuSelections.set(this.menuCount, new MenuTracker(this, str3, arrayList));
-                    if (z) {
-                        return;
-                    }
-                    this.menuCount++;
-                    return;
-                }
-                if (this.menuCount == this.classMenuSelections.size()) {
-                    this.classMenuSelections.add(new MenuTracker(this, str3, arrayList));
-                    if (z) {
-                        return;
-                    }
-                    this.menuCount++;
-                }
-            }
-        }
-
-        public void addFeatureDialogChoice(String str, boolean z) {
-            List<MenuTracker> currentMenuList = getCurrentMenuList();
-            if (currentMenuList == null) {
-                return;
-            }
-            String string = Boolean.toString(z);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(string);
-            if (this.menuCount < currentMenuList.size()) {
-                if (!currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase(str) || currentMenuList.get(this.menuCount).selections.size() != 1 || !currentMenuList.get(this.menuCount).selections.get(0).equalsIgnoreCase(string)) {
-                    currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
-                }
-                currentMenuList.set(this.menuCount, new MenuTracker(this, str, arrayList));
-                this.menuCount++;
-                return;
-            }
-            if (this.menuCount == currentMenuList.size()) {
-                currentMenuList.add(new MenuTracker(this, str, arrayList));
-                this.menuCount++;
-            }
-        }
-
-        public void addAbilityIncreaseDialogChoice(List<String> list, boolean z) {
-            List<MenuTracker> currentMenuList = getCurrentMenuList();
-            if (currentMenuList == null) {
-                return;
-            }
-            if (this.menuCount < currentMenuList.size()) {
-                if (!this.backgroundMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase("abilityincreasemenu")) {
-                    currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
-                }
-                currentMenuList.set(this.menuCount, new MenuTracker(this, "abilityincreasemenu", list));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-                return;
-            }
-            if (this.menuCount == currentMenuList.size()) {
-                currentMenuList.add(new MenuTracker(this, "abilityincreasemenu", list));
-                if (z) {
-                    return;
-                }
-                this.menuCount++;
-            }
-        }
-
-        public void addFeatMenuSelection(String str, boolean z) {
-            if (this.progress == 8) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(str);
-                if (this.menuCount < this.featMenuSelections.size()) {
-                    if (!this.featMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase("featmenu") || this.featMenuSelections.get(this.menuCount).selections.size() != 1 || !this.featMenuSelections.get(this.menuCount).selections.get(0).equalsIgnoreCase(str)) {
-                        this.featMenuSelections = this.featMenuSelections.subList(0, this.menuCount + 1);
-                    }
-                    this.featMenuSelections.set(this.menuCount, new MenuTracker(this, "featmenu", arrayList));
-                    if (z) {
-                        return;
-                    }
-                    this.menuCount++;
-                    return;
-                }
-                if (this.menuCount == this.featMenuSelections.size()) {
-                    this.featMenuSelections.add(new MenuTracker(this, "featmenu", arrayList));
-                    if (z) {
-                        return;
-                    }
-                    this.menuCount++;
-                }
-            }
-        }
-
-        public void addGearMenuSelections(String str, List<Integer> list, List<String> list2) {
-            if (this.progress == 10) {
-                this.gearClassName = str;
-                this.gearMenuSelections = list;
-                this.gearWeaponSelections = list2;
-            }
-        }
-
-        public void addGainHitPointsSelections(int i, int i2) {
-            this.hitPointsHitDieValue = i;
-            this.hitPointsMiscBonusValue = i2;
-        }
-
-        public List<MenuTracker> getMenuListByProgress(int i) {
-            if (i == 1) {
-                return this.raceMenuSelections;
-            }
-            if (i == 2) {
-                return this.subraceMenuSelections;
-            }
-            if (i == 3) {
-                return this.backgroundMenuSelections;
-            }
-            if (i == 6) {
-                return this.classMenuSelections;
-            }
-            if (i == 7) {
-                return this.archetypeMenuSelections;
-            }
-            if (i == 8) {
-                return this.featMenuSelections;
-            }
-            Log.i("Creation Manager", "Creation menu called during wrong progress phase");
-            return null;
-        }
-
-        public List<MenuTracker> getCurrentMenuList() {
-            return getMenuListByProgress(this.progress);
-        }
-
-        public List<String> getCurrentSkillList() {
-            if (this.progress == 5) {
-                return this.classSkillSelections;
-            }
-            List<MenuTracker> currentMenuList = getCurrentMenuList();
-            if (currentMenuList == null) {
-                return null;
-            }
-            if (this.menuCount < currentMenuList.size() && currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase("skillmenu")) {
-                return currentMenuList.get(this.menuCount).selections;
-            }
-            return new ArrayList();
-        }
-
-        public void goBackToLastStep() {
-            Log.i("Back", "" + this.characterList.size());
-            int i = this.menuCount;
-            if (i > 0) {
-                this.menuCount = i - 1;
-                return;
-            }
-            this.characterList.pop();
-            int i2 = this.progress - 1;
-            this.progress = i2;
-            if (i2 == 0 || i2 == 4 || i2 == 5 || i2 == 9 || i2 == 10 || i2 == 11) {
-                this.menuCount = 0;
-                return;
-            }
-            int size = getCurrentMenuList().size() - 1;
-            this.menuCount = size;
-            if (size < 0) {
-                this.menuCount = 0;
-                goBackToLastStep();
-            }
-        }
-
-        public class MenuTracker {
-            String menuName;
-            List<String> replacements;
-            List<String> selections;
-
-            public MenuTracker() {
-                this.menuName = "";
-                this.selections = new ArrayList();
-                this.replacements = new ArrayList();
-            }
-
-            public MenuTracker(String str, List<String> list, List<String> list2) {
-                this.menuName = str;
-                this.selections = list;
-                this.replacements = list2;
-            }
-
-            public MenuTracker(CharacterCreationManager characterCreationManager, String str, List<String> list) {
-                this(str, list, new ArrayList());
-            }
-        }
-    }
 }

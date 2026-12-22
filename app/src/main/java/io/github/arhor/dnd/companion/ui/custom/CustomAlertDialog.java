@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
+
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -11,14 +12,14 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.domain.CustomFeature;
+import io.github.arhor.dnd.companion.domain.CustomFeatureDialog;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomAlertDialog extends DialogFragment {
     public boolean creation = false;
-    public CustomFeature.CustomFeatureDialog customFeatureDialog;
+    public CustomFeatureDialog customFeatureDialog;
     public CustomManager customManager;
     public TextView replace_invocation_textView;
 
@@ -31,7 +32,7 @@ public class CustomAlertDialog extends DialogFragment {
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_warlock_replace_invocation_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        CustomFeature.CustomFeatureDialog customFeatureDialog = this.customFeatureDialog;
+        CustomFeatureDialog customFeatureDialog = this.customFeatureDialog;
         if (customFeatureDialog == null) {
             str = "";
             str2 = "";
@@ -74,7 +75,7 @@ public class CustomAlertDialog extends DialogFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void acceptDialog() {
-        CustomFeature.CustomFeatureDialog customFeatureDialog;
+        CustomFeatureDialog customFeatureDialog;
         CustomManager customManager = this.customManager;
         if (customManager == null || (customFeatureDialog = this.customFeatureDialog) == null) {
             return;
@@ -84,7 +85,7 @@ public class CustomAlertDialog extends DialogFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
-        CustomFeature.CustomFeatureDialog customFeatureDialog;
+        CustomFeatureDialog customFeatureDialog;
         CustomManager customManager = this.customManager;
         if (customManager == null || (customFeatureDialog = this.customFeatureDialog) == null) {
             return;
