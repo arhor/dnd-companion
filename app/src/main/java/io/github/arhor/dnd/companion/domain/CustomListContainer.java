@@ -3,7 +3,6 @@ package io.github.arhor.dnd.companion.domain;
 import android.util.Log;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -11,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class CustomListContainer {
+    private static final String TAG = "CustomListContainer";
     public boolean repeat = false;
     public int version = 0;
     public List<CustomBackground> backgrounds = new ArrayList<>();
@@ -25,33 +25,35 @@ public class CustomListContainer {
     public List<CustomWeapon> weapons = new ArrayList<>();
     public List<CustomArmor> armor = new ArrayList<>();
 
-    public boolean importCustomDataAsJSONObject(JSONObject jSONObject) {
+    public void importCustomDataAsJSONObject(JSONObject jSONObject) {
         CustomMenu jSONObjectIntoCustomMenu;
         CustomMenuEntry jSONObjectIntoCustomMenuEntry;
         CustomFeat jSONObjectIntoCustomFeat;
         CustomWeapon jsonObjectIntoCustomWeapon;
         CustomArmor jsonObjectIntoCustomArmor;
-        this.version = jSONObject.optInt("version");
+        version = jSONObject.optInt("version");
         Object objOpt = jSONObject.opt("backgrounds");
         if (objOpt instanceof JSONArray) {
             for (int i = 0; i < ((JSONArray) objOpt).length(); i++) {
                 CustomBackground customBackground = new CustomBackground();
                 try {
                     customBackground.importCustomBackgroundAsJSONObject(((JSONArray) objOpt).optJSONObject(i));
-                    if (customBackground.name.length() > 0) {
-                        this.backgrounds.add(customBackground);
+                    if (!customBackground.name.isEmpty()) {
+                        backgrounds.add(customBackground);
                     }
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt instanceof JSONObject) {
             CustomBackground customBackground2 = new CustomBackground();
             try {
                 customBackground2.importCustomBackgroundAsJSONObject((JSONObject) objOpt);
-                if (customBackground2.name.length() > 0) {
-                    this.backgrounds.add(customBackground2);
+                if (!customBackground2.name.isEmpty()) {
+                    backgrounds.add(customBackground2);
                 }
-            } catch (Exception unused2) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt2 = jSONObject.opt("races");
@@ -60,20 +62,22 @@ public class CustomListContainer {
                 CustomRace customRace = new CustomRace();
                 try {
                     customRace.importCustomRaceAsJSONObject(((JSONArray) objOpt2).optJSONObject(i2));
-                    if (customRace.name.length() > 0) {
-                        this.races.add(customRace);
+                    if (!customRace.name.isEmpty()) {
+                        races.add(customRace);
                     }
-                } catch (Exception unused3) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt2 instanceof JSONObject) {
             CustomRace customRace2 = new CustomRace();
             try {
                 customRace2.importCustomRaceAsJSONObject((JSONObject) objOpt2);
-                if (customRace2.name.length() > 0) {
-                    this.races.add(customRace2);
+                if (!customRace2.name.isEmpty()) {
+                    races.add(customRace2);
                 }
-            } catch (Exception unused4) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt3 = jSONObject.opt("subraces");
@@ -82,20 +86,22 @@ public class CustomListContainer {
                 CustomSubRace customSubRace = new CustomSubRace();
                 try {
                     customSubRace.importCustomSubRaceAsJSONObject(((JSONArray) objOpt3).optJSONObject(i3));
-                    if (customSubRace.name.length() > 0) {
-                        this.subraces.add(customSubRace);
+                    if (!customSubRace.name.isEmpty()) {
+                        subraces.add(customSubRace);
                     }
-                } catch (Exception unused5) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt3 instanceof JSONObject) {
             CustomSubRace customSubRace2 = new CustomSubRace();
             try {
                 customSubRace2.importCustomSubRaceAsJSONObject((JSONObject) objOpt3);
-                if (customSubRace2.name.length() > 0) {
-                    this.subraces.add(customSubRace2);
+                if (!customSubRace2.name.isEmpty()) {
+                    subraces.add(customSubRace2);
                 }
-            } catch (Exception unused6) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt4 = jSONObject.opt("classes");
@@ -104,20 +110,22 @@ public class CustomListContainer {
                 CustomClass customClass = new CustomClass();
                 try {
                     customClass.importCustomClassAsJSONObject(((JSONArray) objOpt4).optJSONObject(i4));
-                    if (customClass.name.length() > 0) {
-                        this.classes.add(customClass);
+                    if (!customClass.name.isEmpty()) {
+                        classes.add(customClass);
                     }
-                } catch (Exception unused7) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt4 instanceof JSONObject) {
             CustomClass customClass2 = new CustomClass();
             try {
                 customClass2.importCustomClassAsJSONObject((JSONObject) objOpt4);
-                if (customClass2.name.length() > 0) {
-                    this.classes.add(customClass2);
+                if (!customClass2.name.isEmpty()) {
+                    classes.add(customClass2);
                 }
-            } catch (Exception unused8) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt5 = jSONObject.opt("archetypes");
@@ -126,20 +134,22 @@ public class CustomListContainer {
                 CustomArchetype customArchetype = new CustomArchetype();
                 try {
                     customArchetype.importCustomArchetypeAsJSONObject(((JSONArray) objOpt5).optJSONObject(i5));
-                    if (customArchetype.name.length() > 0) {
-                        this.archetypes.add(customArchetype);
+                    if (!customArchetype.name.isEmpty()) {
+                        archetypes.add(customArchetype);
                     }
-                } catch (Exception unused9) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt5 instanceof JSONObject) {
             CustomArchetype customArchetype2 = new CustomArchetype();
             try {
                 customArchetype2.importCustomArchetypeAsJSONObject((JSONObject) objOpt5);
-                if (customArchetype2.name.length() > 0) {
-                    this.archetypes.add(customArchetype2);
+                if (!customArchetype2.name.isEmpty()) {
+                    archetypes.add(customArchetype2);
                 }
-            } catch (Exception unused10) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt6 = jSONObject.opt("sharedclassfeatures");
@@ -148,332 +158,305 @@ public class CustomListContainer {
                 CustomSharedFeature customSharedFeature = new CustomSharedFeature();
                 try {
                     customSharedFeature.importCustomSharedFeatureAsJSONObject(((JSONArray) objOpt6).optJSONObject(i6));
-                    if (customSharedFeature.name.length() > 0) {
-                        this.sharedFeatures.add(customSharedFeature);
+                    if (!customSharedFeature.name.isEmpty()) {
+                        sharedFeatures.add(customSharedFeature);
                     }
-                } catch (Exception unused11) {
+                } catch (Exception e) {
+                    Log.w(TAG, e);
                 }
             }
         } else if (objOpt6 instanceof JSONObject) {
             CustomSharedFeature customSharedFeature2 = new CustomSharedFeature();
             try {
                 customSharedFeature2.importCustomSharedFeatureAsJSONObject((JSONObject) objOpt6);
-                if (customSharedFeature2.name.length() > 0) {
-                    this.sharedFeatures.add(customSharedFeature2);
+                if (!customSharedFeature2.name.isEmpty()) {
+                    sharedFeatures.add(customSharedFeature2);
                 }
-            } catch (Exception unused12) {
+            } catch (Exception e) {
+                Log.w(TAG, e);
             }
         }
         Object objOpt7 = jSONObject.opt("sharedclassfeaturemenus");
         if (objOpt7 instanceof JSONArray jSONArray) {
             int i7 = 0;
-            while (true) {
-                if (i7 >= jSONArray.length()) {
-                    break;
-                }
+            while (i7 < jSONArray.length()) {
                 CustomMenu jSONObjectIntoCustomMenu2 = CustomMenu.parseJSONObjectIntoCustomMenu(jSONArray.optJSONObject(i7));
                 if (jSONObjectIntoCustomMenu2 != null) {
                     jSONObjectIntoCustomMenu2.sharedClassFeatureMenu = true;
-                    this.sharedFeatureMenus.add(jSONObjectIntoCustomMenu2);
+                    sharedFeatureMenus.add(jSONObjectIntoCustomMenu2);
                 }
                 i7++;
             }
         } else if ((objOpt7 instanceof JSONObject) && (jSONObjectIntoCustomMenu = CustomMenu.parseJSONObjectIntoCustomMenu((JSONObject) objOpt7)) != null) {
             jSONObjectIntoCustomMenu.sharedClassFeatureMenu = true;
-            this.sharedFeatureMenus.add(jSONObjectIntoCustomMenu);
+            sharedFeatureMenus.add(jSONObjectIntoCustomMenu);
         }
         Object objOpt8 = jSONObject.opt("menuentries");
         if (objOpt8 instanceof JSONArray jSONArray2) {
             int i8 = 0;
-            while (true) {
-                if (i8 >= jSONArray2.length()) {
-                    break;
-                }
+            while (i8 < jSONArray2.length()) {
                 CustomMenuEntry jSONObjectIntoCustomMenuEntry2 = CustomMenuEntry.parseJSONObjectIntoCustomMenuEntry(jSONArray2.optJSONObject(i8));
                 if (jSONObjectIntoCustomMenuEntry2 != null) {
-                    this.menuEntries.add(jSONObjectIntoCustomMenuEntry2);
+                    menuEntries.add(jSONObjectIntoCustomMenuEntry2);
                 }
                 i8++;
             }
         } else if ((objOpt8 instanceof JSONObject) && (jSONObjectIntoCustomMenuEntry = CustomMenuEntry.parseJSONObjectIntoCustomMenuEntry((JSONObject) objOpt8)) != null) {
-            this.menuEntries.add(jSONObjectIntoCustomMenuEntry);
+            menuEntries.add(jSONObjectIntoCustomMenuEntry);
         }
         Object objOpt9 = jSONObject.opt("feats");
         if (objOpt9 instanceof JSONArray jSONArray3) {
             int i9 = 0;
-            while (true) {
-                if (i9 >= jSONArray3.length()) {
-                    break;
-                }
+            while (i9 < jSONArray3.length()) {
                 CustomFeat jSONObjectIntoCustomFeat2 = CustomFeat.parseJSONObjectIntoCustomFeat(jSONArray3.optJSONObject(i9));
                 if (jSONObjectIntoCustomFeat2 != null) {
-                    this.feats.add(jSONObjectIntoCustomFeat2);
+                    feats.add(jSONObjectIntoCustomFeat2);
                 }
                 i9++;
             }
         } else if ((objOpt9 instanceof JSONObject) && (jSONObjectIntoCustomFeat = CustomFeat.parseJSONObjectIntoCustomFeat((JSONObject) objOpt9)) != null) {
-            this.feats.add(jSONObjectIntoCustomFeat);
+            feats.add(jSONObjectIntoCustomFeat);
         }
         Object objOpt10 = jSONObject.opt("weapons");
         if (objOpt10 instanceof JSONArray jSONArray4) {
             int i10 = 0;
-            while (true) {
-                if (i10 >= jSONArray4.length()) {
-                    break;
-                }
+            while (i10 < jSONArray4.length()) {
                 CustomWeapon jsonObjectIntoCustomWeapon2 = CustomWeapon.parseJsonObjectIntoCustomWeapon(jSONArray4.optJSONObject(i10));
                 if (jsonObjectIntoCustomWeapon2 != null) {
-                    this.weapons.add(jsonObjectIntoCustomWeapon2);
+                    weapons.add(jsonObjectIntoCustomWeapon2);
                 }
                 i10++;
             }
         } else if ((objOpt10 instanceof JSONObject) && (jsonObjectIntoCustomWeapon = CustomWeapon.parseJsonObjectIntoCustomWeapon((JSONObject) objOpt10)) != null) {
-            this.weapons.add(jsonObjectIntoCustomWeapon);
+            weapons.add(jsonObjectIntoCustomWeapon);
         }
         Object objOpt11 = jSONObject.opt("armor");
         if (objOpt11 instanceof JSONArray jSONArray5) {
             int i11 = 0;
-            while (true) {
-                if (i11 >= jSONArray5.length()) {
-                    break;
-                }
+            while (i11 < jSONArray5.length()) {
                 CustomArmor jsonObjectIntoCustomArmor2 = CustomArmor.parseJsonObjectIntoCustomArmor(jSONArray5.optJSONObject(i11));
                 if (jsonObjectIntoCustomArmor2 != null) {
-                    this.armor.add(jsonObjectIntoCustomArmor2);
+                    armor.add(jsonObjectIntoCustomArmor2);
                 }
                 i11++;
             }
         } else if ((objOpt11 instanceof JSONObject) && (jsonObjectIntoCustomArmor = CustomArmor.parseJsonObjectIntoCustomArmor((JSONObject) objOpt11)) != null) {
-            this.armor.add(jsonObjectIntoCustomArmor);
+            armor.add(jsonObjectIntoCustomArmor);
         }
-        return false;
     }
 
     public boolean isEmpty() {
-        return this.backgrounds.isEmpty() &&
-            this.races.isEmpty() &&
-            this.subraces.isEmpty() &&
-            this.classes.isEmpty() &&
-            this.archetypes.isEmpty() &&
-            this.sharedFeatures.isEmpty() &&
-            this.sharedFeatureMenus.isEmpty() &&
-            this.menuEntries.isEmpty() &&
-            this.feats.isEmpty() &&
-            this.weapons.isEmpty() &&
-            this.armor.isEmpty();
+        return backgrounds.isEmpty() &&
+            races.isEmpty() &&
+            subraces.isEmpty() &&
+            classes.isEmpty() &&
+            archetypes.isEmpty() &&
+            sharedFeatures.isEmpty() &&
+            sharedFeatureMenus.isEmpty() &&
+            menuEntries.isEmpty() &&
+            feats.isEmpty() &&
+            weapons.isEmpty() &&
+            armor.isEmpty();
     }
 
     public int getFirstCode() {
-        if (!this.backgrounds.isEmpty()) {
+        if (!backgrounds.isEmpty()) {
             return 0;
         }
-        if (!this.races.isEmpty()) {
+        if (!races.isEmpty()) {
             return 1;
         }
-        if (!this.subraces.isEmpty()) {
+        if (!subraces.isEmpty()) {
             return 2;
         }
-        if (!this.classes.isEmpty()) {
+        if (!classes.isEmpty()) {
             return 3;
         }
-        if (!this.archetypes.isEmpty()) {
+        if (!archetypes.isEmpty()) {
             return 4;
         }
-        if (!this.sharedFeatures.isEmpty()) {
+        if (!sharedFeatures.isEmpty()) {
             return 5;
         }
-        if (!this.sharedFeatureMenus.isEmpty()) {
+        if (!sharedFeatureMenus.isEmpty()) {
             return 6;
         }
-        if (!this.menuEntries.isEmpty()) {
+        if (!menuEntries.isEmpty()) {
             return 7;
         }
-        if (!this.feats.isEmpty()) {
+        if (!feats.isEmpty()) {
             return 8;
         }
-        if (!this.weapons.isEmpty()) {
+        if (!weapons.isEmpty()) {
             return 9;
         }
-        return !this.armor.isEmpty() ? 10 : -1;
+        return !armor.isEmpty() ? 10 : -1;
     }
 
     public Object getFirst() {
-        if (!this.backgrounds.isEmpty()) {
-            return this.backgrounds.get(0);
+        if (!backgrounds.isEmpty()) {
+            return backgrounds.get(0);
         }
-        if (!this.races.isEmpty()) {
-            return this.races.get(0);
+        if (!races.isEmpty()) {
+            return races.get(0);
         }
-        if (!this.subraces.isEmpty()) {
-            return this.subraces.get(0);
+        if (!subraces.isEmpty()) {
+            return subraces.get(0);
         }
-        if (!this.classes.isEmpty()) {
-            return this.classes.get(0);
+        if (!classes.isEmpty()) {
+            return classes.get(0);
         }
-        if (!this.archetypes.isEmpty()) {
-            return this.archetypes.get(0);
+        if (!archetypes.isEmpty()) {
+            return archetypes.get(0);
         }
-        if (!this.sharedFeatures.isEmpty()) {
-            return this.sharedFeatures.get(0);
+        if (!sharedFeatures.isEmpty()) {
+            return sharedFeatures.get(0);
         }
-        if (!this.sharedFeatureMenus.isEmpty()) {
-            return this.sharedFeatureMenus.get(0);
+        if (!sharedFeatureMenus.isEmpty()) {
+            return sharedFeatureMenus.get(0);
         }
-        if (!this.menuEntries.isEmpty()) {
-            return this.menuEntries.get(0);
+        if (!menuEntries.isEmpty()) {
+            return menuEntries.get(0);
         }
-        if (!this.feats.isEmpty()) {
-            return this.feats.get(0);
+        if (!feats.isEmpty()) {
+            return feats.get(0);
         }
-        if (!this.weapons.isEmpty()) {
-            return this.weapons.get(0);
+        if (!weapons.isEmpty()) {
+            return weapons.get(0);
         }
-        if (!this.armor.isEmpty()) {
-            return this.armor.get(0);
+        if (!armor.isEmpty()) {
+            return armor.get(0);
         }
         return null;
     }
 
-    public Object popFirst() {
-        if (!this.backgrounds.isEmpty()) {
-            CustomBackground customBackground = this.backgrounds.get(0);
-            this.backgrounds.remove(0);
-            return customBackground;
+    public void popFirst() {
+        if (!backgrounds.isEmpty()) {
+            backgrounds.remove(0);
+            return;
         }
-        if (!this.races.isEmpty()) {
-            CustomRace customRace = this.races.get(0);
-            this.races.remove(0);
-            return customRace;
+        if (!races.isEmpty()) {
+            races.remove(0);
+            return;
         }
-        if (!this.subraces.isEmpty()) {
-            CustomSubRace customSubRace = this.subraces.get(0);
-            this.subraces.remove(0);
-            return customSubRace;
+        if (!subraces.isEmpty()) {
+            subraces.remove(0);
+            return;
         }
-        if (!this.classes.isEmpty()) {
-            CustomClass customClass = this.classes.get(0);
-            this.classes.remove(0);
-            return customClass;
+        if (!classes.isEmpty()) {
+            classes.remove(0);
+            return;
         }
-        if (!this.archetypes.isEmpty()) {
-            CustomArchetype customArchetype = this.archetypes.get(0);
-            this.archetypes.remove(0);
-            return customArchetype;
+        if (!archetypes.isEmpty()) {
+            archetypes.remove(0);
+            return;
         }
-        if (!this.sharedFeatures.isEmpty()) {
-            CustomSharedFeature customSharedFeature = this.sharedFeatures.get(0);
-            this.sharedFeatures.remove(0);
-            return customSharedFeature;
+        if (!sharedFeatures.isEmpty()) {
+            sharedFeatures.remove(0);
+            return;
         }
-        if (!this.sharedFeatureMenus.isEmpty()) {
-            CustomMenu customMenu = this.sharedFeatureMenus.get(0);
-            this.sharedFeatureMenus.remove(0);
-            return customMenu;
+        if (!sharedFeatureMenus.isEmpty()) {
+            sharedFeatureMenus.remove(0);
+            return;
         }
-        if (!this.menuEntries.isEmpty()) {
-            CustomMenuEntry customMenuEntry = this.menuEntries.get(0);
-            this.menuEntries.remove(0);
-            return customMenuEntry;
+        if (!menuEntries.isEmpty()) {
+            menuEntries.remove(0);
+            return;
         }
-        if (!this.feats.isEmpty()) {
-            CustomFeat customFeat = this.feats.get(0);
-            this.feats.remove(0);
-            return customFeat;
+        if (!feats.isEmpty()) {
+            feats.remove(0);
+            return;
         }
-        if (!this.weapons.isEmpty()) {
-            CustomWeapon customWeapon = this.weapons.get(0);
-            this.weapons.remove(0);
-            return customWeapon;
+        if (!weapons.isEmpty()) {
+            weapons.remove(0);
+            return;
         }
-        if (this.armor.size() <= 0) {
-            return null;
+        if (!armor.isEmpty()) {
+            armor.remove(0);
         }
-        CustomArmor customArmor = this.armor.get(0);
-        this.armor.remove(0);
-        return customArmor;
     }
 
     public String getNameOfTypeAndPosition(int i, int i2) {
-        if (i == 0 && this.backgrounds.size() > i2) {
-            return this.backgrounds.get(i2).name;
+        if (i == 0 && backgrounds.size() > i2) {
+            return backgrounds.get(i2).name;
         }
-        if (i == 1 && this.races.size() > i2) {
-            return this.races.get(i2).name;
+        if (i == 1 && races.size() > i2) {
+            return races.get(i2).name;
         }
-        if (i == 2 && this.subraces.size() > i2) {
-            return this.subraces.get(i2).name;
+        if (i == 2 && subraces.size() > i2) {
+            return subraces.get(i2).name;
         }
-        if (i == 3 && this.classes.size() > i2) {
-            return this.classes.get(i2).name;
+        if (i == 3 && classes.size() > i2) {
+            return classes.get(i2).name;
         }
-        if (i == 4 && this.archetypes.size() > i2) {
-            return this.archetypes.get(i2).name;
+        if (i == 4 && archetypes.size() > i2) {
+            return archetypes.get(i2).name;
         }
-        if (i == 5 && this.sharedFeatures.size() > i2) {
-            return this.sharedFeatures.get(i2).name;
+        if (i == 5 && sharedFeatures.size() > i2) {
+            return sharedFeatures.get(i2).name;
         }
-        if (i == 6 && this.sharedFeatureMenus.size() > i2) {
-            return this.sharedFeatureMenus.get(i2).name;
+        if (i == 6 && sharedFeatureMenus.size() > i2) {
+            return sharedFeatureMenus.get(i2).name;
         }
-        if (i == 7 && this.menuEntries.size() > i2) {
-            return this.menuEntries.get(i2).name;
+        if (i == 7 && menuEntries.size() > i2) {
+            return menuEntries.get(i2).name;
         }
-        if (i == 8 && this.feats.size() > i2) {
-            return this.feats.get(i2).name;
+        if (i == 8 && feats.size() > i2) {
+            return feats.get(i2).name;
         }
-        if (i == 9 && this.weapons.size() > i2) {
-            return this.weapons.get(i2).name;
+        if (i == 9 && weapons.size() > i2) {
+            return weapons.get(i2).name;
         }
-        if (i == 10 && this.armor.size() > i2) {
-            return this.armor.get(i2).name;
+        if (i == 10 && armor.size() > i2) {
+            return armor.get(i2).name;
         }
         return "";
     }
 
     public void removeObjectOfTypeAndPosition(final int type, final int position) {
-        if (type == 0 && this.backgrounds.size() > position) {
-            this.backgrounds.remove(position);
+        if (type == 0 && backgrounds.size() > position) {
+            backgrounds.remove(position);
             return;
         }
-        if (type == 1 && this.races.size() > position) {
-            this.races.remove(position);
+        if (type == 1 && races.size() > position) {
+            races.remove(position);
             return;
         }
-        if (type == 2 && this.subraces.size() > position) {
-            this.subraces.remove(position);
+        if (type == 2 && subraces.size() > position) {
+            subraces.remove(position);
             return;
         }
-        if (type == 3 && this.classes.size() > position) {
-            this.classes.remove(position);
+        if (type == 3 && classes.size() > position) {
+            classes.remove(position);
             return;
         }
-        if (type == 4 && this.archetypes.size() > position) {
-            this.archetypes.remove(position);
+        if (type == 4 && archetypes.size() > position) {
+            archetypes.remove(position);
             return;
         }
-        if (type == 5 && this.sharedFeatures.size() > position) {
-            this.sharedFeatures.remove(position);
+        if (type == 5 && sharedFeatures.size() > position) {
+            sharedFeatures.remove(position);
             return;
         }
-        if (type == 6 && this.sharedFeatureMenus.size() > position) {
-            this.sharedFeatureMenus.remove(position);
+        if (type == 6 && sharedFeatureMenus.size() > position) {
+            sharedFeatureMenus.remove(position);
             return;
         }
-        if (type == 7 && this.menuEntries.size() > position) {
-            this.menuEntries.remove(position);
+        if (type == 7 && menuEntries.size() > position) {
+            menuEntries.remove(position);
             return;
         }
-        if (type == 8 && this.feats.size() > position) {
-            this.feats.remove(position);
+        if (type == 8 && feats.size() > position) {
+            feats.remove(position);
             return;
         }
-        if (type == 9 && this.weapons.size() > position) {
-            this.weapons.remove(position);
+        if (type == 9 && weapons.size() > position) {
+            weapons.remove(position);
         } else {
-            if (type != 10 || this.armor.size() <= position) {
+            if (type != 10 || armor.size() <= position) {
                 return;
             }
-            this.armor.remove(position);
+            armor.remove(position);
         }
     }
 
@@ -522,257 +505,8 @@ public class CustomListContainer {
         popFirst();
     }
 
-    public void replaceCustomObject(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        int i = 0;
-        if (obj instanceof CustomArmor customArmor) {
-            while (i < this.armor.size()) {
-                if (this.armor.get(i).name.equalsIgnoreCase(customArmor.name)) {
-                    this.armor.set(i, customArmor);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomWeapon customWeapon) {
-            while (i < this.weapons.size()) {
-                if (this.weapons.get(i).name.equalsIgnoreCase(customWeapon.name)) {
-                    this.weapons.set(i, customWeapon);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomFeat customFeat) {
-            while (i < this.feats.size()) {
-                if (this.feats.get(i).name.equalsIgnoreCase(customFeat.name)) {
-                    this.feats.set(i, customFeat);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomMenu customMenu) {
-            while (i < this.sharedFeatureMenus.size()) {
-                if (this.sharedFeatureMenus.get(i).name.equalsIgnoreCase(customMenu.name)) {
-                    this.sharedFeatureMenus.set(i, customMenu);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomSharedFeature customSharedFeature) {
-            while (i < this.sharedFeatures.size()) {
-                if (this.sharedFeatures.get(i).name.equalsIgnoreCase(customSharedFeature.name)) {
-                    this.sharedFeatures.set(i, customSharedFeature);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomMenuEntry customMenuEntry) {
-            while (i < this.menuEntries.size()) {
-                if (this.menuEntries.get(i).name.equalsIgnoreCase(customMenuEntry.name) && this.menuEntries.get(i).menuName.equalsIgnoreCase(customMenuEntry.menuName)) {
-                    this.menuEntries.set(i, customMenuEntry);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomArchetype customArchetype) {
-            while (i < this.archetypes.size()) {
-                if (this.archetypes.get(i).name.equalsIgnoreCase(customArchetype.name)) {
-                    this.archetypes.set(i, customArchetype);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomClass customClass) {
-            while (i < this.classes.size()) {
-                if (this.classes.get(i).name.equalsIgnoreCase(customClass.name)) {
-                    this.classes.set(i, customClass);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomSubRace customSubRace) {
-            while (i < this.subraces.size()) {
-                if (this.subraces.get(i).name.equalsIgnoreCase(customSubRace.name)) {
-                    this.subraces.set(i, customSubRace);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomRace customRace) {
-            while (i < this.races.size()) {
-                if (this.races.get(i).name.equalsIgnoreCase(customRace.name)) {
-                    this.races.set(i, customRace);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        if (obj instanceof CustomBackground customBackground) {
-            while (i < this.backgrounds.size()) {
-                if (this.backgrounds.get(i).name.equalsIgnoreCase(customBackground.name)) {
-                    this.backgrounds.set(i, customBackground);
-                    return;
-                }
-                i++;
-            }
-        }
-    }
-
-    public void addCustomObject(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        if (obj instanceof CustomArmor) {
-            this.armor.add((CustomArmor) obj);
-            return;
-        }
-        if (obj instanceof CustomWeapon) {
-            this.weapons.add((CustomWeapon) obj);
-            return;
-        }
-        if (obj instanceof CustomFeat) {
-            this.feats.add((CustomFeat) obj);
-            return;
-        }
-        if (obj instanceof CustomMenu) {
-            this.sharedFeatureMenus.add((CustomMenu) obj);
-            return;
-        }
-        if (obj instanceof CustomSharedFeature) {
-            this.sharedFeatures.add((CustomSharedFeature) obj);
-            return;
-        }
-        if (obj instanceof CustomMenuEntry) {
-            this.menuEntries.add((CustomMenuEntry) obj);
-            return;
-        }
-        if (obj instanceof CustomArchetype) {
-            this.archetypes.add((CustomArchetype) obj);
-            return;
-        }
-        if (obj instanceof CustomClass) {
-            this.classes.add((CustomClass) obj);
-            return;
-        }
-        if (obj instanceof CustomSubRace) {
-            this.subraces.add((CustomSubRace) obj);
-        } else if (obj instanceof CustomRace) {
-            this.races.add((CustomRace) obj);
-        } else if (obj instanceof CustomBackground) {
-            this.backgrounds.add((CustomBackground) obj);
-        }
-    }
-
-    public JSONObject getListContainerAsJSONObject() {
-        JSONObject jSONObject = new JSONObject();
-        JSONArray jSONArray = new JSONArray();
-        try {
-            jSONObject.put("version", this.version);
-            for (int i = 0; i < this.backgrounds.size(); i++) {
-                jSONArray.put(this.backgrounds.get(i).getCustomBackgroundAsJSON());
-            }
-            if (jSONArray.length() > 0) {
-                jSONObject.put("backgrounds", jSONArray);
-            }
-            JSONArray jSONArray2 = new JSONArray();
-            for (int i2 = 0; i2 < this.races.size(); i2++) {
-                jSONArray2.put(this.races.get(i2).getCustomRaceAsJSON());
-            }
-            if (jSONArray2.length() > 0) {
-                jSONObject.put("races", jSONArray2);
-            }
-            JSONArray jSONArray3 = new JSONArray();
-            for (int i3 = 0; i3 < this.subraces.size(); i3++) {
-                jSONArray3.put(this.subraces.get(i3).getCustomSubRaceAsJSON());
-            }
-            if (jSONArray3.length() > 0) {
-                jSONObject.put("subraces", jSONArray3);
-            }
-            JSONArray jSONArray4 = new JSONArray();
-            for (int i4 = 0; i4 < this.classes.size(); i4++) {
-                jSONArray4.put(this.classes.get(i4).getCustomClassAsJSON());
-            }
-            if (jSONArray4.length() > 0) {
-                jSONObject.put("classes", jSONArray4);
-            }
-            JSONArray jSONArray5 = new JSONArray();
-            for (int i5 = 0; i5 < this.archetypes.size(); i5++) {
-                jSONArray5.put(this.archetypes.get(i5).getCustomArchetypeAsJSON());
-            }
-            if (jSONArray5.length() > 0) {
-                jSONObject.put("archetypes", jSONArray5);
-            }
-            JSONArray jSONArray6 = new JSONArray();
-            for (int i6 = 0; i6 < this.sharedFeatures.size(); i6++) {
-                jSONArray6.put(this.sharedFeatures.get(i6).getCustomSharedFeatureAsJSON());
-            }
-            if (jSONArray6.length() > 0) {
-                jSONObject.put("sharedclassfeatures", jSONArray6);
-            }
-            JSONArray jSONArray7 = new JSONArray();
-            for (int i7 = 0; i7 < this.sharedFeatureMenus.size(); i7++) {
-                jSONArray7.put(this.sharedFeatureMenus.get(i7).getCustomFeatureAsJSON());
-            }
-            if (jSONArray7.length() > 0) {
-                jSONObject.put("sharedclassfeaturemenus", jSONArray7);
-            }
-            JSONArray jSONArray8 = new JSONArray();
-            for (int i8 = 0; i8 < this.menuEntries.size(); i8++) {
-                jSONArray8.put(this.menuEntries.get(i8).getCustomMenuEntryAsJSON());
-            }
-            if (jSONArray8.length() > 0) {
-                jSONObject.put("menuentries", jSONArray8);
-            }
-            JSONArray jSONArray9 = new JSONArray();
-            for (int i9 = 0; i9 < this.feats.size(); i9++) {
-                jSONArray9.put(this.feats.get(i9).getCustomFeatAsJSON());
-            }
-            if (jSONArray9.length() > 0) {
-                jSONObject.put("feats", jSONArray9);
-            }
-            JSONArray jSONArray10 = new JSONArray();
-            for (int i10 = 0; i10 < this.weapons.size(); i10++) {
-                jSONArray10.put(this.weapons.get(i10).getCustomWeaponAsJSON());
-            }
-            if (jSONArray10.length() > 0) {
-                jSONObject.put("weapons", jSONArray10);
-            }
-            JSONArray jSONArray11 = new JSONArray();
-            for (int i11 = 0; i11 < this.armor.size(); i11++) {
-                jSONArray11.put(this.armor.get(i11).getCustomArmorAsJSON());
-            }
-            if (jSONArray11.length() > 0) {
-                jSONObject.put("armor", jSONArray11);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
-        }
-    }
-
     public List<CustomRace> getSortedListOfCustomRaces() {
-        ArrayList<CustomRace> arrayList = new ArrayList<>(this.races);
+        ArrayList<CustomRace> arrayList = new ArrayList<>(races);
         Collections.sort(arrayList);
         return arrayList;
     }
@@ -788,9 +522,9 @@ public class CustomListContainer {
 
     public List<CustomArchetype> getListOfArchetypesForClass(String str) {
         ArrayList<CustomArchetype> arrayList = new ArrayList<>();
-        for (int i = 0; i < this.archetypes.size(); i++) {
-            if (this.archetypes.get(i).className.equalsIgnoreCase(str)) {
-                arrayList.add(this.archetypes.get(i));
+        for (int i = 0; i < archetypes.size(); i++) {
+            if (archetypes.get(i).className.equalsIgnoreCase(str)) {
+                arrayList.add(archetypes.get(i));
             }
         }
         Collections.sort(arrayList);
@@ -805,7 +539,7 @@ public class CustomListContainer {
 
     public List<String> getListOfClassNames() {
         List<CustomClass> sortedListOfCustomClasses = getSortedListOfCustomClasses();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < sortedListOfCustomClasses.size(); i++) {
             arrayList.add(sortedListOfCustomClasses.get(i).getName());
         }
@@ -813,10 +547,10 @@ public class CustomListContainer {
     }
 
     public List<CustomSubRace> getSortedListOfCustomSubracesForRace(String str) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < this.subraces.size(); i++) {
-            if (this.subraces.get(i).race.equalsIgnoreCase(str)) {
-                arrayList.add(this.subraces.get(i));
+        ArrayList<CustomSubRace> arrayList = new ArrayList<>();
+        for (int i = 0; i < subraces.size(); i++) {
+            if (subraces.get(i).race.equalsIgnoreCase(str)) {
+                arrayList.add(subraces.get(i));
             }
         }
         Collections.sort(arrayList);
@@ -825,7 +559,7 @@ public class CustomListContainer {
 
     public List<String> getListOfSubraceNamesForRace(String str) {
         List<CustomSubRace> sortedListOfCustomSubracesForRace = getSortedListOfCustomSubracesForRace(str);
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < sortedListOfCustomSubracesForRace.size(); i++) {
             arrayList.add(sortedListOfCustomSubracesForRace.get(i).getName());
         }
@@ -845,17 +579,14 @@ public class CustomListContainer {
     }
 
     public List<CustomBackground> getSortedListOfCustomBackgrounds() {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < this.backgrounds.size(); i++) {
-            arrayList.add(this.backgrounds.get(i));
-        }
-        Collections.sort(arrayList);
-        return arrayList;
+        ArrayList<CustomBackground> result = new ArrayList<>(backgrounds);
+        Collections.sort(result);
+        return result;
     }
 
     public List<String> getListOfBackgroundNames() {
         List<CustomBackground> sortedListOfCustomBackgrounds = getSortedListOfCustomBackgrounds();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < sortedListOfCustomBackgrounds.size(); i++) {
             arrayList.add(sortedListOfCustomBackgrounds.get(i).getName());
         }
@@ -863,27 +594,27 @@ public class CustomListContainer {
     }
 
     public CustomClass getCustomClassByName(String str) {
-        for (int i = 0; i < this.classes.size(); i++) {
-            if (this.classes.get(i).name.equalsIgnoreCase(str)) {
-                return this.classes.get(i);
+        for (int i = 0; i < classes.size(); i++) {
+            if (classes.get(i).name.equalsIgnoreCase(str)) {
+                return classes.get(i);
             }
         }
         return null;
     }
 
     public CustomArchetype getCustomArchetypeByName(String str, String str2) {
-        for (int i = 0; i < this.archetypes.size(); i++) {
-            if (this.archetypes.get(i).name.equalsIgnoreCase(str) && this.archetypes.get(i).className.equalsIgnoreCase(str2)) {
-                return this.archetypes.get(i);
+        for (int i = 0; i < archetypes.size(); i++) {
+            if (archetypes.get(i).name.equalsIgnoreCase(str) && archetypes.get(i).className.equalsIgnoreCase(str2)) {
+                return archetypes.get(i);
             }
         }
         return null;
     }
 
     public CustomRace getCustomRaceByName(String str) {
-        for (int i = 0; i < this.races.size(); i++) {
-            if (this.races.get(i).name.equalsIgnoreCase(str)) {
-                return this.races.get(i);
+        for (int i = 0; i < races.size(); i++) {
+            if (races.get(i).name.equalsIgnoreCase(str)) {
+                return races.get(i);
             }
         }
         return null;
@@ -893,43 +624,43 @@ public class CustomListContainer {
         if (str.isEmpty()) {
             return null;
         }
-        for (int i = 0; i < this.subraces.size(); i++) {
-            if (this.subraces.get(i).name.equalsIgnoreCase(str) && this.subraces.get(i).race.equalsIgnoreCase(str2)) {
-                return this.subraces.get(i);
+        for (int i = 0; i < subraces.size(); i++) {
+            if (subraces.get(i).name.equalsIgnoreCase(str) && subraces.get(i).race.equalsIgnoreCase(str2)) {
+                return subraces.get(i);
             }
         }
         return null;
     }
 
     public CustomBackground getCustomBackgroundByName(String str) {
-        for (int i = 0; i < this.backgrounds.size(); i++) {
-            if (this.backgrounds.get(i).name.equalsIgnoreCase(str)) {
-                return this.backgrounds.get(i);
+        for (int i = 0; i < backgrounds.size(); i++) {
+            if (backgrounds.get(i).name.equalsIgnoreCase(str)) {
+                return backgrounds.get(i);
             }
         }
         return null;
     }
 
     public CustomFeat getCustomFeatByName(String str) {
-        for (int i = 0; i < this.feats.size(); i++) {
-            if (this.feats.get(i).name.equalsIgnoreCase(str)) {
-                return this.feats.get(i);
+        for (int i = 0; i < feats.size(); i++) {
+            if (feats.get(i).name.equalsIgnoreCase(str)) {
+                return feats.get(i);
             }
         }
         return null;
     }
 
     public CustomWeapon getCustomWeaponByName(String str) {
-        for (int i = 0; i < this.weapons.size(); i++) {
-            if (this.weapons.get(i).name.equalsIgnoreCase(str)) {
-                return this.weapons.get(i);
+        for (int i = 0; i < weapons.size(); i++) {
+            if (weapons.get(i).name.equalsIgnoreCase(str)) {
+                return weapons.get(i);
             }
-            if (this.weapons.get(i).name.contains(", ")) {
-                int iIndexOf = this.weapons.get(i).name.indexOf(", ");
-                String str2 = this.weapons.get(i).name.substring(iIndexOf + 2) + " " + this.weapons.get(i).name.substring(0, iIndexOf);
+            if (weapons.get(i).name.contains(", ")) {
+                int iIndexOf = weapons.get(i).name.indexOf(", ");
+                String str2 = weapons.get(i).name.substring(iIndexOf + 2) + " " + weapons.get(i).name.substring(0, iIndexOf);
                 Log.i("Find Weapons", str2);
                 if (str2.equalsIgnoreCase(str)) {
-                    return this.weapons.get(i);
+                    return weapons.get(i);
                 }
             }
         }
@@ -937,11 +668,11 @@ public class CustomListContainer {
     }
 
     public List<CustomArmor> getListOfCustomArmorByType(int i) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<CustomArmor> arrayList = new ArrayList<>();
         if (i >= 0 && i <= 2) {
-            for (int i2 = 0; i2 < this.armor.size(); i2++) {
-                if (this.armor.get(i2).type == i) {
-                    arrayList.add(this.armor.get(i2));
+            for (int i2 = 0; i2 < armor.size(); i2++) {
+                if (armor.get(i2).type == i) {
+                    arrayList.add(armor.get(i2));
                 }
             }
         }
@@ -949,9 +680,9 @@ public class CustomListContainer {
     }
 
     public List<CustomMenuEntry> getMenuEntryListForMenu(String str) {
-        ArrayList arrayList = new ArrayList();
-        Log.i("CUSTOM JSON", "Total Entries: " + this.menuEntries.size());
-        for (CustomMenuEntry customMenuEntry : this.menuEntries) {
+        ArrayList<CustomMenuEntry> arrayList = new ArrayList<>();
+        Log.i("CUSTOM JSON", "Total Entries: " + menuEntries.size());
+        for (CustomMenuEntry customMenuEntry :menuEntries) {
             if (customMenuEntry.menuName.equalsIgnoreCase(str)) {
                 arrayList.add(customMenuEntry);
             }
@@ -975,6 +706,4 @@ public class CustomListContainer {
         CustomMenuEntry menuEntryByName = customMenu.getMenuEntryByName(str);
         return menuEntryByName == null ? getMenuEntry(customMenu.name, str) : menuEntryByName;
     }
-
-
 }
