@@ -75,11 +75,11 @@ public class MulticlassData {
         }
 
         final var singleClass = data.get(classIdx);
-        if (singleClass.level > 0) {
+        if (singleClass.getLevel() > 0) {
             return;
         }
         if (classIdx >= 0) {
-            singleClass.level = 1;
+            singleClass.setLevel(1);
         } else {
             data.add(new SingleClass(classCode));
             totalClasses++;
@@ -92,7 +92,7 @@ public class MulticlassData {
         if (totalClasses > classIdx) {
             SingleClass singleClass = data.get(classIdx);
             if (singleClass != null) {
-                return singleClass.classCode;
+                return singleClass.getClassCode();
             }
         }
         return -1;
@@ -103,7 +103,7 @@ public class MulticlassData {
         if (iFindClass < 0) {
             return;
         }
-        data.get(iFindClass).level++;
+        data.get(iFindClass).setLevel(data.get(iFindClass).getLevel() + 1);
         totalLevel++;
         saveData = true;
     }
@@ -113,7 +113,7 @@ public class MulticlassData {
         if (classIdx < 0) {
             return -1;
         }
-        return data.get(classIdx).level;
+        return data.get(classIdx).getLevel();
     }
 
     public void addEmptyClass(final int classCode) {
@@ -130,7 +130,7 @@ public class MulticlassData {
         if (iFindClass < 0) {
             return;
         }
-        data.get(iFindClass).archetypeCode = i2;
+        data.get(iFindClass).setArchetypeCode(i2);
         saveData = true;
     }
 
@@ -139,7 +139,7 @@ public class MulticlassData {
         if (iFindClass < 0) {
             return -1;
         }
-        return data.get(iFindClass).archetypeCode;
+        return data.get(iFindClass).getArchetypeCode();
     }
 
     public void addFeature(int i, int i2, int i3) {
@@ -148,9 +148,9 @@ public class MulticlassData {
             return;
         }
         if (i2 == 0) {
-            data.get(iFindClass).featureA.add(i3);
+            data.get(iFindClass).getFeatureA().add(i3);
         } else {
-            data.get(iFindClass).featureB.add(i3);
+            data.get(iFindClass).getFeatureB().add(i3);
         }
         saveData = true;
     }
@@ -161,22 +161,22 @@ public class MulticlassData {
             return -1;
         }
         if (i2 == 0) {
-            if (data.get(iFindClass).featureA.size() <= i3) {
+            if (data.get(iFindClass).getFeatureA().size() <= i3) {
                 return -1;
             }
-            return data.get(iFindClass).featureA.get(i3);
+            return data.get(iFindClass).getFeatureA().get(i3);
         }
-        if (data.get(iFindClass).featureB.size() <= i3) {
+        if (data.get(iFindClass).getFeatureB().size() <= i3) {
             return -1;
         }
-        return data.get(iFindClass).featureB.get(i3);
+        return data.get(iFindClass).getFeatureB().get(i3);
     }
 
     public void removeFeature(int i, int i2, int i3) {
         int iFindClass = findClass(i);
         if (iFindClass >= 0) {
-            List<Integer> featureA = data.get(iFindClass).featureA;
-            List<Integer> featureB = data.get(iFindClass).featureB;
+            List<Integer> featureA = data.get(iFindClass).getFeatureA();
+            List<Integer> featureB = data.get(iFindClass).getFeatureB();
 
             if (i2 == 0 && featureA.contains(i3)) {
                 featureA.remove((Integer) i3);
@@ -194,9 +194,9 @@ public class MulticlassData {
             return new ArrayList<>();
         }
         if (i2 == 0) {
-            return data.get(iFindClass).featureA;
+            return data.get(iFindClass).getFeatureA();
         }
-        return data.get(iFindClass).featureB;
+        return data.get(iFindClass).getFeatureB();
     }
 
     public boolean hasFeature(int i, int i2, int i3) {
@@ -205,16 +205,16 @@ public class MulticlassData {
             return false;
         }
         if (i2 == 0) {
-            return data.get(iFindClass).featureA.contains(i3);
+            return data.get(iFindClass).getFeatureA().contains(i3);
         }
-        return data.get(iFindClass).featureB.contains(i3);
+        return data.get(iFindClass).getFeatureB().contains(i3);
     }
 
     public int findClass(final int classCode) {
         for (int i = 0; i < data.size(); i++) {
             final var singleClass = data.get(i);
 
-            if (singleClass != null && singleClass.classCode == classCode) {
+            if (singleClass != null && singleClass.getClassCode() == classCode) {
                 return i;
             }
         }
@@ -224,8 +224,8 @@ public class MulticlassData {
     public List<Integer> getClassList() {
         List<Integer> arrayList = new ArrayList<>();
         for (int i = 0; i < data.size(); i++) {
-            if (data.get(i).level > 0) {
-                arrayList.add(data.get(i).classCode);
+            if (data.get(i).getLevel() > 0) {
+                arrayList.add(data.get(i).getClassCode());
             }
         }
         return arrayList;
@@ -238,21 +238,21 @@ public class MulticlassData {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < data.size(); i++) {
             SingleClass singleClass = data.get(i);
-            result.append(singleClass.level)
+            result.append(singleClass.getLevel())
                 .append(",")
-                .append(singleClass.classCode)
+                .append(singleClass.getClassCode())
                 .append(",")
-                .append(singleClass.archetypeCode)
+                .append(singleClass.getArchetypeCode())
                 .append(",")
-                .append(singleClass.featureA.size())
+                .append(singleClass.getFeatureA().size())
                 .append(",")
-                .append(singleClass.featureB.size());
+                .append(singleClass.getFeatureB().size());
 
-            if (!singleClass.featureA.isEmpty()) {
-                result.append(",").append(TextUtils.join(",", singleClass.featureA));
+            if (!singleClass.getFeatureA().isEmpty()) {
+                result.append(",").append(TextUtils.join(",", singleClass.getFeatureA()));
             }
-            if (!singleClass.featureB.isEmpty()) {
-                result.append(",").append(TextUtils.join(",", singleClass.featureB));
+            if (!singleClass.getFeatureB().isEmpty()) {
+                result.append(",").append(TextUtils.join(",", singleClass.getFeatureB()));
             }
             if (i < data.size() - 1) {
                 result.append(",");
@@ -266,7 +266,7 @@ public class MulticlassData {
         for (int i = 0; i < totalClasses; i++) {
             SingleClass singleClass = data.get(i);
 
-            if (singleClass.level > 0) {
+            if (singleClass.getLevel() > 0) {
                 if (result.length() > 1) {
                     result.append(", ");
                 }

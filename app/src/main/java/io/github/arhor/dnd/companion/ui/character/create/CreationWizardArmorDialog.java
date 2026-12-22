@@ -47,7 +47,7 @@ public class CreationWizardArmorDialog extends DialogFragment {
         mainActivity.setTextStyle(this.useShieldCheckBox, 0);
         mainActivity.setTextStyle(this.choose_textView, 1);
         mainActivity.setTextStyle(this.shield_textView, 1);
-        int i = mainActivity.allData.classTracker.data.get(0).classCode;
+        int i = mainActivity.allData.classTracker.data.get(0).getClassCode();
         this.classCode = i;
         if (i == 0) {
             this.archetypeCode = mainActivity.allData.classTracker.getArchetype(0);

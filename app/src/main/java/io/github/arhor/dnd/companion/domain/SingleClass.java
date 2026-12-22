@@ -5,11 +5,11 @@ import java.util.Collections;
 import java.util.List;
 
 public class SingleClass {
-    public int archetypeCode;
-    public int classCode;
-    public List<Integer> featureA;
-    public List<Integer> featureB;
-    public int level;
+    private int archetypeCode;
+    private int classCode;
+    private List<Integer> featureA;
+    private List<Integer> featureB;
+    private int level;
 
     public SingleClass(final int classCode) {
         this(1, classCode, -1, 0, 0, Collections.emptyList(), Collections.emptyList());
@@ -43,6 +43,46 @@ public class SingleClass {
                 this.featureB.add(featureBCode);
             }
         }
+    }
+
+    public int getArchetypeCode() {
+        return archetypeCode;
+    }
+
+    public void setArchetypeCode(int archetypeCode) {
+        this.archetypeCode = archetypeCode;
+    }
+
+    public int getClassCode() {
+        return classCode;
+    }
+
+    public void setClassCode(int classCode) {
+        this.classCode = classCode;
+    }
+
+    public List<Integer> getFeatureA() {
+        return featureA;
+    }
+
+    public void setFeatureA(List<Integer> featureA) {
+        this.featureA = featureA;
+    }
+
+    public List<Integer> getFeatureB() {
+        return featureB;
+    }
+
+    public void setFeatureB(List<Integer> featureB) {
+        this.featureB = featureB;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
     }
 
     public String printLevel(final String[] classNames) {

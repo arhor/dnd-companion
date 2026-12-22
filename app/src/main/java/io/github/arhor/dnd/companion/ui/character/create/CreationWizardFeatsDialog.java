@@ -160,7 +160,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         if (this.feat_requirements[i].length() > 3) {
             String strSubstring = this.feat_requirements[i].substring(0, 3);
             String strSubstring2 = this.feat_requirements[i].substring(3);
-            mainActivity.allData.classTracker.getArchetype(mainActivity.allData.classTracker.data.get(0).classCode);
+            mainActivity.allData.classTracker.getArchetype(mainActivity.allData.classTracker.data.get(0).getClassCode());
             if (strSubstring.equals("Str")) {
                 return mainActivity.allData.abilityScores.getScore(0) >= Integer.parseInt(strSubstring2);
             } else if (strSubstring.equals("Dex")) {
