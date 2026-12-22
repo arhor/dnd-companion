@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -7,11 +9,9 @@ public class CustomSubRace extends CustomRace implements Comparable<CustomRace> 
     String race = "";
     boolean useRaceName = false;
 
-    /* JADX WARN: Can't rename method to resolve collision */
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomRace, java.lang.Comparable
     public int compareTo(CustomRace customRace) {
-        if (customRace == null || !(customRace instanceof CustomSubRace)) {
+        if (!(customRace instanceof CustomSubRace)) {
             return 0;
         }
         if (this.name.equalsIgnoreCase(this.race)) {
@@ -23,10 +23,10 @@ public class CustomSubRace extends CustomRace implements Comparable<CustomRace> 
         return getName().compareTo(customRace.getName());
     }
 
-    public boolean importCustomSubRaceAsJSONObject(JSONObject jSONObject) throws JSONException {
+    public void importCustomSubRaceAsJSONObject(JSONObject jSONObject) throws JSONException {
         this.race = jSONObject.getString("race");
         this.useRaceName = jSONObject.optBoolean("useracename", false);
-        return super.importCustomRaceAsJSONObject(jSONObject);
+        super.importCustomRaceAsJSONObject(jSONObject);
     }
 
     public JSONObject getCustomSubRaceAsJSON() {
@@ -48,7 +48,8 @@ public class CustomSubRace extends CustomRace implements Comparable<CustomRace> 
                     jSONObject.put(str, customRaceAsJSON.get(str));
                 }
             }
-        } catch (JSONException unused) {
+        } catch (JSONException e) {
+            Log.w(getClass().getSimpleName(), e);
         }
         return jSONObject;
     }

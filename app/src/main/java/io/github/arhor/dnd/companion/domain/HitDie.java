@@ -14,11 +14,12 @@ public class HitDie {
     }
 
     public HitDie(final List<String> rawValues) {
-        if (rawValues.size() == 3) {
-            this.number = CharacterHitDice.safeParseInt(rawValues.get(0));
-            this.size = CharacterHitDice.safeParseInt(rawValues.get(1));
-            this.remaining = CharacterHitDice.safeParseInt(rawValues.get(2));
+        if (rawValues.size() != 3) {
+            return;
         }
+        this.number = CharacterHitDice.safeParseInt(rawValues.get(0));
+        this.size = CharacterHitDice.safeParseInt(rawValues.get(1));
+        this.remaining = CharacterHitDice.safeParseInt(rawValues.get(2));
     }
 
     public String print(final char delimiter) {

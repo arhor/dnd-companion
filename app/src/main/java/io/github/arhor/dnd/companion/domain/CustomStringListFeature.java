@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -23,12 +25,12 @@ public class CustomStringListFeature extends CustomFeature {
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("addweaponproficiencies")) {
             customManager.getCharacter().addWeaponProficiencies(this.stringList);

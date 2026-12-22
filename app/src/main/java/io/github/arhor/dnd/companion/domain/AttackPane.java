@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@SuppressWarnings({"unused", "ArraysAsListWithZeroOrOneArgument"})
+@SuppressWarnings({"unused"})
 public class AttackPane {
     public boolean saveData;
     public char separator;

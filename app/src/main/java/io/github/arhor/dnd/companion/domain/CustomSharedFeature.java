@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -16,7 +18,7 @@ public class CustomSharedFeature extends CustomMultiFeature {
             jSONObject.put("effects", jSONArray);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

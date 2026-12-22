@@ -20,21 +20,22 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 
 @SuppressLint({"RestrictedApi", "SetTextI18n"})
 public class CastSpellDialog extends DialogFragment {
-    private final RadioGroup.OnCheckedChangeListener spellCastCheckedChangeListener = (group, checkedId) -> {
-        selectedActionId = checkedId;
-        boolean resetSelected = selectedActionId == resetSpellsRadioButton.getId();
-        if (!resetSelected) {
-            resetAllSpellLevelsCheckBox.setChecked(false);
-        }
-        resetAllSpellLevelsCheckBox.setVisibility(resetSelected ? View.VISIBLE : View.INVISIBLE);
-    };
-    public int maxSpellSlots;
-    public int spellLevel;
+    private int maxSpellSlots;
+    private int spellLevel;
     private int selectedActionId;
     private RadioButton castSpellRadioButton;
     private RadioButton regainSpellRadioButton;
     private CheckBox resetAllSpellLevelsCheckBox;
     private RadioButton resetSpellsRadioButton;
+
+    private final RadioGroup.OnCheckedChangeListener spellCastCheckedChangeListener = (group, checkedId) -> {
+        selectedActionId = checkedId;
+        boolean resetSelected = getSelectedActionId() == getResetSpellsRadioButton().getId();
+        if (!resetSelected) {
+            getResetAllSpellLevelsCheckBox().setChecked(false);
+        }
+        getResetAllSpellLevelsCheckBox().setVisibility(resetSelected ? View.VISIBLE : View.INVISIBLE);
+    };
 
     @NonNull
     @Override
@@ -103,5 +104,65 @@ public class CastSpellDialog extends DialogFragment {
             }
             activity.updateSpellFragmentSpellsRemaining();
         }
+    }
+
+    public RadioGroup.OnCheckedChangeListener getSpellCastCheckedChangeListener() {
+        return spellCastCheckedChangeListener;
+    }
+
+    public int getMaxSpellSlots() {
+        return maxSpellSlots;
+    }
+
+    public void setMaxSpellSlots(int maxSpellSlots) {
+        this.maxSpellSlots = maxSpellSlots;
+    }
+
+    public int getSpellLevel() {
+        return spellLevel;
+    }
+
+    public void setSpellLevel(int spellLevel) {
+        this.spellLevel = spellLevel;
+    }
+
+    public int getSelectedActionId() {
+        return selectedActionId;
+    }
+
+    public void setSelectedActionId(int selectedActionId) {
+        this.selectedActionId = selectedActionId;
+    }
+
+    public RadioButton getCastSpellRadioButton() {
+        return castSpellRadioButton;
+    }
+
+    public void setCastSpellRadioButton(RadioButton castSpellRadioButton) {
+        this.castSpellRadioButton = castSpellRadioButton;
+    }
+
+    public RadioButton getRegainSpellRadioButton() {
+        return regainSpellRadioButton;
+    }
+
+    public void setRegainSpellRadioButton(RadioButton regainSpellRadioButton) {
+        this.regainSpellRadioButton = regainSpellRadioButton;
+    }
+
+    public CheckBox getResetAllSpellLevelsCheckBox() {
+        return resetAllSpellLevelsCheckBox;
+    }
+
+    public void setResetAllSpellLevelsCheckBox(CheckBox resetAllSpellLevelsCheckBox) {
+        this.resetAllSpellLevelsCheckBox = resetAllSpellLevelsCheckBox;
+    }
+
+    public RadioButton getResetSpellsRadioButton() {
+        return resetSpellsRadioButton;
+    }
+
+    public void setResetSpellsRadioButton(RadioButton resetSpellsRadioButton) {
+        this.resetSpellsRadioButton = resetSpellsRadioButton;
     }
 }

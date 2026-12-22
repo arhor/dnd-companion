@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 /* JADX INFO: loaded from: classes.dex */
 public class CustomData {
@@ -35,18 +36,18 @@ public class CustomData {
     public int unarmoredStrikeDieSize;
 
     public CustomData() {
-        this.classList = new ArrayList();
-        this.classFeatures = new ArrayList();
-        this.resourceList = new ArrayList();
+        this.classList = new ArrayList<>();
+        this.classFeatures = new ArrayList<>();
+        this.resourceList = new ArrayList<>();
         ResourceEntry resourceEntry = new ResourceEntry();
         resourceEntry.name = "Resource";
         resourceEntry.displayName = "Resource";
         resourceEntry.displayCode = 303;
         this.resourceList.add(resourceEntry);
-        this.feats = new ArrayList();
+        this.feats = new ArrayList<>();
         this.menuSelections = new HashMap<>();
-        this.classWeaponsUseUnarmedDamage = new ArrayList();
-        this.classWeaponsMeleeCanUseDex = new ArrayList();
+        this.classWeaponsUseUnarmedDamage = new ArrayList<>();
+        this.classWeaponsMeleeCanUseDex = new ArrayList<>();
         this.race = "";
         this.subRace = "";
         this.background = "";
@@ -105,9 +106,9 @@ public class CustomData {
                             this.globalDamageBonus[i4][i5] = Integer.parseInt(arrayList7.get(i6));
                         }
                     }
-                    ArrayList arrayList8 = new ArrayList(Arrays.asList(arrayList.get(12).split(divider)));
+                    ArrayList<String> arrayList8 = new ArrayList<>(Arrays.asList(arrayList.get(12).split(divider)));
                     for (int i7 = 0; i7 < 6; i7++) {
-                        this.abilityScoreMaximum[i7] = Integer.parseInt((String) arrayList8.get(i7));
+                        this.abilityScoreMaximum[i7] = Integer.parseInt(arrayList8.get(i7));
                     }
                     this.abilityModifierToInitiative = Integer.parseInt(arrayList.get(13));
                     this.mediumArmorMaxDex = Integer.parseInt(arrayList.get(14));
@@ -119,23 +120,24 @@ public class CustomData {
                     } else {
                         this.armorType = -10;
                     }
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Log.w(getClass().getSimpleName(), e);
                 }
             }
         }
     }
 
     public String print() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         arrayList.add(TextUtils.join(divider, this.classList));
         arrayList.add(TextUtils.join(divider, this.classFeatures));
         arrayList.add(TextUtils.join(divider, this.resourceList));
         arrayList.add(TextUtils.join(divider, this.feats));
-        ArrayList arrayList2 = new ArrayList();
+        ArrayList<String> arrayList2 = new ArrayList<>();
         for (String str : this.menuSelections.keySet()) {
-            ArrayList arrayList3 = new ArrayList();
+            ArrayList<String> arrayList3 = new ArrayList<>();
             arrayList3.add(str);
-            arrayList3.addAll(this.menuSelections.get(str));
+            arrayList3.addAll(Objects.requireNonNull(this.menuSelections.get(str)));
             arrayList2.add(TextUtils.join(subdivider, arrayList3));
         }
         arrayList.add(TextUtils.join(divider, arrayList2));
@@ -144,21 +146,21 @@ public class CustomData {
         arrayList.add(this.race);
         arrayList.add(this.subRace);
         arrayList.add(this.background);
-        String str2 = "";
-        String str3 = "";
-        String str4 = str3;
+        StringBuilder str2 = new StringBuilder();
+        StringBuilder str3 = new StringBuilder();
+        StringBuilder str4 = new StringBuilder(str3.toString());
         for (int i = 0; i < 3; i++) {
             for (int i2 = 0; i2 < 3; i2++) {
-                str3 = str3 + this.globalAttackBonus[i][i2] + divider;
-                str4 = str4 + this.globalDamageBonus[i][i2] + divider;
+                str3.append(this.globalAttackBonus[i][i2]).append(divider);
+                str4.append(this.globalDamageBonus[i][i2]).append(divider);
             }
         }
-        arrayList.add(str3);
-        arrayList.add(str4);
+        arrayList.add(str3.toString());
+        arrayList.add(str4.toString());
         for (int i3 = 0; i3 < 6; i3++) {
-            str2 = str2 + this.abilityScoreMaximum[i3] + divider;
+            str2.append(this.abilityScoreMaximum[i3]).append(divider);
         }
-        arrayList.add(str2);
+        arrayList.add(str2.toString());
         arrayList.add(Integer.toString(this.abilityModifierToInitiative));
         arrayList.add(Integer.toString(this.mediumArmorMaxDex));
         arrayList.add(Integer.toString(this.hitPointsLevelUpBonus));
@@ -400,8 +402,8 @@ public class CustomData {
     }
 
     public String getPrimaryClassName() {
-        if (this.classList.size() > 0) {
-            return this.classList.get(0).className;
+        if (!classList.isEmpty()) {
+            return classList.get(0).className;
         }
         return "";
     }
@@ -448,15 +450,6 @@ public class CustomData {
             }
         }
         return "";
-    }
-
-    public boolean hasArchetypeForClass(String str) {
-        for (int i = 0; i < this.classList.size(); i++) {
-            if (this.classList.get(i).className.equalsIgnoreCase(str)) {
-                return !this.classList.get(i).archetype.isEmpty();
-            }
-        }
-        return false;
     }
 
     public boolean isRace(String str) {
@@ -586,7 +579,7 @@ public class CustomData {
     }
 
     public List<String> getListOfResourceNames() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < this.resourceList.size(); i++) {
             arrayList.add(this.resourceList.get(i).name);
         }

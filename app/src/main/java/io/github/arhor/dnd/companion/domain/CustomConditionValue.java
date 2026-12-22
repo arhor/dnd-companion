@@ -18,7 +18,8 @@ public class CustomConditionValue extends CustomCondition {
         try {
             this.value = Integer.parseInt(str);
             this.name = VALUE;
-        } catch (Exception unused) {
+        } catch (Exception e) {
+            Log.w(getClass().getSimpleName(), e);
             this.name = str;
         }
     }
@@ -51,17 +52,16 @@ public class CustomConditionValue extends CustomCondition {
                 } else if (objOpt instanceof JSONArray jSONArray) {
                     CustomConditionValueOperation customConditionValueOperation2 = new CustomConditionValueOperation();
                     customConditionValueOperation2.name = strArr[i2];
-                    while (true) {
-                        if (i >= jSONArray.length()) {
-                            break;
-                        }
+                    while (i < jSONArray.length()) {
                         Object objOpt4 = jSONArray.opt(i);
                         if (objOpt4 != null) {
-                            customConditionValueOperation2.addConditionValue(parseObjectIntoCustomConditionValue(objOpt4));
+                            customConditionValueOperation2.addConditionValue(
+                                parseObjectIntoCustomConditionValue(objOpt4)
+                            );
                         }
                         i++;
                     }
-                    if (customConditionValueOperation2.values.size() > 0) {
+                    if (!customConditionValueOperation2.values.isEmpty()) {
                         return customConditionValueOperation2;
                     }
                     return null;
@@ -83,7 +83,8 @@ public class CustomConditionValue extends CustomCondition {
                 customConditionValue2.name = "customspellslots";
                 try {
                     i = Integer.parseInt((String) objOpt5);
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Log.w("CustomConditionValue", e);
                 }
                 customConditionValue2.value = i;
                 return customConditionValue2;
@@ -108,7 +109,7 @@ public class CustomConditionValue extends CustomCondition {
             jSONObject.put(this.name, this.text);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

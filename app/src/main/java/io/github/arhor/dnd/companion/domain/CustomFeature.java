@@ -53,12 +53,12 @@ public class CustomFeature {
         String[] strArr9 = {"setcurrency", "modifycurrency"};
         String[] strArr10 = {"addweaponproficiencies", "addarmorproficiencies", "addtoolproficiencies", "addlanguagesknown"};
         int i = 0;
-        for (int i2 = 13; i < i2; i2 = 13) {
+        for (int i2 = 13; i < i2; i++) {
             Object objOpt2 = jSONObject.opt(strArr[i]);
-            if (objOpt2 instanceof String) {
-                return new CustomFeature(strArr[i], (String) objOpt2);
+            if (objOpt2 instanceof String s) {
+                return new CustomFeature(strArr[i], s);
             }
-            i++;
+
         }
         for (int i3 = 0; i3 < 4; i3++) {
             Object objOpt3 = jSONObject.opt(strArr2[i3]);
@@ -153,7 +153,6 @@ public class CustomFeature {
                         }
                     }
                     i11++;
-                    i10 = 2;
                 }
                 String[] strArr11 = new String[i10];
                 strArr11[0] = "set";
@@ -177,7 +176,7 @@ public class CustomFeature {
                         if (i13 < 3) {
                             String str8 = strArr12[i13];
                             int i14 = 0;
-                            for (int i15 = 3; i14 < i15; i15 = 3) {
+                            for (int i15 = 3; i14 < i15; ) {
                                 String str9 = strArr13[i14];
                                 if (!str8.equals(str9)) {
                                     int i16 = 0;
@@ -188,20 +187,16 @@ public class CustomFeature {
                                             return CustomAdvancedFeature.parseObjectIntoCustomAdvancedFeature(str7 + str8 + str9 + str10, objOpt12);
                                         }
                                         i16++;
-                                        i10 = 2;
                                     }
                                 }
                                 i14++;
-                                i10 = 2;
                             }
                             i13++;
-                            i10 = 2;
                         } else {
                             break;
                         }
                     }
                     i12++;
-                    i10 = 2;
                 }
                 JSONObject jSONObjectOptJSONObject7 = jSONObject.optJSONObject("ifthenelse");
                 if (jSONObjectOptJSONObject7 != null) {
@@ -238,14 +233,14 @@ public class CustomFeature {
                     if (objOpt18 instanceof String) {
                         customComplexOptionsFeature.addCustomFeature("spendable", new CustomFeature("spendable", (String) objOpt18));
                     } else if (objOpt18 instanceof Boolean) {
-                        customComplexOptionsFeature.addCustomFeature("spendable", new CustomFeature("spendable", Boolean.toString(((Boolean) objOpt18).booleanValue())));
+                        customComplexOptionsFeature.addCustomFeature("spendable", new CustomFeature("spendable", Boolean.toString((Boolean) objOpt18)));
                     }
                     Object objOpt19 = jSONObjectOptJSONObject9.opt("displayname");
                     if (objOpt19 instanceof String) {
                         customComplexOptionsFeature.addCustomFeature("displayname", new CustomFeature("displayname", (String) objOpt19));
                     }
                     String strOptString = jSONObjectOptJSONObject9.optString(NAME);
-                    if (customComplexOptionsFeature.complexOptions.size() <= 0 || strOptString.isEmpty()) {
+                    if (customComplexOptionsFeature.complexOptions.isEmpty() || strOptString.isEmpty()) {
                         return null;
                     }
                     customComplexOptionsFeature.text = strOptString;
@@ -278,7 +273,7 @@ public class CustomFeature {
                                     customComplexOptionsFeature2.addCustomFeature("level" + i18, CustomAdvancedFeature.parseObjectIntoCustomAdvancedFeature("level" + i18, objOpt20));
                                 }
                             }
-                            if (customComplexOptionsFeature2.complexOptions.size() > 0) {
+                            if (!customComplexOptionsFeature2.complexOptions.isEmpty()) {
                                 return customComplexOptionsFeature2;
                             }
                             return null;
@@ -286,7 +281,7 @@ public class CustomFeature {
                         i17++;
                     } else {
                         int i19 = 0;
-                        for (int i20 = 2; i19 < i20; i20 = 2) {
+                        for (int i20 = 2; i19 < i20; ) {
                             String str12 = strArr11[i19];
                             JSONObject jSONObjectOptJSONObject12 = jSONObject.optJSONObject(str12 + "restorecustomspellslotsonshortrest");
                             if (jSONObjectOptJSONObject12 != null) {
@@ -298,7 +293,7 @@ public class CustomFeature {
                                         customComplexOptionsFeature3.addCustomFeature("level" + i21, CustomAdvancedFeature.parseObjectIntoCustomAdvancedFeature("level" + i21, objOpt21));
                                     }
                                 }
-                                if (customComplexOptionsFeature3.complexOptions.size() > 0) {
+                                if (!customComplexOptionsFeature3.complexOptions.isEmpty()) {
                                     return customComplexOptionsFeature3;
                                 }
                                 return null;
@@ -337,13 +332,12 @@ public class CustomFeature {
                                 if (objOpt24 != null) {
                                     customComplexOptionsFeature5.addCustomFeature("diesize", CustomAdvancedFeature.parseObjectIntoCustomAdvancedFeature("diesize", objOpt24));
                                 }
-                                if (customComplexOptionsFeature5.complexOptions.size() > 0) {
+                                if (!customComplexOptionsFeature5.complexOptions.isEmpty()) {
                                     return customComplexOptionsFeature5;
                                 }
                                 return null;
                             }
                             i23++;
-                            i22 = 3;
                         }
                         String[] strArr16 = new String[i22];
                         strArr16[0] = "class";
@@ -377,7 +371,6 @@ public class CustomFeature {
                                 return customComplexOptionsFeature7;
                             }
                             i25++;
-                            i24 = 2;
                         }
                         String[] strArr18 = new String[i24];
                         strArr18[0] = "storestring";
@@ -452,17 +445,14 @@ public class CustomFeature {
                             if (objOpt31 instanceof JSONArray jSONArray) {
                                 CustomStringListFeature customStringListFeature = new CustomStringListFeature();
                                 customStringListFeature.name = str17;
-                                while (true) {
-                                    if (i28 >= jSONArray.length()) {
-                                        break;
-                                    }
+                                while (i28 < jSONArray.length()) {
                                     Object objOpt32 = jSONArray.opt(i28);
                                     if (objOpt32 instanceof String) {
                                         customStringListFeature.stringList.add((String) objOpt32);
                                     }
                                     i28++;
                                 }
-                                if (customStringListFeature.stringList.size() > 0) {
+                                if (!customStringListFeature.stringList.isEmpty()) {
                                     return customStringListFeature;
                                 }
                                 return null;
@@ -488,7 +478,7 @@ public class CustomFeature {
             jSONObject.put(this.name, this.text);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

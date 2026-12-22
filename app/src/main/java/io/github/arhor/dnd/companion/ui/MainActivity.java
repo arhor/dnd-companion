@@ -428,8 +428,8 @@ public class MainActivity extends AppCompatActivity {
     public void onSpellLevelPerDayButtonPress(int i, int i2) {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         CastSpellDialog castSpellDialog = new CastSpellDialog();
-        castSpellDialog.spellLevel = i;
-        castSpellDialog.maxSpellSlots = i2;
+        castSpellDialog.setSpellLevel(i);
+        castSpellDialog.setMaxSpellSlots(i2);
         castSpellDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 

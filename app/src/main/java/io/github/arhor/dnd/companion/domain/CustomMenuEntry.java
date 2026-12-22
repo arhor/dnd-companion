@@ -103,7 +103,7 @@ public class CustomMenuEntry {
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

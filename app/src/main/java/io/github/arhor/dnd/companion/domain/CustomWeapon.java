@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import androidx.room.FtsOptions;
 
 import org.json.JSONException;
@@ -48,8 +50,7 @@ public class CustomWeapon implements Comparable<CustomWeapon> {
         customWeapon.type = jSONObject.optString("type");
         customWeapon.range = jSONObject.optString("rangetype");
         Object objOpt = jSONObject.opt("cost");
-        if (objOpt instanceof JSONObject) {
-            JSONObject jSONObject2 = (JSONObject) objOpt;
+        if (objOpt instanceof JSONObject jSONObject2) {
             customWeapon.cp = jSONObject2.optInt("cp");
             customWeapon.sp = jSONObject2.optInt("sp");
             customWeapon.ep = jSONObject2.optInt("ep");
@@ -225,7 +226,7 @@ public class CustomWeapon implements Comparable<CustomWeapon> {
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

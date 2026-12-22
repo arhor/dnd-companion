@@ -84,8 +84,8 @@ public class CharacterCreationManager {
     }
 
     public Character getCharacter() {
-        if (this.characterList.size() > 0) {
-            return this.characterList.peek();
+        if (!characterList.isEmpty()) {
+            return characterList.peek();
         }
         return null;
     }
@@ -164,7 +164,7 @@ public class CharacterCreationManager {
             if (!currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase("skillmenu")) {
                 currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
             }
-            currentMenuList.set(this.menuCount, new MenuTracker(this, "skillmenu", list));
+            currentMenuList.set(this.menuCount, new MenuTracker("skillmenu", list));
             if (z) {
                 return;
             }
@@ -172,7 +172,7 @@ public class CharacterCreationManager {
             return;
         }
         if (this.menuCount == currentMenuList.size()) {
-            currentMenuList.add(new MenuTracker(this, "skillmenu", list));
+            currentMenuList.add(new MenuTracker("skillmenu", list));
             if (z) {
                 return;
             }
@@ -182,14 +182,14 @@ public class CharacterCreationManager {
 
     public void addArchetypeSelection(String str, String str2, boolean z) {
         if (this.progress == 6) {
-            ArrayList arrayList = new ArrayList();
+            ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(str);
             String str3 = "archetype_" + str2;
             if (this.menuCount < this.classMenuSelections.size()) {
                 if (!this.classMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase(str3) || this.classMenuSelections.get(this.menuCount).selections.size() != 1 || !this.classMenuSelections.get(this.menuCount).selections.get(0).equalsIgnoreCase(str)) {
                     this.classMenuSelections = this.classMenuSelections.subList(0, this.menuCount + 1);
                 }
-                this.classMenuSelections.set(this.menuCount, new MenuTracker(this, str3, arrayList));
+                this.classMenuSelections.set(this.menuCount, new MenuTracker( str3, arrayList));
                 if (z) {
                     return;
                 }
@@ -197,7 +197,7 @@ public class CharacterCreationManager {
                 return;
             }
             if (this.menuCount == this.classMenuSelections.size()) {
-                this.classMenuSelections.add(new MenuTracker(this, str3, arrayList));
+                this.classMenuSelections.add(new MenuTracker( str3, arrayList));
                 if (z) {
                     return;
                 }
@@ -212,18 +212,18 @@ public class CharacterCreationManager {
             return;
         }
         String string = Boolean.toString(z);
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         arrayList.add(string);
         if (this.menuCount < currentMenuList.size()) {
             if (!currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase(str) || currentMenuList.get(this.menuCount).selections.size() != 1 || !currentMenuList.get(this.menuCount).selections.get(0).equalsIgnoreCase(string)) {
                 currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
             }
-            currentMenuList.set(this.menuCount, new MenuTracker(this, str, arrayList));
+            currentMenuList.set(this.menuCount, new MenuTracker( str, arrayList));
             this.menuCount++;
             return;
         }
         if (this.menuCount == currentMenuList.size()) {
-            currentMenuList.add(new MenuTracker(this, str, arrayList));
+            currentMenuList.add(new MenuTracker( str, arrayList));
             this.menuCount++;
         }
     }
@@ -237,7 +237,7 @@ public class CharacterCreationManager {
             if (!this.backgroundMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase("abilityincreasemenu")) {
                 currentMenuList = currentMenuList.subList(0, this.menuCount + 1);
             }
-            currentMenuList.set(this.menuCount, new MenuTracker(this, "abilityincreasemenu", list));
+            currentMenuList.set(this.menuCount, new MenuTracker("abilityincreasemenu", list));
             if (z) {
                 return;
             }
@@ -245,7 +245,7 @@ public class CharacterCreationManager {
             return;
         }
         if (this.menuCount == currentMenuList.size()) {
-            currentMenuList.add(new MenuTracker(this, "abilityincreasemenu", list));
+            currentMenuList.add(new MenuTracker("abilityincreasemenu", list));
             if (z) {
                 return;
             }
@@ -255,13 +255,13 @@ public class CharacterCreationManager {
 
     public void addFeatMenuSelection(String str, boolean z) {
         if (this.progress == 8) {
-            ArrayList arrayList = new ArrayList();
+            ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(str);
             if (this.menuCount < this.featMenuSelections.size()) {
                 if (!this.featMenuSelections.get(this.menuCount).menuName.equalsIgnoreCase("featmenu") || this.featMenuSelections.get(this.menuCount).selections.size() != 1 || !this.featMenuSelections.get(this.menuCount).selections.get(0).equalsIgnoreCase(str)) {
                     this.featMenuSelections = this.featMenuSelections.subList(0, this.menuCount + 1);
                 }
-                this.featMenuSelections.set(this.menuCount, new MenuTracker(this, "featmenu", arrayList));
+                this.featMenuSelections.set(this.menuCount, new MenuTracker("featmenu", arrayList));
                 if (z) {
                     return;
                 }
@@ -269,7 +269,7 @@ public class CharacterCreationManager {
                 return;
             }
             if (this.menuCount == this.featMenuSelections.size()) {
-                this.featMenuSelections.add(new MenuTracker(this, "featmenu", arrayList));
+                this.featMenuSelections.add(new MenuTracker("featmenu", arrayList));
                 if (z) {
                     return;
                 }
@@ -329,7 +329,7 @@ public class CharacterCreationManager {
         if (this.menuCount < currentMenuList.size() && currentMenuList.get(this.menuCount).menuName.equalsIgnoreCase("skillmenu")) {
             return currentMenuList.get(this.menuCount).selections;
         }
-        return new ArrayList();
+        return new ArrayList<>();
     }
 
     public void goBackToLastStep() {

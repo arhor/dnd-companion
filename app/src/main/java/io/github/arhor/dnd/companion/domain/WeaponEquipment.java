@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import androidx.room.FtsOptions;
 
 import org.json.JSONException;
@@ -8,8 +10,6 @@ import org.json.JSONObject;
 public class WeaponEquipment extends ArmorEquipment {
     String range = "";
 
-    /* JADX WARN: Code duplicated, block: B:16:0x0045  */
-    /* JADX WARN: Code duplicated, block: B:22:0x005b  */
     public static WeaponEquipment parseJSONObjectIntoWeaponEquipment(JSONObject jSONObject) {
         boolean z;
         if (jSONObject == null) {
@@ -54,7 +54,6 @@ public class WeaponEquipment extends ArmorEquipment {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.ArmorEquipment, io.github.arhor.dnd.companion.domain.Equipment
     public Object getEquipmentAsObject() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -78,12 +77,12 @@ public class WeaponEquipment extends ArmorEquipment {
             jSONObject.put("weapon", jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public String getName() {
         if (!this.name.isEmpty()) {
             return super.getName();
@@ -132,7 +131,6 @@ public class WeaponEquipment extends ArmorEquipment {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.ArmorEquipment, io.github.arhor.dnd.companion.domain.Equipment
     public boolean isEmpty() {
         return this.range.isEmpty() && super.isEmpty();
     }

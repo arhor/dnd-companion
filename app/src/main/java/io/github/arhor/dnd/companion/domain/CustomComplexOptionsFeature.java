@@ -32,15 +32,12 @@ public class CustomComplexOptionsFeature extends CustomFeature {
             jSONObject.put(this.name, jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:166:0x03f7  */
-    /* JADX WARN: Code duplicated, block: B:186:0x0466  */
-    /* JADX WARN: Code duplicated, block: B:192:0x0486  */
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         int intValue;
         boolean z;

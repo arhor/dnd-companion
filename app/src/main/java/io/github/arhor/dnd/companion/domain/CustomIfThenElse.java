@@ -10,8 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomIfThenElse extends CustomAndCondition {
-    List<CustomFeature> thenFeatures = new ArrayList();
-    List<CustomFeature> elseFeatures = new ArrayList();
+    List<CustomFeature> thenFeatures = new ArrayList<>();
+    List<CustomFeature> elseFeatures = new ArrayList<>();
 
     public static CustomIfThenElse parseJSONObjectIntoCustomIfThenElse(JSONObject jSONObject) {
         CustomIfThenElse customIfThenElse = new CustomIfThenElse();
@@ -24,10 +24,7 @@ public class CustomIfThenElse extends CustomAndCondition {
             }
         } else if (objOpt instanceof JSONArray jSONArray) {
             int i2 = 0;
-            while (true) {
-                if (i2 >= jSONArray.length()) {
-                    break;
-                }
+            while (i2 < jSONArray.length()) {
                 CustomCondition jSONObjectIntoCustomCondition2 = CustomCondition.parseJSONObjectIntoCustomCondition(jSONArray.optJSONObject(i2));
                 if (jSONObjectIntoCustomCondition2 != null) {
                     customIfThenElse.addIfCondition(jSONObjectIntoCustomCondition2);
@@ -43,10 +40,7 @@ public class CustomIfThenElse extends CustomAndCondition {
             }
         } else if (objOpt2 instanceof JSONArray jSONArray2) {
             int i3 = 0;
-            while (true) {
-                if (i3 >= jSONArray2.length()) {
-                    break;
-                }
+            while (i3 < jSONArray2.length()) {
                 CustomFeature jSONObjectIntoCustomFeature2 = CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray2.optJSONObject(i3));
                 if (jSONObjectIntoCustomFeature2 != null) {
                     customIfThenElse.addThenFeature(jSONObjectIntoCustomFeature2);
@@ -61,10 +55,7 @@ public class CustomIfThenElse extends CustomAndCondition {
                 customIfThenElse.addElseFeature(jSONObjectIntoCustomFeature3);
             }
         } else if (objOpt3 instanceof JSONArray jSONArray3) {
-            while (true) {
-                if (i >= jSONArray3.length()) {
-                    break;
-                }
+            while (i < jSONArray3.length()) {
                 CustomFeature jSONObjectIntoCustomFeature4 = CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray3.optJSONObject(i));
                 if (jSONObjectIntoCustomFeature4 != null) {
                     customIfThenElse.addElseFeature(jSONObjectIntoCustomFeature4);
@@ -72,7 +63,7 @@ public class CustomIfThenElse extends CustomAndCondition {
                 i++;
             }
         }
-        if (customIfThenElse.conditions.size() > 0 && (customIfThenElse.thenFeatures.size() > 0 || customIfThenElse.elseFeatures.size() > 0)) {
+        if (!customIfThenElse.conditions.isEmpty() && (!customIfThenElse.thenFeatures.isEmpty() || !customIfThenElse.elseFeatures.isEmpty())) {
             return customIfThenElse;
         }
         Log.i("IFTHENELSE", "FAIL");
@@ -80,7 +71,6 @@ public class CustomIfThenElse extends CustomAndCondition {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomAndCondition, io.github.arhor.dnd.companion.domain.CustomCondition, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -109,12 +99,12 @@ public class CustomIfThenElse extends CustomAndCondition {
             jSONObject.put("ifthenelse", jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         if (areConditionsMet(customManager)) {
             customManager.pushFeatureListToStack(this.thenFeatures);

@@ -10,7 +10,6 @@ public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat
     boolean previewAsFeatureText = false;
 
     public static CustomFeat parseJSONObjectIntoCustomFeat(JSONObject jSONObject) {
-        CustomAndCondition objectIntoCustomAndCondition;
         CustomString objectIntoCustomString;
         CustomFeat customFeat = new CustomFeat();
         customFeat.name = jSONObject.optString(CustomFeature.NAME);
@@ -24,18 +23,15 @@ public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat
             customFeat.previewText = objectIntoCustomString;
         }
         Object objOpt2 = jSONObject.opt("prerequisites");
-        if (objOpt2 != null && (objectIntoCustomAndCondition = CustomAndCondition.parseObjectIntoCustomAndCondition(objOpt2)) != null) {
-            customFeat.prerequisites = objectIntoCustomAndCondition;
+        if (objOpt2 != null) {
+            customFeat.prerequisites = CustomAndCondition.parseObjectIntoCustomAndCondition(objOpt2);
         }
         customFeat.hideIfNotEligible = jSONObject.optBoolean("hideifprerequisitesnotmet");
         customFeat.previewAsFeatureText = jSONObject.optBoolean("usepreviewtextasfeaturetext");
         Object objOpt3 = jSONObject.opt("effects");
         if (objOpt3 instanceof JSONArray jSONArray) {
             int i = 0;
-            while (true) {
-                if (i >= jSONArray.length()) {
-                    break;
-                }
+            while (i < jSONArray.length()) {
                 customFeat.addFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray.optJSONObject(i)));
                 i++;
             }
@@ -55,7 +51,7 @@ public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat
             if (!this.previewText.isEmpty()) {
                 jSONObject.put("previewtext", this.previewText.getCustomFeatureAsObject());
             }
-            if (this.prerequisites.conditions.size() > 0) {
+            if (!this.prerequisites.conditions.isEmpty()) {
                 jSONObject.put("prerequisites", this.prerequisites.getConditionsAsJSONArray());
             }
             if (this.hideIfNotEligible) {
@@ -73,16 +69,13 @@ public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // java.lang.Comparable
-    public int compareTo(CustomFeat customFeat) {
-        if (customFeat == null) {
-            return 0;
-        }
-        return this.name.compareTo(customFeat.name);
+    @Override
+    public int compareTo(CustomFeat other) {
+        return (other != null) ? name.compareTo(other.name) : 0;
     }
 }

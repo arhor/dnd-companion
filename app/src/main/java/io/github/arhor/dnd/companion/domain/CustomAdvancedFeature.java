@@ -45,12 +45,12 @@ public class CustomAdvancedFeature extends CustomFeature {
             jSONObject.put(this.name, jSONObject3);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("sethitpoints")) {
             customManager.getCharacter().maxHealth = this.advancedValue.getIntValue(customManager);

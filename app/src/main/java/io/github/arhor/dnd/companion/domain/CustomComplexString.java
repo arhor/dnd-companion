@@ -45,18 +45,18 @@ public class CustomComplexString extends CustomString {
             jSONObject.put("combinestrings", jSONArray);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomString
+    @Override
     public String getString(CustomManager customManager) {
-        String str = "";
+        StringBuilder str = new StringBuilder();
         for (int i = 0; i < this.stringList.size(); i++) {
-            str = str + this.stringList.get(i).getString(customManager);
+            str.append(this.stringList.get(i).getString(customManager));
         }
-        return str;
+        return str.toString();
     }
 
     public void addString(String str) {

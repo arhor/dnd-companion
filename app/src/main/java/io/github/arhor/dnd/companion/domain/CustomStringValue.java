@@ -19,25 +19,24 @@ public class CustomStringValue extends CustomString {
         return null;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomString
+    @Override
     public boolean isEmpty() {
         return false;
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomString, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
             jSONObject.put(VALUE, this.stringValue.getCustomFeatureAsObject());
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomString
+    @Override
     public String getString(CustomManager customManager) {
         return Integer.toString(this.stringValue.getIntValue(customManager));
     }

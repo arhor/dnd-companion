@@ -71,7 +71,7 @@ public class CustomArchetype extends CustomClass {
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

@@ -1,7 +1,10 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.StringJoiner;
 
 public class ResourceEntry {
     public int current;
@@ -28,10 +31,10 @@ public class ResourceEntry {
         this.typeCode = 0;
     }
 
-    public ResourceEntry(String str) {
+    public ResourceEntry(String rawData) {
         this();
-        if (str != null) {
-            ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(CustomData.subdivider)));
+        if (rawData != null) {
+            ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(rawData.split(CustomData.subdivider)));
             if (arrayList.size() >= 9) {
                 this.name = arrayList.get(0);
                 this.displayName = arrayList.get(1);
@@ -43,12 +46,14 @@ public class ResourceEntry {
                     this.restoreShort = Integer.parseInt(arrayList.get(6));
                     this.restoreLong = Integer.parseInt(arrayList.get(7));
                     this.displayCode = Integer.parseInt(arrayList.get(8));
-                } catch (Exception unused) {
+                } catch (Exception e) {
+                    Log.w(getClass().getSimpleName(), e);
                 }
                 if (arrayList.size() == 10) {
                     try {
                         this.typeCode = Integer.parseInt(arrayList.get(9));
-                    } catch (Exception unused2) {
+                    } catch (Exception e) {
+                        Log.w(getClass().getSimpleName(), e);
                     }
                 }
             }
@@ -56,14 +61,21 @@ public class ResourceEntry {
     }
 
     public String getDisplayName() {
-        return this.displayName.isEmpty() ? this.name : this.displayName;
-    }
-
-    public void setCurrentToMax() {
-        this.current = this.max;
+        return displayName.isEmpty() ? name : displayName;
     }
 
     public String toString() {
-        return this.name + CustomData.subdivider + this.displayName + CustomData.subdivider + this.max + CustomData.subdivider + this.current + CustomData.subdivider + this.dieSize + CustomData.subdivider + this.reset + CustomData.subdivider + this.restoreShort + CustomData.subdivider + this.restoreLong + CustomData.subdivider + this.displayCode + CustomData.subdivider + this.typeCode;
+        return  new StringJoiner(CustomData.subdivider)
+            .add(name)
+            .add(displayName)
+            .add(String.valueOf(max))
+            .add(String.valueOf(current))
+            .add(String.valueOf(dieSize))
+            .add(String.valueOf(reset))
+            .add(String.valueOf(restoreShort))
+            .add(String.valueOf(restoreLong))
+            .add(String.valueOf(displayCode))
+            .add(String.valueOf(typeCode))
+            .toString();
     }
 }

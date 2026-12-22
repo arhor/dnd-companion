@@ -38,12 +38,12 @@ public class CustomCompoundFeature extends CustomFeature {
             jSONObject.put(this.name, jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("featuretext")) {
             customManager.getCharacter().noteList.appendNote(0, this.complexString.getString(customManager) + '\n');

@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -36,10 +38,7 @@ public class CustomFeatureDialog extends CustomFeature {
             customFeatureDialog.addAcceptFeature(CustomFeature.parseJSONObjectIntoCustomFeature((JSONObject) objOpt4));
         } else if (objOpt4 instanceof JSONArray jSONArray) {
             int i2 = 0;
-            while (true) {
-                if (i2 >= jSONArray.length()) {
-                    break;
-                }
+            while (i2 < jSONArray.length()) {
                 customFeatureDialog.addAcceptFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray.optJSONObject(i2)));
                 i2++;
             }
@@ -50,10 +49,7 @@ public class CustomFeatureDialog extends CustomFeature {
             return customFeatureDialog;
         }
         if (objOpt5 instanceof JSONArray jSONArray2) {
-            while (true) {
-                if (i >= jSONArray2.length()) {
-                    break;
-                }
+            while (i < jSONArray2.length()) {
                 customFeatureDialog.addDeclineFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray2.optJSONObject(i)));
                 i++;
             }
@@ -92,7 +88,7 @@ public class CustomFeatureDialog extends CustomFeature {
             jSONObject.put("showyesnodialog", jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

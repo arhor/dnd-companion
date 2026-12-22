@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 public class MulticlassData {
     private static final int CLASS_RECORD_HEADER_SIZE = 5;
@@ -142,34 +143,37 @@ public class MulticlassData {
         return data.get(iFindClass).getArchetypeCode();
     }
 
-    public void addFeature(int i, int i2, int i3) {
-        int iFindClass = findClass(i);
-        if (iFindClass < 0) {
+    public void addFeature(int classCode, int i2, int featureCode) {
+        int classIdx = findClass(classCode);
+        if (classIdx < 0) {
             return;
         }
         if (i2 == 0) {
-            data.get(iFindClass).getFeatureA().add(i3);
+            data.get(classIdx).getFeatureA().add(featureCode);
         } else {
-            data.get(iFindClass).getFeatureB().add(i3);
+            data.get(classIdx).getFeatureB().add(featureCode);
         }
         saveData = true;
     }
 
-    public int getFeature(int i, int i2, int i3) {
-        int iFindClass = findClass(i);
-        if (iFindClass < 0) {
+    public int getFeature(int classCode, int i2, int featureCode) {
+        int classIdx = findClass(classCode);
+        if (classIdx < 0) {
             return -1;
         }
+        SingleClass singleClass = data.get(classIdx);
         if (i2 == 0) {
-            if (data.get(iFindClass).getFeatureA().size() <= i3) {
+            List<Integer> featureA = singleClass.getFeatureA();
+            if (featureA.size() <= featureCode) {
                 return -1;
             }
-            return data.get(iFindClass).getFeatureA().get(i3);
+            return Optional.ofNullable(featureA.get(featureCode)).orElse(-1);
         }
-        if (data.get(iFindClass).getFeatureB().size() <= i3) {
+        List<Integer> featureB = singleClass.getFeatureB();
+        if (featureB.size() <= featureCode) {
             return -1;
         }
-        return data.get(iFindClass).getFeatureB().get(i3);
+        return Optional.ofNullable(featureB.get(featureCode)).orElse(-1);
     }
 
     public void removeFeature(int i, int i2, int i3) {

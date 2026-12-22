@@ -60,7 +60,7 @@ public class CustomString extends CustomFeature {
             jSONObject.put(this.name, this.text);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

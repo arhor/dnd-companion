@@ -8,19 +8,13 @@ public class MenuTracker {
     List<String> replacements;
     List<String> selections;
 
-    public MenuTracker() {
-        this.menuName = "";
-        this.selections = new ArrayList();
-        this.replacements = new ArrayList();
+    public MenuTracker(String menuName, List<String> selections, List<String> replacements) {
+        this.menuName = menuName;
+        this.selections = selections;
+        this.replacements = replacements;
     }
 
-    public MenuTracker(String str, List<String> list, List<String> list2) {
-        this.menuName = str;
-        this.selections = list;
-        this.replacements = list2;
-    }
-
-    public MenuTracker(CharacterCreationManager characterCreationManager, String str, List<String> list) {
-        this(str, list, new ArrayList());
+    public MenuTracker(String menuName, List<String> selections) {
+        this(menuName, selections, new ArrayList<>());
     }
 }

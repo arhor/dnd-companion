@@ -165,12 +165,12 @@ public class CustomMenu extends CustomFeature {
             }
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject menuAsJSON = getMenuAsJSON();
         if (this.sharedClassFeatureMenu) {
@@ -181,7 +181,7 @@ public class CustomMenu extends CustomFeature {
             jSONObject.put("menu", menuAsJSON);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

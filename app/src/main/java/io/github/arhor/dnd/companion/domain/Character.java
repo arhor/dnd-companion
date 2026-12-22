@@ -80,6 +80,7 @@ public class Character {
         this.subraceCode = characterVar.subraceCode;
         this.backgroundCode = characterVar.backgroundCode;
         this.unarmoredDefense = characterVar.unarmoredDefense;
+        this.totalCharacters = characterVar.totalCharacters;
         int[] iArr2 = characterVar.pagePosition;
         iArr[0] = iArr2[0];
         iArr[1] = iArr2[1];
@@ -297,9 +298,6 @@ public class Character {
             return 3;
         }
         i = 2;
-        if (i < 2) {
-            i = 2;
-        }
         if (this.classTracker.totalClasses > 1) {
             i2 = 1;
             while (i2 < this.classTracker.totalClasses) {
@@ -319,12 +317,6 @@ public class Character {
                 }
                 i2++;
             }
-        }
-        if (i >= 3) {
-        }
-        if (i >= 2) {
-        }
-        if (i < 1) {
         }
         return i;
     }
@@ -464,17 +456,12 @@ public class Character {
         this.storedStrings.put(str, str3 + str2);
     }
 
-    public void appendStoredStringWithSeparator(String str, String str2, String str3) {
-        String str4;
-        if (!this.storedStrings.containsKey(str)) {
-            str4 = "";
-        } else {
-            str4 = this.storedStrings.get(str);
+    public void appendStoredStringWithSeparator(String key, String str1, String str2) {
+        String str3 = storedStrings.getOrDefault(key, "");
+        if (str3 != null && !str3.isEmpty()) {
+            str3 = str3 + str2;
         }
-        if (str4.length() > 0) {
-            str4 = str4 + str3;
-        }
-        this.storedStrings.put(str, str4 + str2);
+        storedStrings.put(key, str3 + str1);
     }
 
     public void addClassFeature(String str) {
@@ -595,30 +582,20 @@ public class Character {
         return resourceByName.max;
     }
 
-    public boolean setResourceValue(int i, int i2) {
-        boolean z;
-        String resourceNameByCode = getResourceNameByCode(i);
-        if (this.customData.hasResource(resourceNameByCode)) {
-            z = true;
-        } else {
-            this.customData.addResource(resourceNameByCode);
-            z = false;
+    public void setResourceValue(int resourceCode, int max) {
+        String resourceNameByCode = getResourceNameByCode(resourceCode);
+        if (!customData.hasResource(resourceNameByCode)) {
+            customData.addResource(resourceNameByCode);
         }
-        this.customData.getResourceByName(resourceNameByCode).max = i2;
-        return z;
+        customData.getResourceByName(resourceNameByCode).max = max;
     }
 
-    public boolean setResourceExtra(int i, int i2) {
-        boolean z;
+    public void setResourceExtra(int i, int i2) {
         String resourceNameByCode = getResourceNameByCode(i);
-        if (this.customData.hasResource(resourceNameByCode)) {
-            z = true;
-        } else {
-            this.customData.addResource(resourceNameByCode);
-            z = false;
+        if (!customData.hasResource(resourceNameByCode)) {
+            customData.addResource(resourceNameByCode);
         }
-        this.customData.getResourceByName(resourceNameByCode).dieSize = i2;
-        return z;
+        customData.getResourceByName(resourceNameByCode).dieSize = i2;
     }
 
     public boolean getResourceWithDisplayCodeIsSpendable(int i) {
@@ -626,25 +603,24 @@ public class Character {
         return resourceEntryWithDisplayCode != null && resourceEntryWithDisplayCode.typeCode == 0;
     }
 
-    public boolean setOffenseResourceWithRemaining(int i, int i2, int i3) {
+    public void setOffenseResourceWithRemaining(int i, int i2, int i3) {
         if (i < 0 || i > 2) {
-            return false;
+            return;
         }
         String resourceNameByCode = getResourceNameByCode(i2);
         if (resourceNameByCode.isEmpty()) {
-            return false;
+            return;
         }
         if (!this.customData.hasResource(resourceNameByCode)) {
             this.customData.addResource(resourceNameByCode);
         }
         ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i2));
         if (resourceByName == null) {
-            return false;
+            return;
         }
         resourceByName.max = i3;
         resourceByName.current = i3;
         this.customData.displayResourceWithCode(resourceNameByCode, i + 301);
-        return true;
     }
 
     public String getResourceNameByCode(int i) {
@@ -692,7 +668,7 @@ public class Character {
     }
 
     public void transferResourcesToCustomData() {
-        if (this.classResource.data.size() <= 0) {
+        if (classResource.data.isEmpty()) {
             return;
         }
         String resourceNameByCode = "";

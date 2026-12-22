@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -8,13 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomConditionValueOperation extends CustomConditionValue {
-    List<CustomConditionValue> values = new ArrayList();
+    List<CustomConditionValue> values = new ArrayList<>();
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomConditionValue
     public int getIntValue(CustomManager customManager) {
         int i = 1;
-        int intValue = this.values.size() >= 1 ? this.values.get(0).getIntValue(customManager) : 0;
+        int intValue = !this.values.isEmpty() ? this.values.get(0).getIntValue(customManager) : 0;
         if (this.name.equalsIgnoreCase("add")) {
             while (i < this.values.size()) {
                 intValue += this.values.get(i).getIntValue(customManager);
@@ -61,7 +62,6 @@ public class CustomConditionValueOperation extends CustomConditionValue {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomConditionValue, io.github.arhor.dnd.companion.domain.CustomCondition, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -72,13 +72,12 @@ public class CustomConditionValueOperation extends CustomConditionValue {
             jSONObject.put(this.name, jSONArray);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomConditionValue, io.github.arhor.dnd.companion.domain.CustomCondition
     public Object getCustomFeatureAsObject() {
         return getCustomFeatureAsJSON();
     }

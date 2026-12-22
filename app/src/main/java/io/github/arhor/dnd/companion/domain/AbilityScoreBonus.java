@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -16,10 +18,7 @@ public class AbilityScoreBonus {
         AbilityScoreBonus abilityScoreBonus = new AbilityScoreBonus();
         int i2 = 0;
         boolean z = false;
-        while (true) {
-            if (i2 >= CustomRace.abilityStrings.length) {
-                break;
-            }
+        while (i2 < CustomRace.abilityStrings.length) {
             if (jSONObject.has(CustomRace.abilityStrings[i2])) {
                 abilityScoreBonus.bonus[i2] = jSONObject.optInt(CustomRace.abilityStrings[i2]);
                 z = true;
@@ -52,7 +51,7 @@ public class AbilityScoreBonus {
     }
 
     public static List<AbilityScoreBonus> getBasicScores() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<AbilityScoreBonus> arrayList = new ArrayList<>();
         AbilityScoreBonus abilityScoreBonus = new AbilityScoreBonus();
         abilityScoreBonus.bonus = new int[]{1, 1, 1, 1, 1, 1};
         abilityScoreBonus.choices = 2;
@@ -74,7 +73,7 @@ public class AbilityScoreBonus {
                     try {
                         score.put(CustomRace.abilityStrings[i], Integer.toString(this.bonus[i]));
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        Log.w(getClass().getSimpleName(), e);
                     }
                     choicesArray.put(score);
                 }
@@ -82,7 +81,7 @@ public class AbilityScoreBonus {
             try {
                 result.put("select" + this.choices, choicesArray);
             } catch (JSONException e) {
-                e.printStackTrace();
+                Log.w(getClass().getSimpleName(), e);
             }
         } else {
             for (int i = 0; i < 6; i++) {
@@ -90,7 +89,7 @@ public class AbilityScoreBonus {
                     try {
                         result.put(CustomRace.abilityStrings[i], Integer.toString(this.bonus[i]));
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        Log.w(getClass().getSimpleName(), e);
                     }
                 }
             }
@@ -156,7 +155,7 @@ public class AbilityScoreBonus {
         iArr[4] = 0;
         iArr[5] = 0;
         for (int i = 0; i < 6; i++) {
-            if (list.contains(Integer.valueOf(i))) {
+            if (list.contains(i)) {
                 iArr[i] = iArr[i] + this.bonus[i];
             }
         }

@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -31,12 +33,12 @@ public class ArmorEquipment extends Equipment {
         return null;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public boolean isEmpty() {
         return this.type.isEmpty() && super.isEmpty();
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public Object getEquipmentAsObject() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -55,7 +57,7 @@ public class ArmorEquipment extends Equipment {
             jSONObject.put("armor", jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }

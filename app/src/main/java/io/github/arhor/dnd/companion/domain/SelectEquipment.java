@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -8,28 +10,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SelectEquipment extends Equipment {
-    public List<Equipment> entries = new ArrayList();
+    public List<Equipment> entries = new ArrayList<>();
     public boolean selection = false;
 
-    public static SelectEquipment parseJSONArrayIntoSelectEquipment(JSONArray jSONArray, boolean z) {
+    public static SelectEquipment parseJSONArrayIntoSelectEquipment(JSONArray jSONArray, boolean selection) {
         if (jSONArray == null) {
             return null;
         }
         SelectEquipment selectEquipment = new SelectEquipment();
-        selectEquipment.selection = z;
+        selectEquipment.selection = selection;
         for (int i = 0; i < jSONArray.length(); i++) {
             Equipment objectIntoEquipment = Equipment.parseObjectIntoEquipment(jSONArray.opt(i));
             if (objectIntoEquipment != null) {
                 selectEquipment.entries.add(objectIntoEquipment);
             }
         }
-        if (selectEquipment.entries.size() > 0) {
+        if (!selectEquipment.entries.isEmpty()) {
             return selectEquipment;
         }
         return null;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public Object getEquipmentAsObject() {
         JSONArray jSONArray = new JSONArray();
         for (int i = 0; i < this.entries.size(); i++) {
@@ -43,28 +45,28 @@ public class SelectEquipment extends Equipment {
             jSONObject.put("selection", jSONArray);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public String getName() {
-        String str = "";
+        StringBuilder str = new StringBuilder();
         if (!this.selection) {
             for (int i = 0; i < this.entries.size(); i++) {
                 if (this.entries.get(i) != null) {
                     String name = this.entries.get(i).getName();
                     if (!name.isEmpty()) {
-                        if (!str.isEmpty()) {
-                            str = str + ", ";
+                        if (str.length() > 0) {
+                            str.append(", ");
                         }
-                        str = str + name;
+                        str.append(name);
                     }
                 }
             }
         }
-        return str;
+        return str.toString();
     }
 
     public int totalWeaponChoices() {
@@ -81,7 +83,7 @@ public class SelectEquipment extends Equipment {
         return i;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.Equipment
+    @Override
     public boolean isEmpty() {
         for (int i = 0; i < this.entries.size(); i++) {
             if (!this.entries.get(i).isEmpty()) {

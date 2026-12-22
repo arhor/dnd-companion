@@ -28,7 +28,6 @@ public class CustomDoubleCompoundFeature extends CustomCompoundFeature {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomCompoundFeature, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -39,13 +38,12 @@ public class CustomDoubleCompoundFeature extends CustomCompoundFeature {
             jSONObject.put(this.name, jSONObject2);
             return jSONObject;
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomCompoundFeature, io.github.arhor.dnd.companion.domain.CustomFeature
     public boolean performFeatureChange(CustomManager customManager) {
         if (!this.name.equalsIgnoreCase("appendstoredstringwithseparator")) {
             return true;

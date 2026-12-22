@@ -1,7 +1,6 @@
 package io.github.arhor.dnd.companion.domain;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.StringJoiner;
 
@@ -91,15 +90,6 @@ public class Weapon {
     public void resetDice() {
         this.damageDice = new ArrayList<>();
         this.totalDamageDice = 0;
-    }
-
-    public boolean removeDie(int i) {
-        if (i < 0 || this.damageDice.size() <= i) {
-            return false;
-        }
-        this.damageDice.remove(i);
-        this.totalDamageDice--;
-        return true;
     }
 
     public int getDieNumber(int i) {
