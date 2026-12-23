@@ -35,7 +35,7 @@ public class ClassLevel implements Comparable<ClassLevel> {
         return classLevel;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(ClassLevel classLevel) {
         return this.level - classLevel.level;
     }

@@ -53,7 +53,7 @@ public class CustomString extends CustomFeature {
         return getCustomFeatureAsJSON();
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {

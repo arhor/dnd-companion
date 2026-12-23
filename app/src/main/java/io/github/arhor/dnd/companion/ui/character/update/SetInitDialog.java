@@ -45,16 +45,16 @@ public class SetInitDialog extends DialogFragment {
     int proficiencyBonus;
     CheckBox round_up_checkBox;
     final int FEAT_BONUS = 5;
-    private TextWatcher dexModChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetInitDialog.3
-        @Override // android.text.TextWatcher
+    private TextWatcher dexModChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetInitDialog.this.dex_mod = Integer.parseInt(charSequence.toString());
@@ -64,16 +64,16 @@ public class SetInitDialog extends DialogFragment {
             SetInitDialog.this.updateInitButton();
         }
     };
-    private TextWatcher miscModChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetInitDialog.4
-        @Override // android.text.TextWatcher
+    private TextWatcher miscModChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetInitDialog.this.init_misc_mod = Integer.parseInt(charSequence.toString());
@@ -83,8 +83,8 @@ public class SetInitDialog extends DialogFragment {
             SetInitDialog.this.updateInitButton();
         }
     };
-    private CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetInitDialog.5
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.getId() == SetInitDialog.this.add_proficiency_checkBox.getId()) {
                 if (z) {
@@ -108,7 +108,7 @@ public class SetInitDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_init_dialog, (ViewGroup) null);
@@ -158,12 +158,12 @@ public class SetInitDialog extends DialogFragment {
         }
         this.proficiencyBonus = mainActivity.allData.proficiencyBonus;
         this.extra_ability_spinner.setSelection(mainActivity.allData.customData.getExtraAbilityModifierToInitiative());
-        this.extra_ability_spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetInitDialog.1
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+        this.extra_ability_spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
             }
 
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+            @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
                 SetInitDialog.this.updateInitButton();
             }
@@ -175,8 +175,8 @@ public class SetInitDialog extends DialogFragment {
         this.double_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.half_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.round_up_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetInitDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetInitDialog.this.changeInit();
             }
@@ -189,7 +189,7 @@ public class SetInitDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
@@ -197,7 +197,6 @@ public class SetInitDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateInitButton() {
         double d;
         double dFloor;
@@ -224,7 +223,6 @@ public class SetInitDialog extends DialogFragment {
         this.initButton.setText(Integer.toString(mod));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeInit() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.initMiscMod = this.init_misc_mod;

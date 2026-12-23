@@ -17,7 +17,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetSpellNameDialog extends DialogFragment {
     String nameChange;
     EditText name_change_text;
@@ -26,16 +25,16 @@ public class SetSpellNameDialog extends DialogFragment {
     int spellSlot;
     int MAX_SPELLS = 25;
     boolean newSlot = false;
-    private TextWatcher nameChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetSpellNameDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher nameChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetSpellNameDialog.this.nameChange = charSequence.toString();
@@ -48,8 +47,8 @@ public class SetSpellNameDialog extends DialogFragment {
             SetSpellNameDialog.this.remove_spell_checkBox.setChecked(false);
         }
     };
-    private CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpellNameDialog.3
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (z) {
                 SetSpellNameDialog.this.nameChange = "";
@@ -58,7 +57,7 @@ public class SetSpellNameDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_name_dialog, (ViewGroup) null);
@@ -73,8 +72,8 @@ public class SetSpellNameDialog extends DialogFragment {
         this.name_change_text.setText(spellName);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
         this.remove_spell_checkBox.setOnCheckedChangeListener(this.removeSpellCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpellNameDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetSpellNameDialog.this.setName();
             }

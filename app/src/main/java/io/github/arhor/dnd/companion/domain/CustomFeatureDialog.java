@@ -93,7 +93,7 @@ public class CustomFeatureDialog extends CustomFeature {
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         showDialog(customManager);
         return false;

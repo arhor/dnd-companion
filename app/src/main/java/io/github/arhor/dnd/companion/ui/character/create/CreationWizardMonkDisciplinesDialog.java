@@ -17,7 +17,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
     public int chosen_disciplines;
     public int current_level;
@@ -25,8 +24,8 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
     public TextView disciplines_title_textView;
     public int total_disciplines;
     public CheckBox[] disciplines_checkBox = new CheckBox[16];
-    public CompoundButton.OnCheckedChangeListener disciplinesCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardMonkDisciplinesDialog.2
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    public CompoundButton.OnCheckedChangeListener disciplinesCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             int i = 0;
             if (z) {
@@ -61,7 +60,7 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_monk_disciplines_dialog, null);
@@ -87,8 +86,8 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
             this.disciplines_checkBox[i3].setOnCheckedChangeListener(this.disciplinesCheckedChangeListener);
         }
         checkOldDisciplines();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardMonkDisciplinesDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardMonkDisciplinesDialog.this.setDisciplines();
             }
@@ -134,7 +133,6 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setDisciplines() {
         int iIndexInsideNote;
         MainActivity mainActivity = (MainActivity) getActivity();

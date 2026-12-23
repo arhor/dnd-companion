@@ -16,7 +16,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.AbilityScoreBonus;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomAbilityCheckboxEntry extends LinearLayout {
     public CompoundButton.OnCheckedChangeListener abilityCheckedChangeListener;
     CheckBox[] abilityCheckbox;
@@ -29,8 +28,8 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     public CustomAbilityCheckboxEntry(Context context) {
         super(context);
         this.abilityCheckbox = new CheckBox[6];
-        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityCheckboxEntry.1
-            @Override // android.widget.CompoundButton.OnCheckedChangeListener
+        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+            @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 if (z) {
                     CustomAbilityCheckboxEntry.this.selections++;
@@ -56,8 +55,8 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     public CustomAbilityCheckboxEntry(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.abilityCheckbox = new CheckBox[6];
-        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityCheckboxEntry.1
-            @Override // android.widget.CompoundButton.OnCheckedChangeListener
+        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+            @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 if (z) {
                     CustomAbilityCheckboxEntry.this.selections++;

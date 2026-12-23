@@ -33,24 +33,23 @@ import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetOffenseAbilityDialog extends DialogFragment {
-    private final AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.4
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             SetOffenseAbilityDialog.this.abilityModCode = i;
         }
     };
-    private final AdapterView.OnItemSelectedListener resourceItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.5
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener resourceItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             ResourceEntry resourceEntry;
             SetOffenseAbilityDialog.this.resourceCode = i;
@@ -103,8 +102,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             SetOffenseAbilityDialog.this.updateTextBoxes();
         }
     };
-    private final RadioGroup.OnCheckedChangeListener resetResourceChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.6
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private final RadioGroup.OnCheckedChangeListener resetResourceChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == SetOffenseAbilityDialog.this.reset_short_button.getId()) {
                 SetOffenseAbilityDialog.this.resetType = 1;
@@ -119,25 +118,24 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             SetOffenseAbilityDialog.this.long_layout.setAlpha(SetOffenseAbilityDialog.this.resetType != 0 ? 0.3f : 1.0f);
         }
     };
-    private final RadioGroup.OnCheckedChangeListener spendResourceChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.7
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private final RadioGroup.OnCheckedChangeListener spendResourceChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             boolean isSpendable = i == SetOffenseAbilityDialog.this.spendable_button.getId();
             SetOffenseAbilityDialog.this.spendableCode = isSpendable ? 1 : 0;
             SetOffenseAbilityDialog.this.enableResetLayout(isSpendable);
         }
     };
-    private final TextWatcher resourceNumberChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.8
-        @Override // android.text.TextWatcher
+    private final TextWatcher resourceNumberChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             try {
@@ -158,16 +156,16 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             }
         }
     };
-    private final TextWatcher customNameChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.9
-        @Override // android.text.TextWatcher
+    private final TextWatcher customNameChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetOffenseAbilityDialog.this.customName = charSequence.toString();
@@ -223,7 +221,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
     List<String> resourceNames = new ArrayList();
     List<ResourceEntry> entryList = new ArrayList();
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_offense_ability_dialog, null);
@@ -322,8 +320,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.regain_short_editText.addTextChangedListener(this.resourceNumberChangeListener);
         this.regain_long_editText.addTextChangedListener(this.resourceNumberChangeListener);
         this.name_editText.addTextChangedListener(this.customNameChangeListener);
-        this.add_resource_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.1
-            @Override // android.view.View.OnClickListener
+        this.add_resource_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 mainActivity.allData.customData.addNewCustomResource();
                 SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
@@ -334,14 +332,14 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                 SetOffenseAbilityDialog.this.resource_spinner.setSelection(SetOffenseAbilityDialog.this.resource_spinner.getCount() - 1);
             }
         });
-        this.remove_resource_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.2
-            @Override // android.view.View.OnClickListener
+        this.remove_resource_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(final View view) {
                 final int selectedItemPosition = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItemPosition();
                 if (selectedItemPosition > 0) {
                     final String string = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItem().toString();
-                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle("Remove " + string + "?").setPositiveButton(R.string.alert_dialog_remove, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.2.2
-                        @Override // android.content.DialogInterface.OnClickListener
+                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle("Remove " + string + "?").setPositiveButton(R.string.alert_dialog_remove, new DialogInterface.OnClickListener() {
+                        @Override
                         public void onClick(DialogInterface dialogInterface, int i2) {
                             mainActivity.allData.customData.removeCustomResourceWithName(string);
                             SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
@@ -351,8 +349,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                             SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
                             SetOffenseAbilityDialog.this.resource_spinner.setSelection(selectedItemPosition - 1);
                         }
-                    }).setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.2.1
-                        @Override // android.content.DialogInterface.OnClickListener
+                    }).setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+                        @Override
                         public void onClick(DialogInterface dialogInterface, int i2) {
                         }
                     }).show();
@@ -374,8 +372,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         } else {
             this.spend_radioGroup.check(this.static_button.getId());
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetOffenseAbilityDialog.3
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 SetOffenseAbilityDialog.this.setName();
             }
@@ -383,7 +381,6 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateTextBoxes() {
         int i = this.diceSize;
         String string = i > 0 ? Integer.toString(i) : "";
@@ -399,7 +396,6 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.regain_long_editText.setText(string4);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void enableResetLayout(boolean z) {
         this.reset_layout.setAlpha(z ? 1.0f : 0.3f);
         this.reset_radioGroup.setEnabled(z);
@@ -417,7 +413,6 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         linearLayout.setEnabled(z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         int i = this.resourceCode;
@@ -454,7 +449,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));

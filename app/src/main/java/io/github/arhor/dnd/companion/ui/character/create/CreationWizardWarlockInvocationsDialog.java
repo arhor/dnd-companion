@@ -17,7 +17,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
     public int chosen_invocations;
     public int current_level;
@@ -27,8 +26,8 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
     public int pact_boon;
     public int total_invocations;
     public CheckBox[] invocations_checkBox = new CheckBox[32];
-    public CompoundButton.OnCheckedChangeListener invocationsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockInvocationsDialog.2
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    public CompoundButton.OnCheckedChangeListener invocationsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             int i = 0;
             if (z) {
@@ -63,7 +62,7 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_warlock_invocations_dialog, null);
@@ -95,8 +94,8 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
             this.invocations_checkBox[i3].setOnCheckedChangeListener(this.invocationsCheckedChangeListener);
         }
         checkOldInvocations();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockInvocationsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardWarlockInvocationsDialog.this.setInvocations();
             }
@@ -130,7 +129,6 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:16:0x0065  */
     private void setInvocationsTitle() {
         Resources resources = getResources();
         String[] stringArray = resources.getStringArray(R.array.warlock_invocation_options);
@@ -166,7 +164,6 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setInvocations() {
         int i;
         int iIndexInsideNote;

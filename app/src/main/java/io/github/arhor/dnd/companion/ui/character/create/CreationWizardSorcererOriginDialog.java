@@ -14,7 +14,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardSorcererOriginDialog extends DialogFragment {
     public TextView choose_origin_textView;
     public boolean continue_wizard;
@@ -22,8 +21,8 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
     public TextView origin_info_textView;
     public RadioGroup origin_radioGroup;
     public RadioButton[] origin_button = new RadioButton[3];
-    public RadioGroup.OnCheckedChangeListener originCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardSorcererOriginDialog.2
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener originCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == CreationWizardSorcererOriginDialog.this.origin_button[0].getId()) {
                 CreationWizardSorcererOriginDialog.this.origin_info = "Know Draconic\nBonus when speaking with dragons\nIncreased HP & Natural Armor";
@@ -36,7 +35,7 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_sorcerer_origin_dialog, null);
@@ -57,8 +56,8 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
         mainActivity.setTextStyle(this.origin_button[1], 0);
         mainActivity.setTextStyle(this.origin_button[2], 0);
         mainActivity.setTextStyle(this.origin_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardSorcererOriginDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CreationWizardSorcererOriginDialog.this.setOrigin();
             }
@@ -69,7 +68,6 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOrigin() {
         String str;
         MainActivity mainActivity = (MainActivity) getActivity();

@@ -22,7 +22,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetStatsDialog extends DialogFragment {
     CheckBox cha_save_checkBox;
     int cha_score;
@@ -99,7 +98,7 @@ public class SetStatsDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_stats_dialog, (ViewGroup) null);
@@ -183,8 +182,8 @@ public class SetStatsDialog extends DialogFragment {
         this.int_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(3));
         this.wis_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(4));
         this.cha_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(5));
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.character.update.SetStatsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i5) {
                 SetStatsDialog.this.changeStats();
             }
@@ -197,7 +196,7 @@ public class SetStatsDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
@@ -205,7 +204,6 @@ public class SetStatsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeStats() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.abilityScores.setAllScores(new int[]{this.str_score, this.dex_score, this.con_score, this.int_score, this.wis_score, this.cha_score});

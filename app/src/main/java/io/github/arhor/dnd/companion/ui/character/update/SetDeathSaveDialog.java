@@ -13,15 +13,13 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetDeathSaveDialog extends DialogFragment {
     TextView death_result_textView;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_death_save_dialog, (ViewGroup) null);
@@ -30,20 +28,20 @@ public class SetDeathSaveDialog extends DialogFragment {
         TextView textView = (TextView) viewInflate.findViewById(R.id.death_result_textView);
         this.death_result_textView = textView;
         mainActivity.setTextStyle(textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_pass, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetDeathSaveDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_pass, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetDeathSaveDialog.this.passSave(true);
             }
         });
-        builder.setNeutralButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetDeathSaveDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNeutralButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetDeathSaveDialog.this.cancelDialog();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_fail, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetDeathSaveDialog.3
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_fail, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetDeathSaveDialog.this.passSave(false);
             }
@@ -51,7 +49,6 @@ public class SetDeathSaveDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void passSave(boolean z) {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (z) {

@@ -68,7 +68,7 @@ public class CustomClass implements Comparable<CustomClass> {
         return this.name + ", hitdie: " + this.hitDie + ", armor " + this.armor.size() + ", weapons " + this.weapons.size() + ", tools " + this.tools.size() + ", languages " + this.languages.size() + ", equipment " + this.equipment.size() + ", skills " + this.skillCount + ", progression " + this.spellProgression + ", levels " + this.levels.size();
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(CustomClass customClass) {
         if (customClass == null) {
             return 0;

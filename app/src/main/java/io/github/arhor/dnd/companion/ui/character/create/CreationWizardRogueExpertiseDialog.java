@@ -16,7 +16,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardRogueExpertiseDialog extends DialogFragment {
     public int chosen_skills;
     public int classNum;
@@ -27,8 +26,8 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
     public CheckBox[] skills_checkBox = new CheckBox[19];
     public int[] skillCodes = new int[19];
     public boolean[] old_expertise = new boolean[19];
-    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardRogueExpertiseDialog.2
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (z) {
                 CreationWizardRogueExpertiseDialog.this.chosen_skills++;
@@ -53,7 +52,7 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_rogue_expertise_dialog, null);
@@ -75,8 +74,8 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
         for (int i3 = 0; i3 < 19; i3++) {
             this.skills_checkBox[i3].setOnCheckedChangeListener(this.skillsCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardRogueExpertiseDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardRogueExpertiseDialog.this.setExpertise();
             }
@@ -130,7 +129,6 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setExpertise() {
         int i;
         MainActivity mainActivity = (MainActivity) getActivity();

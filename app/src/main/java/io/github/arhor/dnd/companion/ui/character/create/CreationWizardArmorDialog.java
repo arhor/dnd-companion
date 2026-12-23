@@ -28,7 +28,7 @@ public class CreationWizardArmorDialog extends DialogFragment {
     public TextView shield_textView;
     public CheckBox useShieldCheckBox;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_armor_dialog, null);
@@ -67,8 +67,8 @@ public class CreationWizardArmorDialog extends DialogFragment {
             this.scaleRadio.setVisibility(8);
         }
         this.armorRadioGroup.setOnCheckedChangeListener(this.armorRadioChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardArmorDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardArmorDialog.this.setArmor();
             }
@@ -79,8 +79,6 @@ public class CreationWizardArmorDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code duplicated, block: B:24:0x0095  */
     public void setArmor() {
         String str;
         MainActivity mainActivity = (MainActivity) getActivity();

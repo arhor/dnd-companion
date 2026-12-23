@@ -12,7 +12,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment {
     public TextView replace_invocation_textView;
     public int warlockLevel;
@@ -20,7 +19,7 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_warlock_replace_invocation_dialog, null);
@@ -30,14 +29,14 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
         this.replace_invocation_textView = textView;
         textView.setText("Replace one of your current\nWarlock Invocations?");
         mainActivity.setTextStyle(this.replace_invocation_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockReplaceInvocationDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CreationWizardWarlockReplaceInvocationDialog.this.replaceInvocation();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockReplaceInvocationDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CreationWizardWarlockReplaceInvocationDialog.this.cancelDialog();
             }
@@ -48,7 +47,6 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void replaceInvocation() {
         ((MainActivity) getActivity()).characterWarlockInvocation(this.warlockLevel);
     }

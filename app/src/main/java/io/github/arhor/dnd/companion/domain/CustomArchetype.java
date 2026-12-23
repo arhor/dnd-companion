@@ -11,7 +11,6 @@ public class CustomArchetype extends CustomClass {
     public String previewText = "";
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomClass, java.lang.Comparable
     public /* bridge */ /* synthetic */ int compareTo(CustomClass customClass) {
         return super.compareTo(customClass);
     }

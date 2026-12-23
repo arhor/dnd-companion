@@ -20,7 +20,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardStartDialog extends DialogFragment {
     public int backgroundCode;
     public Spinner background_spinner;
@@ -37,12 +36,12 @@ public class CreationWizardStartDialog extends DialogFragment {
     public TextView subrace_textView;
     public boolean[] armorProficiencies = new boolean[4];
     public String backgroundName = "";
-    public AdapterView.OnItemSelectedListener raceItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardStartDialog.2
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    public AdapterView.OnItemSelectedListener raceItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             CreationWizardStartDialog.this.raceCode = i;
             ArrayAdapter.createFromResource(CreationWizardStartDialog.this.getActivity(), R.array.race_array, R.layout.simpler_spinner_item).setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
@@ -105,22 +104,22 @@ public class CreationWizardStartDialog extends DialogFragment {
             CreationWizardStartDialog.this.subrace_layout.setVisibility(8);
         }
     };
-    public AdapterView.OnItemSelectedListener subraceItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardStartDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    public AdapterView.OnItemSelectedListener subraceItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             CreationWizardStartDialog.this.subraceCode = i;
         }
     };
-    public AdapterView.OnItemSelectedListener classItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardStartDialog.4
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    public AdapterView.OnItemSelectedListener classItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             if (i < 2) {
                 CreationWizardStartDialog.this.classCode = i + 4;
@@ -153,12 +152,12 @@ public class CreationWizardStartDialog extends DialogFragment {
             }
         }
     };
-    public AdapterView.OnItemSelectedListener backgroundItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardStartDialog.5
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    public AdapterView.OnItemSelectedListener backgroundItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             CreationWizardStartDialog creationWizardStartDialog = CreationWizardStartDialog.this;
             creationWizardStartDialog.backgroundName = creationWizardStartDialog.getResources().getStringArray(R.array.background_array)[i];
@@ -212,7 +211,7 @@ public class CreationWizardStartDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_start_dialog, null);
@@ -257,8 +256,8 @@ public class CreationWizardStartDialog extends DialogFragment {
         this.subrace_spinner.setOnItemSelectedListener(this.subraceItemSelectedListener);
         this.class_spinner.setOnItemSelectedListener(this.classItemSelectedListener);
         this.background_spinner.setOnItemSelectedListener(this.backgroundItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardStartDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i2) {
                 CreationWizardStartDialog.this.createCharacter();
             }
@@ -268,43 +267,6 @@ public class CreationWizardStartDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code duplicated, block: B:121:0x076c  */
-    /* JADX WARN: Code duplicated, block: B:122:0x07b6 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:123:0x07b8  */
-    /* JADX WARN: Code duplicated, block: B:125:0x07f3  */
-    /* JADX WARN: Code duplicated, block: B:127:0x081b  */
-    /* JADX WARN: Code duplicated, block: B:129:0x081e  */
-    /* JADX WARN: Code duplicated, block: B:130:0x0868  */
-    /* JADX WARN: Code duplicated, block: B:132:0x086d  */
-    /* JADX WARN: Code duplicated, block: B:133:0x08c7  */
-    /* JADX WARN: Code duplicated, block: B:135:0x08ca  */
-    /* JADX WARN: Code duplicated, block: B:136:0x0912  */
-    /* JADX WARN: Code duplicated, block: B:138:0x0915  */
-    /* JADX WARN: Code duplicated, block: B:139:0x095f  */
-    /* JADX WARN: Code duplicated, block: B:141:0x0962  */
-    /* JADX WARN: Code duplicated, block: B:142:0x09ac  */
-    /* JADX WARN: Code duplicated, block: B:144:0x09af  */
-    /* JADX WARN: Code duplicated, block: B:145:0x09f8  */
-    /* JADX WARN: Code duplicated, block: B:147:0x09fc  */
-    /* JADX WARN: Code duplicated, block: B:148:0x0a58  */
-    /* JADX WARN: Code duplicated, block: B:150:0x0a5c  */
-    /* JADX WARN: Code duplicated, block: B:151:0x0ab7  */
-    /* JADX WARN: Code duplicated, block: B:153:0x0abb  */
-    /* JADX WARN: Code duplicated, block: B:154:0x0b16  */
-    /* JADX WARN: Code duplicated, block: B:156:0x0b1a  */
-    /* JADX WARN: Code duplicated, block: B:157:0x0b63  */
-    /* JADX WARN: Code duplicated, block: B:159:0x0b67  */
-    /* JADX WARN: Code duplicated, block: B:162:0x0bb5  */
-    /* JADX WARN: Code duplicated, block: B:165:0x0bbc  */
-    /* JADX WARN: Code duplicated, block: B:167:0x0bc2  */
-    /* JADX WARN: Code duplicated, block: B:171:0x0be3  */
-    /* JADX WARN: Code duplicated, block: B:173:0x0bea  */
-    /* JADX WARN: Code duplicated, block: B:177:0x0c18  */
-    /* JADX WARN: Code duplicated, block: B:179:0x0c1f  */
-    /* JADX WARN: Code duplicated, block: B:183:0x0c4c  */
-    /* JADX WARN: Code duplicated, block: B:186:0x0d09  */
-    /* JADX WARN: Code duplicated, block: B:188:0x0d0d  */
     public void createCharacter() {
         boolean z;
         String str;
@@ -1334,7 +1296,7 @@ public class CreationWizardStartDialog extends DialogFragment {
             return new CustomAdapter(context, i2, context.getResources().getTextArray(i));
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));

@@ -25,7 +25,6 @@ import io.github.arhor.dnd.companion.domain.CustomClass;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomArchetypeMenuDialog extends DialogFragment {
     public List<CustomArchetype> archetypeList;
     public String className;
@@ -36,8 +35,8 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
     public TextView menu_title_textView;
     public int baseID = 2227;
     public CustomArchetype preselected = null;
-    public RadioGroup.OnCheckedChangeListener menuChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.4
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener menuChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             Log.i("Click", "" + i);
             int i2 = i - CustomArchetypeMenuDialog.this.baseID;
@@ -51,7 +50,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         CustomManager customManager;
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -94,21 +93,21 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager != null && this.customManager.creationManager.creating) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.1
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomArchetypeMenuDialog.this.menuFinished();
                 }
             });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.2
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomArchetypeMenuDialog.this.goBack();
                 }
             });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomArchetypeMenuDialog.3
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomArchetypeMenuDialog.this.menuFinished();
                 }
@@ -129,7 +128,6 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         return this.archetypeList.get(checkedRadioButtonId);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void menuFinished() {
         CustomManager customManager = this.customManager;
         if (customManager != null) {
@@ -138,7 +136,6 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         String str;
         if (this.customManager != null) {

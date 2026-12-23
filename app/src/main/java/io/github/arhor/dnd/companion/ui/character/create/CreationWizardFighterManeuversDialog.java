@@ -17,7 +17,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardFighterManeuversDialog extends DialogFragment {
     public int chosen_maneuvers;
     public int fromFeat;
@@ -25,8 +24,8 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
     public TextView maneuvers_title_textView;
     public int total_maneuvers;
     public CheckBox[] maneuvers_checkBox = new CheckBox[16];
-    public CompoundButton.OnCheckedChangeListener maneuversCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFighterManeuversDialog.2
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    public CompoundButton.OnCheckedChangeListener maneuversCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             int i = 0;
             if (z) {
@@ -61,7 +60,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_fighter_maneuvers_dialog, null);
@@ -90,8 +89,8 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
             this.maneuvers_checkBox[i3].setOnCheckedChangeListener(this.maneuversCheckedChangeListener);
         }
         checkOldManeuvers();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFighterManeuversDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardFighterManeuversDialog.this.setManeuvers();
             }
@@ -138,7 +137,6 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setManeuvers() {
         int iIndexOf;
         MainActivity mainActivity = (MainActivity) getActivity();

@@ -28,14 +28,13 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CustomWeapon;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class NewWeaponDialog extends DialogFragment {
-    private final AdapterView.OnItemSelectedListener weaponGroupItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.NewWeaponDialog.2
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener weaponGroupItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             int selectedItemPosition = NewWeaponDialog.this.weapon_type_spinner.getSelectedItemPosition();
             int selectedItemPosition2 = NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition();
@@ -45,19 +44,19 @@ public class NewWeaponDialog extends DialogFragment {
             NewWeaponDialog.this.weapon_name_spinner.setAdapter(customAdapter);
         }
     };
-    private final AdapterView.OnItemSelectedListener chooseWeaponItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.NewWeaponDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener chooseWeaponItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             NewWeaponDialog newWeaponDialog = NewWeaponDialog.this;
             newWeaponDialog.setInfo(newWeaponDialog.weapon_type_spinner.getSelectedItemPosition(), NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition(), i);
         }
     };
-    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.NewWeaponDialog.4
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == NewWeaponDialog.this.custom_radio.getId()) {
                 NewWeaponDialog.this.weapon_type_spinner.setEnabled(false);
@@ -106,7 +105,7 @@ public class NewWeaponDialog extends DialogFragment {
     Spinner weapon_type_spinner;
     int[][] weapon_lists = (int[][]) Array.newInstance(Integer.TYPE, 2, 2);
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.new_weapon_dialog, null);
@@ -197,8 +196,8 @@ public class NewWeaponDialog extends DialogFragment {
         this.weapon_radioGroup.setOnCheckedChangeListener(this.customWeaponChangeListener);
         this.finesse_radioGroup.check(this.strength_finesse_radio.getId());
         this.weapon_radioGroup.check(this.custom_radio.getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.NewWeaponDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 NewWeaponDialog.this.setName();
             }
@@ -206,7 +205,6 @@ public class NewWeaponDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setInfo(int i, int i2, int i3) {
         int[] iArr;
         String str;
@@ -279,7 +277,6 @@ public class NewWeaponDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         int i;
         int range;
@@ -315,7 +312,7 @@ public class NewWeaponDialog extends DialogFragment {
             super(context, i, charSequenceArr);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));

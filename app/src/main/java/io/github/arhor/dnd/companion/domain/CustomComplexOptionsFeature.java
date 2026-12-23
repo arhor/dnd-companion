@@ -11,7 +11,7 @@ import java.util.Objects;
 public class CustomComplexOptionsFeature extends CustomFeature {
     HashMap<String, CustomFeature> complexOptions = new HashMap<>();
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {

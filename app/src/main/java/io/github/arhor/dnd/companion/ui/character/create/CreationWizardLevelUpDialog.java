@@ -24,7 +24,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardLevelUpDialog extends DialogFragment {
     public final int baseID = 2153;
     public String characterInfo;
@@ -38,8 +37,8 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
     public TextView primary_textView;
     public int[] stat_scores;
     public int[] class_code_conversion = {4, 5, 0, 6, 1, 7, 8, 9, 2, 10, 11, 3};
-    public RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardLevelUpDialog.3
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == CreationWizardLevelUpDialog.this.multiclass_button.getId()) {
                 CreationWizardLevelUpDialog.this.levelUp_spinner.setVisibility(0);
@@ -49,11 +48,10 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_level_up_dialog, null);
@@ -107,15 +105,15 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
             if (!zClassPrerequisites) {
                 this.primary_textView.setVisibility(0);
             }
-            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardLevelUpDialog.1
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CreationWizardLevelUpDialog.this.levelCharacter();
                 }
             });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardLevelUpDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CreationWizardLevelUpDialog.this.cancelDialog();
             }
@@ -145,7 +143,6 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean classPrerequisites(int i) {
         int[] iArr = this.stat_scores;
         int i2 = iArr[0];
@@ -173,7 +170,6 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void levelCharacter() {
         int iIntValue;
         MainActivity mainActivity = (MainActivity) getActivity();
@@ -201,7 +197,7 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
             this.tf = Typeface.create(Typeface.SANS_SERIF, 0);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(this.tf);
@@ -209,7 +205,6 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
         }
 
         @Override
-        // android.widget.ArrayAdapter, android.widget.BaseAdapter, android.widget.SpinnerAdapter
         public View getDropDownView(int i, View view, ViewGroup viewGroup) {
             View dropDownView = super.getDropDownView(i, view, viewGroup);
             if (!CreationWizardLevelUpDialog.this.classes.contains(Integer.valueOf(CreationWizardLevelUpDialog.this.class_code_conversion[i]))) {

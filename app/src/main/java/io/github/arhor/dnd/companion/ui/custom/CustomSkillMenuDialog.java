@@ -26,11 +26,10 @@ import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.CustomSkillMenu;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomSkillMenuDialog extends DialogFragment {
     public static String[] skillNames = {"Athletics", "Acrobatics", "Sleight of Hand", "Stealth", "Arcana", "History", "Investigation", "Nature", "Religion", "Animal Handling", "Insight", "Medicine", "Perception", "Survival", "Deception", "Intimidation", "Performance", "Persuasion"};
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.5
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             compoundButton.getId();
             int i = CustomSkillMenuDialog.this.baseID;
@@ -71,7 +70,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
     public int totalSelections = 1;
     public List<String> preselected = null;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.custom_menu_dialog, null);
@@ -126,28 +125,28 @@ public class CustomSkillMenuDialog extends DialogFragment {
         textView.setText("Select " + this.totalSelections + " Skills");
         mainActivity.setTextStyle(this.menu_title_textView, 1);
         mainActivity.setTextStyle(this.entry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CustomSkillMenuDialog.this.menuFinished();
             }
         });
         if (this.preselected != null) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.2
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i4) {
                     CustomSkillMenuDialog.this.menuFinished();
                 }
             });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.3
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i4) {
                     CustomSkillMenuDialog.this.goBack();
                 }
             });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomSkillMenuDialog.4
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i4) {
                     CustomSkillMenuDialog.this.menuFinished();
                 }
@@ -172,7 +171,6 @@ public class CustomSkillMenuDialog extends DialogFragment {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void menuFinished() {
         if (this.customManager == null || this.menuData == null) {
             return;
@@ -180,7 +178,6 @@ public class CustomSkillMenuDialog extends DialogFragment {
         this.customManager.applyCustomSkillMenuSelections(this.menuData, getSelections());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         if (this.customManager != null) {
             this.customManager.creationManager.addSkillMenuSelections(getSelections(), true);

@@ -19,10 +19,9 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.domain.Weapon;
 
-/* JADX INFO: loaded from: classes.dex */
 public class OffenseFragment extends Fragment {
-    private final View.OnClickListener newWeaponClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.1
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener newWeaponClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             if (mainActivity.allData.weaponList.weaponCount < OffenseFragment.this.TOTAL_WEAPONS) {
@@ -30,8 +29,8 @@ public class OffenseFragment extends Fragment {
             }
         }
     };
-    private final View.OnClickListener removeWeaponClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.2
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener removeWeaponClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             String resourceEntryName = OffenseFragment.this.getResources().getResourceEntryName(view.getId());
@@ -39,28 +38,28 @@ public class OffenseFragment extends Fragment {
             mainActivity.onRemoveWeaponButtonPress(i, OffenseFragment.this.attackButtons[i][0].getText().toString());
         }
     };
-    private final View.OnLongClickListener offenseAbilityLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.3
-        @Override // android.view.View.OnLongClickListener
+    private final View.OnLongClickListener offenseAbilityLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseAbilityButtonPress();
             return true;
         }
     };
-    private final View.OnLongClickListener offenseProficiencyLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.4
-        @Override // android.view.View.OnLongClickListener
+    private final View.OnLongClickListener offenseProficiencyLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseProficiencyButtonPress();
             return false;
         }
     };
-    private final View.OnClickListener thirdButtonClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.5
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener thirdButtonClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseResourceButtonPress();
         }
     };
-    private final View.OnLongClickListener editWeaponLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.OffenseFragment.6
-        @Override // android.view.View.OnLongClickListener
+    private final View.OnLongClickListener editWeaponLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             String resourceEntryName = OffenseFragment.this.getResources().getResourceEntryName(view.getId());
@@ -101,7 +100,7 @@ public class OffenseFragment extends Fragment {
     boolean wrap_mirror = false;
     int wrap_position = -1;
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         String displayName;
         int i;
@@ -193,7 +192,7 @@ public class OffenseFragment extends Fragment {
         return viewInflate;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putBoolean("wrap_mirror", this.wrap_mirror);

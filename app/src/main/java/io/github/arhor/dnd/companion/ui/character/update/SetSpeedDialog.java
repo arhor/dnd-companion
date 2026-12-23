@@ -19,7 +19,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetSpeedDialog extends DialogFragment {
     int base_speed;
     EditText base_speed_change_text;
@@ -38,16 +37,16 @@ public class SetSpeedDialog extends DialogFragment {
     int speed_misc_mod;
     RadioButton swimRadio;
     RadioButton walkRadio;
-    private TextWatcher dexModChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetSpeedDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher dexModChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetSpeedDialog.this.base_speed = Integer.parseInt(charSequence.toString());
@@ -57,16 +56,16 @@ public class SetSpeedDialog extends DialogFragment {
             SetSpeedDialog.this.updateSpeedButton();
         }
     };
-    private TextWatcher miscModChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetSpeedDialog.3
-        @Override // android.text.TextWatcher
+    private TextWatcher miscModChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetSpeedDialog.this.speed_misc_mod = Integer.parseInt(charSequence.toString());
@@ -76,8 +75,8 @@ public class SetSpeedDialog extends DialogFragment {
             SetSpeedDialog.this.updateSpeedButton();
         }
     };
-    private RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpeedDialog.4
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i != -1) {
                 SetSpeedDialog.this.speedSecondRadioGroup.check(-1);
@@ -94,8 +93,8 @@ public class SetSpeedDialog extends DialogFragment {
             }
         }
     };
-    private RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpeedDialog.5
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i != -1) {
                 SetSpeedDialog.this.speedFirstRadioGroup.check(-1);
@@ -111,7 +110,7 @@ public class SetSpeedDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_speed_dialog, (ViewGroup) null);
@@ -170,8 +169,8 @@ public class SetSpeedDialog extends DialogFragment {
         this.speed_misc_change_text.addTextChangedListener(this.miscModChangeListener);
         this.speedFirstRadioGroup.setOnCheckedChangeListener(this.speedFirstRadioChangeListener);
         this.speedSecondRadioGroup.setOnCheckedChangeListener(this.speedSecondRadioChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpeedDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetSpeedDialog.this.changeSpeed();
             }
@@ -179,12 +178,10 @@ public class SetSpeedDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateSpeedButton() {
         this.speedButton.setText(Integer.toString(this.base_speed + this.speed_misc_mod));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeSpeed() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.baseSpeed = this.base_speed;

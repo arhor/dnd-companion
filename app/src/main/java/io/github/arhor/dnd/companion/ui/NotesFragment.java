@@ -20,7 +20,6 @@ import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class NotesFragment extends Fragment {
     NotesFragment actualPage;
     Button experience_button;
@@ -36,16 +35,16 @@ public class NotesFragment extends Fragment {
     Button[] currency_buttons = new Button[5];
     boolean wrap_mirror = false;
     int wrap_position = -1;
-    TextWatcher notesChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.NotesFragment.1
-        @Override // android.text.TextWatcher
+    TextWatcher notesChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             String string;
             try {
@@ -113,16 +112,16 @@ public class NotesFragment extends Fragment {
             }
         }
     };
-    TextWatcher currencyChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.NotesFragment.2
-        @Override // android.text.TextWatcher
+    TextWatcher currencyChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             try {
@@ -154,14 +153,14 @@ public class NotesFragment extends Fragment {
             }
         }
     };
-    private View.OnClickListener notesClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.NotesFragment.3
-        @Override // android.view.View.OnClickListener
+    private View.OnClickListener notesClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             NotesFragment.this.main.waitForInput = false;
         }
     };
-    private ViewTreeObserver.OnScrollChangedListener notesScrollListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: io.github.arhor.dnd.companion.ui.NotesFragment.4
-        @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+    private ViewTreeObserver.OnScrollChangedListener notesScrollListener = new ViewTreeObserver.OnScrollChangedListener() {
+        @Override
         public void onScrollChanged() {
             if (NotesFragment.this.selfReference.isVisible()) {
                 NotesFragment.this.main.updateWrapPagesScroll(4, NotesFragment.this.notes_scrollView.getScrollY());
@@ -169,13 +168,13 @@ public class NotesFragment extends Fragment {
         }
     };
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onAttach(Activity activity) {
         super.onAttach(activity);
         this.main = (MainActivity) activity;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View viewInflate = layoutInflater.inflate(R.layout.notes_fragment, viewGroup, false);
         this.selfReference = this;
@@ -237,13 +236,13 @@ public class NotesFragment extends Fragment {
         return viewInflate;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onResume() {
         super.onResume();
         this.top_layout.requestFocus();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putBoolean("wrap_mirror", this.wrap_mirror);

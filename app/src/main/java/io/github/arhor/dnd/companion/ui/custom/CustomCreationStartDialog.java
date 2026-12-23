@@ -30,14 +30,13 @@ import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.CustomRace;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomCreationStartDialog extends DialogFragment {
-    private final AdapterView.OnItemSelectedListener raceItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomCreationStartDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener raceItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             String str;
             if (i >= CustomCreationStartDialog.this.raceList.size()) {
@@ -79,7 +78,7 @@ public class CustomCreationStartDialog extends DialogFragment {
     public int backgroundCode = -1;
     public boolean firstRun = true;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_start_dialog, null);
@@ -133,14 +132,14 @@ public class CustomCreationStartDialog extends DialogFragment {
             }
         }
         this.race_spinner.setOnItemSelectedListener(this.raceItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomCreationStartDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CustomCreationStartDialog.this.processCharacter();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomCreationStartDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
             }
         });
@@ -150,7 +149,6 @@ public class CustomCreationStartDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void processCharacter() {
         CustomManager customManager = this.customManager;
         if (customManager != null) {
@@ -159,7 +157,6 @@ public class CustomCreationStartDialog extends DialogFragment {
     }
 
     @Override
-    // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public void onDismiss(DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
     }
@@ -193,7 +190,7 @@ public class CustomCreationStartDialog extends DialogFragment {
             this.notThinq = !Build.MODEL.contains("G710");
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (this.spinnerView == null) {
                 this.spinnerView = viewGroup;
@@ -204,7 +201,7 @@ public class CustomCreationStartDialog extends DialogFragment {
             return view2;
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.BaseAdapter
+        @Override
         public void notifyDataSetChanged() {
             super.notifyDataSetChanged();
             updateDropDownHeight();

@@ -39,7 +39,7 @@ public class CustomAndCondition extends CustomCondition {
         return customAndCondition;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomCondition
+    @Override
     public boolean areConditionsMet(CustomManager customManager) {
         for (int i = 0; i < this.conditions.size(); i++) {
             if (!this.conditions.get(i).areConditionsMet(customManager)) {

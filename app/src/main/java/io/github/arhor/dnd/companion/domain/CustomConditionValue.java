@@ -98,7 +98,6 @@ public class CustomConditionValue extends CustomCondition {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomCondition, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -114,7 +113,7 @@ public class CustomConditionValue extends CustomCondition {
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomCondition
+    @Override
     public Object getCustomFeatureAsObject() {
         if (this.name.equalsIgnoreCase(VALUE)) {
             return Integer.toString(this.value);

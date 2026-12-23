@@ -21,7 +21,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardVariantRaceDialog extends DialogFragment {
     public List<String> abilityList;
     public List<String> detailList;
@@ -31,12 +30,12 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
     public Spinner spinnerTwo;
     public TextView title;
     public List<String> variantList;
-    public AdapterView.OnItemSelectedListener variantSpinnerListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardVariantRaceDialog.2
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    public AdapterView.OnItemSelectedListener variantSpinnerListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             if (i < CreationWizardVariantRaceDialog.this.detailList.size()) {
                 CreationWizardVariantRaceDialog.this.details.setText(CreationWizardVariantRaceDialog.this.detailList.get(i));
@@ -44,7 +43,7 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_variant_race_dialog, null);
@@ -98,8 +97,8 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
         this.spinnerOne.setOnItemSelectedListener(this.variantSpinnerListener);
         this.spinnerOne.setSelection(0);
         this.spinnerTwo.setSelection(0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardVariantRaceDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CreationWizardVariantRaceDialog.this.saveVariants();
             }
@@ -157,7 +156,7 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));

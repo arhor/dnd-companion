@@ -15,7 +15,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class IncreaseAbilityScoresDialog extends DialogFragment {
     int abilities_chosen;
     TextView increase_title_textView;
@@ -24,8 +23,8 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
     CheckBox[] ability_checkBox = new CheckBox[6];
     int[] ability_scores = new int[6];
     final int MAX_ABILITY = 20;
-    private CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.IncreaseAbilityScoresDialog.3
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (z) {
                 IncreaseAbilityScoresDialog.this.abilities_chosen++;
@@ -64,7 +63,7 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.increase_ability_scores_dialog, (ViewGroup) null);
@@ -108,14 +107,14 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
         for (int i3 = 0; i3 < 6; i3++) {
             this.ability_checkBox[i3].setOnCheckedChangeListener(this.abilityBoostCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.IncreaseAbilityScoresDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 IncreaseAbilityScoresDialog.this.updateStats();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_feat, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.IncreaseAbilityScoresDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_feat, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 IncreaseAbilityScoresDialog.this.chooseFeat();
             }
@@ -132,12 +131,10 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void chooseFeat() {
         ((MainActivity) getActivity()).characterChooseFeat();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateStats() {
         MainActivity mainActivity = (MainActivity) getActivity();
         for (int i = 0; i < 6; i++) {

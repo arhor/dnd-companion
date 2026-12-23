@@ -26,7 +26,7 @@ public class CustomComparisonCondition extends CustomCondition {
         return null;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomCondition
+    @Override
     public boolean areConditionsMet(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("equal")) {
             return this.first.getIntValue(customManager) == this.second.getIntValue(customManager);

@@ -42,7 +42,7 @@ public class CustomSkillMenu extends CustomFeature {
         return customSkillMenu;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {

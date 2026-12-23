@@ -32,10 +32,9 @@ import io.github.arhor.dnd.companion.domain.CustomMenu;
 import io.github.arhor.dnd.companion.domain.CustomMenuEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomMenuDialog extends DialogFragment {
-    private final View.OnTouchListener menuTouchListener = new View.OnTouchListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.5
-        @Override // android.view.View.OnTouchListener
+    private final View.OnTouchListener menuTouchListener = new View.OnTouchListener() {
+        @Override
         public boolean onTouch(View view, MotionEvent motionEvent) {
             int id = view.getId() - CustomMenuDialog.this.baseID;
             if (CustomMenuDialog.this.entryList.size() <= id) {
@@ -45,8 +44,8 @@ public class CustomMenuDialog extends DialogFragment {
             return false;
         }
     };
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.6
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             compoundButton.getId();
             int i = CustomMenuDialog.this.baseID;
@@ -111,8 +110,8 @@ public class CustomMenuDialog extends DialogFragment {
     public boolean singleSelectionMode = false;
     public List<String> preselected = null;
     public List<String> prereplaced = null;
-    public RadioGroup.OnCheckedChangeListener menuRadioChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.7
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener menuRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             int i2 = i - CustomMenuDialog.this.baseID;
             if (CustomMenuDialog.this.entryList.size() > i2) {
@@ -121,7 +120,7 @@ public class CustomMenuDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         String str;
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -251,21 +250,21 @@ public class CustomMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.menu_title_textView, 1);
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         if (this.preselected != null) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.1
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i7) {
                     CustomMenuDialog.this.menuFinished();
                 }
             });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.2
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i7) {
                     CustomMenuDialog.this.goBack();
                 }
             });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.3
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i7) {
                     CustomMenuDialog.this.menuFinished();
                 }
@@ -290,8 +289,8 @@ public class CustomMenuDialog extends DialogFragment {
                 this.entryList.add(customMenuEntry);
             }
         }
-        Collections.sort(this.entryList, new Comparator<CustomMenuEntry>() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomMenuDialog.4
-            @Override // java.util.Comparator
+        Collections.sort(this.entryList, new Comparator<CustomMenuEntry>() {
+            @Override
             public int compare(CustomMenuEntry customMenuEntry2, CustomMenuEntry customMenuEntry3) {
                 return customMenuEntry2.getName().compareToIgnoreCase(customMenuEntry3.getName());
             }
@@ -330,7 +329,6 @@ public class CustomMenuDialog extends DialogFragment {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void menuFinished() {
         if (this.customManager == null || this.menuData == null) {
             return;
@@ -338,7 +336,6 @@ public class CustomMenuDialog extends DialogFragment {
         this.customManager.applyCustomMenuSelections(this.menuData, getSelections(), getReplaced());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         if (this.customManager != null) {
             this.customManager.creationManager.addMenuSelections(this.menuData.name, getSelections(), getReplaced(), true);

@@ -64,7 +64,7 @@ public class CustomArmor implements Comparable<CustomArmor> {
         return customArmor;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(CustomArmor customArmor) {
         int i = this.type - customArmor.type;
         return i != 0 ? i : this.name.compareTo(customArmor.name);

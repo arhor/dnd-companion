@@ -16,7 +16,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardFeatsDialog extends DialogFragment {
     public TextView choose_feat_textView;
     public int endCode;
@@ -33,8 +32,8 @@ public class CreationWizardFeatsDialog extends DialogFragment {
     public boolean isCaster = false;
     public boolean conBoostFlag = false;
     public boolean chaBoostFlag = false;
-    public RadioGroup.OnCheckedChangeListener featCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFeatsDialog.3
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener featCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             int i2 = i - CreationWizardFeatsDialog.this.baseID;
             CreationWizardFeatsDialog.this.feat_info_textView.setText(CreationWizardFeatsDialog.this.feat_descriptions[i2]);
@@ -86,7 +85,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_feats_dialog, null);
@@ -132,15 +131,15 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         this.choose_feat_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.feat_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFeatsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CreationWizardFeatsDialog.this.setFeat();
             }
         });
         if (this.endCode != 1) {
-            builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFeatsDialog.2
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CreationWizardFeatsDialog.this.increaseStats();
                 }
@@ -344,7 +343,6 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setFeat() {
         MainActivity mainActivity = (MainActivity) getActivity();
         int checkedRadioButtonId = this.feat_radioGroup.getCheckedRadioButtonId() - this.baseID;
@@ -361,7 +359,6 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void increaseStats() {
         ((MainActivity) getActivity()).characterStatIncrease();
     }

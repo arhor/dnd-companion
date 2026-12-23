@@ -12,7 +12,7 @@ import java.util.List;
 public class CustomStringListFeature extends CustomFeature {
     List<String> stringList = new ArrayList();
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {

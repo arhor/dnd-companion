@@ -32,16 +32,16 @@ import io.github.arhor.dnd.companion.domain.CustomArmor;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class SetACDialog extends DialogFragment {
-    private final TextWatcher allDefenseChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.2
-        @Override // android.text.TextWatcher
+    private final TextWatcher allDefenseChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             try {
@@ -65,22 +65,22 @@ public class SetACDialog extends DialogFragment {
             SetACDialog.this.updateArmorButtons();
         }
     };
-    private final AdapterView.OnItemSelectedListener abilitySpinnerListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener abilitySpinnerListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             SetACDialog.this.updateArmorButtons();
         }
     };
-    private final AdapterView.OnItemSelectedListener typeSpinnerListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.4
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener typeSpinnerListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             if (SetACDialog.this.additional_ability_layout.getVisibility() == 0) {
                 SetACDialog.this.setArmorType(i - 1);
@@ -90,12 +90,12 @@ public class SetACDialog extends DialogFragment {
             }
         }
     };
-    private final AdapterView.OnItemSelectedListener selectSpinnerListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.5
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private final AdapterView.OnItemSelectedListener selectSpinnerListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             String armorInfoAsDisplayString;
             if (SetACDialog.this.additional_ability_layout.getVisibility() == 8) {
@@ -113,8 +113,8 @@ public class SetACDialog extends DialogFragment {
             }
         }
     };
-    private final View.OnClickListener armorButtonClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.6
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener armorButtonClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             boolean z = SetACDialog.this.additional_ability_layout.getVisibility() == 0;
             SetACDialog.this.additional_ability_layout.setVisibility(z ? 8 : 0);
@@ -167,7 +167,7 @@ public class SetACDialog extends DialogFragment {
     int[] unarmored_ability_mods = new int[5];
 
     @SuppressLint("SetTextI18n")
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_ac_dialog, null);
@@ -267,8 +267,8 @@ public class SetACDialog extends DialogFragment {
         this.unarmored_defense_spinner.setOnItemSelectedListener(this.abilitySpinnerListener);
         this.select_armor_spinner.setOnItemSelectedListener(this.selectSpinnerListener);
         this.armor_button.setOnClickListener(this.armorButtonClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetACDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 SetACDialog.this.changeArmor();
             }
@@ -276,7 +276,6 @@ public class SetACDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateArmorButtons() {
         int maxDex = getMaxDex();
         int i = 0;
@@ -313,7 +312,6 @@ public class SetACDialog extends DialogFragment {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setArmorType(int i) {
         if (i < -1 || i > 3) {
             i = 0;
@@ -338,7 +336,6 @@ public class SetACDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSelectArmorSpinner() {
         CustomAdapter customAdapter;
         int selectedItemPosition = this.armor_type_spinner.getSelectedItemPosition();
@@ -353,7 +350,6 @@ public class SetACDialog extends DialogFragment {
         this.select_armor_spinner.setAdapter(customAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setArmorClassFromSelectedArmor() {
         int i;
         int selectedItemPosition = this.armor_type_spinner.getSelectedItemPosition();
@@ -368,7 +364,6 @@ public class SetACDialog extends DialogFragment {
         this.armor_change_text.setText(Integer.toString(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeArmor() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.armorBonus = this.ac_from_armor;
@@ -395,7 +390,7 @@ public class SetACDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));

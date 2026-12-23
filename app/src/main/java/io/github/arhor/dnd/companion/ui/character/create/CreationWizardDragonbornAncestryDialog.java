@@ -15,7 +15,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
     public TextView ancestry_info_textView;
     public RadioGroup ancestry_radioGroup;
@@ -25,8 +24,8 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
     public TextView choose_ancestry_textView;
     public String color;
     public RadioButton[] ancestry_button = new RadioButton[10];
-    public RadioGroup.OnCheckedChangeListener ancestryCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardDragonbornAncestryDialog.2
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener ancestryCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             CreationWizardDragonbornAncestryDialog.this.breath_area = "30 ft line";
             CreationWizardDragonbornAncestryDialog.this.breath_save = "Dex";
@@ -72,7 +71,7 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_dragonborn_ancestry_dialog, null);
@@ -94,8 +93,8 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
         this.choose_ancestry_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.ancestry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardDragonbornAncestryDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CreationWizardDragonbornAncestryDialog.this.setAncestry();
             }
@@ -106,7 +105,6 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setAncestry() {
         MainActivity mainActivity = (MainActivity) getActivity();
         int mod = mainActivity.allData.abilityScores.getMod(2) + 10;

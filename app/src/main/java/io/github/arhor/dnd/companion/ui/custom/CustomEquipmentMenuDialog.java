@@ -32,10 +32,9 @@ import io.github.arhor.dnd.companion.domain.Equipment;
 import io.github.arhor.dnd.companion.domain.SelectEquipment;
 import io.github.arhor.dnd.companion.domain.WeaponEquipment;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomEquipmentMenuDialog extends DialogFragment {
-    public final RadioGroup.OnCheckedChangeListener weaponRadioChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomEquipmentMenuDialog.3
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public final RadioGroup.OnCheckedChangeListener weaponRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             int iIndexOf = CustomEquipmentMenuDialog.this.radioGroupList.indexOf(radioGroup);
             if (iIndexOf < 0 || iIndexOf >= CustomEquipmentMenuDialog.this.buttonList.size()) {
@@ -48,8 +47,8 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
             }
         }
     };
-    public final View.OnClickListener buttonClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomEquipmentMenuDialog.4
-        @Override // android.view.View.OnClickListener
+    public final View.OnClickListener buttonClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             if (CustomEquipmentMenuDialog.this.customManager != null) {
                 FragmentManager supportFragmentManager = CustomEquipmentMenuDialog.this.customManager.fragmentActivity.getSupportFragmentManager();
@@ -88,13 +87,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v26 */
-    /* JADX WARN: Type inference failed for: r5v27, types: [int] */
-    /* JADX WARN: Type inference failed for: r5v50 */
-    /* JADX WARN: Type inference failed for: r7v15, types: [int] */
-    /* JADX WARN: Type inference incomplete: some casts might be missing */
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         CustomManager customManager;
         Object obj;
@@ -264,14 +257,14 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         textView7.setText("Equipment");
         setType(this.menu_title_textView, 1);
         setType(this.entry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomEquipmentMenuDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i7) {
                 CustomEquipmentMenuDialog.this.menuFinished();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomEquipmentMenuDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i7) {
                 CustomEquipmentMenuDialog.this.goBack();
             }
@@ -304,7 +297,6 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         return this.customManager.getCharacter().hasArmorProficiency(equipment.name);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public WeaponEquipment getWeaponEquipmentForButton(Button button) {
         if (this.customClass == null) {
             return null;
@@ -368,7 +360,6 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void menuFinished() {
         if (this.customManager == null || this.customClass == null) {
             return;
@@ -376,7 +367,6 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         this.customManager.applyCustomEquipmentSelections(this.customClass, getSelections(), getWeaponChoices());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         if (this.customManager == null || this.customClass == null) {
             return;

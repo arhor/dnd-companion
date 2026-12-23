@@ -16,20 +16,19 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetLevelDialog extends DialogFragment {
     TextView label_textView;
     String levelChange;
-    private TextWatcher levelChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetLevelDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher levelChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetLevelDialog.this.levelChange = charSequence.toString();
@@ -40,7 +39,7 @@ public class SetLevelDialog extends DialogFragment {
     };
     EditText level_change_text;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_level_dialog, (ViewGroup) null);
@@ -58,8 +57,8 @@ public class SetLevelDialog extends DialogFragment {
         }
         this.level_change_text.setText(this.levelChange);
         this.level_change_text.addTextChangedListener(this.levelChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetLevelDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetLevelDialog.this.setLevel();
             }
@@ -67,7 +66,6 @@ public class SetLevelDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setLevel() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (!mainActivity.allData.noteList.getNote(16).equals(this.levelChange)) {

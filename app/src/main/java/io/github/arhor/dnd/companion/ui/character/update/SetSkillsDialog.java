@@ -226,7 +226,6 @@ public class SetSkillsDialog extends DialogFragment {
         this.skill_total_textView.setText(Integer.toString(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeSkills() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.skillInfo.setSkill(this.skillNumber, this.proficient_with_skill);

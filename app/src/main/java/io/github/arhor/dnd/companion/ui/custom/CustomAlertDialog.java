@@ -16,14 +16,13 @@ import io.github.arhor.dnd.companion.domain.CustomFeatureDialog;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomAlertDialog extends DialogFragment {
     public boolean creation = false;
     public CustomFeatureDialog customFeatureDialog;
     public CustomManager customManager;
     public TextView replace_invocation_textView;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         String str;
         String str2;
@@ -46,21 +45,21 @@ public class CustomAlertDialog extends DialogFragment {
         this.replace_invocation_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         this.replace_invocation_textView.setText(str);
-        builder.setPositiveButton(str2, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAlertDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(str2, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CustomAlertDialog.this.acceptDialog();
             }
         });
-        builder.setNegativeButton(str3, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAlertDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(str3, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CustomAlertDialog.this.cancelDialog();
             }
         });
         if (this.creation) {
-            builder.setNeutralButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAlertDialog.3
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNeutralButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i) {
                     CustomAlertDialog.this.cancelDialog();
                 }
@@ -73,7 +72,6 @@ public class CustomAlertDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void acceptDialog() {
         CustomFeatureDialog customFeatureDialog;
         CustomManager customManager = this.customManager;
@@ -83,7 +81,6 @@ public class CustomAlertDialog extends DialogFragment {
         customManager.applyCustomAlertDialogChoice(customFeatureDialog, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
         CustomFeatureDialog customFeatureDialog;
         CustomManager customManager = this.customManager;

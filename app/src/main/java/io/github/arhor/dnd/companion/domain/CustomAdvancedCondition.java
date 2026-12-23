@@ -17,7 +17,7 @@ public class CustomAdvancedCondition extends CustomCondition {
         this.advanced = str3;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomCondition
+    @Override
     public boolean areConditionsMet(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("archetype")) {
             if (this.advanced.isEmpty()) {

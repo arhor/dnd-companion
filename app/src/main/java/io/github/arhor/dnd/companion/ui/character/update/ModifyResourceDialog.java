@@ -19,18 +19,17 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class ModifyResourceDialog extends DialogFragment {
-    private final TextWatcher healthChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.ModifyResourceDialog.2
-        @Override // android.text.TextWatcher
+    private final TextWatcher healthChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 ModifyResourceDialog.this.resourceChange = Integer.parseInt(charSequence.toString());
@@ -39,8 +38,8 @@ public class ModifyResourceDialog extends DialogFragment {
             }
         }
     };
-    private final View.OnClickListener plusMinusClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyResourceDialog.3
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener plusMinusClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             int i = view.getId() == ModifyResourceDialog.this.resourcePlus.getId() ? 1 : -1;
             ModifyResourceDialog.this.resourceChange += i;
@@ -53,8 +52,8 @@ public class ModifyResourceDialog extends DialogFragment {
             ModifyResourceDialog.this.resource_change_editText.setSelection(ModifyResourceDialog.this.resource_change_editText.getText().length());
         }
     };
-    private final View.OnClickListener resourceClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyResourceDialog.4
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener resourceClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             if (ModifyResourceDialog.this.maxValue > 0) {
                 if (view.getId() == ModifyResourceDialog.this.resourceMax.getId()) {
@@ -90,7 +89,7 @@ public class ModifyResourceDialog extends DialogFragment {
     EditText resource_change_editText;
     TextView resource_title_textView;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_resource_dialog, null);
@@ -135,8 +134,8 @@ public class ModifyResourceDialog extends DialogFragment {
         this.resourceMax.setOnClickListener(this.resourceClickListener);
         this.resourceUse.setOnClickListener(this.resourceClickListener);
         this.resourceRegain.setOnClickListener(this.resourceClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyResourceDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 ModifyResourceDialog.this.changeResource();
             }
@@ -144,7 +143,6 @@ public class ModifyResourceDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateCurrentResourceButton() {
         if (this.maxValue > 0) {
             this.current_value_textView.setText(Integer.toString(this.currentValue));
@@ -153,7 +151,6 @@ public class ModifyResourceDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeResource() {
         MainActivity mainActivity = (MainActivity) getActivity();
         ResourceEntry resourceEntry = this.resourceEntry;

@@ -198,7 +198,7 @@ public class CustomMenu extends CustomFeature {
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomFeature
+    @Override
     public boolean performFeatureChange(CustomManager customManager) {
         return customManager.showCustomMenu(this);
     }

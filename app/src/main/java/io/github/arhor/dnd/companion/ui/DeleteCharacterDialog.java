@@ -12,7 +12,6 @@ import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class DeleteCharacterDialog extends DialogFragment {
     String characterName;
     int characterNumber;
@@ -21,11 +20,10 @@ public class DeleteCharacterDialog extends DialogFragment {
     boolean backup = false;
     boolean deleting = false;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.delete_character_dialog, (ViewGroup) null);
@@ -35,14 +33,14 @@ public class DeleteCharacterDialog extends DialogFragment {
         this.delete_textView = textView;
         textView.setText("Delete " + this.characterName + "?");
         mainActivity.setTextStyle(this.delete_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_delete, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DeleteCharacterDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_delete, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 DeleteCharacterDialog.this.deleteCharacter();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DeleteCharacterDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 DeleteCharacterDialog.this.cancelDialog();
             }
@@ -50,7 +48,6 @@ public class DeleteCharacterDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void deleteCharacter() {
         this.deleting = true;
         MainActivity mainActivity = (MainActivity) getActivity();
@@ -61,7 +58,7 @@ public class DeleteCharacterDialog extends DialogFragment {
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         DialogInterface.OnDismissListener onDismissListener;
         super.onDismiss(dialogInterface);

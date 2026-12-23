@@ -14,7 +14,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardSkillsDialog extends DialogFragment {
     public int bonus;
     public int chosen_skills;
@@ -38,8 +37,8 @@ public class CreationWizardSkillsDialog extends DialogFragment {
     public int[] beastTigerTotem = {0, 3, 16, 17};
     public int[] knightFighterSkills = {1, 6, 7, 12};
     public int[] displayCode = {1, 9, 4, 0, 14, 5, 10, 15, 6, 11, 7, 12, 16, 17, 8, 2, 3, 13};
-    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardSkillsDialog.2
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (z) {
                 CreationWizardSkillsDialog.this.chosen_skills++;
@@ -64,7 +63,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_skills_dialog, null);
@@ -87,8 +86,8 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         for (int i3 = 0; i3 < 18; i3++) {
             this.skills_checkBox[i3].setOnCheckedChangeListener(this.skillsCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardSkillsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardSkillsDialog.this.setSkills();
             }
@@ -223,7 +222,6 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         return "Persuasion";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSkills() {
         MainActivity mainActivity = (MainActivity) getActivity();
         for (int i = 0; i < 18; i++) {

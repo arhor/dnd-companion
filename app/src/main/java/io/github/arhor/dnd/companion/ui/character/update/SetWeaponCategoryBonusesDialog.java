@@ -26,7 +26,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetWeaponCategoryBonusesDialog extends DialogFragment {
     Spinner attack_or_damage_spinner;
     EditText bonus_editText;
@@ -42,16 +41,16 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
     int rangeCode = 0;
     int handedCode = 0;
     boolean saveChanges = false;
-    private TextWatcher bonusChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponCategoryBonusesDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher bonusChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             try {
@@ -62,12 +61,12 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
             SetWeaponCategoryBonusesDialog.this.globalBonus[SetWeaponCategoryBonusesDialog.this.attackDamageCode][SetWeaponCategoryBonusesDialog.this.handedCode][SetWeaponCategoryBonusesDialog.this.rangeCode] = i4;
         }
     };
-    private AdapterView.OnItemSelectedListener spinnerItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponCategoryBonusesDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private AdapterView.OnItemSelectedListener spinnerItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             SetWeaponCategoryBonusesDialog setWeaponCategoryBonusesDialog = SetWeaponCategoryBonusesDialog.this;
             setWeaponCategoryBonusesDialog.attackDamageCode = setWeaponCategoryBonusesDialog.attack_or_damage_spinner.getSelectedItemPosition();
@@ -80,7 +79,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_category_bonuses_dialog, (ViewGroup) null);
@@ -136,8 +135,8 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         this.attack_or_damage_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.range_type_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.handed_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponCategoryBonusesDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i6) {
                 SetWeaponCategoryBonusesDialog.this.setCategoryBonuses();
             }
@@ -162,7 +161,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
             super(context, i, strArr);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
@@ -170,7 +169,6 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setCategoryBonuses() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (mainActivity != null) {
@@ -185,7 +183,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         DialogInterface.OnDismissListener onDismissListener = this.dismissListener;

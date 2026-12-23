@@ -21,7 +21,6 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CharacterHitDice;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetHitDiceDialog extends DialogFragment {
     boolean additionalHitDieSizes;
     CheckBox additional_hit_dice_checkBox;
@@ -35,16 +34,16 @@ public class SetHitDiceDialog extends DialogFragment {
     int[] hitDieNumber = new int[4];
     int[] hitDieSize = new int[4];
     boolean[] dieChecked = new boolean[3];
-    private TextWatcher hitDiceChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetHitDiceDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher hitDiceChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             int i5 = 0;
@@ -67,15 +66,15 @@ public class SetHitDiceDialog extends DialogFragment {
             }
         }
     };
-    private CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetHitDiceDialog.3
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             SetHitDiceDialog.this.additionalHitDieSizes = z;
             SetHitDiceDialog.this.updateExtraDiceLayouts();
         }
     };
-    private CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetHitDiceDialog.4
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.getId() == SetHitDiceDialog.this.hit_die_checkBox[0].getId()) {
                 SetHitDiceDialog.this.dieChecked[0] = z;
@@ -88,7 +87,7 @@ public class SetHitDiceDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_hit_dice_dialog, (ViewGroup) null);
@@ -140,8 +139,8 @@ public class SetHitDiceDialog extends DialogFragment {
         }
         updateExtraDiceLayouts();
         this.additional_hit_dice_checkBox.setOnCheckedChangeListener(this.additionalHitDiceChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetHitDiceDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i5) {
                 SetHitDiceDialog.this.setName();
             }
@@ -156,7 +155,6 @@ public class SetHitDiceDialog extends DialogFragment {
         this.hit_die_size_editText[i2].setEnabled(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateExtraDiceLayouts() {
         if (this.additionalHitDieSizes) {
             this.extra_dice_layout[0].setVisibility(0);
@@ -201,7 +199,6 @@ public class SetHitDiceDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         int iCount = mainActivity.allData.hitDiceList.count();

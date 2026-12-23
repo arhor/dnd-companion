@@ -34,7 +34,6 @@ public class CustomComplexString extends CustomString {
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomString, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
@@ -69,7 +68,7 @@ public class CustomComplexString extends CustomString {
         }
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomString
+    @Override
     public boolean isEmpty() {
         return this.stringList.size() == 0;
     }

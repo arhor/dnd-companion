@@ -16,7 +16,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class ModifyHitDiceDialog extends DialogFragment {
     RadioGroup hit_dice_radioGroup;
     TextView hit_dice_title_textView;
@@ -26,8 +25,8 @@ public class ModifyHitDiceDialog extends DialogFragment {
     int[] size = {6, 6, 6, 6};
     int[] current = {0, 0, 0, 0};
     int[] max = {0, 0, 0, 0};
-    View.OnClickListener changeDiceListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyHitDiceDialog.2
-        @Override // android.view.View.OnClickListener
+    View.OnClickListener changeDiceListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             int iIntValue = ((Integer) view.getTag()).intValue();
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(ModifyHitDiceDialog.this.hit_dice_radioGroup.getCheckedRadioButtonId()));
@@ -50,8 +49,8 @@ public class ModifyHitDiceDialog extends DialogFragment {
             ModifyHitDiceDialog.this.updateHitDieRadio(iIndexOfChild);
         }
     };
-    private RadioGroup.OnCheckedChangeListener selectDieSizeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyHitDiceDialog.3
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private RadioGroup.OnCheckedChangeListener selectDieSizeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(i));
             ModifyHitDiceDialog.this.use_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] > 0);
@@ -59,7 +58,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_hit_dice_dialog, (ViewGroup) null);
@@ -96,8 +95,8 @@ public class ModifyHitDiceDialog extends DialogFragment {
             }
         }
         this.hit_dice_radioGroup.check(this.die_size_radioButton[0].getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.ModifyHitDiceDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 ModifyHitDiceDialog.this.modifyHitDice();
             }
@@ -112,7 +111,6 @@ public class ModifyHitDiceDialog extends DialogFragment {
         this.die_size_radioButton[i].setText(Integer.toString(this.current[i]) + "d" + Integer.toString(this.size[i]));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void modifyHitDice() {
         MainActivity mainActivity = (MainActivity) getActivity();
         for (int i = 0; i < mainActivity.allData.hitDiceList.count(); i++) {

@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class DefenseFragment extends Fragment {
     DefenseFragment actualPage;
     Button armorButton;
@@ -64,96 +63,96 @@ public class DefenseFragment extends Fragment {
     Button[] deathSavePassButton = new Button[3];
     boolean wrap_mirror = false;
     int wrap_position = -1;
-    private View.OnLongClickListener statsLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.1
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener statsLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(1);
             return false;
         }
     };
-    private View.OnLongClickListener initLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.2
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener initLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(2);
             return false;
         }
     };
-    private View.OnClickListener healthClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.3
-        @Override // android.view.View.OnClickListener
+    private View.OnClickListener healthClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(3);
         }
     };
-    private View.OnLongClickListener healthLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.4
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener healthLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(4);
             return true;
         }
     };
-    private View.OnLongClickListener speedLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.5
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener speedLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(5);
             return false;
         }
     };
-    private View.OnLongClickListener hitDiceLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.6
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener hitDiceLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(6);
             return true;
         }
     };
-    private View.OnClickListener hitDiceClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.7
-        @Override // android.view.View.OnClickListener
+    private View.OnClickListener hitDiceClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(7);
         }
     };
-    private View.OnLongClickListener armorLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.8
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener armorLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(8);
             return false;
         }
     };
-    private View.OnLongClickListener proficiencyLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.9
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener proficiencyLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(9);
             return false;
         }
     };
-    private View.OnLongClickListener nameLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.10
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener nameLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(10);
             return false;
         }
     };
-    private View.OnLongClickListener levelLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.11
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener levelLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(11);
             return false;
         }
     };
-    private View.OnClickListener deathSavesClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.12
-        @Override // android.view.View.OnClickListener
+    private View.OnClickListener deathSavesClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(12);
         }
     };
-    private View.OnLongClickListener deathSavesLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.DefenseFragment.13
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener deathSavesLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(13);
             return true;
         }
     };
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         int i;
         View viewInflate = layoutInflater.inflate(R.layout.def_fragment, viewGroup, false);
@@ -316,12 +315,12 @@ public class DefenseFragment extends Fragment {
         return viewInflate;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onResume() {
         super.onResume();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putBoolean("wrap_mirror", this.wrap_mirror);

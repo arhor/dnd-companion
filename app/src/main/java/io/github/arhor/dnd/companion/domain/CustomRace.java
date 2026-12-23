@@ -21,7 +21,7 @@ public class CustomRace implements Comparable<CustomRace> {
     public boolean noArmor = false;
     public boolean defaultRace = false;
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(CustomRace customRace) {
         if (customRace == null) {
             return 0;

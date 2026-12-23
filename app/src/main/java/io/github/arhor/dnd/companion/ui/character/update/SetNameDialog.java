@@ -16,20 +16,19 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetNameDialog extends DialogFragment {
     TextView label_textView;
     String nameChange;
-    private TextWatcher nameChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetNameDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher nameChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetNameDialog.this.nameChange = charSequence.toString();
@@ -40,7 +39,7 @@ public class SetNameDialog extends DialogFragment {
     };
     EditText name_change_text;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_name_dialog, (ViewGroup) null);
@@ -59,8 +58,8 @@ public class SetNameDialog extends DialogFragment {
         this.name_change_text.setText(this.nameChange);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
         this.name_change_text.requestFocus();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetNameDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetNameDialog.this.setName();
             }
@@ -70,7 +69,6 @@ public class SetNameDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (!mainActivity.allData.noteList.getNote(15).equals(this.nameChange)) {

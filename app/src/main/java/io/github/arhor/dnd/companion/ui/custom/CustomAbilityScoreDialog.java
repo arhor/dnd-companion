@@ -31,18 +31,17 @@ import io.github.arhor.dnd.companion.domain.CharacterCreationManager;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomAbilityScoreDialog extends DialogFragment {
-    public final TextWatcher allStatsChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.3
-        @Override // android.text.TextWatcher
+    public final TextWatcher allStatsChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             try {
@@ -60,8 +59,8 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             }
         }
     };
-    public final RadioGroup.OnCheckedChangeListener scoreMethodChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.4
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public final RadioGroup.OnCheckedChangeListener scoreMethodChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (CustomAbilityScoreDialog.this.method_radioButton[0].getId() == i) {
                 CustomAbilityScoreDialog.this.method = 0;
@@ -127,8 +126,8 @@ public class CustomAbilityScoreDialog extends DialogFragment {
     public int[] buy_array_scores = {8, 8, 8, 8, 8, 8};
     public int point_buy = 27;
     public Random roller = new Random();
-    public View.OnClickListener simpleClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.5
-        @Override // android.view.View.OnClickListener
+    public View.OnClickListener simpleClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             int i = 0;
             int i2 = -1;
@@ -170,8 +169,8 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             CustomAbilityScoreDialog.this.updateStatChoices();
         }
     };
-    public View.OnClickListener buyClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.6
-        @Override // android.view.View.OnClickListener
+    public View.OnClickListener buyClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             int i = -1;
             int i2 = 0;
@@ -222,19 +221,18 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             CustomAbilityScoreDialog.this.updateStatChoices();
         }
     };
-    public View.OnClickListener rollDiceListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.7
-        @Override // android.view.View.OnClickListener
+    public View.OnClickListener rollDiceListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             CustomAbilityScoreDialog.this.rollStats();
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getPointBuyCost(int i) {
         return i > 13 ? 2 : 1;
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_stats_dialog, null);
@@ -376,14 +374,14 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             this.custom_score_editText[i12].addTextChangedListener(this.allStatsChangeListener);
         }
         this.bonusChosen = 0;
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i13) {
                 CustomAbilityScoreDialog.this.changeStats();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomAbilityScoreDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i13) {
                 CustomAbilityScoreDialog.this.goBack();
             }
@@ -395,7 +393,6 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateStatChoices() {
         for (int i = 0; i < 6; i++) {
             int i2 = this.method;
@@ -419,7 +416,6 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void rollStats() {
         for (int i = 0; i < 6; i++) {
             int[] iArr = {this.roller.nextInt(6) + 1, this.roller.nextInt(6) + 1, this.roller.nextInt(6) + 1, this.roller.nextInt(6) + 1};
@@ -454,7 +450,6 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void changeStats() {
         if (this.customManager != null) {
             updateAbilityScores();
@@ -462,7 +457,6 @@ public class CustomAbilityScoreDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         if (this.customManager != null) {
             updateAbilityScores();

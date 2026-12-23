@@ -10,7 +10,6 @@ import androidx.fragment.app.Fragment;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SkillsFragment extends Fragment {
     SkillsFragment actualPage;
     TextView[] ability_mod_textViews = new TextView[5];
@@ -19,15 +18,15 @@ public class SkillsFragment extends Fragment {
     Button[] skillButtons = new Button[18];
     boolean wrap_mirror = false;
     int wrap_position = -1;
-    private View.OnLongClickListener skillLongClickListener = new View.OnLongClickListener() { // from class: io.github.arhor.dnd.companion.ui.SkillsFragment.1
-        @Override // android.view.View.OnLongClickListener
+    private View.OnLongClickListener skillLongClickListener = new View.OnLongClickListener() {
+        @Override
         public boolean onLongClick(View view) {
             ((MainActivity) SkillsFragment.this.getActivity()).onSkillsButtonPress(SkillsFragment.this.getResources().getResourceEntryName(view.getId()), ((Button) view).getText().toString());
             return false;
         }
     };
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         int mod;
         int iFloor;
@@ -96,7 +95,7 @@ public class SkillsFragment extends Fragment {
         return viewInflate;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putBoolean("wrap_mirror", this.wrap_mirror);

@@ -9,7 +9,6 @@ public class CustomStoredString extends CustomString {
     String stored = "";
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomString, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {

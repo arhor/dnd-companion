@@ -24,10 +24,9 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomFeatMenuDialog extends DialogFragment {
-    private final View.OnTouchListener menuTouchListener = new View.OnTouchListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.5
-        @Override // android.view.View.OnTouchListener
+    private final View.OnTouchListener menuTouchListener = new View.OnTouchListener() {
+        @Override
         public boolean onTouch(View view, MotionEvent motionEvent) {
             int id = view.getId() - CustomFeatMenuDialog.this.baseID;
             if (CustomFeatMenuDialog.this.customManager == null || CustomFeatMenuDialog.this.customManager.feats.size() <= id) {
@@ -37,8 +36,8 @@ public class CustomFeatMenuDialog extends DialogFragment {
             return false;
         }
     };
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.6
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (z) {
                 CustomFeatMenuDialog.this.chosenEntries++;
@@ -76,7 +75,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
     public List<String> preselected = null;
     public boolean increaseAbility = false;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         String str;
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -132,28 +131,28 @@ public class CustomFeatMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager.creating) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.1
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomFeatMenuDialog.this.menuFinished();
                 }
             });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.2
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomFeatMenuDialog.this.goBack();
                 }
             });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.3
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomFeatMenuDialog.this.menuFinished();
                 }
             });
             if (this.increaseAbility) {
-                builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomFeatMenuDialog.4
-                    @Override // android.content.DialogInterface.OnClickListener
+                builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() {
+                    @Override
                     public void onClick(DialogInterface dialogInterface, int i3) {
                         CustomFeatMenuDialog.this.chooseAbilityIncrease();
                     }
@@ -179,14 +178,12 @@ public class CustomFeatMenuDialog extends DialogFragment {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void menuFinished() {
         if (this.customManager != null) {
             this.customManager.applyCustomFeatMenuSelections(getSelections());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void chooseAbilityIncrease() {
         CustomManager customManager = this.customManager;
         if (customManager != null) {
@@ -194,7 +191,6 @@ public class CustomFeatMenuDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         if (this.customManager != null) {
             List<String> selections = getSelections();

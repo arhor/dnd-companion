@@ -15,7 +15,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardArchetypeDialog extends DialogFragment {
     public int archetype_choices;
     public String[] archetype_info;
@@ -26,9 +25,8 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
     public int chosen_archetype;
     public int class_code;
     public RadioButton[] archetype_button = new RadioButton[9];
-    public RadioGroup.OnCheckedChangeListener archetypeCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardArchetypeDialog.2
-        /* JADX WARN: Code duplicated, block: B:41:0x0105  */
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener archetypeCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             String str;
             if (i == CreationWizardArchetypeDialog.this.archetype_button[0].getId()) {
@@ -89,7 +87,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_archetype_dialog, null);
@@ -112,8 +110,8 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
         mainActivity.setTextStyle(this.archetype_info_textView, 0);
         setArchetypeLabels();
         this.archetype_radioGroup.check(this.archetype_button[0].getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardArchetypeDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CreationWizardArchetypeDialog.this.setArchetype();
             }
@@ -187,7 +185,6 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setArchetype() {
         String str;
         MainActivity mainActivity = (MainActivity) getActivity();

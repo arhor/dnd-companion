@@ -16,20 +16,19 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetProficiencyDialog extends DialogFragment {
     TextView label_textView;
     int proficiencyBonus;
-    private TextWatcher proficiencyChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetProficiencyDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher proficiencyChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetProficiencyDialog.this.proficiencyBonus = Integer.parseInt(charSequence.toString());
@@ -40,7 +39,7 @@ public class SetProficiencyDialog extends DialogFragment {
     };
     EditText proficiency_editText;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_proficiency_dialog, (ViewGroup) null);
@@ -55,8 +54,8 @@ public class SetProficiencyDialog extends DialogFragment {
         this.proficiencyBonus = i;
         this.proficiency_editText.setText(Integer.toString(i));
         this.proficiency_editText.addTextChangedListener(this.proficiencyChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetProficiencyDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i2) {
                 SetProficiencyDialog.this.setName();
             }
@@ -64,7 +63,6 @@ public class SetProficiencyDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.proficiencyBonus = this.proficiencyBonus;

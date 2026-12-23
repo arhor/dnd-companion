@@ -23,7 +23,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetSpellSettingsDialog extends DialogFragment {
     int abilityMod;
     int abilityModCode;
@@ -57,16 +56,16 @@ public class SetSpellSettingsDialog extends DialogFragment {
     EditText[] spell_slots_editText = new EditText[9];
     TextView[] spell_slots_textView = new TextView[9];
     int[] customSlots = new int[9];
-    private TextWatcher spellSettingsChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetSpellSettingsDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher spellSettingsChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             int i5 = 0;
@@ -97,13 +96,12 @@ public class SetSpellSettingsDialog extends DialogFragment {
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }
     };
-    private AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpellSettingsDialog.3
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        /* JADX WARN: Code duplicated, block: B:12:0x0016  */
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             String str;
             if (i == 0) {
@@ -127,12 +125,12 @@ public class SetSpellSettingsDialog extends DialogFragment {
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }
     };
-    private AdapterView.OnItemSelectedListener spellSlotsItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpellSettingsDialog.4
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+    private AdapterView.OnItemSelectedListener spellSlotsItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+        @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
 
-        @Override // android.widget.AdapterView.OnItemSelectedListener
+        @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             SetSpellSettingsDialog.this.spellSlotsProgression = i;
             if (i < 3) {
@@ -148,7 +146,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_settings_dialog, (ViewGroup) null);
@@ -238,8 +236,8 @@ public class SetSpellSettingsDialog extends DialogFragment {
         this.spell_slots_spinner.setOnItemSelectedListener(this.spellSlotsItemSelectedListener);
         this.ability_spinner.setSelection(this.abilityModCode);
         this.spell_slots_spinner.setSelection(this.spellSlotsProgression);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetSpellSettingsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 SetSpellSettingsDialog.this.setName();
             }
@@ -252,7 +250,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
             super(context, i, i2);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
@@ -260,12 +258,10 @@ public class SetSpellSettingsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getSpellAbilityMod() {
         return ((MainActivity) getActivity()).allData.abilityScores.getMod(this.abilityModCode);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateSpellTextViews() {
         int i = this.proficiencyBonus;
         int i2 = this.abilityMod;
@@ -279,7 +275,6 @@ public class SetSpellSettingsDialog extends DialogFragment {
         this.spell_dc_total_textView.setText(Integer.toString(i4));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.miscSpellAttackBonus = this.miscAttackBonus;

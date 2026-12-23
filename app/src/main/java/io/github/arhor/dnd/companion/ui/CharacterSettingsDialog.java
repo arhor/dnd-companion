@@ -21,7 +21,6 @@ import java.util.ArrayList;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CharacterSettingsDialog extends DialogFragment {
     TextView advanced_settings_title_textView;
     TextView backup_title_textView;
@@ -51,8 +50,8 @@ public class CharacterSettingsDialog extends DialogFragment {
             i++;
         }
     };
-    private View.OnClickListener downArrowClickListener = new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.CharacterSettingsDialog.4
-        @Override // android.view.View.OnClickListener
+    private View.OnClickListener downArrowClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             int i = 0;
             while (i < 5) {
@@ -68,8 +67,8 @@ public class CharacterSettingsDialog extends DialogFragment {
             }
         }
     };
-    private CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.CharacterSettingsDialog.5
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             int i = 0;
             while (i < 5) {
@@ -88,7 +87,6 @@ public class CharacterSettingsDialog extends DialogFragment {
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
@@ -102,7 +100,7 @@ public class CharacterSettingsDialog extends DialogFragment {
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.character_settings_dialog, (ViewGroup) null);
@@ -144,14 +142,14 @@ public class CharacterSettingsDialog extends DialogFragment {
         this.downArrow[4].setEnabled(false);
         this.layout = mainActivity.allData.pagePosition;
         initPageLayouts();
-        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.CharacterSettingsDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CharacterSettingsDialog.this.setPageLayout();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.CharacterSettingsDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i3) {
                 CharacterSettingsDialog.this.cancelDialog();
             }
@@ -172,7 +170,6 @@ public class CharacterSettingsDialog extends DialogFragment {
         updatePageLayouts();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePageLayouts() {
         int i = 0;
         for (int i2 = 0; i2 < 5; i2++) {
@@ -231,7 +228,6 @@ public class CharacterSettingsDialog extends DialogFragment {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPageLayout() {
         int i;
         MainActivity mainActivity = (MainActivity) getActivity();

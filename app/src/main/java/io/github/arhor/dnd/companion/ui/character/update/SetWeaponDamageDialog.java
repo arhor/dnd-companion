@@ -20,7 +20,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetWeaponDamageDialog extends DialogFragment {
     int abilityMod;
     int abilityModCode;
@@ -51,16 +50,16 @@ public class SetWeaponDamageDialog extends DialogFragment {
     int[] damageDieNumber = new int[4];
     int[] damageDieSize = new int[4];
     boolean[] dieChecked = new boolean[3];
-    private TextWatcher weaponDamageChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.3
-        @Override // android.text.TextWatcher
+    private TextWatcher weaponDamageChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             int i4;
             int i5 = 0;
@@ -92,16 +91,16 @@ public class SetWeaponDamageDialog extends DialogFragment {
             SetWeaponDamageDialog.this.updateDamageTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.4
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             SetWeaponDamageDialog.this.add_ability_to_damage = z;
             SetWeaponDamageDialog.this.enableAbilityBox(z);
             SetWeaponDamageDialog.this.updateDamageTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.5
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    private CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.getId() == SetWeaponDamageDialog.this.damage_die_checkBox[0].getId()) {
                 SetWeaponDamageDialog.this.dieChecked[0] = z;
@@ -114,7 +113,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_damage_dialog, (ViewGroup) null);
@@ -224,15 +223,15 @@ public class SetWeaponDamageDialog extends DialogFragment {
         this.weapon_magic_bonus_editText.addTextChangedListener(this.weaponDamageChangeListener);
         this.weapon_misc_bonus_editText.addTextChangedListener(this.weaponDamageChangeListener);
         this.weapon_ability_checkBox.setOnCheckedChangeListener(this.weaponProficiencyChangeListener);
-        this.category_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.1
-            @Override // android.view.View.OnClickListener
+        this.category_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 SetWeaponCategoryBonusesDialog setWeaponCategoryBonusesDialog = new SetWeaponCategoryBonusesDialog();
                 setWeaponCategoryBonusesDialog.attackDamageCode = 1;
                 setWeaponCategoryBonusesDialog.rangeCode = rangeType;
                 setWeaponCategoryBonusesDialog.handedCode = handedType;
-                setWeaponCategoryBonusesDialog.dismissListener = new DialogInterface.OnDismissListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.1.1
-                    @Override // android.content.DialogInterface.OnDismissListener
+                setWeaponCategoryBonusesDialog.dismissListener = new DialogInterface.OnDismissListener() {
+                    @Override
                     public void onDismiss(DialogInterface dialogInterface) {
                         MainActivity mainActivity2 = (MainActivity) SetWeaponDamageDialog.this.getActivity();
                         if (mainActivity2 != null) {
@@ -244,8 +243,8 @@ public class SetWeaponDamageDialog extends DialogFragment {
                 setWeaponCategoryBonusesDialog.show(SetWeaponDamageDialog.this.getFragmentManager(), "category_dialog");
             }
         });
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetWeaponDamageDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i6) {
                 SetWeaponDamageDialog.this.setName();
             }
@@ -253,7 +252,6 @@ public class SetWeaponDamageDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void enableAbilityBox(boolean z) {
         this.weapon_ability_mod_editText.setEnabled(z);
         this.ability_textView.setEnabled(z);
@@ -287,7 +285,6 @@ public class SetWeaponDamageDialog extends DialogFragment {
         return mod;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateDamageTextViews() {
         int i = this.magicDamageBonus + this.miscDamageBonus;
         int i2 = this.categoryDamageBonus;
@@ -306,7 +303,6 @@ public class SetWeaponDamageDialog extends DialogFragment {
         this.weapon_damage_total_textView.setText(strSubstring + Integer.toString(i3));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateExtraDiceLayouts() {
         boolean[] zArr = this.dieChecked;
         if (!zArr[0]) {
@@ -340,7 +336,6 @@ public class SetWeaponDamageDialog extends DialogFragment {
         updateDamageTextViews();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.weaponList.setWeaponDamageBonus(this.weaponNumber, 0, this.magicDamageBonus);

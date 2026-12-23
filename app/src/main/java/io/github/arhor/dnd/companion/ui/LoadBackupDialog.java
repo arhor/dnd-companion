@@ -12,7 +12,6 @@ import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
 
-/* JADX INFO: loaded from: classes.dex */
 public class LoadBackupDialog extends DialogFragment {
     String characterName;
     int characterNumber;
@@ -20,11 +19,10 @@ public class LoadBackupDialog extends DialogFragment {
     DialogInterface.OnDismissListener dismissListener;
     boolean loading = false;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.delete_character_dialog, (ViewGroup) null);
@@ -34,14 +32,14 @@ public class LoadBackupDialog extends DialogFragment {
         this.delete_textView = textView;
         textView.setText("Load Archive of " + this.characterName + "?");
         mainActivity.setTextStyle(this.delete_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.LoadBackupDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 LoadBackupDialog.this.loadBackup();
             }
         });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.LoadBackupDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 LoadBackupDialog.this.cancelDialog();
             }
@@ -49,13 +47,12 @@ public class LoadBackupDialog extends DialogFragment {
         return builder.create();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void loadBackup() {
         this.loading = true;
         ((MainActivity) getActivity()).loadCharacterBackup(this.characterNumber);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         DialogInterface.OnDismissListener onDismissListener;
         super.onDismiss(dialogInterface);

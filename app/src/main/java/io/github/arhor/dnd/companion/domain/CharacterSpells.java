@@ -148,7 +148,6 @@ public class CharacterSpells {
         this.saveData = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int safeParseInt(String str) {
         try {
             return Integer.parseInt(str);
@@ -157,7 +156,6 @@ public class CharacterSpells {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean fullParseBoolean(String str) {
         return Boolean.parseBoolean(str) || safeParseInt(str) > 0;
     }

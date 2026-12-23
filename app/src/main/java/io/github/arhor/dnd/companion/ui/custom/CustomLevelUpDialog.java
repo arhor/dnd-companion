@@ -29,11 +29,10 @@ import io.github.arhor.dnd.companion.domain.CustomClass;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomLevelUpDialog extends DialogFragment {
     public final int baseID = 2153;
-    private final RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomLevelUpDialog.3
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    private final RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == CustomLevelUpDialog.this.multiclass_button.getId()) {
                 CustomLevelUpDialog.this.levelUp_spinner.setVisibility(0);
@@ -51,11 +50,10 @@ public class CustomLevelUpDialog extends DialogFragment {
     public TextView primary_textView;
     public List<CustomClass> classList = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void cancelDialog() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         boolean zAreConditionsMet;
         int size;
@@ -142,15 +140,15 @@ public class CustomLevelUpDialog extends DialogFragment {
             if (!zAreConditionsMet) {
                 this.primary_textView.setVisibility(0);
             }
-            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomLevelUpDialog.1
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i2) {
                     CustomLevelUpDialog.this.levelCharacter();
                 }
             });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomLevelUpDialog.2
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i2) {
                 CustomLevelUpDialog.this.cancelDialog();
             }
@@ -162,7 +160,6 @@ public class CustomLevelUpDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void levelCharacter() {
         if (this.customManager != null) {
             MainActivity mainActivity = (MainActivity) getActivity();
@@ -199,7 +196,7 @@ public class CustomLevelUpDialog extends DialogFragment {
             this.tf = Typeface.create(Typeface.SANS_SERIF, 0);
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(this.tf);
@@ -207,7 +204,6 @@ public class CustomLevelUpDialog extends DialogFragment {
         }
 
         @Override
-        // android.widget.ArrayAdapter, android.widget.BaseAdapter, android.widget.SpinnerAdapter
         public View getDropDownView(int i, View view, ViewGroup viewGroup) {
             View dropDownView = super.getDropDownView(i, view, viewGroup);
             if (CustomLevelUpDialog.this.customManager != null) {

@@ -19,19 +19,18 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class SetHealthDialog extends DialogFragment {
     int healthChange;
-    private TextWatcher healthChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.SetHealthDialog.2
-        @Override // android.text.TextWatcher
+    private TextWatcher healthChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             try {
                 SetHealthDialog.this.healthChange = Integer.parseInt(charSequence.toString());
@@ -46,7 +45,7 @@ public class SetHealthDialog extends DialogFragment {
     TextView hp_textView;
     CheckBox show_death_saves_checkBox;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_health_dialog, (ViewGroup) null);
@@ -67,8 +66,8 @@ public class SetHealthDialog extends DialogFragment {
         this.show_death_saves_checkBox.setChecked(mainActivity.allData.showDeathSaves);
         this.hp_change_text.setText(Integer.toString(this.healthChange));
         this.hp_change_text.addTextChangedListener(this.healthChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.SetHealthDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 SetHealthDialog.this.setHealth();
             }
@@ -87,7 +86,6 @@ public class SetHealthDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setHealth() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (mainActivity.allData.maxHealth != this.healthChange) {

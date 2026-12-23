@@ -14,7 +14,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardWarlockPatronDialog extends DialogFragment {
     public TextView choose_patron_textView;
     public boolean continue_wizard;
@@ -22,8 +21,8 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
     public TextView patron_info_textView;
     public RadioGroup patron_radioGroup;
     public RadioButton[] patron_button = new RadioButton[4];
-    public RadioGroup.OnCheckedChangeListener patronCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockPatronDialog.2
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener patronCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == CreationWizardWarlockPatronDialog.this.patron_button[0].getId()) {
                 CreationWizardWarlockPatronDialog.this.patron_info = "Gain access to fey spells\nBriefly charm or frighten nearby creatures";
@@ -38,7 +37,7 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_warlock_patron_dialog, null);
@@ -61,8 +60,8 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
         mainActivity.setTextStyle(this.patron_button[2], 0);
         mainActivity.setTextStyle(this.patron_button[3], 0);
         mainActivity.setTextStyle(this.patron_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardWarlockPatronDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 CreationWizardWarlockPatronDialog.this.setPatron();
             }
@@ -73,7 +72,6 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPatron() {
         String str;
         MainActivity mainActivity = (MainActivity) getActivity();

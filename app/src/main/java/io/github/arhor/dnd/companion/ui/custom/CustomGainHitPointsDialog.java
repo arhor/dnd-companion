@@ -22,18 +22,17 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomGainHitPointsDialog extends DialogFragment {
-    private final TextWatcher hitPointsChangeListener = new TextWatcher() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.7
-        @Override // android.text.TextWatcher
+    private final TextWatcher hitPointsChangeListener = new TextWatcher() {
+        @Override
         public void afterTextChanged(Editable editable) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             CustomGainHitPointsDialog.this.calculateHitPoints();
         }
@@ -65,7 +64,7 @@ public class CustomGainHitPointsDialog extends DialogFragment {
     public int preselectedHitDie = -11;
     public int preselectedMiscBonus = -11;
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.level_up_hp_dialog, null);
@@ -126,20 +125,20 @@ public class CustomGainHitPointsDialog extends DialogFragment {
             this.misc_bonus_editText.setText(Integer.toString(this.miscStartingValue));
         }
         calculateHitPoints();
-        this.max_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.1
-            @Override // android.view.View.OnClickListener
+        this.max_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 CustomGainHitPointsDialog.this.setHitDieToMax();
             }
         });
-        this.average_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.2
-            @Override // android.view.View.OnClickListener
+        this.average_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 CustomGainHitPointsDialog.this.setHitDieToAverage();
             }
         });
-        this.roll_button.setOnClickListener(new View.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.3
-            @Override // android.view.View.OnClickListener
+        this.roll_button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 CustomGainHitPointsDialog.this.setHitDieToRandom();
             }
@@ -148,21 +147,21 @@ public class CustomGainHitPointsDialog extends DialogFragment {
         this.con_mod_editText.addTextChangedListener(this.hitPointsChangeListener);
         this.misc_bonus_editText.addTextChangedListener(this.hitPointsChangeListener);
         if (this.levelUp) {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.4
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomGainHitPointsDialog.this.updateHitPoints();
                 }
             });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.5
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomGainHitPointsDialog.this.updateHitPoints();
                 }
             });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.custom.CustomGainHitPointsDialog.6
-                @Override // android.content.DialogInterface.OnClickListener
+            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
+                @Override
                 public void onClick(DialogInterface dialogInterface, int i3) {
                     CustomGainHitPointsDialog.this.goBack();
                 }
@@ -175,22 +174,18 @@ public class CustomGainHitPointsDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setHitDieToMax() {
         this.hit_die_editText.setText(Integer.toString(this.hitDieSize));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setHitDieToAverage() {
         this.hit_die_editText.setText(Integer.toString((this.hitDieSize + 2) / 2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setHitDieToRandom() {
         this.hit_die_editText.setText(Integer.toString(this.roller.nextInt(this.hitDieSize) + 1));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void calculateHitPoints() {
         int hitDieValue = this.oldHitPoints + getHitDieValue();
         try {
@@ -242,7 +237,6 @@ public class CustomGainHitPointsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateHitPoints() {
         CustomManager customManager = this.customManager;
         if (customManager != null) {
@@ -250,7 +244,6 @@ public class CustomGainHitPointsDialog extends DialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void goBack() {
         CustomManager customManager = this.customManager;
         if (customManager != null) {

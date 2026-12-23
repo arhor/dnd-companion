@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CustomData {
     public static String divider = "⊠";
     public static String separator = "⊟";

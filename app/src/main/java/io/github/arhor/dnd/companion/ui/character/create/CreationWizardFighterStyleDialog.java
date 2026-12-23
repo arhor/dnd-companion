@@ -17,7 +17,6 @@ import java.util.List;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-/* JADX INFO: loaded from: classes.dex */
 public class CreationWizardFighterStyleDialog extends DialogFragment {
     public RadioButton archery_button;
     public TextView choose_style_textView;
@@ -32,8 +31,8 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
     public RadioGroup style_radioGroup;
     public RadioButton two_button;
     public RadioButton[] style_button = new RadioButton[6];
-    public RadioGroup.OnCheckedChangeListener fightingStyleCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFighterStyleDialog.2
-        @Override // android.widget.RadioGroup.OnCheckedChangeListener
+    public RadioGroup.OnCheckedChangeListener fightingStyleCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
+        @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             if (i == CreationWizardFighterStyleDialog.this.two_button.getId()) {
                 CreationWizardFighterStyleDialog.this.style_info = "Add ability modifier to off-hand damage";
@@ -52,7 +51,7 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         }
     };
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_fighter_style_dialog, null);
@@ -115,8 +114,8 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         mainActivity.setTextStyle(this.protection_button, 0);
         mainActivity.setTextStyle(this.two_button, 0);
         mainActivity.setTextStyle(this.style_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() { // from class: io.github.arhor.dnd.companion.ui.creationwizard.CreationWizardFighterStyleDialog.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i4) {
                 CreationWizardFighterStyleDialog.this.setStyle();
             }
@@ -127,7 +126,6 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setStyle() {
         String str;
         int i;
