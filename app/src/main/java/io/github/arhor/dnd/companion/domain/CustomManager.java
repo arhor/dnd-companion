@@ -7,8 +7,6 @@ import android.view.ContextThemeWrapper;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
-import org.json.JSONObject;
-
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -44,7 +42,6 @@ public class CustomManager extends CustomListContainer {
     public Stack<FeatureTracker> featureStack;
     public FragmentActivity fragmentActivity;
     public CustomListContainer hardcodedLists;
-    public JSONObject importedObject;
     public boolean initialized;
     public int prelevelConMod;
     public int prelevelMiscHPMod;
@@ -119,14 +116,14 @@ public class CustomManager extends CustomListContainer {
         showCustomDuplicateDialog();
     }
 
-    public void replaceDuplicate(boolean z, boolean z2) {
-        if (this.duplicateLists.repeat) {
-            this.duplicateLists.repeat = false;
-            while (!this.duplicateLists.isEmpty()) {
-                replaceDuplicate(z, true);
+    public void replaceDuplicate(boolean z2) {
+        if (duplicateLists.repeat) {
+            duplicateLists.repeat = false;
+            while (!duplicateLists.isEmpty()) {
+                replaceDuplicate(true);
             }
         } else {
-            this.duplicateLists.removeFirstCustomObject();
+            duplicateLists.removeFirstCustomObject();
             if (z2) {
                 return;
             }
@@ -145,8 +142,8 @@ public class CustomManager extends CustomListContainer {
             .setTitle("Duplicate Custom " + strArr[firstCode])
             .setMessage(duplicateLists.getFirstName() + " already exists")
             .setMultiChoiceItems(charSequenceArr, null, (dialogInterface, i, z) -> duplicateLists.repeat = z)
-            .setPositiveButton("Replace", (dialogInterface, i) -> replaceDuplicate(true, false))
-            .setNegativeButton("Skip", (dialogInterface, i) -> replaceDuplicate(false, false))
+            .setPositiveButton("Replace", (dialogInterface, i) -> replaceDuplicate(false))
+            .setNegativeButton("Skip", (dialogInterface, i) -> replaceDuplicate(false))
             .create()
             .show();
     }
@@ -637,16 +634,15 @@ public class CustomManager extends CustomListContainer {
         processFeatureStack();
     }
 
-    public boolean addArchetypeFeaturesForActiveClassToStack() {
+    public void addArchetypeFeaturesForActiveClassToStack() {
         List<CustomFeature> featuresForLevel;
         CustomArchetype customArchetypeByName = getCustomArchetypeByName(this.characterData.getArchetypeNameForClass(this.activeClass), this.activeClass);
         int classLevel = getCharacter().customData.getClassLevel(this.activeClass);
         getCharacter().updateCasterLevel();
         if (customArchetypeByName == null || classLevel <= 0 || (featuresForLevel = getFeaturesForLevel(customArchetypeByName.levels, classLevel)) == null || featuresForLevel.isEmpty()) {
-            return false;
+            return;
         }
         pushFeatureListToStack(featuresForLevel);
-        return true;
     }
 
     public void finishLevelUpProcess() {
@@ -1098,7 +1094,7 @@ public class CustomManager extends CustomListContainer {
         return false;
     }
 
-    public boolean showCustomAlertDialog(CustomFeatureDialog customFeatureDialog) {
+    public void showCustomAlertDialog(CustomFeatureDialog customFeatureDialog) {
         FragmentManager supportFragmentManager = this.fragmentActivity.getSupportFragmentManager();
         CustomAlertDialog customAlertDialog = new CustomAlertDialog();
         customAlertDialog.customManager = this;
@@ -1106,16 +1102,15 @@ public class CustomManager extends CustomListContainer {
         if (this.creationManager.creating) {
             List<MenuTracker> currentMenuList = this.creationManager.getCurrentMenuList();
             if (currentMenuList == null) {
-                return false;
+                return;
             }
             if (this.creationManager.menuCount < currentMenuList.size() && currentMenuList.get(this.creationManager.menuCount).menuName.equalsIgnoreCase(customFeatureDialog.text) && currentMenuList.get(this.creationManager.menuCount).selections.size() == 1 && this.creationManager.menuCount < this.creationManager.targetMenu) {
                 applyCustomAlertDialogChoice(customFeatureDialog, Boolean.parseBoolean(currentMenuList.get(this.creationManager.menuCount).selections.get(0)));
-                return true;
+                return;
             }
             customAlertDialog.creation = true;
         }
         customAlertDialog.show(supportFragmentManager, "custom_alert_dialog");
-        return false;
     }
 
     public void showCustomAbilityScoreImprovementDialog() {
