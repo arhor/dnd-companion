@@ -80,15 +80,14 @@ public class CharacterResources {
         return this.data.get(iFindResource).value;
     }
 
-    public boolean setValue(int i, int i2) {
+    public void setValue(int i, int i2) {
         this.saveData = true;
         int iFindResource = findResource(i);
         if (iFindResource < 0) {
             this.data.add(new Resource(i, i2));
-            return false;
+            return;
         }
         this.data.get(iFindResource).value = i2;
-        return true;
     }
 
     public int getRemaining(int i) {
@@ -99,14 +98,13 @@ public class CharacterResources {
         return this.data.get(iFindResource).remaining;
     }
 
-    public boolean setRemaining(int i, int i2) {
+    public void setRemaining(int i, int i2) {
         int iFindResource = findResource(i);
         if (iFindResource < 0) {
-            return false;
+            return;
         }
         this.saveData = true;
         this.data.get(iFindResource).remaining = i2;
-        return true;
     }
 
     public boolean setRemainingToMax(int i) {
@@ -182,18 +180,17 @@ public class CharacterResources {
         return true;
     }
 
-    public boolean setOffenseResourceIfNotUsed(int i, int i2) {
+    public void setOffenseResourceIfNotUsed(int i, int i2) {
         if (i < 0 || i > 2) {
-            return false;
+            return;
         }
         int[] iArr = this.offense;
         int i3 = iArr[i];
         if (i3 != 0 && i3 < 1000) {
-            return false;
+            return;
         }
         this.saveData = true;
         iArr[i] = i2;
-        return true;
     }
 
     public boolean setOffenseResourceWithRemaining(int i, int i2, int i3) {
