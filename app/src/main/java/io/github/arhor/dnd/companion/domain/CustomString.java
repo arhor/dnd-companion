@@ -2,7 +2,6 @@ package io.github.arhor.dnd.companion.domain;
 
 import android.util.Log;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public class CustomString extends CustomFeature {

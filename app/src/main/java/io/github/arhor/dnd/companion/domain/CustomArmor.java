@@ -38,8 +38,7 @@ public class CustomArmor implements Comparable<CustomArmor> {
             customArmor.type = 2;
         }
         Object objOpt = jSONObject.opt("cost");
-        if (objOpt instanceof JSONObject) {
-            JSONObject jSONObject2 = (JSONObject) objOpt;
+        if (objOpt instanceof JSONObject jSONObject2) {
             customArmor.cp = jSONObject2.optInt("cp");
             customArmor.sp = jSONObject2.optInt("sp");
             customArmor.ep = jSONObject2.optInt("ep");
@@ -54,7 +53,7 @@ public class CustomArmor implements Comparable<CustomArmor> {
         if (objOpt2 instanceof String) {
             customArmor.stealth = ((String) objOpt2).equalsIgnoreCase("true");
         } else if (objOpt2 instanceof Boolean) {
-            customArmor.stealth = ((Boolean) objOpt2).booleanValue();
+            customArmor.stealth = (Boolean) objOpt2;
         }
         customArmor.weight = jSONObject.optString("weight");
         customArmor.properties = jSONObject.optString("properties");

@@ -12,7 +12,7 @@ public class CustomAdvancedBooleanFeature extends CustomFeature {
         CustomAdvancedBooleanFeature customAdvancedBooleanFeature = new CustomAdvancedBooleanFeature();
         customAdvancedBooleanFeature.name = str;
         if (obj instanceof Boolean) {
-            customAdvancedBooleanFeature.booleanValue = new CustomCondition(Boolean.toString(((Boolean) obj).booleanValue()), "");
+            customAdvancedBooleanFeature.booleanValue = new CustomCondition(Boolean.toString((Boolean) obj), "");
             return customAdvancedBooleanFeature;
         }
         if (obj instanceof String) {

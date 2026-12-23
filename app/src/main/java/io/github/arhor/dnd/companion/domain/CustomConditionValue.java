@@ -28,7 +28,7 @@ public class CustomConditionValue extends CustomCondition {
         int i = 0;
         String[] strArr = {"add", "subtract", "multiply", "divide", "power", "modulo"};
         if (obj instanceof Integer) {
-            return new CustomConditionValue(Integer.toString(((Integer) obj).intValue()));
+            return new CustomConditionValue(Integer.toString((Integer) obj));
         }
         if (obj instanceof String) {
             return new CustomConditionValue((String) obj);
@@ -75,7 +75,7 @@ public class CustomConditionValue extends CustomCondition {
             if (objOpt5 instanceof Integer) {
                 CustomConditionValue customConditionValue = new CustomConditionValue();
                 customConditionValue.name = "customspellslots";
-                customConditionValue.value = ((Integer) objOpt5).intValue();
+                customConditionValue.value = (Integer) objOpt5;
                 return customConditionValue;
             }
             if (objOpt5 instanceof String) {
