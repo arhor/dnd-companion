@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomStringListFeature extends CustomFeature {
-    List<String> stringList = new ArrayList();
+    List<String> stringList = new ArrayList<>();
 
     @Override
     public JSONObject getCustomFeatureAsJSON() {

@@ -100,8 +100,8 @@ public class CustomWeaponSelectDialog extends DialogFragment {
     Spinner weapon_type_spinner;
     int unarmedDieNumber = 1;
     int unarmedDieSize = 1;
-    List<List<CustomWeapon>> weaponLists = new ArrayList();
-    List<CustomWeapon> useUnarmedDamage = new ArrayList();
+    List<List<CustomWeapon>> weaponLists = new ArrayList<>();
+    List<CustomWeapon> useUnarmedDamage = new ArrayList<>();
     boolean firstRun = true;
     int typeRestriction = 0;
     int rangeRestriction = 0;
@@ -139,10 +139,10 @@ public class CustomWeaponSelectDialog extends DialogFragment {
         setType(this.weapon_damage_info_textView, 0);
         setType(this.weapon_range_info_textView, 0);
         setType(this.weapon_properties_info_textView, 0);
-        this.weaponLists.add(new ArrayList());
-        this.weaponLists.add(new ArrayList());
-        this.weaponLists.add(new ArrayList());
-        this.weaponLists.add(new ArrayList());
+        this.weaponLists.add(new ArrayList<>());
+        this.weaponLists.add(new ArrayList<>());
+        this.weaponLists.add(new ArrayList<>());
+        this.weaponLists.add(new ArrayList<>());
         if (this.customManager != null) {
             for (int i = 0; i < this.customManager.weapons.size(); i++) {
                 int type = this.customManager.weapons.get(i).getType();
@@ -271,7 +271,7 @@ public class CustomWeaponSelectDialog extends DialogFragment {
         if (this.weapon_radioGroup.getCheckedRadioButtonId() == this.custom_radio.getId()) {
             mainActivity.allData.weaponList.addWeapon();
         } else {
-            ArrayList arrayList = new ArrayList();
+            ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(this.weapon_name);
             this.customManager.setStartingWeapons(arrayList);
         }

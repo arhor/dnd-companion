@@ -54,8 +54,8 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
         this.spinnerTwo = viewInflate.findViewById(R.id.variant2_spinner);
         mainActivity.setTextStyle(this.title, 1);
         this.raceCode = mainActivity.allData.raceCode;
-        this.variantList = new ArrayList();
-        this.detailList = new ArrayList();
+        this.variantList = new ArrayList<>();
+        this.detailList = new ArrayList<>();
         if (this.raceCode == 6) {
             this.spinnerTwo.setVisibility(8);
             this.variantList.add("Two Bonus Skills");
@@ -83,7 +83,7 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
             this.detailList.add("Thaumaturgy, burning hands at 3rd lvl, darkness at 5th");
             this.detailList.add("Fly: 30 feet");
         }
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         this.abilityList = arrayList;
         arrayList.add("+2 Charisma");
         this.abilityList.add("+2 Dexterity");

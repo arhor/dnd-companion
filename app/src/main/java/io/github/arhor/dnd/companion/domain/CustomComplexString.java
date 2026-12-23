@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomComplexString extends CustomString {
-    List<CustomString> stringList = new ArrayList();
+    List<CustomString> stringList = new ArrayList<>();
 
     public static CustomComplexString parseObjectIntoCustomComplexString(Object obj) {
         CustomComplexString customComplexString = new CustomComplexString();

@@ -84,17 +84,17 @@ public class CustomClass implements Comparable<CustomClass> {
     }
 
     public boolean importCustomClassAsJSONObject(JSONObject jSONObject) throws JSONException {
-        this.armor = new ArrayList();
-        this.weapons = new ArrayList();
-        this.tools = new ArrayList();
-        this.languages = new ArrayList();
-        this.equipment = new ArrayList();
+        this.armor = new ArrayList<>();
+        this.weapons = new ArrayList<>();
+        this.tools = new ArrayList<>();
+        this.languages = new ArrayList<>();
+        this.equipment = new ArrayList<>();
         this.multiclassAbilities = new CustomAndCondition();
-        this.multiclassArmor = new ArrayList();
-        this.multiclassWeapons = new ArrayList();
-        this.multiclassTools = new ArrayList();
-        this.multiclassLanguages = new ArrayList();
-        this.levels = new ArrayList();
+        this.multiclassArmor = new ArrayList<>();
+        this.multiclassWeapons = new ArrayList<>();
+        this.multiclassTools = new ArrayList<>();
+        this.multiclassLanguages = new ArrayList<>();
+        this.levels = new ArrayList<>();
         try {
             if (jSONObject.length() == 1 && jSONObject.has("license")) {
                 return true;
@@ -157,7 +157,7 @@ public class CustomClass implements Comparable<CustomClass> {
             }
             JSONArray jSONArrayOptJSONArray = jSONObject.optJSONArray("saveproficiencies");
             if (jSONArrayOptJSONArray != null) {
-                ArrayList arrayList = new ArrayList();
+                ArrayList<String> arrayList = new ArrayList<>();
                 for (int i4 = 0; i4 < jSONArrayOptJSONArray.length(); i4++) {
                     arrayList.add(jSONArrayOptJSONArray.getString(i4).toLowerCase());
                 }
@@ -173,7 +173,7 @@ public class CustomClass implements Comparable<CustomClass> {
             }
             JSONArray jSONArrayOptJSONArray2 = jSONObject.optJSONArray("classskills");
             if (jSONArrayOptJSONArray2 != null) {
-                ArrayList arrayList2 = new ArrayList();
+                ArrayList<String> arrayList2 = new ArrayList<>();
                 for (int i6 = 0; i6 < jSONArrayOptJSONArray2.length(); i6++) {
                     arrayList2.add(jSONArrayOptJSONArray2.getString(i6).toLowerCase());
                 }
@@ -205,7 +205,7 @@ public class CustomClass implements Comparable<CustomClass> {
                 this.multiclassSkillCount = jSONObjectOptJSONObject.optInt("skillcount");
                 JSONArray jSONArrayOptJSONArray3 = jSONObjectOptJSONObject.optJSONArray("saveproficiencies");
                 if (jSONArrayOptJSONArray3 != null) {
-                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList<String> arrayList3 = new ArrayList<>();
                     for (int i8 = 0; i8 < jSONArrayOptJSONArray3.length(); i8++) {
                         arrayList3.add(jSONArrayOptJSONArray3.getString(i8).toLowerCase());
                     }
@@ -221,7 +221,7 @@ public class CustomClass implements Comparable<CustomClass> {
                 }
                 JSONArray jSONArrayOptJSONArray4 = jSONObjectOptJSONObject.optJSONArray("skillproficiencies");
                 if (jSONArrayOptJSONArray4 != null) {
-                    ArrayList arrayList4 = new ArrayList();
+                    ArrayList<String> arrayList4 = new ArrayList<>();
                     for (int i10 = 0; i10 < jSONArrayOptJSONArray4.length(); i10++) {
                         arrayList4.add(jSONArrayOptJSONArray4.getString(i10).toLowerCase());
                     }
@@ -295,7 +295,7 @@ public class CustomClass implements Comparable<CustomClass> {
                 jSONObject.put("saveproficiencies", jSONArray2);
             }
             if (this.classSkills.size() > 0) {
-                ArrayList arrayList = new ArrayList(this.classSkills);
+                ArrayList<String> arrayList = new ArrayList<>(this.classSkills);
                 Collections.sort(arrayList);
                 jSONObject.put("classskills", new JSONArray((Collection) arrayList));
             }
@@ -342,7 +342,7 @@ public class CustomClass implements Comparable<CustomClass> {
                 jSONObject2.put("saveproficiencies", jSONArray3);
             }
             if (this.multiclassSkills.size() > 0) {
-                ArrayList arrayList2 = new ArrayList(this.multiclassSkills);
+                ArrayList<String> arrayList2 = new ArrayList<>(this.multiclassSkills);
                 Collections.sort(arrayList2);
                 jSONObject2.put("skillproficiencies", new JSONArray((Collection) arrayList2));
             }
@@ -381,9 +381,9 @@ public class CustomClass implements Comparable<CustomClass> {
     }
 
     public List<List<String>> parseStringLists(JSONObject jSONObject, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<List<String>> arrayList = new ArrayList<>();
         for (String str : strArr) {
-            ArrayList arrayList2 = new ArrayList();
+            ArrayList<String> arrayList2 = new ArrayList<>();
             Object objOpt = jSONObject.opt(str);
             if (objOpt instanceof JSONArray jSONArray) {
                 for (int i = 0; i < jSONArray.length(); i++) {
@@ -395,7 +395,7 @@ public class CustomClass implements Comparable<CustomClass> {
                     }
                 }
             } else if (objOpt instanceof String) {
-                arrayList2.add(objOpt);
+                arrayList2.add((String) objOpt);
             }
             arrayList.add(arrayList2);
         }

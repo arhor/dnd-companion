@@ -294,10 +294,10 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             i5 = i6;
         }
         this.ability_names = getResources().getStringArray(R.array.ability_array);
-        this.abilityCheckboxList = new ArrayList();
-        this.combinedAbilityList = new ArrayList();
+        this.abilityCheckboxList = new ArrayList<>();
+        this.combinedAbilityList = new ArrayList<>();
         if (this.customManager != null) {
-            ArrayList arrayList = new ArrayList();
+            ArrayList<AbilityScoreBonus> arrayList = new ArrayList<>();
             arrayList.addAll(this.customManager.getCreationRace().getAbilityScores());
             if (this.customManager.getCreationSubrace() != null) {
                 arrayList.addAll(this.customManager.getCreationSubrace().getAbilityScores());
@@ -409,7 +409,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
     }
 
     private List<List<Integer>> getCheckboxSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<List<Integer>> arrayList = new ArrayList<>();
         if (this.customManager != null) {
             for (int i = 0; i < this.abilityCheckboxList.size(); i++) {
                 arrayList.add(this.abilityCheckboxList.get(i).getSelections());

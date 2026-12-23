@@ -164,8 +164,8 @@ public class NewWeaponDialog extends DialogFragment {
         iArr3[0] = R.array.martial_melee_weapon_names;
         iArr3[1] = R.array.martial_ranged_weapon_names;
         this.unarmedFeat = mainActivity.allData.featCode.contains(38);
-        this.finesse_weapons = new ArrayList();
-        this.monk_weapons = new ArrayList();
+        this.finesse_weapons = new ArrayList<>();
+        this.monk_weapons = new ArrayList<>();
         this.finesse_weapons.add("Dagger");
         this.finesse_weapons.add("Dart");
         this.finesse_weapons.add("Rapier");

@@ -62,10 +62,10 @@ public class CustomFeatMenuDialog extends DialogFragment {
     public LinearLayout menu_layout;
     public TextView menu_title_textView;
     public int baseID = 9224;
-    public List<CheckBox> checkBoxList = new ArrayList();
-    public List<CheckBox> replacementCheckBoxList = new ArrayList();
-    public List<CheckBox> notEligible = new ArrayList();
-    public List<String> previousSelections = new ArrayList();
+    public List<CheckBox> checkBoxList = new ArrayList<>();
+    public List<CheckBox> replacementCheckBoxList = new ArrayList<>();
+    public List<CheckBox> notEligible = new ArrayList<>();
+    public List<String> previousSelections = new ArrayList<>();
     public int chosenEntries = 0;
     public int totalSelections = 1;
     public List<String> preselected = null;
@@ -87,7 +87,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
             str = "";
         } else {
             this.previousSelections = customManager.getCharacter().customData.feats;
-            ArrayList arrayList = new ArrayList();
+            ArrayList<CheckBox> arrayList = new ArrayList<>();
             for (int i = 0; i < this.customManager.feats.size(); i++) {
                 CheckBox checkBox = new CheckBox(viewInflate.getContext());
                 checkBox.setId(this.baseID + i);
@@ -151,7 +151,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
     }
 
     private List<String> getSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         if (this.customManager != null) {
             for (int size = this.checkBoxList.size() - 1; size >= 0; size--) {
                 if (this.checkBoxList.get(size).isChecked() && !this.replacementCheckBoxList.contains(this.checkBoxList.get(size))) {

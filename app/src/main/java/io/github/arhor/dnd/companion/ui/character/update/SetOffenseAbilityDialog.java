@@ -211,8 +211,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
     int spendableCode;
     RadioButton spendable_button;
     RadioButton static_button;
-    List<String> resourceNames = new ArrayList();
-    List<ResourceEntry> entryList = new ArrayList();
+    List<String> resourceNames = new ArrayList<>();
+    List<ResourceEntry> entryList = new ArrayList<>();
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {

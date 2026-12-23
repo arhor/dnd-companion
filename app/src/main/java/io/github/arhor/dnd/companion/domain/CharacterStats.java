@@ -23,7 +23,7 @@ public class CharacterStats {
     public CharacterStats(String str) {
         this.separator = (char) 8864;
         if (str != null) {
-            ArrayList arrayList = new ArrayList(Arrays.asList(str.split(String.valueOf(this.separator))));
+            ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(String.valueOf(this.separator))));
             if (arrayList.size() == 19) {
                 this.scores = new int[6];
                 this.saves = new boolean[6];

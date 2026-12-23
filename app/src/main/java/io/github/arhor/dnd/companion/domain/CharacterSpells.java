@@ -37,9 +37,9 @@ public class CharacterSpells {
         this.progression = 0;
         this.caster_level = 0;
         this.hide_cantrips = false;
-        this.spells_known = new ArrayList();
+        this.spells_known = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            this.spells_known.add(new ArrayList());
+            this.spells_known.add(new ArrayList<>());
         }
         setSpellsPerLevel();
         this.saveData = true;
@@ -58,33 +58,33 @@ public class CharacterSpells {
         this.show_level = new boolean[10];
         this.custom_slots = new int[9];
         this.custom_restore_on_rest = new int[9];
-        this.spells_known = new ArrayList();
+        this.spells_known = new ArrayList<>();
         for (int i2 = 0; i2 < 10; i2++) {
-            this.spells_known.add(new ArrayList());
+            this.spells_known.add(new ArrayList<>());
         }
         if (str != null) {
-            ArrayList arrayList = new ArrayList(Arrays.asList(str.split(String.valueOf(this.separator))));
+            ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(String.valueOf(this.separator))));
             if (arrayList.size() > 0) {
                 if (arrayList.get(0).equals("v1.1") && arrayList.size() == 9) {
-                    ArrayList arrayList2 = new ArrayList(Arrays.asList(((String) arrayList.get(1)).split(this.subdivider)));
+                    ArrayList<String> arrayList2 = new ArrayList<>(Arrays.asList(arrayList.get(1).split(this.subdivider)));
                     if (arrayList2.size() == 10) {
                         for (int i3 = 0; i3 < 10; i3++) {
                             this.remaining[i3] = safeParseInt((String) arrayList2.get(i3));
                         }
                     }
-                    ArrayList arrayList3 = new ArrayList(Arrays.asList(((String) arrayList.get(2)).split(this.subdivider)));
+                    ArrayList<String> arrayList3 = new ArrayList<>(Arrays.asList(arrayList.get(2).split(this.subdivider)));
                     if (arrayList3.size() == 10) {
                         for (int i4 = 0; i4 < 10; i4++) {
                             this.show_level[i4] = fullParseBoolean((String) arrayList3.get(i4));
                         }
                     }
-                    ArrayList arrayList4 = new ArrayList(Arrays.asList(((String) arrayList.get(3)).split(this.subdivider)));
+                    ArrayList<String> arrayList4 = new ArrayList<>(Arrays.asList(arrayList.get(3).split(this.subdivider)));
                     if (arrayList4.size() == 9) {
                         for (int i5 = 0; i5 < 9; i5++) {
                             this.custom_slots[i5] = safeParseInt((String) arrayList4.get(i5));
                         }
                     }
-                    ArrayList arrayList5 = new ArrayList(Arrays.asList(((String) arrayList.get(4)).split(this.subdivider)));
+                    ArrayList<String> arrayList5 = new ArrayList<>(Arrays.asList(arrayList.get(4).split(this.subdivider)));
                     if (arrayList5.size() == 9) {
                         for (int i6 = 0; i6 < 9; i6++) {
                             this.custom_restore_on_rest[i6] = safeParseInt((String) arrayList5.get(i6));
@@ -93,9 +93,9 @@ public class CharacterSpells {
                     this.progression = safeParseInt((String) arrayList.get(5));
                     this.caster_level = safeParseInt((String) arrayList.get(6));
                     this.hide_cantrips = fullParseBoolean((String) arrayList.get(7));
-                    ArrayList arrayList6 = new ArrayList(Arrays.asList(((String) arrayList.get(8)).split(this.subdivider)));
+                    ArrayList<String> arrayList6 = new ArrayList<>(Arrays.asList(arrayList.get(8).split(this.subdivider)));
                     while (i < arrayList6.size()) {
-                        ArrayList arrayList7 = new ArrayList(Arrays.asList(((String) arrayList6.get(i)).split(this.spelldivider)));
+                        ArrayList<String> arrayList7 = new ArrayList<>(Arrays.asList(arrayList6.get(i).split(this.spelldivider)));
                         if (arrayList7.size() == 9) {
                             Spell spell = new Spell(arrayList7);
                             if (!spell.name.isEmpty()) {
@@ -119,7 +119,7 @@ public class CharacterSpells {
                     this.progression = safeParseInt((String) arrayList.get(29));
                     this.caster_level = safeParseInt((String) arrayList.get(30));
                     this.hide_cantrips = fullParseBoolean((String) arrayList.get(31));
-                    List listSubList = arrayList.subList(32, arrayList.size());
+                    List<String> listSubList = arrayList.subList(32, arrayList.size());
                     int i10 = 0;
                     while (i10 <= listSubList.size() - 9) {
                         int i11 = i10 + 9;
@@ -140,9 +140,9 @@ public class CharacterSpells {
         this.progression = 0;
         this.caster_level = 0;
         this.hide_cantrips = false;
-        this.spells_known = new ArrayList();
+        this.spells_known = new ArrayList<>();
         while (i < 10) {
-            this.spells_known.add(new ArrayList());
+            this.spells_known.add(new ArrayList<>());
             i++;
         }
         this.saveData = true;

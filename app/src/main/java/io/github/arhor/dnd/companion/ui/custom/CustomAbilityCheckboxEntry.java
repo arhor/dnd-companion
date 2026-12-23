@@ -128,7 +128,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
                 }
             } else if (singleBonus == 0 || singleBonus == -9994) {
                 if (singleBonus == -9994) {
-                    ArrayList arrayList = new ArrayList();
+                    ArrayList<String> arrayList = new ArrayList<>();
                     for (int i2 = 0; i2 < 6; i2++) {
                         String str2 = this.abilityScoreBonus.bonus[i2] + " " + strArr[i2];
                         if (this.abilityScoreBonus.bonus[i2] > 0) {
@@ -171,7 +171,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     }
 
     public List<Integer> getSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<Integer> arrayList = new ArrayList<>();
         if (this.abilityScoreBonus.choices > 0) {
             for (int i = 0; i < 6; i++) {
                 if (this.abilityCheckbox[i].isChecked()) {

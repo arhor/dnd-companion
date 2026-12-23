@@ -144,7 +144,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
     }
 
     private List<String> getSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         if (this.customManager != null && this.menuData != null) {
             for (int i = 0; i < this.checkBoxList.size(); i++) {
                 if (this.checkBoxList.get(i).isChecked() && this.checkBoxList.get(i).isEnabled()) {

@@ -13,14 +13,14 @@ public class CustomAndCondition extends CustomCondition {
     List<CustomCondition> conditions;
 
     public CustomAndCondition() {
-        this.conditions = new ArrayList();
+        this.conditions = new ArrayList<>();
     }
 
     public CustomAndCondition(CustomAndCondition customAndCondition) {
         this.name = customAndCondition.name;
         this.text = customAndCondition.text;
         this.value = customAndCondition.value;
-        this.conditions = new ArrayList(customAndCondition.conditions);
+        this.conditions = new ArrayList<>(customAndCondition.conditions);
     }
 
     public static CustomAndCondition parseObjectIntoCustomAndCondition(Object obj) {

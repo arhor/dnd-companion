@@ -315,9 +315,9 @@ public class SetACDialog extends DialogFragment {
     }
 
     private void setArmorNames() {
-        this.lightNames = new ArrayList();
-        this.mediumNames = new ArrayList();
-        this.heavyNames = new ArrayList();
+        this.lightNames = new ArrayList<>();
+        this.mediumNames = new ArrayList<>();
+        this.heavyNames = new ArrayList<>();
         for (int i = 0; i < this.lightArmor.size(); i++) {
             this.lightNames.add(this.lightArmor.get(i).getCapitalizedName());
         }

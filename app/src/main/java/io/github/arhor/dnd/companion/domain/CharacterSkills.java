@@ -209,7 +209,7 @@ public class CharacterSkills {
     }
 
     public List<String> getListOfProficientSkills() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < 18; i++) {
             if (getSkill(i)) {
                 arrayList.add(skillNames[i]);

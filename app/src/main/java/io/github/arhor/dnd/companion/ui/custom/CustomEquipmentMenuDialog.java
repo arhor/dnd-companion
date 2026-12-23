@@ -68,11 +68,11 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
     public TextView menu_title_textView;
     public int baseID = 3163;
     public int baseStep = 817;
-    public List<CheckBox> checkBoxList = new ArrayList();
-    public List<CheckBox> replacementCheckBoxList = new ArrayList();
-    public List<CheckBox> notEligible = new ArrayList();
-    public List<RadioGroup> radioGroupList = new ArrayList();
-    public List<List<Button>> buttonList = new ArrayList();
+    public List<CheckBox> checkBoxList = new ArrayList<>();
+    public List<CheckBox> replacementCheckBoxList = new ArrayList<>();
+    public List<CheckBox> notEligible = new ArrayList<>();
+    public List<RadioGroup> radioGroupList = new ArrayList<>();
+    public List<List<Button>> buttonList = new ArrayList<>();
     public List<Integer> preselected = null;
     public List<String> prebuttons = null;
 
@@ -117,7 +117,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
             int i3 = 0;
             int i4 = 0;
             while (i3 < this.customClass.equipment.size()) {
-                ArrayList arrayList = new ArrayList();
+                ArrayList<Button> arrayList = new ArrayList<>();
                 int i5 = this.baseID + (this.baseStep * i3);
                 boolean zMeetsEquipmentRequirements = meetsEquipmentRequirements(this.customClass.equipment.get(i3));
                 if (this.customClass.equipment.get(i3) instanceof WeaponEquipment) {
@@ -319,7 +319,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
     }
 
     private List<Integer> getSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<Integer> arrayList = new ArrayList<>();
         for (int i = 0; i < this.radioGroupList.size(); i++) {
             if (this.radioGroupList.get(i) == null) {
                 arrayList.add(-1);
@@ -338,7 +338,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
     }
 
     private List<String> getWeaponChoices() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         for (int i = 0; i < this.buttonList.size(); i++) {
             for (int i2 = 0; i2 < this.buttonList.get(i).size(); i2++) {
                 arrayList.add(this.buttonList.get(i).get(i2).getText().toString());
