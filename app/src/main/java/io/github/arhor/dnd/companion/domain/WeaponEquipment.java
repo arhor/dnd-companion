@@ -10,45 +10,37 @@ import org.json.JSONObject;
 public class WeaponEquipment extends ArmorEquipment {
     String range = "";
 
-    public static WeaponEquipment parseJSONObjectIntoWeaponEquipment(JSONObject jSONObject) {
-        boolean z;
-        if (jSONObject == null) {
+    public static WeaponEquipment parseJSONObjectIntoWeaponEquipment(JSONObject obj) {
+        if (obj == null) {
             return null;
         }
-        WeaponEquipment weaponEquipment = new WeaponEquipment();
-        weaponEquipment.showOnlyIfProficient = jSONObject.optBoolean("checkforproficiency");
+        boolean z1 = false;
         boolean z2 = true;
-        weaponEquipment.quantity = jSONObject.optInt("quantity", 1);
-        Object objOpt = jSONObject.opt(CustomClass.NAME);
-        if (objOpt instanceof String str) {
-            if (!str.isEmpty()) {
-                weaponEquipment.name = str;
-                return weaponEquipment;
-            }
+        WeaponEquipment equipment = new WeaponEquipment();
+        equipment.showOnlyIfProficient = obj.optBoolean("checkforproficiency");
+        equipment.quantity = obj.optInt("quantity", 1);
+
+        if (obj.opt("name") instanceof String name && !name.isEmpty()) {
+            equipment.name = name;
+            return equipment;
         }
-        Object objOpt2 = jSONObject.opt("type");
-        if (objOpt2 instanceof String str2) {
-            if (str2.isEmpty()) {
-                z = false;
+
+        if (obj.opt("type") instanceof String type && !type.isEmpty()) {
+            equipment.type = type;
+            z1 = true;
+        }
+
+        if (obj.opt("range") instanceof String range) {
+            if (range.isEmpty()) {
+                z2 = z1;
             } else {
-                weaponEquipment.type = str2;
-                z = true;
+                equipment.range = range;
             }
         } else {
-            z = false;
-        }
-        Object objOpt3 = jSONObject.opt("range");
-        if (objOpt3 instanceof String str3) {
-            if (str3.isEmpty()) {
-                z2 = z;
-            } else {
-                weaponEquipment.range = str3;
-            }
-        } else {
-            z2 = z;
+            z2 = z1;
         }
         if (z2) {
-            return weaponEquipment;
+            return equipment;
         }
         return null;
     }
