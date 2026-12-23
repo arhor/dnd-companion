@@ -93,16 +93,16 @@ public class SetHitDiceDialog extends DialogFragment {
         int i = 0;
         while (i < 4) {
             int i2 = i + 1;
-            this.hit_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_amount_editText", "id", getActivity().getPackageName()));
+            this.hit_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_amount_editText", "id", getActivity().getPackageName()));
             this.hit_die_number_editText[i].addTextChangedListener(this.hitDiceChangeListener);
             mainActivity.setTextStyle(this.hit_die_number_editText[i], 0);
-            this.hit_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_size_editText", "id", getActivity().getPackageName()));
+            this.hit_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_size_editText", "id", getActivity().getPackageName()));
             this.hit_die_size_editText[i].addTextChangedListener(this.hitDiceChangeListener);
             mainActivity.setTextStyle(this.hit_die_size_editText[i], 0);
-            this.hit_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i2) + "_d_textView", "id", getActivity().getPackageName()));
+            this.hit_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_d_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.hit_die_d_textView[i], 0);
             if (i < 3) {
-                this.hit_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("hit_die" + Integer.toString(i + 2) + "_checkBox", "id", getActivity().getPackageName()));
+                this.hit_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("hit_die" + (i + 2) + "_checkBox", "id", getActivity().getPackageName()));
                 this.hit_die_checkBox[i].setOnCheckedChangeListener(this.extraHitDieChangeListener);
                 mainActivity.setTextStyle(this.hit_die_checkBox[i], 0);
             }

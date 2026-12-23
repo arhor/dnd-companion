@@ -170,21 +170,21 @@ public class CharacterSkills {
         }
         String str = "";
         for (int i = 0; i < 19; i++) {
-            str = str + Boolean.toString(this.skills[i]) + this.separator;
+            str = str + this.skills[i] + this.separator;
         }
         for (int i2 = 0; i2 < 19; i2++) {
-            str = str + Integer.toString(this.bonus[i2]) + this.separator;
+            str = str + this.bonus[i2] + this.separator;
         }
         for (int i3 = 0; i3 < 19; i3++) {
-            str = str + Boolean.toString(this.double_proficiency[i3]) + this.separator;
+            str = str + this.double_proficiency[i3] + this.separator;
         }
         for (int i4 = 0; i4 < 19; i4++) {
-            str = str + Boolean.toString(this.half[i4]) + this.separator;
+            str = str + this.half[i4] + this.separator;
         }
         for (int i5 = 0; i5 < 18; i5++) {
-            str = str + Boolean.toString(this.round_up[i5]) + this.separator;
+            str = str + this.round_up[i5] + this.separator;
         }
-        return str + Boolean.toString(this.round_up[18]);
+        return str + this.round_up[18];
     }
 
     private int safeParseInt(String str) {

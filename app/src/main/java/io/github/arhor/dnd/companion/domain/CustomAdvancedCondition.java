@@ -28,9 +28,6 @@ public class CustomAdvancedCondition extends CustomCondition {
         if (!this.name.equalsIgnoreCase("classfeature")) {
             return true;
         }
-        if (this.advanced.isEmpty()) {
-            return customManager.getCharacter().hasClassFeature(this.text);
-        }
         return customManager.getCharacter().hasClassFeature(this.text);
     }
 

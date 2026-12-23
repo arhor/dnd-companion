@@ -18,15 +18,12 @@ public class CustomComplexString extends CustomString {
             customComplexString.addCustomString(CustomString.parseObjectIntoCustomString(obj));
         } else if (obj instanceof JSONArray jSONArray) {
             int i = 0;
-            while (true) {
-                if (i >= jSONArray.length()) {
-                    break;
-                }
+            while (i < jSONArray.length()) {
                 customComplexString.addCustomString(CustomString.parseObjectIntoCustomString(jSONArray.opt(i)));
                 i++;
             }
         }
-        if (customComplexString.stringList.size() > 0) {
+        if (!customComplexString.stringList.isEmpty()) {
             return customComplexString;
         }
         Log.i("Parse Complex String", "NULL");
@@ -70,6 +67,6 @@ public class CustomComplexString extends CustomString {
 
     @Override
     public boolean isEmpty() {
-        return this.stringList.size() == 0;
+        return this.stringList.isEmpty();
     }
 }

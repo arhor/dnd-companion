@@ -308,11 +308,7 @@ public class Character {
                     }
                     return 3;
                 }
-                if (i3 != 1) {
-                    if (i < 2) {
-                        i = 2;
-                    }
-                } else if (i < 2) {
+                if (i < 2) {
                     i = 2;
                 }
                 i2++;

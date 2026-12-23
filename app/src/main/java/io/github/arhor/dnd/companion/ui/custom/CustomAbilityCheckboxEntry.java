@@ -137,7 +137,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
                         arrayList.add(str2);
                     }
                     while (i < arrayList.size()) {
-                        if (str.length() > 0) {
+                        if (!str.isEmpty()) {
                             str = str + ", ";
                             if (i == arrayList.size() - 1) {
                                 str = str + "or ";
@@ -154,7 +154,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
             String str3 = "";
             while (i < 6) {
                 if (this.abilityScoreBonus.bonus[i] != 0 && this.abilityScoreBonus.bonus[i] != -9994) {
-                    if (str3.length() > 0) {
+                    if (!str3.isEmpty()) {
                         str3 = str3 + ", ";
                     }
                     str3 = str3 + (this.abilityScoreBonus.bonus[i] > 0 ? "+" : "") + this.abilityScoreBonus.bonus[i] + " " + strArr[i];

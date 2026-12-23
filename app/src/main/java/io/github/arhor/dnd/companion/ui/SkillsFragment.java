@@ -33,9 +33,9 @@ public class SkillsFragment extends Fragment {
         int i = 0;
         while (i < 18) {
             int i2 = i + 1;
-            this.skillTextViews[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("skills" + Integer.toString(i2) + "_text", "id", getActivity().getPackageName()));
+            this.skillTextViews[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("skills" + i2 + "_text", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.skillTextViews[i], 0);
-            this.skillButtons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("skills" + Integer.toString(i2) + "_btn", "id", getActivity().getPackageName()));
+            this.skillButtons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("skills" + i2 + "_btn", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.skillButtons[i], 0);
             this.skillButtons[i].setOnLongClickListener(this.skillLongClickListener);
             i = i2;

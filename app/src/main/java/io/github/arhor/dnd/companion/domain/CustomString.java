@@ -53,18 +53,6 @@ public class CustomString extends CustomFeature {
         return getCustomFeatureAsJSON();
     }
 
-    @Override
-    public JSONObject getCustomFeatureAsJSON() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put(this.name, this.text);
-            return jSONObject;
-        } catch (JSONException e) {
-            Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
-        }
-    }
-
     public String getString(CustomManager customManager) {
         if (this.name.equalsIgnoreCase("string")) {
             return this.text;

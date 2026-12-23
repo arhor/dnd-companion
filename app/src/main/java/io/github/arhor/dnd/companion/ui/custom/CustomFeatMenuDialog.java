@@ -93,7 +93,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
                 checkBox.setId(this.baseID + i);
                 checkBox.setText(this.customManager.feats.get(i).getName());
                 checkBox.setHeight(iApplyDimension);
-                if (this.previousSelections.size() > 0 && this.previousSelections.contains(this.customManager.feats.get(i).name)) {
+                if (!this.previousSelections.isEmpty() && this.previousSelections.contains(this.customManager.feats.get(i).name)) {
                     checkBox.setChecked(true);
                     this.replacementCheckBoxList.add(checkBox);
                     checkBox.setEnabled(false);
@@ -178,7 +178,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
     public void goBack() {
         if (this.customManager != null) {
             List<String> selections = getSelections();
-            if (selections.size() > 0) {
+            if (!selections.isEmpty()) {
                 this.customManager.creationManager.addFeatMenuSelection(selections.get(0), true);
             }
             this.customManager.goBackToLastCreationStep();

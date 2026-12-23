@@ -23,7 +23,6 @@ import androidx.fragment.app.DialogFragment;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CustomManager;

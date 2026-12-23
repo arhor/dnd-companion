@@ -127,16 +127,16 @@ public class SetWeaponDamageDialog extends DialogFragment {
         int i = 0;
         while (i < 4) {
             int i2 = i + 1;
-            this.damage_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_amount_editText", "id", getActivity().getPackageName()));
+            this.damage_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_amount_editText", "id", getActivity().getPackageName()));
             this.damage_die_number_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
             mainActivity.setTextStyle(this.damage_die_number_editText[i], 0);
-            this.damage_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_size_editText", "id", getActivity().getPackageName()));
+            this.damage_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_size_editText", "id", getActivity().getPackageName()));
             this.damage_die_size_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
             mainActivity.setTextStyle(this.damage_die_size_editText[i], 0);
-            this.damage_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i2) + "_d_textView", "id", getActivity().getPackageName()));
+            this.damage_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_d_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.damage_die_d_textView[i], 0);
             if (i < 3) {
-                this.damage_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + Integer.toString(i + 2) + "_checkBox", "id", getActivity().getPackageName()));
+                this.damage_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + (i + 2) + "_checkBox", "id", getActivity().getPackageName()));
                 this.damage_die_checkBox[i].setOnCheckedChangeListener(this.extraDamageDieChangeListener);
                 mainActivity.setTextStyle(this.damage_die_checkBox[i], 0);
             }
@@ -281,12 +281,12 @@ public class SetWeaponDamageDialog extends DialogFragment {
         }
         String strSubstring = "";
         for (int i4 = 0; i4 < this.totalDamageDice; i4++) {
-            strSubstring = strSubstring + Integer.toString(this.damageDieNumber[i4]) + "d" + Integer.toString(this.damageDieSize[i4]) + "+";
+            strSubstring = strSubstring + this.damageDieNumber[i4] + "d" + this.damageDieSize[i4] + "+";
         }
         if (i3 < 0) {
             strSubstring = strSubstring.substring(0, strSubstring.length() - 1);
         }
-        this.weapon_damage_total_textView.setText(strSubstring + Integer.toString(i3));
+        this.weapon_damage_total_textView.setText(strSubstring + i3);
     }
 
     public void updateExtraDiceLayouts() {

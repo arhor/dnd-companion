@@ -621,7 +621,7 @@ public class MainActivity extends AppCompatActivity {
                         totalGlobalDamageBonusForWeaponTypes += weapon.getDieNumber(i5);
                     }
                 }
-                if (totalGlobalDamageBonusForWeaponTypes <= 0 && (strSubstring.length() > 0)) {
+                if (totalGlobalDamageBonusForWeaponTypes <= 0 && (!strSubstring.isEmpty())) {
                     strSubstring = new StringBuilder(strSubstring.substring(0, strSubstring.length() - 1));
                 }
                 if (totalGlobalDamageBonusForWeaponTypes != 0) {
@@ -1863,11 +1863,7 @@ public class MainActivity extends AppCompatActivity {
         }
         if (z) {
             String levelString2 = this.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
-            if (i != 3) {
-                i4 = 4;
-            } else {
-                i4 = 4;
-            }
+            i4 = 4;
             if (i == 10) {
                 i4++;
             }
@@ -1877,11 +1873,7 @@ public class MainActivity extends AppCompatActivity {
             if (this.allData.featCode.contains(39)) {
                 i4 += 2;
             }
-            if (stringArray != null) {
-                str = "";
-            } else {
-                str = "";
-            }
+            str = "";
             if (stringArray2 != null) {
                 i13 = i3 - 1;
                 if (!stringArray2[i13].isEmpty()) {
@@ -1890,13 +1882,8 @@ public class MainActivity extends AppCompatActivity {
             }
             setCasterLevel();
             if (i3 == 1) {
-                if (i == 0) {
-                    characterMulticlassProficiencies(i);
-                    characterWizardStartingFeatureSelections(i);
-                } else {
-                    characterMulticlassProficiencies(i);
-                    characterWizardStartingFeatureSelections(i);
-                }
+                characterMulticlassProficiencies(i);
+                characterWizardStartingFeatureSelections(i);
                 if (i == 2) {
                     characterMulticlassProficiencies(i);
                     FragmentManager supportFragmentManager25 = getSupportFragmentManager();
@@ -2861,7 +2848,6 @@ public class MainActivity extends AppCompatActivity {
             i3 = 4;
             str3 = "20/60";
             i4 = 1;
-            i4 = 1;
         } else {
             i4 = 2;
             if (str == "Greataxe") {
@@ -2936,8 +2922,8 @@ public class MainActivity extends AppCompatActivity {
                 str3 = "5 feet";
                 i3 = 6;
             }
-            i4 = 1;
         }
+        i4 = 1;
         if (i4 != 0) {
             this.allData.weaponList.addWeapon(str, str3, i4, i2, i4, i3);
         }

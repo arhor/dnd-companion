@@ -348,7 +348,7 @@ public class OffenseFragment extends Fragment {
                         totalGlobalDamageBonusForWeaponTypes += weapon.getDieNumber(i3);
                     }
                 }
-                if (totalGlobalDamageBonusForWeaponTypes <= 0 && strSubstring.length() > 0) {
+                if (totalGlobalDamageBonusForWeaponTypes <= 0 && !strSubstring.isEmpty()) {
                     strSubstring = strSubstring.substring(0, strSubstring.length() - 1);
                 }
                 if (totalGlobalDamageBonusForWeaponTypes != 0) {

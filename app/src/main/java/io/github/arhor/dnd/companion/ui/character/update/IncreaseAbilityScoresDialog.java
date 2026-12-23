@@ -118,7 +118,7 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
 
     private void setAbilityScoreText() {
         for (int i = 0; i < 6; i++) {
-            this.ability_scores_textView[i].setText(Integer.toString(this.ability_scores[i]) + "  (" + Integer.toString((this.ability_scores[i] / 2) - 5) + ")");
+            this.ability_scores_textView[i].setText(this.ability_scores[i] + "  (" + ((this.ability_scores[i] / 2) - 5) + ")");
         }
     }
 

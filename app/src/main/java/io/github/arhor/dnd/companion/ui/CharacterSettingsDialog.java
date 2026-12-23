@@ -116,13 +116,13 @@ public class CharacterSettingsDialog extends DialogFragment {
         int i = 0;
         while (i < 5) {
             int i2 = i + 1;
-            this.pageLayout[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("page_layout" + Integer.toString(i2) + "_checkBox", "id", getActivity().getPackageName()));
+            this.pageLayout[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("page_layout" + i2 + "_checkBox", "id", getActivity().getPackageName()));
             this.pageLayout[i].setOnCheckedChangeListener(this.pageCheckedChangeListener);
             mainActivity.setTextStyle(this.pageLayout[i], 0);
-            this.upArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_up" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
+            this.upArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_up" + i2 + "_button", "id", getActivity().getPackageName()));
             this.upArrow[i].setOnClickListener(this.upArrowClickListener);
             mainActivity.setTextStyle(this.upArrow[i], 0);
-            this.downArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_down" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
+            this.downArrow[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("page_layout_down" + i2 + "_button", "id", getActivity().getPackageName()));
             this.downArrow[i].setOnClickListener(this.downArrowClickListener);
             mainActivity.setTextStyle(this.downArrow[i], 0);
             i = i2;

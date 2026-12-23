@@ -126,11 +126,11 @@ public class SetStatsDialog extends DialogFragment {
         int i = 0;
         while (i < 6) {
             int i2 = i + 1;
-            this.score_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("score" + Integer.toString(i2) + "_textView", "id", getActivity().getPackageName()));
+            this.score_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("score" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.score_textView[i], 0);
-            this.bonus_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("bonus" + Integer.toString(i2) + "_textView", "id", getActivity().getPackageName()));
+            this.bonus_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("bonus" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.bonus_textView[i], 0);
-            this.save_bonus_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("save_bonus" + Integer.toString(i2) + "_editText", "id", getActivity().getPackageName()));
+            this.save_bonus_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("save_bonus" + i2 + "_editText", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.save_bonus_editText[i], 0);
             i = i2;
         }

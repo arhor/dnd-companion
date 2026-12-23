@@ -44,7 +44,7 @@ public class CustomArchetype extends CustomClass {
             if (this.spellcastingAbility >= 0 && this.spellcastingAbility < 6) {
                 jSONObject.put("spellcastingability", abilityStrings[this.spellcastingAbility]);
             }
-            if (this.levels.size() > 0) {
+            if (!this.levels.isEmpty()) {
                 JSONObject jSONObject2 = new JSONObject();
                 JSONArray jSONArray = null;
                 for (int i = 0; i < this.levels.size(); i++) {

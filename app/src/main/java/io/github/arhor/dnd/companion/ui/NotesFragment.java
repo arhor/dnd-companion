@@ -180,14 +180,14 @@ public class NotesFragment extends Fragment {
         int i = 0;
         while (i < 15) {
             int i2 = i + 1;
-            this.notes_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("notes" + Integer.toString(i2) + "_editText", "id", getActivity().getPackageName()));
+            this.notes_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("notes" + i2 + "_editText", "id", getActivity().getPackageName()));
             if (!this.wrap_mirror) {
                 this.notes_editText[i].addTextChangedListener(this.notesChangeListener);
                 this.notes_editText[i].setOnClickListener(this.notesClickListener);
             } else {
                 this.notes_editText[i].setKeyListener(null);
             }
-            this.notes_buttons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("notes" + Integer.toString(i2) + "_button", "id", getActivity().getPackageName()));
+            this.notes_buttons[i] = (Button) viewInflate.findViewById(getResources().getIdentifier("notes" + i2 + "_button", "id", getActivity().getPackageName()));
             this.main.setTextStyle(this.notes_editText[i], 0);
             this.main.setTextStyle(this.notes_buttons[i], 1);
             i = i2;
@@ -195,14 +195,14 @@ public class NotesFragment extends Fragment {
         int i3 = 0;
         while (i3 < 5) {
             int i4 = i3 + 1;
-            this.currency_editText[i3] = (EditText) viewInflate.findViewById(getResources().getIdentifier("currency" + Integer.toString(i4) + "_editText", "id", getActivity().getPackageName()));
+            this.currency_editText[i3] = (EditText) viewInflate.findViewById(getResources().getIdentifier("currency" + i4 + "_editText", "id", getActivity().getPackageName()));
             if (!this.wrap_mirror) {
                 this.currency_editText[i3].addTextChangedListener(this.currencyChangeListener);
                 this.currency_editText[i3].setOnClickListener(this.notesClickListener);
             } else {
                 this.notes_editText[i3].setKeyListener(null);
             }
-            this.currency_buttons[i3] = (Button) viewInflate.findViewById(getResources().getIdentifier("currency" + Integer.toString(i4) + "_button", "id", getActivity().getPackageName()));
+            this.currency_buttons[i3] = (Button) viewInflate.findViewById(getResources().getIdentifier("currency" + i4 + "_button", "id", getActivity().getPackageName()));
             this.main.setTextStyle(this.currency_editText[i3], 0);
             this.main.setTextStyle(this.currency_buttons[i3], 1);
             i3 = i4;

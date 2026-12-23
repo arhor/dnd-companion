@@ -199,16 +199,16 @@ public class DefenseFragment extends Fragment {
         int i3 = 0;
         while (i3 < 6) {
             int i4 = i3 + 1;
-            this.labelTexts[i3] = (TextView) viewInflate.findViewById(getResources().getIdentifier("stat_name" + Integer.toString(i4) + "_textView", "id", getActivity().getPackageName()));
+            this.labelTexts[i3] = (TextView) viewInflate.findViewById(getResources().getIdentifier("stat_name" + i4 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.labelTexts[i3], 1);
             int i5 = i3 + 6;
-            this.labelTexts[i5] = (TextView) viewInflate.findViewById(getResources().getIdentifier("score_label" + Integer.toString(i4) + "_textView", "id", getActivity().getPackageName()));
+            this.labelTexts[i5] = (TextView) viewInflate.findViewById(getResources().getIdentifier("score_label" + i4 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.labelTexts[i5], 2);
             int i6 = i3 + 12;
-            this.labelTexts[i6] = (TextView) viewInflate.findViewById(getResources().getIdentifier("modifier_label" + Integer.toString(i4) + "_textView", "id", getActivity().getPackageName()));
+            this.labelTexts[i6] = (TextView) viewInflate.findViewById(getResources().getIdentifier("modifier_label" + i4 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.labelTexts[i6], 2);
             int i7 = i3 + 18;
-            this.labelTexts[i7] = (TextView) viewInflate.findViewById(getResources().getIdentifier("save_label" + Integer.toString(i4) + "_textView", "id", getActivity().getPackageName()));
+            this.labelTexts[i7] = (TextView) viewInflate.findViewById(getResources().getIdentifier("save_label" + i4 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.labelTexts[i7], 2);
             i3 = i4;
         }
@@ -318,10 +318,10 @@ public class DefenseFragment extends Fragment {
         String str;
         if (i == 1) {
             this.hitDiceButton.setTextSize(0, this.hitDiceText_oneDie);
-            str = Integer.toString(iArr[0]) + "d" + Integer.toString(iArr2[0]);
+            str = iArr[0] + "d" + iArr2[0];
         } else if (i == 2) {
             this.hitDiceButton.setTextSize(0, this.hitDiceText_twoDice);
-            str = Integer.toString(iArr[0]) + "d" + Integer.toString(iArr2[0]) + "\n" + Integer.toString(iArr[1]) + "d" + Integer.toString(iArr2[1]);
+            str = iArr[0] + "d" + iArr2[0] + "\n" + iArr[1] + "d" + iArr2[1];
         } else if (i == 3) {
             int i2 = iArr[0];
             int i3 = iArr[1];
@@ -334,7 +334,7 @@ public class DefenseFragment extends Fragment {
             } else {
                 this.hitDiceButton.setTextSize(0, this.hitDiceText_manyDice);
             }
-            str = Integer.toString(iArr[0]) + "d" + Integer.toString(iArr2[0]) + "\n" + Integer.toString(iArr[1]) + "d" + Integer.toString(iArr2[1]) + " " + Integer.toString(iArr[2]) + "d" + Integer.toString(iArr2[2]);
+            str = iArr[0] + "d" + iArr2[0] + "\n" + iArr[1] + "d" + iArr2[1] + " " + iArr[2] + "d" + iArr2[2];
         } else {
             int i6 = iArr[0];
             int i7 = iArr[1];
@@ -347,7 +347,7 @@ public class DefenseFragment extends Fragment {
             } else {
                 this.hitDiceButton.setTextSize(0, this.hitDiceText_manyDice);
             }
-            str = Integer.toString(iArr[0]) + "d" + Integer.toString(iArr2[0]) + " " + Integer.toString(iArr[1]) + "d" + Integer.toString(iArr2[1]) + "\n" + Integer.toString(iArr[2]) + "d" + Integer.toString(iArr2[2]) + " " + Integer.toString(iArr[3]) + "d" + Integer.toString(iArr2[3]);
+            str = iArr[0] + "d" + iArr2[0] + " " + iArr[1] + "d" + iArr2[1] + "\n" + iArr[2] + "d" + iArr2[2] + " " + iArr[3] + "d" + iArr2[3];
         }
         this.hitDiceButton.setText(str);
     }

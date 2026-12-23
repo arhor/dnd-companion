@@ -163,11 +163,11 @@ public class SetSpellSettingsDialog extends DialogFragment {
         int i = 0;
         while (i < 9) {
             int i2 = i + 1;
-            this.spell_slots_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + Integer.toString(i2) + "_editText", "id", getActivity().getPackageName()));
+            this.spell_slots_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_editText", "id", getActivity().getPackageName()));
             this.spell_slots_editText[i].setText(Integer.toString(mainActivity.allData.spellList.getCustomSlots(i)));
             this.spell_slots_editText[i].addTextChangedListener(this.spellSettingsChangeListener);
             mainActivity.setTextStyle(this.spell_slots_editText[i], 0);
-            this.spell_slots_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + Integer.toString(i2) + "_textView", "id", getActivity().getPackageName()));
+            this.spell_slots_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.spell_slots_textView[i], 0);
             i = i2;
         }

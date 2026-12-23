@@ -181,15 +181,15 @@ public class CharacterStats {
         }
         String str = "";
         for (int i = 0; i < 6; i++) {
-            str = str + Integer.toString(this.scores[i]) + this.separator;
+            str = str + this.scores[i] + this.separator;
         }
         for (int i2 = 0; i2 < 6; i2++) {
-            str = str + Boolean.toString(this.saves[i2]) + this.separator;
+            str = str + this.saves[i2] + this.separator;
         }
         for (int i3 = 0; i3 < 6; i3++) {
-            str = str + Integer.toString(this.save_bonus[i3]) + this.separator;
+            str = str + this.save_bonus[i3] + this.separator;
         }
-        return str + Integer.toString(this.abilityToAllSaves);
+        return str + this.abilityToAllSaves;
     }
 
     private int safeParseInt(String str) {

@@ -94,7 +94,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
                 checkBox.setId(this.baseID + this.skillList.indexOf(this.alphabeticalSkillList.get(i2)));
                 checkBox.setText(this.alphabeticalSkillList.get(i2));
                 checkBox.setHeight(iApplyDimension);
-                if (this.previousSelections.size() > 0 && this.previousSelections.contains(this.alphabeticalSkillList.get(i2).toLowerCase())) {
+                if (!this.previousSelections.isEmpty() && this.previousSelections.contains(this.alphabeticalSkillList.get(i2).toLowerCase())) {
                     checkBox.setChecked(true);
                     checkBox.setEnabled(false);
                 }

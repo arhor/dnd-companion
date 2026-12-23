@@ -117,7 +117,7 @@ public class CustomClass implements Comparable<CustomClass> {
             }
             this.spellRoundUp = jSONObject.optBoolean("spellroundup");
             String strOptString = jSONObject.optString("spellcastingability");
-            if (strOptString.length() > 0) {
+            if (!strOptString.isEmpty()) {
                 int i2 = 0;
                 while (true) {
                     String[] strArr = abilityStrings;
@@ -266,19 +266,19 @@ public class CustomClass implements Comparable<CustomClass> {
                 jSONObject.put("default", "true");
             }
             jSONObject.put("hitdie", Integer.toString(this.hitDie));
-            if (this.armor.size() > 0) {
+            if (!this.armor.isEmpty()) {
                 jSONObject.put("armorproficiencies", new JSONArray((Collection) this.armor));
             }
-            if (this.weapons.size() > 0) {
+            if (!this.weapons.isEmpty()) {
                 jSONObject.put("weaponproficiencies", new JSONArray((Collection) this.weapons));
             }
-            if (this.tools.size() > 0) {
+            if (!this.tools.isEmpty()) {
                 jSONObject.put("toolproficiencies", new JSONArray((Collection) this.tools));
             }
-            if (this.languages.size() > 0) {
+            if (!this.languages.isEmpty()) {
                 jSONObject.put("languages", new JSONArray((Collection) this.languages));
             }
-            if (this.equipment.size() > 0) {
+            if (!this.equipment.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
                 for (int i = 0; i < this.equipment.size(); i++) {
                     jSONArray.put(this.equipment.get(i).getEquipmentAsObject());
@@ -294,7 +294,7 @@ public class CustomClass implements Comparable<CustomClass> {
             if (jSONArray2.length() > 0) {
                 jSONObject.put("saveproficiencies", jSONArray2);
             }
-            if (this.classSkills.size() > 0) {
+            if (!this.classSkills.isEmpty()) {
                 ArrayList<String> arrayList = new ArrayList<>(this.classSkills);
                 Collections.sort(arrayList);
                 jSONObject.put("classskills", new JSONArray((Collection) arrayList));
@@ -316,16 +316,16 @@ public class CustomClass implements Comparable<CustomClass> {
             }
             JSONObject jSONObject2 = new JSONObject();
             jSONObject2.put("abilityscoreprerequisites", this.multiclassAbilities.getConditionsAsJSONArray());
-            if (this.multiclassArmor.size() > 0) {
+            if (!this.multiclassArmor.isEmpty()) {
                 jSONObject2.put("armorproficiencies", new JSONArray((Collection) this.multiclassArmor));
             }
-            if (this.multiclassWeapons.size() > 0) {
+            if (!this.multiclassWeapons.isEmpty()) {
                 jSONObject2.put("weaponproficiencies", new JSONArray((Collection) this.multiclassWeapons));
             }
-            if (this.multiclassTools.size() > 0) {
+            if (!this.multiclassTools.isEmpty()) {
                 jSONObject2.put("toolproficiencies", new JSONArray((Collection) this.multiclassTools));
             }
-            if (this.multiclassLanguages.size() > 0) {
+            if (!this.multiclassLanguages.isEmpty()) {
                 jSONObject2.put("languages", new JSONArray((Collection) this.multiclassLanguages));
             }
             int i6 = this.multiclassSkillCount;
@@ -341,7 +341,7 @@ public class CustomClass implements Comparable<CustomClass> {
             if (jSONArray3.length() > 0) {
                 jSONObject2.put("saveproficiencies", jSONArray3);
             }
-            if (this.multiclassSkills.size() > 0) {
+            if (!this.multiclassSkills.isEmpty()) {
                 ArrayList<String> arrayList2 = new ArrayList<>(this.multiclassSkills);
                 Collections.sort(arrayList2);
                 jSONObject2.put("skillproficiencies", new JSONArray((Collection) arrayList2));
@@ -349,7 +349,7 @@ public class CustomClass implements Comparable<CustomClass> {
             if (jSONObject2.length() > 0) {
                 jSONObject.put("multiclass", jSONObject2);
             }
-            if (this.levels.size() > 0) {
+            if (!this.levels.isEmpty()) {
                 JSONObject jSONObject3 = new JSONObject();
                 JSONArray jSONArray4 = null;
                 for (int i8 = 0; i8 < this.levels.size(); i8++) {

@@ -58,7 +58,7 @@ public class SelectEquipment extends Equipment {
                 if (this.entries.get(i) != null) {
                     String name = this.entries.get(i).getName();
                     if (!name.isEmpty()) {
-                        if (str.length() > 0) {
+                        if (!str.isEmpty()) {
                             str.append(", ");
                         }
                         str.append(name);

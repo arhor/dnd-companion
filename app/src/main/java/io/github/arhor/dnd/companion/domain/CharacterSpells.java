@@ -64,7 +64,7 @@ public class CharacterSpells {
         }
         if (str != null) {
             ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(String.valueOf(this.separator))));
-            if (arrayList.size() > 0) {
+            if (!arrayList.isEmpty()) {
                 if (arrayList.get(0).equals("v1.1") && arrayList.size() == 9) {
                     ArrayList<String> arrayList2 = new ArrayList<>(Arrays.asList(arrayList.get(1).split(this.subdivider)));
                     if (arrayList2.size() == 10) {
@@ -572,7 +572,7 @@ public class CharacterSpells {
                 str6 = str6 + this.spells_known.get(i5).get(i6).print(this.spelldivider.charAt(0)) + this.subdivider;
             }
         }
-        if (str6.length() > 0) {
+        if (!str6.isEmpty()) {
             return str5 + str6;
         }
         return str5 + this.spelldivider;

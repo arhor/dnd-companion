@@ -47,7 +47,7 @@ public class CustomSkillMenu extends CustomFeature {
         JSONObject jSONObject = new JSONObject();
         try {
             JSONObject jSONObject2 = new JSONObject();
-            if (this.skills.size() > 0) {
+            if (!this.skills.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
                 for (int i = 0; i < this.skills.size(); i++) {
                     jSONArray.put(this.skills.get(i));
