@@ -9,21 +9,16 @@ import org.json.JSONObject;
 public class CustomNotCondition extends CustomCondition {
     CustomCondition condition;
 
-    public CustomNotCondition() {
-        this.condition = new CustomCondition();
-    }
-
     public CustomNotCondition(CustomCondition customCondition) {
         this.condition = customCondition;
     }
 
-    @Override // io.github.arhor.dnd.companion.domain.CustomCondition
+    @Override
     public boolean areConditionsMet(CustomManager customManager) {
         return !this.condition.areConditionsMet(customManager);
     }
 
     @Override
-    // io.github.arhor.dnd.companion.domain.CustomCondition, io.github.arhor.dnd.companion.domain.CustomFeature
     public JSONObject getCustomFeatureAsJSON() {
         JSONObject jSONObject = new JSONObject();
         try {
