@@ -104,6 +104,7 @@ import io.github.arhor.dnd.companion.ui.character.update.SetWeaponNameDialog;
 import io.github.arhor.dnd.companion.ui.character.update.StabilizeDialog;
 import io.github.arhor.dnd.companion.ui.custom.CustomWeaponSelectDialog;
 
+@SuppressWarnings("deprecation")
 @SuppressLint("SetTextI18n")
 public class MainActivity extends AppCompatActivity {
     private final ViewPager.OnPageChangeListener mainPageChangeListener = new ViewPager.SimpleOnPageChangeListener() {

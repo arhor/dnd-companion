@@ -19,6 +19,7 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
+@SuppressWarnings("deprecation")
 public class SetWeaponAttackDialog extends DialogFragment {
     int abilityMod;
     int abilityModCode;

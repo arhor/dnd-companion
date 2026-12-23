@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 
 import io.github.arhor.dnd.companion.R;
 
+@SuppressWarnings("deprecation")
 public class SkillsFragment extends Fragment {
     SkillsFragment actualPage;
     TextView[] ability_mod_textViews = new TextView[5];

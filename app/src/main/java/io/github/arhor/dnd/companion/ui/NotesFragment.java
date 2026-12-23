@@ -20,6 +20,7 @@ import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
 
+@SuppressWarnings("deprecation")
 public class NotesFragment extends Fragment {
     NotesFragment actualPage;
     Button experience_button;
