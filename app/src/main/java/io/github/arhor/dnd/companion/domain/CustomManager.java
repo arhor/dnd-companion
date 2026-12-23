@@ -1858,8 +1858,8 @@ public class CustomManager extends CustomListContainer {
         }
         List<Integer> featureList = character.classTracker.getFeatureList(i, i2);
         for (int i3 = 0; i3 < featureList.size(); i3++) {
-            if (featureList.get(i3).intValue() >= 0 && strArr != null && featureList.get(i3).intValue() < strArr.length) {
-                arrayList.add(strArr[featureList.get(i3).intValue()]);
+            if (featureList.get(i3) >= 0 && strArr != null && featureList.get(i3) < strArr.length) {
+                arrayList.add(strArr[featureList.get(i3)]);
             }
         }
         if (!arrayList.isEmpty()) {
