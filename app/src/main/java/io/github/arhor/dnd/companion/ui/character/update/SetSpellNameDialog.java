@@ -47,15 +47,12 @@ public class SetSpellNameDialog extends DialogFragment {
             SetSpellNameDialog.this.remove_spell_checkBox.setChecked(false);
         }
     };
-    private CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 SetSpellNameDialog.this.nameChange = "";
                 SetSpellNameDialog.this.name_change_text.setText(SetSpellNameDialog.this.nameChange);
             }
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -72,12 +69,9 @@ public class SetSpellNameDialog extends DialogFragment {
         this.name_change_text.setText(spellName);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
         this.remove_spell_checkBox.setOnCheckedChangeListener(this.removeSpellCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetSpellNameDialog.this.setName();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.getWindow().setSoftInputMode(4);
         return alertDialogCreate;

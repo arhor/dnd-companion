@@ -38,9 +38,7 @@ public class ModifyResourceDialog extends DialogFragment {
             }
         }
     };
-    private final View.OnClickListener plusMinusClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private final View.OnClickListener plusMinusClickListener = view -> {
             int i = view.getId() == ModifyResourceDialog.this.resourcePlus.getId() ? 1 : -1;
             ModifyResourceDialog.this.resourceChange += i;
             if (ModifyResourceDialog.this.resourceChange <= 0) {
@@ -50,11 +48,8 @@ public class ModifyResourceDialog extends DialogFragment {
             }
             ModifyResourceDialog.this.resource_change_editText.setText(Integer.toString(ModifyResourceDialog.this.resourceChange));
             ModifyResourceDialog.this.resource_change_editText.setSelection(ModifyResourceDialog.this.resource_change_editText.getText().length());
-        }
-    };
-    private final View.OnClickListener resourceClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    private final View.OnClickListener resourceClickListener = view -> {
             if (ModifyResourceDialog.this.maxValue > 0) {
                 if (view.getId() == ModifyResourceDialog.this.resourceMax.getId()) {
                     ModifyResourceDialog modifyResourceDialog = ModifyResourceDialog.this;
@@ -73,8 +68,7 @@ public class ModifyResourceDialog extends DialogFragment {
                 }
                 ModifyResourceDialog.this.updateCurrentResourceButton();
             }
-        }
-    };
+        };
     int currentValue;
     TextView current_value_textView;
     int maxValue;
@@ -134,12 +128,9 @@ public class ModifyResourceDialog extends DialogFragment {
         this.resourceMax.setOnClickListener(this.resourceClickListener);
         this.resourceUse.setOnClickListener(this.resourceClickListener);
         this.resourceRegain.setOnClickListener(this.resourceClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 ModifyResourceDialog.this.changeResource();
-            }
-        });
+            });
         return builder.create();
     }
 

@@ -54,12 +54,9 @@ public class SetProficiencyDialog extends DialogFragment {
         this.proficiencyBonus = i;
         this.proficiency_editText.setText(Integer.toString(i));
         this.proficiency_editText.addTextChangedListener(this.proficiencyChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i2) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i2) -> {
                 SetProficiencyDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

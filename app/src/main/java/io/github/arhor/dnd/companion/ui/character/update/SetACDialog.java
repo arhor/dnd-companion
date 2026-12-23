@@ -113,9 +113,7 @@ public class SetACDialog extends DialogFragment {
             }
         }
     };
-    private final View.OnClickListener armorButtonClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private final View.OnClickListener armorButtonClickListener = view -> {
             boolean z = SetACDialog.this.additional_ability_layout.getVisibility() == 0;
             SetACDialog.this.additional_ability_layout.setVisibility(z ? 8 : 0);
             SetACDialog.this.select_armor_layout.setVisibility(z ? 0 : 8);
@@ -131,8 +129,7 @@ public class SetACDialog extends DialogFragment {
             SetACDialog.this.setArmorClassFromSelectedArmor();
             SetACDialog.this.armor_type_spinner.setAdapter(SetACDialog.this.armorTypesAdapter);
             SetACDialog.this.armor_type_spinner.setSelection(selectedItemPosition + 2);
-        }
-    };
+        };
     int ac_from_armor;
     int ac_from_misc;
     int ac_from_shield;
@@ -267,12 +264,9 @@ public class SetACDialog extends DialogFragment {
         this.unarmored_defense_spinner.setOnItemSelectedListener(this.abilitySpinnerListener);
         this.select_armor_spinner.setOnItemSelectedListener(this.selectSpinnerListener);
         this.armor_button.setOnClickListener(this.armorButtonClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 SetACDialog.this.changeArmor();
-            }
-        });
+            });
         return builder.create();
     }
 

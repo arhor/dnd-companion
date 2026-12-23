@@ -45,25 +45,16 @@ public class CustomAlertDialog extends DialogFragment {
         this.replace_invocation_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         this.replace_invocation_textView.setText(str);
-        builder.setPositiveButton(str2, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(str2, (dialogInterface, i) -> {
                 CustomAlertDialog.this.acceptDialog();
-            }
-        });
-        builder.setNegativeButton(str3, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
-                CustomAlertDialog.this.cancelDialog();
-            }
-        });
-        if (this.creation) {
-            builder.setNeutralButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i) {
-                    CustomAlertDialog.this.cancelDialog();
-                }
             });
+        builder.setNegativeButton(str3, (dialogInterface, i) -> {
+                CustomAlertDialog.this.cancelDialog();
+            });
+        if (this.creation) {
+            builder.setNeutralButton(R.string.alert_dialog_back, (dialogInterface, i) -> {
+                    CustomAlertDialog.this.cancelDialog();
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

@@ -28,9 +28,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
     public CustomAbilityCheckboxEntry(Context context) {
         super(context);
         this.abilityCheckbox = new CheckBox[6];
-        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+        this.abilityCheckedChangeListener = (compoundButton, z) -> {
                 if (z) {
                     CustomAbilityCheckboxEntry.this.selections++;
                     if (CustomAbilityCheckboxEntry.this.selections == CustomAbilityCheckboxEntry.this.abilityScoreBonus.choices) {
@@ -47,17 +45,14 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
                     }
                 }
                 CustomAbilityCheckboxEntry.this.selections--;
-            }
-        };
+            };
         DefaultSettings(context);
     }
 
     public CustomAbilityCheckboxEntry(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.abilityCheckbox = new CheckBox[6];
-        this.abilityCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+        this.abilityCheckedChangeListener = (compoundButton, z) -> {
                 if (z) {
                     CustomAbilityCheckboxEntry.this.selections++;
                     if (CustomAbilityCheckboxEntry.this.selections == CustomAbilityCheckboxEntry.this.abilityScoreBonus.choices) {
@@ -74,8 +69,7 @@ public class CustomAbilityCheckboxEntry extends LinearLayout {
                     }
                 }
                 CustomAbilityCheckboxEntry.this.selections--;
-            }
-        };
+            };
         DefaultSettings(context);
     }
 

@@ -67,12 +67,9 @@ public class CreationWizardArmorDialog extends DialogFragment {
             this.scaleRadio.setVisibility(8);
         }
         this.armorRadioGroup.setOnCheckedChangeListener(this.armorRadioChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardArmorDialog.this.setArmor();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

@@ -32,18 +32,12 @@ public class LoadBackupDialog extends DialogFragment {
         this.delete_textView = textView;
         textView.setText("Load Archive of " + this.characterName + "?");
         mainActivity.setTextStyle(this.delete_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i) -> {
                 LoadBackupDialog.this.loadBackup();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 LoadBackupDialog.this.cancelDialog();
-            }
-        });
+            });
         return builder.create();
     }
 

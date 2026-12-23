@@ -63,9 +63,7 @@ public class CustomWeaponSelectDialog extends DialogFragment {
             }
         }
     };
-    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = (radioGroup, i) -> {
             if (i == CustomWeaponSelectDialog.this.custom_radio.getId()) {
                 CustomWeaponSelectDialog.this.weapon_type_spinner.setEnabled(false);
                 CustomWeaponSelectDialog.this.weapon_range_spinner.setEnabled(false);
@@ -80,8 +78,7 @@ public class CustomWeaponSelectDialog extends DialogFragment {
             CustomWeaponSelectDialog.this.weapon_name_spinner.setEnabled(true);
             CustomWeaponSelectDialog customWeaponSelectDialog = CustomWeaponSelectDialog.this;
             customWeaponSelectDialog.setInfo((CustomWeapon) customWeaponSelectDialog.weapon_name_spinner.getSelectedItem());
-        }
-    };
+        };
     public CustomManager customManager;
     public boolean creation = false;
     RadioButton custom_radio;
@@ -227,12 +224,9 @@ public class CustomWeaponSelectDialog extends DialogFragment {
                 }
             }
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i10) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i10) -> {
                 CustomWeaponSelectDialog.this.applySelection();
-            }
-        });
+            });
         return builder.create();
     }
 

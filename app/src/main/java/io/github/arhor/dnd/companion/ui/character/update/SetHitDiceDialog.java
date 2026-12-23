@@ -66,16 +66,11 @@ public class SetHitDiceDialog extends DialogFragment {
             }
         }
     };
-    private CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = (compoundButton, z) -> {
             SetHitDiceDialog.this.additionalHitDieSizes = z;
             SetHitDiceDialog.this.updateExtraDiceLayouts();
-        }
-    };
-    private CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+        };
+    private CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetHitDiceDialog.this.hit_die_checkBox[0].getId()) {
                 SetHitDiceDialog.this.dieChecked[0] = z;
             } else if (compoundButton.getId() == SetHitDiceDialog.this.hit_die_checkBox[1].getId()) {
@@ -84,8 +79,7 @@ public class SetHitDiceDialog extends DialogFragment {
                 SetHitDiceDialog.this.dieChecked[2] = z;
             }
             SetHitDiceDialog.this.updateExtraDiceLayouts();
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -139,12 +133,9 @@ public class SetHitDiceDialog extends DialogFragment {
         }
         updateExtraDiceLayouts();
         this.additional_hit_dice_checkBox.setOnCheckedChangeListener(this.additionalHitDiceChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i5) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> {
                 SetHitDiceDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

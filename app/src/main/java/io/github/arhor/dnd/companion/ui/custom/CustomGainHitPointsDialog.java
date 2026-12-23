@@ -125,47 +125,29 @@ public class CustomGainHitPointsDialog extends DialogFragment {
             this.misc_bonus_editText.setText(Integer.toString(this.miscStartingValue));
         }
         calculateHitPoints();
-        this.max_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        this.max_button.setOnClickListener(view -> {
                 CustomGainHitPointsDialog.this.setHitDieToMax();
-            }
-        });
-        this.average_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+            });
+        this.average_button.setOnClickListener(view -> {
                 CustomGainHitPointsDialog.this.setHitDieToAverage();
-            }
-        });
-        this.roll_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+            });
+        this.roll_button.setOnClickListener(view -> {
                 CustomGainHitPointsDialog.this.setHitDieToRandom();
-            }
-        });
+            });
         this.hit_die_editText.addTextChangedListener(this.hitPointsChangeListener);
         this.con_mod_editText.addTextChangedListener(this.hitPointsChangeListener);
         this.misc_bonus_editText.addTextChangedListener(this.hitPointsChangeListener);
         if (this.levelUp) {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                     CustomGainHitPointsDialog.this.updateHitPoints();
-                }
-            });
+                });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i3) -> {
                     CustomGainHitPointsDialog.this.updateHitPoints();
-                }
-            });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+                });
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i3) -> {
                     CustomGainHitPointsDialog.this.goBack();
-                }
-            });
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

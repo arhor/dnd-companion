@@ -31,9 +31,7 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
     public RadioGroup style_radioGroup;
     public RadioButton two_button;
     public RadioButton[] style_button = new RadioButton[6];
-    public RadioGroup.OnCheckedChangeListener fightingStyleCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener fightingStyleCheckedChangeListener = (radioGroup, i) -> {
             if (i == CreationWizardFighterStyleDialog.this.two_button.getId()) {
                 CreationWizardFighterStyleDialog.this.style_info = "Add ability modifier to off-hand damage";
             } else if (i == CreationWizardFighterStyleDialog.this.protection_button.getId()) {
@@ -48,8 +46,7 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
                 CreationWizardFighterStyleDialog.this.style_info = "+2 to attack with ranged weapons";
             }
             CreationWizardFighterStyleDialog.this.style_info_textView.setText(CreationWizardFighterStyleDialog.this.style_info);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -114,12 +111,9 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         mainActivity.setTextStyle(this.protection_button, 0);
         mainActivity.setTextStyle(this.two_button, 0);
         mainActivity.setTextStyle(this.style_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardFighterStyleDialog.this.setStyle();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

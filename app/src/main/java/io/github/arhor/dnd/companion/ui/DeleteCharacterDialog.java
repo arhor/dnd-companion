@@ -33,18 +33,12 @@ public class DeleteCharacterDialog extends DialogFragment {
         this.delete_textView = textView;
         textView.setText("Delete " + this.characterName + "?");
         mainActivity.setTextStyle(this.delete_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_delete, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_delete, (dialogInterface, i) -> {
                 DeleteCharacterDialog.this.deleteCharacter();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 DeleteCharacterDialog.this.cancelDialog();
-            }
-        });
+            });
         return builder.create();
     }
 

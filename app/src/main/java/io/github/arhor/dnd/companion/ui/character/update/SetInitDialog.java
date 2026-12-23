@@ -83,9 +83,7 @@ public class SetInitDialog extends DialogFragment {
             SetInitDialog.this.updateInitButton();
         }
     };
-    private CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetInitDialog.this.add_proficiency_checkBox.getId()) {
                 if (z) {
                     SetInitDialog.this.double_proficiency_checkBox.setVisibility(0);
@@ -105,8 +103,7 @@ public class SetInitDialog extends DialogFragment {
                 }
             }
             SetInitDialog.this.updateInitButton();
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -175,12 +172,9 @@ public class SetInitDialog extends DialogFragment {
         this.double_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.half_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.round_up_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetInitDialog.this.changeInit();
-            }
-        });
+            });
         return builder.create();
     }
 

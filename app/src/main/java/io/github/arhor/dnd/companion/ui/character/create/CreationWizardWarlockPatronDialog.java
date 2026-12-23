@@ -21,9 +21,7 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
     public TextView patron_info_textView;
     public RadioGroup patron_radioGroup;
     public RadioButton[] patron_button = new RadioButton[4];
-    public RadioGroup.OnCheckedChangeListener patronCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener patronCheckedChangeListener = (radioGroup, i) -> {
             if (i == CreationWizardWarlockPatronDialog.this.patron_button[0].getId()) {
                 CreationWizardWarlockPatronDialog.this.patron_info = "Gain access to fey spells\nBriefly charm or frighten nearby creatures";
             } else if (i == CreationWizardWarlockPatronDialog.this.patron_button[1].getId()) {
@@ -34,8 +32,7 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
                 CreationWizardWarlockPatronDialog.this.patron_info = "Gain access to undead spells\nResist disease, prevent death, and repel undead";
             }
             CreationWizardWarlockPatronDialog.this.patron_info_textView.setText(CreationWizardWarlockPatronDialog.this.patron_info);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -60,12 +57,9 @@ public class CreationWizardWarlockPatronDialog extends DialogFragment {
         mainActivity.setTextStyle(this.patron_button[2], 0);
         mainActivity.setTextStyle(this.patron_button[3], 0);
         mainActivity.setTextStyle(this.patron_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 CreationWizardWarlockPatronDialog.this.setPatron();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

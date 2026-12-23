@@ -28,9 +28,7 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CustomSkillMenuDialog extends DialogFragment {
     public static String[] skillNames = {"Athletics", "Acrobatics", "Sleight of Hand", "Stealth", "Arcana", "History", "Investigation", "Nature", "Religion", "Animal Handling", "Insight", "Medicine", "Perception", "Survival", "Deception", "Intimidation", "Performance", "Persuasion"};
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = (compoundButton, z) -> {
             compoundButton.getId();
             int i = CustomSkillMenuDialog.this.baseID;
             if (z) {
@@ -53,8 +51,7 @@ public class CustomSkillMenuDialog extends DialogFragment {
                 }
             }
             CustomSkillMenuDialog.this.chosenEntries--;
-        }
-    };
+        };
     public List<String> alphabeticalSkillList;
     public CustomManager customManager;
     public TextView entry_info_textView;
@@ -125,32 +122,20 @@ public class CustomSkillMenuDialog extends DialogFragment {
         textView.setText("Select " + this.totalSelections + " Skills");
         mainActivity.setTextStyle(this.menu_title_textView, 1);
         mainActivity.setTextStyle(this.entry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CustomSkillMenuDialog.this.menuFinished();
-            }
-        });
+            });
         if (this.preselected != null) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i4) {
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i4) -> {
                     CustomSkillMenuDialog.this.menuFinished();
-                }
-            });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i4) {
+                });
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i4) -> {
                     CustomSkillMenuDialog.this.goBack();
-                }
-            });
+                });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i4) {
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                     CustomSkillMenuDialog.this.menuFinished();
-                }
-            });
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

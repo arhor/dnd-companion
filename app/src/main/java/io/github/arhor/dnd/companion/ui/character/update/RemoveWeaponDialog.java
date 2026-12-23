@@ -31,18 +31,12 @@ public class RemoveWeaponDialog extends DialogFragment {
         this.removed_textView = textView;
         textView.setText("Remove " + this.weaponName + "?");
         mainActivity.setTextStyle(this.removed_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_remove, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i) -> {
                 RemoveWeaponDialog.this.removeWeapon();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 RemoveWeaponDialog.this.cancelDialog();
-            }
-        });
+            });
         return builder.create();
     }
 

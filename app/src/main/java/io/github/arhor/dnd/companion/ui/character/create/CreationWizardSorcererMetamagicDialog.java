@@ -24,9 +24,7 @@ public class CreationWizardSorcererMetamagicDialog extends DialogFragment {
     public TextView metamagic_title_textView;
     public int total_metamagic;
     public CheckBox[] metamagic_checkBox = new CheckBox[8];
-    public CompoundButton.OnCheckedChangeListener metamagicCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener metamagicCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             if (z) {
                 CreationWizardSorcererMetamagicDialog.this.chosen_metamagic++;
@@ -57,8 +55,7 @@ public class CreationWizardSorcererMetamagicDialog extends DialogFragment {
                 i++;
             }
             CreationWizardSorcererMetamagicDialog.this.metamagic_info_textView.setText(stringArray[i4]);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -86,12 +83,9 @@ public class CreationWizardSorcererMetamagicDialog extends DialogFragment {
             this.metamagic_checkBox[i3].setOnCheckedChangeListener(this.metamagicCheckedChangeListener);
         }
         checkOldDisciplines();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardSorcererMetamagicDialog.this.setMetamagic();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

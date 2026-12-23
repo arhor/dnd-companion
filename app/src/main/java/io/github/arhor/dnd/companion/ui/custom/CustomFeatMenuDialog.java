@@ -36,9 +36,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
             return false;
         }
     };
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 CustomFeatMenuDialog.this.chosenEntries++;
                 if (CustomFeatMenuDialog.this.chosenEntries == CustomFeatMenuDialog.this.totalSelections) {
@@ -59,8 +57,7 @@ public class CustomFeatMenuDialog extends DialogFragment {
                 }
             }
             CustomFeatMenuDialog.this.chosenEntries--;
-        }
-    };
+        };
     public CustomManager customManager;
     public TextView entry_info_textView;
     public LinearLayout menu_layout;
@@ -131,32 +128,20 @@ public class CustomFeatMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager.creating) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i3) -> {
                     CustomFeatMenuDialog.this.menuFinished();
-                }
-            });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
-                    CustomFeatMenuDialog.this.goBack();
-                }
-            });
-        } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
-                    CustomFeatMenuDialog.this.menuFinished();
-                }
-            });
-            if (this.increaseAbility) {
-                builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialogInterface, int i3) {
-                        CustomFeatMenuDialog.this.chooseAbilityIncrease();
-                    }
                 });
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i3) -> {
+                    CustomFeatMenuDialog.this.goBack();
+                });
+        } else {
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
+                    CustomFeatMenuDialog.this.menuFinished();
+                });
+            if (this.increaseAbility) {
+                builder.setNegativeButton(R.string.alert_dialog_stats, (dialogInterface, i3) -> {
+                        CustomFeatMenuDialog.this.chooseAbilityIncrease();
+                    });
             }
         }
         AlertDialog alertDialogCreate = builder.create();

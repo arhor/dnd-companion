@@ -75,9 +75,7 @@ public class SetSpeedDialog extends DialogFragment {
             SetSpeedDialog.this.updateSpeedButton();
         }
     };
-    private RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    private RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = (radioGroup, i) -> {
             if (i != -1) {
                 SetSpeedDialog.this.speedSecondRadioGroup.check(-1);
                 SetSpeedDialog.this.movement_radio = i;
@@ -91,11 +89,8 @@ public class SetSpeedDialog extends DialogFragment {
                 }
                 SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.movement_mode);
             }
-        }
-    };
-    private RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+        };
+    private RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = (radioGroup, i) -> {
             if (i != -1) {
                 SetSpeedDialog.this.speedFirstRadioGroup.check(-1);
                 SetSpeedDialog.this.movement_radio = i;
@@ -107,8 +102,7 @@ public class SetSpeedDialog extends DialogFragment {
                 }
                 SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.movement_mode);
             }
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -169,12 +163,9 @@ public class SetSpeedDialog extends DialogFragment {
         this.speed_misc_change_text.addTextChangedListener(this.miscModChangeListener);
         this.speedFirstRadioGroup.setOnCheckedChangeListener(this.speedFirstRadioChangeListener);
         this.speedSecondRadioGroup.setOnCheckedChangeListener(this.speedSecondRadioChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetSpeedDialog.this.changeSpeed();
-            }
-        });
+            });
         return builder.create();
     }
 

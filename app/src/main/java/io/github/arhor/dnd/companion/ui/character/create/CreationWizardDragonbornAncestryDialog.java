@@ -24,9 +24,7 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
     public TextView choose_ancestry_textView;
     public String color;
     public RadioButton[] ancestry_button = new RadioButton[10];
-    public RadioGroup.OnCheckedChangeListener ancestryCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener ancestryCheckedChangeListener = (radioGroup, i) -> {
             CreationWizardDragonbornAncestryDialog.this.breath_area = "30 ft line";
             CreationWizardDragonbornAncestryDialog.this.breath_save = "Dex";
             CreationWizardDragonbornAncestryDialog.this.ancestry_type = "Acid";
@@ -68,8 +66,7 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
                 CreationWizardDragonbornAncestryDialog.this.ancestry_type = "Cold";
             }
             CreationWizardDragonbornAncestryDialog.this.ancestry_info_textView.setText("Breath Weapon: " + CreationWizardDragonbornAncestryDialog.this.breath_area + " of " + CreationWizardDragonbornAncestryDialog.this.ancestry_type + "\nGain " + CreationWizardDragonbornAncestryDialog.this.ancestry_type + " Resistance");
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -93,12 +90,9 @@ public class CreationWizardDragonbornAncestryDialog extends DialogFragment {
         this.choose_ancestry_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.ancestry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 CreationWizardDragonbornAncestryDialog.this.setAncestry();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

@@ -27,9 +27,7 @@ public class CreationWizardLevelingChoicesDialog extends DialogFragment {
     public int class_code;
     public int level_code;
     public RadioButton[] archetype_button = new RadioButton[8];
-    public RadioGroup.OnCheckedChangeListener archetypeCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener archetypeCheckedChangeListener = (radioGroup, i) -> {
             String str;
             if (i == CreationWizardLevelingChoicesDialog.this.archetype_button[0].getId()) {
                 str = CreationWizardLevelingChoicesDialog.this.archetype_info[0];
@@ -79,8 +77,7 @@ public class CreationWizardLevelingChoicesDialog extends DialogFragment {
                 str = "";
             }
             CreationWizardLevelingChoicesDialog.this.archetype_info_textView.setText(str);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -106,12 +103,9 @@ public class CreationWizardLevelingChoicesDialog extends DialogFragment {
         mainActivity.setTextStyle(this.archetype_info_textView, 0);
         setArchetypeLabels();
         this.archetype_radioGroup.check(this.archetype_button[0].getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 CreationWizardLevelingChoicesDialog.this.setArchetype();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

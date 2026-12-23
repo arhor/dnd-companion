@@ -50,9 +50,7 @@ public class ModifyHealthDialog extends DialogFragment {
             }
         }
     };
-    private View.OnClickListener healthClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private View.OnClickListener healthClickListener = view -> {
             int i = view.getId() == ModifyHealthDialog.this.hpPlus.getId() ? 1 : -1;
             ModifyHealthDialog.this.healthChange += i;
             if (ModifyHealthDialog.this.healthChange <= 0) {
@@ -62,15 +60,11 @@ public class ModifyHealthDialog extends DialogFragment {
             }
             ModifyHealthDialog.this.hp_change_text.setText(Integer.toString(ModifyHealthDialog.this.healthChange));
             ModifyHealthDialog.this.hp_change_text.setSelection(ModifyHealthDialog.this.hp_change_text.getText().length());
-        }
-    };
-    private RadioGroup.OnCheckedChangeListener radioChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+        };
+    private RadioGroup.OnCheckedChangeListener radioChangeListener = (radioGroup, i) -> {
             ModifyHealthDialog modifyHealthDialog = ModifyHealthDialog.this;
             modifyHealthDialog.healthSelection = modifyHealthDialog.radioGroupHealth.getCheckedRadioButtonId();
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -105,12 +99,9 @@ public class ModifyHealthDialog extends DialogFragment {
         this.radioGroupHealth.setOnCheckedChangeListener(this.radioChangeListener);
         this.hpPlus.setOnClickListener(this.healthClickListener);
         this.hpMinus.setOnClickListener(this.healthClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 ModifyHealthDialog.this.changeHealth();
-            }
-        });
+            });
         return builder.create();
     }
 

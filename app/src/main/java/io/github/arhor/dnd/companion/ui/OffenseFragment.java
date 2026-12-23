@@ -20,47 +20,30 @@ import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.domain.Weapon;
 
 public class OffenseFragment extends Fragment {
-    private final View.OnClickListener newWeaponClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private final View.OnClickListener newWeaponClickListener = view -> {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             if (mainActivity.allData.weaponList.weaponCount < OffenseFragment.this.TOTAL_WEAPONS) {
                 mainActivity.onOffenseNewWeaponButtonPress();
             }
-        }
-    };
-    private final View.OnClickListener removeWeaponClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    private final View.OnClickListener removeWeaponClickListener = view -> {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             String resourceEntryName = OffenseFragment.this.getResources().getResourceEntryName(view.getId());
             int i = Integer.parseInt(resourceEntryName.substring(6, resourceEntryName.indexOf(95))) - 1;
             mainActivity.onRemoveWeaponButtonPress(i, OffenseFragment.this.attackButtons[i][0].getText().toString());
-        }
-    };
-    private final View.OnLongClickListener offenseAbilityLongClickListener = new View.OnLongClickListener() {
-        @Override
-        public boolean onLongClick(View view) {
+        };
+    private final View.OnLongClickListener offenseAbilityLongClickListener = view -> {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseAbilityButtonPress();
             return true;
-        }
-    };
-    private final View.OnLongClickListener offenseProficiencyLongClickListener = new View.OnLongClickListener() {
-        @Override
-        public boolean onLongClick(View view) {
+        };
+    private final View.OnLongClickListener offenseProficiencyLongClickListener = view -> {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseProficiencyButtonPress();
             return false;
-        }
-    };
-    private final View.OnClickListener thirdButtonClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    private final View.OnClickListener thirdButtonClickListener = view -> {
             ((MainActivity) OffenseFragment.this.getActivity()).onOffenseResourceButtonPress();
-        }
-    };
-    private final View.OnLongClickListener editWeaponLongClickListener = new View.OnLongClickListener() {
-        @Override
-        public boolean onLongClick(View view) {
+        };
+    private final View.OnLongClickListener editWeaponLongClickListener = view -> {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
             String resourceEntryName = OffenseFragment.this.getResources().getResourceEntryName(view.getId());
             int iIndexOf = resourceEntryName.indexOf(95);
@@ -76,8 +59,7 @@ public class OffenseFragment extends Fragment {
             }
             mainActivity.onOffenseWeaponNameButtonPress(i);
             return false;
-        }
-    };
+        };
     OffenseFragment actualPage;
     Button attack_ability_mod_button;
     TextView attack_ability_mod_textView;

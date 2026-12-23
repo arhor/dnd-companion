@@ -44,9 +44,7 @@ public class CustomMenuDialog extends DialogFragment {
             return false;
         }
     };
-    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = (compoundButton, z) -> {
             compoundButton.getId();
             int i = CustomMenuDialog.this.baseID;
             if (z) {
@@ -89,8 +87,7 @@ public class CustomMenuDialog extends DialogFragment {
                     }
                 }
             }
-        }
-    };
+        };
     public CustomManager customManager;
     public List<CustomMenuEntry> entryList;
     public TextView entry_info_textView;
@@ -110,15 +107,12 @@ public class CustomMenuDialog extends DialogFragment {
     public boolean singleSelectionMode = false;
     public List<String> preselected = null;
     public List<String> prereplaced = null;
-    public RadioGroup.OnCheckedChangeListener menuRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener menuRadioChangeListener = (radioGroup, i) -> {
             int i2 = i - CustomMenuDialog.this.baseID;
             if (CustomMenuDialog.this.entryList.size() > i2) {
                 CustomMenuDialog.this.entry_info_textView.setText(CustomMenuDialog.this.entryList.get(i2).previewText.getString(CustomMenuDialog.this.customManager));
             }
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -250,25 +244,16 @@ public class CustomMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.menu_title_textView, 1);
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         if (this.preselected != null) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i7) {
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i7) -> {
                     CustomMenuDialog.this.menuFinished();
-                }
-            });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i7) {
+                });
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i7) -> {
                     CustomMenuDialog.this.goBack();
-                }
-            });
+                });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i7) {
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i7) -> {
                     CustomMenuDialog.this.menuFinished();
-                }
-            });
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

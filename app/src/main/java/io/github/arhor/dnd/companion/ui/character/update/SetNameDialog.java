@@ -58,12 +58,9 @@ public class SetNameDialog extends DialogFragment {
         this.name_change_text.setText(this.nameChange);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
         this.name_change_text.requestFocus();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetNameDialog.this.setName();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.getWindow().setSoftInputMode(4);
         return alertDialogCreate;

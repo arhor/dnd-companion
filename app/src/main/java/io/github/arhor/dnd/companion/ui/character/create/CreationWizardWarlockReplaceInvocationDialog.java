@@ -29,18 +29,12 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
         this.replace_invocation_textView = textView;
         textView.setText("Replace one of your current\nWarlock Invocations?");
         mainActivity.setTextStyle(this.replace_invocation_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_yes, (dialogInterface, i) -> {
                 CreationWizardWarlockReplaceInvocationDialog.this.replaceInvocation();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 CreationWizardWarlockReplaceInvocationDialog.this.cancelDialog();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

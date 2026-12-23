@@ -256,12 +256,9 @@ public class CreationWizardStartDialog extends DialogFragment {
         this.subrace_spinner.setOnItemSelectedListener(this.subraceItemSelectedListener);
         this.class_spinner.setOnItemSelectedListener(this.classItemSelectedListener);
         this.background_spinner.setOnItemSelectedListener(this.backgroundItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i2) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i2) -> {
                 CreationWizardStartDialog.this.createCharacter();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCanceledOnTouchOutside(false);
         return alertDialogCreate;

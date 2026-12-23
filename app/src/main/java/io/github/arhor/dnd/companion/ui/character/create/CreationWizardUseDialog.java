@@ -28,18 +28,12 @@ public class CreationWizardUseDialog extends DialogFragment {
         TextView textView = viewInflate.findViewById(R.id.use_wizard_textView);
         this.use_wizard_textView = textView;
         mainActivity.setTextStyle(textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_yes, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_yes, (dialogInterface, i) -> {
                 CreationWizardUseDialog.this.useWizard();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 CreationWizardUseDialog.this.cancelDialog();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

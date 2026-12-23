@@ -24,9 +24,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
     public TextView maneuvers_title_textView;
     public int total_maneuvers;
     public CheckBox[] maneuvers_checkBox = new CheckBox[16];
-    public CompoundButton.OnCheckedChangeListener maneuversCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener maneuversCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             if (z) {
                 CreationWizardFighterManeuversDialog.this.chosen_maneuvers++;
@@ -57,8 +55,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
                 i++;
             }
             CreationWizardFighterManeuversDialog.this.maneuvers_info_textView.setText(stringArray[i4]);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -89,12 +86,9 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
             this.maneuvers_checkBox[i3].setOnCheckedChangeListener(this.maneuversCheckedChangeListener);
         }
         checkOldManeuvers();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardFighterManeuversDialog.this.setManeuvers();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

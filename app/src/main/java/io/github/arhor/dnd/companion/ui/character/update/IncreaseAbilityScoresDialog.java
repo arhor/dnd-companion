@@ -23,9 +23,7 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
     CheckBox[] ability_checkBox = new CheckBox[6];
     int[] ability_scores = new int[6];
     final int MAX_ABILITY = 20;
-    private CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 IncreaseAbilityScoresDialog.this.abilities_chosen++;
                 if (IncreaseAbilityScoresDialog.this.abilities_chosen == 2) {
@@ -60,8 +58,7 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
                     IncreaseAbilityScoresDialog.this.ability_boost_textView[i3].setVisibility(8);
                 }
             }
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -107,18 +104,12 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
         for (int i3 = 0; i3 < 6; i3++) {
             this.ability_checkBox[i3].setOnCheckedChangeListener(this.abilityBoostCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 IncreaseAbilityScoresDialog.this.updateStats();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_feat, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_feat, (dialogInterface, i4) -> {
                 IncreaseAbilityScoresDialog.this.chooseFeat();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

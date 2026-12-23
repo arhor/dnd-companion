@@ -50,9 +50,7 @@ public class CharacterSettingsDialog extends DialogFragment {
             i++;
         }
     };
-    private View.OnClickListener downArrowClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private View.OnClickListener downArrowClickListener = view -> {
             int i = 0;
             while (i < 5) {
                 if (view.getId() == CharacterSettingsDialog.this.downArrow[i].getId()) {
@@ -65,11 +63,8 @@ public class CharacterSettingsDialog extends DialogFragment {
                 }
                 i++;
             }
-        }
-    };
-    private CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+        };
+    private CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             while (i < 5) {
                 if (compoundButton.getId() == CharacterSettingsDialog.this.pageLayout[i].getId()) {
@@ -84,8 +79,7 @@ public class CharacterSettingsDialog extends DialogFragment {
                 i++;
             }
             CharacterSettingsDialog.this.updatePageLayouts();
-        }
-    };
+        };
 
     public void cancelDialog() {
     }
@@ -142,18 +136,12 @@ public class CharacterSettingsDialog extends DialogFragment {
         this.downArrow[4].setEnabled(false);
         this.layout = mainActivity.allData.pagePosition;
         initPageLayouts();
-        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i3) -> {
                 CharacterSettingsDialog.this.setPageLayout();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {
                 CharacterSettingsDialog.this.cancelDialog();
-            }
-        });
+            });
         return builder.create();
     }
 

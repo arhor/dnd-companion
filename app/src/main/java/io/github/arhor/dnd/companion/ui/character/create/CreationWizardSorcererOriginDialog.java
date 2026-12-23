@@ -21,9 +21,7 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
     public TextView origin_info_textView;
     public RadioGroup origin_radioGroup;
     public RadioButton[] origin_button = new RadioButton[3];
-    public RadioGroup.OnCheckedChangeListener originCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener originCheckedChangeListener = (radioGroup, i) -> {
             if (i == CreationWizardSorcererOriginDialog.this.origin_button[0].getId()) {
                 CreationWizardSorcererOriginDialog.this.origin_info = "Know Draconic\nBonus when speaking with dragons\nIncreased HP & Natural Armor";
             } else if (i == CreationWizardSorcererOriginDialog.this.origin_button[1].getId()) {
@@ -32,8 +30,7 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
                 CreationWizardSorcererOriginDialog.this.origin_info = "Know Primordial\nGain flight when spellcasting";
             }
             CreationWizardSorcererOriginDialog.this.origin_info_textView.setText(CreationWizardSorcererOriginDialog.this.origin_info);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -56,12 +53,9 @@ public class CreationWizardSorcererOriginDialog extends DialogFragment {
         mainActivity.setTextStyle(this.origin_button[1], 0);
         mainActivity.setTextStyle(this.origin_button[2], 0);
         mainActivity.setTextStyle(this.origin_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 CreationWizardSorcererOriginDialog.this.setOrigin();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

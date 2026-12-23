@@ -28,24 +28,15 @@ public class SetDeathSaveDialog extends DialogFragment {
         TextView textView = (TextView) viewInflate.findViewById(R.id.death_result_textView);
         this.death_result_textView = textView;
         mainActivity.setTextStyle(textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_pass, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_pass, (dialogInterface, i) -> {
                 SetDeathSaveDialog.this.passSave(true);
-            }
-        });
-        builder.setNeutralButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNeutralButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 SetDeathSaveDialog.this.cancelDialog();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_fail, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_fail, (dialogInterface, i) -> {
                 SetDeathSaveDialog.this.passSave(false);
-            }
-        });
+            });
         return builder.create();
     }
 

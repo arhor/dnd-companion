@@ -35,9 +35,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
     public TextView menu_title_textView;
     public int baseID = 2227;
     public CustomArchetype preselected = null;
-    public RadioGroup.OnCheckedChangeListener menuChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener menuChangeListener = (radioGroup, i) -> {
             Log.i("Click", "" + i);
             int i2 = i - CustomArchetypeMenuDialog.this.baseID;
             if (CustomArchetypeMenuDialog.this.archetypeList != null && CustomArchetypeMenuDialog.this.archetypeList.size() > i2) {
@@ -47,8 +45,7 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
             } else {
                 Log.i("Click", "size " + CustomArchetypeMenuDialog.this.archetypeList.size());
             }
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -93,25 +90,16 @@ public class CustomArchetypeMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         CustomManager customManager2 = this.customManager;
         if (customManager2 != null && customManager2.creationManager != null && this.customManager.creationManager.creating) {
-            builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i3) -> {
                     CustomArchetypeMenuDialog.this.menuFinished();
-                }
-            });
-            builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+                });
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i3) -> {
                     CustomArchetypeMenuDialog.this.goBack();
-                }
-            });
+                });
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                     CustomArchetypeMenuDialog.this.menuFinished();
-                }
-            });
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

@@ -59,9 +59,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             }
         }
     };
-    public final RadioGroup.OnCheckedChangeListener scoreMethodChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public final RadioGroup.OnCheckedChangeListener scoreMethodChangeListener = (radioGroup, i) -> {
             if (CustomAbilityScoreDialog.this.method_radioButton[0].getId() == i) {
                 CustomAbilityScoreDialog.this.method = 0;
                 CustomAbilityScoreDialog.this.method_layout[0].setVisibility(0);
@@ -88,8 +86,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
                 CustomAbilityScoreDialog.this.method_layout[3].setVisibility(0);
             }
             CustomAbilityScoreDialog.this.updateStatChoices();
-        }
-    };
+        };
     public List<CustomAbilityCheckboxEntry> abilityCheckboxList;
     public String[] ability_names;
     public TextView ability_title_textView;
@@ -126,9 +123,7 @@ public class CustomAbilityScoreDialog extends DialogFragment {
     public int[] buy_array_scores = {8, 8, 8, 8, 8, 8};
     public int point_buy = 27;
     public Random roller = new Random();
-    public View.OnClickListener simpleClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    public View.OnClickListener simpleClickListener = view -> {
             int i = 0;
             int i2 = -1;
             while (i < 12) {
@@ -167,11 +162,8 @@ public class CustomAbilityScoreDialog extends DialogFragment {
                 CustomAbilityScoreDialog.this.roll_array_position[i12] = i11;
             }
             CustomAbilityScoreDialog.this.updateStatChoices();
-        }
-    };
-    public View.OnClickListener buyClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    public View.OnClickListener buyClickListener = view -> {
             int i = -1;
             int i2 = 0;
             while (i2 < 12) {
@@ -219,14 +211,10 @@ public class CustomAbilityScoreDialog extends DialogFragment {
                 }
             }
             CustomAbilityScoreDialog.this.updateStatChoices();
-        }
-    };
-    public View.OnClickListener rollDiceListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    public View.OnClickListener rollDiceListener = view -> {
             CustomAbilityScoreDialog.this.rollStats();
-        }
-    };
+        };
 
     public int getPointBuyCost(int i) {
         return i > 13 ? 2 : 1;
@@ -374,18 +362,12 @@ public class CustomAbilityScoreDialog extends DialogFragment {
             this.custom_score_editText[i12].addTextChangedListener(this.allStatsChangeListener);
         }
         this.bonusChosen = 0;
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i13) {
+        builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i13) -> {
                 CustomAbilityScoreDialog.this.changeStats();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i13) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i13) -> {
                 CustomAbilityScoreDialog.this.goBack();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

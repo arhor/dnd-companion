@@ -31,16 +31,13 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CustomLevelUpDialog extends DialogFragment {
     public final int baseID = 2153;
-    private final RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    private final RadioGroup.OnCheckedChangeListener levelUpListener = (radioGroup, i) -> {
             if (i == CustomLevelUpDialog.this.multiclass_button.getId()) {
                 CustomLevelUpDialog.this.levelUp_spinner.setVisibility(0);
             } else {
                 CustomLevelUpDialog.this.levelUp_spinner.setVisibility(8);
             }
-        }
-    };
+        };
     public CustomManager customManager;
     public boolean isLevelable;
     public RadioGroup levelUp_radioGroup;
@@ -140,19 +137,13 @@ public class CustomLevelUpDialog extends DialogFragment {
             if (!zAreConditionsMet) {
                 this.primary_textView.setVisibility(0);
             }
-            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i2) {
+            builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i2) -> {
                     CustomLevelUpDialog.this.levelCharacter();
-                }
-            });
+                });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i2) {
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i2) -> {
                 CustomLevelUpDialog.this.cancelDialog();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

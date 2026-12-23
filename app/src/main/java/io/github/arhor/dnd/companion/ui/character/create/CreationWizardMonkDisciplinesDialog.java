@@ -24,9 +24,7 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
     public TextView disciplines_title_textView;
     public int total_disciplines;
     public CheckBox[] disciplines_checkBox = new CheckBox[16];
-    public CompoundButton.OnCheckedChangeListener disciplinesCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener disciplinesCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             if (z) {
                 CreationWizardMonkDisciplinesDialog.this.chosen_disciplines++;
@@ -57,8 +55,7 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
                 i++;
             }
             CreationWizardMonkDisciplinesDialog.this.disciplines_info_textView.setText(stringArray[i4]);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -86,12 +83,9 @@ public class CreationWizardMonkDisciplinesDialog extends DialogFragment {
             this.disciplines_checkBox[i3].setOnCheckedChangeListener(this.disciplinesCheckedChangeListener);
         }
         checkOldDisciplines();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardMonkDisciplinesDialog.this.setDisciplines();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

@@ -26,9 +26,7 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
     public CheckBox[] skills_checkBox = new CheckBox[19];
     public int[] skillCodes = new int[19];
     public boolean[] old_expertise = new boolean[19];
-    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 CreationWizardRogueExpertiseDialog.this.chosen_skills++;
                 if (CreationWizardRogueExpertiseDialog.this.chosen_skills == CreationWizardRogueExpertiseDialog.this.total_skills) {
@@ -49,8 +47,7 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
                 }
             }
             CreationWizardRogueExpertiseDialog.this.chosen_skills--;
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -74,12 +71,9 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
         for (int i3 = 0; i3 < 19; i3++) {
             this.skills_checkBox[i3].setOnCheckedChangeListener(this.skillsCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardRogueExpertiseDialog.this.setExpertise();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

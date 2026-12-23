@@ -37,16 +37,13 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
     public TextView primary_textView;
     public int[] stat_scores;
     public int[] class_code_conversion = {4, 5, 0, 6, 1, 7, 8, 9, 2, 10, 11, 3};
-    public RadioGroup.OnCheckedChangeListener levelUpListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener levelUpListener = (radioGroup, i) -> {
             if (i == CreationWizardLevelUpDialog.this.multiclass_button.getId()) {
                 CreationWizardLevelUpDialog.this.levelUp_spinner.setVisibility(0);
             } else {
                 CreationWizardLevelUpDialog.this.levelUp_spinner.setVisibility(8);
             }
-        }
-    };
+        };
 
     public void cancelDialog() {
     }
@@ -105,19 +102,13 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
             if (!zClassPrerequisites) {
                 this.primary_textView.setVisibility(0);
             }
-            builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
+            builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i3) -> {
                     CreationWizardLevelUpDialog.this.levelCharacter();
-                }
-            });
+                });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {
                 CreationWizardLevelUpDialog.this.cancelDialog();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

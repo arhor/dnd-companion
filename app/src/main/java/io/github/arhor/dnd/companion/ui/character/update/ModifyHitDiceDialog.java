@@ -25,9 +25,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
     int[] size = {6, 6, 6, 6};
     int[] current = {0, 0, 0, 0};
     int[] max = {0, 0, 0, 0};
-    View.OnClickListener changeDiceListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    View.OnClickListener changeDiceListener = view -> {
             int iIntValue = ((Integer) view.getTag()).intValue();
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(ModifyHitDiceDialog.this.hit_dice_radioGroup.getCheckedRadioButtonId()));
             int i = ModifyHitDiceDialog.this.current[iIndexOfChild] + iIntValue;
@@ -47,16 +45,12 @@ public class ModifyHitDiceDialog extends DialogFragment {
             }
             ModifyHitDiceDialog.this.current[iIndexOfChild] = i;
             ModifyHitDiceDialog.this.updateHitDieRadio(iIndexOfChild);
-        }
-    };
-    private RadioGroup.OnCheckedChangeListener selectDieSizeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+        };
+    private RadioGroup.OnCheckedChangeListener selectDieSizeListener = (radioGroup, i) -> {
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(i));
             ModifyHitDiceDialog.this.use_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] > 0);
             ModifyHitDiceDialog.this.regain_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] < ModifyHitDiceDialog.this.max[iIndexOfChild]);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -95,12 +89,9 @@ public class ModifyHitDiceDialog extends DialogFragment {
             }
         }
         this.hit_dice_radioGroup.check(this.die_size_radioButton[0].getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 ModifyHitDiceDialog.this.modifyHitDice();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

@@ -135,12 +135,9 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         this.attack_or_damage_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.range_type_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.handed_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i6) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> {
                 SetWeaponCategoryBonusesDialog.this.setCategoryBonuses();
-            }
-        });
+            });
         return builder.create();
     }
 

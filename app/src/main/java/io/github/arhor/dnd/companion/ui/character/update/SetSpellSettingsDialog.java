@@ -236,12 +236,9 @@ public class SetSpellSettingsDialog extends DialogFragment {
         this.spell_slots_spinner.setOnItemSelectedListener(this.spellSlotsItemSelectedListener);
         this.ability_spinner.setSelection(this.abilityModCode);
         this.spell_slots_spinner.setSelection(this.spellSlotsProgression);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 SetSpellSettingsDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

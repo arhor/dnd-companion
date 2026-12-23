@@ -71,14 +71,11 @@ public class SetWeaponAttackDialog extends DialogFragment {
             SetWeaponAttackDialog.this.updateAttackTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
             SetWeaponAttackDialog.this.proficient_with_weapon = z;
             SetWeaponAttackDialog.this.enableProficiencyBox(z);
             SetWeaponAttackDialog.this.updateAttackTextViews();
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -135,32 +132,23 @@ public class SetWeaponAttackDialog extends DialogFragment {
         this.weapon_magic_bonus_editText.addTextChangedListener(this.weaponAttackChangeListener);
         this.weapon_misc_bonus_editText.addTextChangedListener(this.weaponAttackChangeListener);
         this.weapon_proficiency_checkBox.setOnCheckedChangeListener(this.weaponProficiencyChangeListener);
-        this.category_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        this.category_button.setOnClickListener(view ->  {
                 SetWeaponCategoryBonusesDialog setWeaponCategoryBonusesDialog = new SetWeaponCategoryBonusesDialog();
                 setWeaponCategoryBonusesDialog.attackDamageCode = 0;
                 setWeaponCategoryBonusesDialog.rangeCode = rangeType;
                 setWeaponCategoryBonusesDialog.handedCode = handedType;
-                setWeaponCategoryBonusesDialog.dismissListener = new DialogInterface.OnDismissListener() {
-                    @Override
-                    public void onDismiss(DialogInterface dialogInterface) {
+                setWeaponCategoryBonusesDialog.dismissListener = dialogInterface ->  {
                         MainActivity mainActivity2 = (MainActivity) SetWeaponAttackDialog.this.getActivity();
                         if (mainActivity2 != null) {
                             SetWeaponAttackDialog.this.categoryAttackBonus = mainActivity2.allData.customData.getTotalGlobalAttackBonusForWeaponTypes(handedType, rangeType);
                         }
                         SetWeaponAttackDialog.this.updateAttackTextViews();
-                    }
-                };
+                    };
                 setWeaponCategoryBonusesDialog.show(SetWeaponAttackDialog.this.getFragmentManager(), "category_dialog");
-            }
-        });
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetWeaponAttackDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

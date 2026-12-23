@@ -33,9 +33,7 @@ import io.github.arhor.dnd.companion.domain.SelectEquipment;
 import io.github.arhor.dnd.companion.domain.WeaponEquipment;
 
 public class CustomEquipmentMenuDialog extends DialogFragment {
-    public final RadioGroup.OnCheckedChangeListener weaponRadioChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public final RadioGroup.OnCheckedChangeListener weaponRadioChangeListener = (radioGroup, i) -> {
             int iIndexOf = CustomEquipmentMenuDialog.this.radioGroupList.indexOf(radioGroup);
             if (iIndexOf < 0 || iIndexOf >= CustomEquipmentMenuDialog.this.buttonList.size()) {
                 return;
@@ -45,11 +43,8 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
             for (int i3 = 0; i3 < list.size(); i3++) {
                 list.get(i3).setEnabled((list.get(i3).getId() / 100) + (-80) == i2);
             }
-        }
-    };
-    public final View.OnClickListener buttonClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+        };
+    public final View.OnClickListener buttonClickListener = view -> {
             if (CustomEquipmentMenuDialog.this.customManager != null) {
                 FragmentManager supportFragmentManager = CustomEquipmentMenuDialog.this.customManager.fragmentActivity.getSupportFragmentManager();
                 CustomWeaponSelectDialog customWeaponSelectDialog = new CustomWeaponSelectDialog();
@@ -66,8 +61,7 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
                 customWeaponSelectDialog.targetButton = button;
                 customWeaponSelectDialog.show(supportFragmentManager, "custom_weapon_select_dialog");
             }
-        }
-    };
+        };
     public CustomClass customClass;
     public CustomManager customManager;
     public TextView entry_info_textView;
@@ -257,18 +251,12 @@ public class CustomEquipmentMenuDialog extends DialogFragment {
         textView7.setText("Equipment");
         setType(this.menu_title_textView, 1);
         setType(this.entry_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i7) {
+        builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i7) -> {
                 CustomEquipmentMenuDialog.this.menuFinished();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_back, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i7) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i7) -> {
                 CustomEquipmentMenuDialog.this.goBack();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

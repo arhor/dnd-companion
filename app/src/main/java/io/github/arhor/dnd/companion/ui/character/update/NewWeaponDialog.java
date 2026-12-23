@@ -55,9 +55,7 @@ public class NewWeaponDialog extends DialogFragment {
             newWeaponDialog.setInfo(newWeaponDialog.weapon_type_spinner.getSelectedItemPosition(), NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition(), i);
         }
     };
-    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = (radioGroup, i) -> {
             if (i == NewWeaponDialog.this.custom_radio.getId()) {
                 NewWeaponDialog.this.weapon_type_spinner.setEnabled(false);
                 NewWeaponDialog.this.weapon_range_spinner.setEnabled(false);
@@ -73,8 +71,7 @@ public class NewWeaponDialog extends DialogFragment {
             NewWeaponDialog.this.weapon_name_spinner.setSelection(0);
             NewWeaponDialog newWeaponDialog = NewWeaponDialog.this;
             newWeaponDialog.setInfo(newWeaponDialog.weapon_type_spinner.getSelectedItemPosition(), NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition(), 0);
-        }
-    };
+        };
     int abilityModCode;
     RadioButton custom_radio;
     TextView damage_title_textView;
@@ -196,12 +193,9 @@ public class NewWeaponDialog extends DialogFragment {
         this.weapon_radioGroup.setOnCheckedChangeListener(this.customWeaponChangeListener);
         this.finesse_radioGroup.check(this.strength_finesse_radio.getId());
         this.weapon_radioGroup.check(this.custom_radio.getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 NewWeaponDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

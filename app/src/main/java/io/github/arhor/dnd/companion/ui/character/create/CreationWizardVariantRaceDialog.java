@@ -97,12 +97,9 @@ public class CreationWizardVariantRaceDialog extends DialogFragment {
         this.spinnerOne.setOnItemSelectedListener(this.variantSpinnerListener);
         this.spinnerOne.setSelection(0);
         this.spinnerTwo.setSelection(0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 CreationWizardVariantRaceDialog.this.saveVariants();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCanceledOnTouchOutside(false);
         return alertDialogCreate;

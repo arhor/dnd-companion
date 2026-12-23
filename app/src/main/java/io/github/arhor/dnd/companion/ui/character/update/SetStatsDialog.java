@@ -182,12 +182,9 @@ public class SetStatsDialog extends DialogFragment {
         this.int_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(3));
         this.wis_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(4));
         this.cha_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(5));
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i5) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> {
                 SetStatsDialog.this.changeStats();
-            }
-        });
+            });
         return builder.create();
     }
 

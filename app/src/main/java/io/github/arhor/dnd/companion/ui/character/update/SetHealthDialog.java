@@ -66,12 +66,9 @@ public class SetHealthDialog extends DialogFragment {
         this.show_death_saves_checkBox.setChecked(mainActivity.allData.showDeathSaves);
         this.hp_change_text.setText(Integer.toString(this.healthChange));
         this.hp_change_text.addTextChangedListener(this.healthChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetHealthDialog.this.setHealth();
-            }
-        });
+            });
         return builder.create();
     }
 

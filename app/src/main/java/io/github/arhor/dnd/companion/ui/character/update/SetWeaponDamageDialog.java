@@ -91,17 +91,12 @@ public class SetWeaponDamageDialog extends DialogFragment {
             SetWeaponDamageDialog.this.updateDamageTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
             SetWeaponDamageDialog.this.add_ability_to_damage = z;
             SetWeaponDamageDialog.this.enableAbilityBox(z);
             SetWeaponDamageDialog.this.updateDamageTextViews();
-        }
-    };
-    private CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+        };
+    private CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetWeaponDamageDialog.this.damage_die_checkBox[0].getId()) {
                 SetWeaponDamageDialog.this.dieChecked[0] = z;
             } else if (compoundButton.getId() == SetWeaponDamageDialog.this.damage_die_checkBox[1].getId()) {
@@ -110,8 +105,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
                 SetWeaponDamageDialog.this.dieChecked[2] = z;
             }
             SetWeaponDamageDialog.this.updateExtraDiceLayouts();
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -223,32 +217,23 @@ public class SetWeaponDamageDialog extends DialogFragment {
         this.weapon_magic_bonus_editText.addTextChangedListener(this.weaponDamageChangeListener);
         this.weapon_misc_bonus_editText.addTextChangedListener(this.weaponDamageChangeListener);
         this.weapon_ability_checkBox.setOnCheckedChangeListener(this.weaponProficiencyChangeListener);
-        this.category_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        this.category_button.setOnClickListener(view ->  {
                 SetWeaponCategoryBonusesDialog setWeaponCategoryBonusesDialog = new SetWeaponCategoryBonusesDialog();
                 setWeaponCategoryBonusesDialog.attackDamageCode = 1;
                 setWeaponCategoryBonusesDialog.rangeCode = rangeType;
                 setWeaponCategoryBonusesDialog.handedCode = handedType;
-                setWeaponCategoryBonusesDialog.dismissListener = new DialogInterface.OnDismissListener() {
-                    @Override
-                    public void onDismiss(DialogInterface dialogInterface) {
+                setWeaponCategoryBonusesDialog.dismissListener = dialogInterface ->  {
                         MainActivity mainActivity2 = (MainActivity) SetWeaponDamageDialog.this.getActivity();
                         if (mainActivity2 != null) {
                             SetWeaponDamageDialog.this.categoryDamageBonus = mainActivity2.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
                         }
                         SetWeaponDamageDialog.this.updateDamageTextViews();
-                    }
-                };
+                    };
                 setWeaponCategoryBonusesDialog.show(SetWeaponDamageDialog.this.getFragmentManager(), "category_dialog");
-            }
-        });
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i6) {
+            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> {
                 SetWeaponDamageDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

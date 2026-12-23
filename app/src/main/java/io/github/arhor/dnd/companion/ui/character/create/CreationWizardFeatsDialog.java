@@ -32,9 +32,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
     public boolean isCaster = false;
     public boolean conBoostFlag = false;
     public boolean chaBoostFlag = false;
-    public RadioGroup.OnCheckedChangeListener featCheckedChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    public RadioGroup.OnCheckedChangeListener featCheckedChangeListener = (radioGroup, i) -> {
             int i2 = i - CreationWizardFeatsDialog.this.baseID;
             CreationWizardFeatsDialog.this.feat_info_textView.setText(CreationWizardFeatsDialog.this.feat_descriptions[i2]);
             if (i2 == 1 || i2 == 17 || i2 == 25 || i2 == 41) {
@@ -82,8 +80,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
                 return;
             }
             CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(8);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -131,19 +128,13 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         this.choose_feat_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.feat_info_textView, 0);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 CreationWizardFeatsDialog.this.setFeat();
-            }
-        });
-        if (this.endCode != 1) {
-            builder.setNegativeButton(R.string.alert_dialog_stats, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialogInterface, int i3) {
-                    CreationWizardFeatsDialog.this.increaseStats();
-                }
             });
+        if (this.endCode != 1) {
+            builder.setNegativeButton(R.string.alert_dialog_stats, (dialogInterface, i3) -> {
+                    CreationWizardFeatsDialog.this.increaseStats();
+                });
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);

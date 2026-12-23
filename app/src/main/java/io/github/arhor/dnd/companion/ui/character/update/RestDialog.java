@@ -38,18 +38,12 @@ public class RestDialog extends DialogFragment {
         mainActivity.setTextStyle(this.short_radioButton, 0);
         mainActivity.setTextStyle(this.long_radioButton, 0);
         this.rest_radioGroup.check(this.short_radioButton.getId());
-        builder.setPositiveButton(R.string.alert_dialog_apply, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i) -> {
                 RestDialog.this.applyRest();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
                 RestDialog.this.cancelDialog();
-            }
-        });
+            });
         return builder.create();
     }
 

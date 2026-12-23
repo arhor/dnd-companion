@@ -153,20 +153,14 @@ public class NotesFragment extends Fragment {
             }
         }
     };
-    private View.OnClickListener notesClickListener = new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
+    private View.OnClickListener notesClickListener = view -> {
             NotesFragment.this.main.waitForInput = false;
-        }
-    };
-    private ViewTreeObserver.OnScrollChangedListener notesScrollListener = new ViewTreeObserver.OnScrollChangedListener() {
-        @Override
-        public void onScrollChanged() {
+        };
+    private ViewTreeObserver.OnScrollChangedListener notesScrollListener = () -> {
             if (NotesFragment.this.selfReference.isVisible()) {
                 NotesFragment.this.main.updateWrapPagesScroll(4, NotesFragment.this.notes_scrollView.getScrollY());
             }
-        }
-    };
+        };
 
     @Override
     public void onAttach(Activity activity) {

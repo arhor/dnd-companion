@@ -102,9 +102,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             SetOffenseAbilityDialog.this.updateTextBoxes();
         }
     };
-    private final RadioGroup.OnCheckedChangeListener resetResourceChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+    private final RadioGroup.OnCheckedChangeListener resetResourceChangeListener = (radioGroup, i) -> {
             if (i == SetOffenseAbilityDialog.this.reset_short_button.getId()) {
                 SetOffenseAbilityDialog.this.resetType = 1;
             } else if (i == SetOffenseAbilityDialog.this.reset_long_button.getId()) {
@@ -116,16 +114,12 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             SetOffenseAbilityDialog.this.regain_long_editText.setEnabled(SetOffenseAbilityDialog.this.resetType == 0);
             SetOffenseAbilityDialog.this.short_layout.setAlpha(SetOffenseAbilityDialog.this.resetType != 1 ? 1.0f : 0.3f);
             SetOffenseAbilityDialog.this.long_layout.setAlpha(SetOffenseAbilityDialog.this.resetType != 0 ? 0.3f : 1.0f);
-        }
-    };
-    private final RadioGroup.OnCheckedChangeListener spendResourceChangeListener = new RadioGroup.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(RadioGroup radioGroup, int i) {
+        };
+    private final RadioGroup.OnCheckedChangeListener spendResourceChangeListener = (radioGroup, i) -> {
             boolean isSpendable = i == SetOffenseAbilityDialog.this.spendable_button.getId();
             SetOffenseAbilityDialog.this.spendableCode = isSpendable ? 1 : 0;
             SetOffenseAbilityDialog.this.enableResetLayout(isSpendable);
-        }
-    };
+        };
     private final TextWatcher resourceNumberChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
@@ -320,9 +314,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.regain_short_editText.addTextChangedListener(this.resourceNumberChangeListener);
         this.regain_long_editText.addTextChangedListener(this.resourceNumberChangeListener);
         this.name_editText.addTextChangedListener(this.customNameChangeListener);
-        this.add_resource_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        this.add_resource_button.setOnClickListener(view -> {
                 mainActivity.allData.customData.addNewCustomResource();
                 SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
                 SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
@@ -330,17 +322,12 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                 customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                 SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
                 SetOffenseAbilityDialog.this.resource_spinner.setSelection(SetOffenseAbilityDialog.this.resource_spinner.getCount() - 1);
-            }
-        });
-        this.remove_resource_button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(final View view) {
+            });
+        this.remove_resource_button.setOnClickListener(view ->  {
                 final int selectedItemPosition = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItemPosition();
                 if (selectedItemPosition > 0) {
                     final String string = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItem().toString();
-                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle("Remove " + string + "?").setPositiveButton(R.string.alert_dialog_remove, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialogInterface, int i2) {
+                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle("Remove " + string + "?").setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i2) ->  {
                             mainActivity.allData.customData.removeCustomResourceWithName(string);
                             SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
                             SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
@@ -348,15 +335,10 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                             customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                             SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
                             SetOffenseAbilityDialog.this.resource_spinner.setSelection(selectedItemPosition - 1);
-                        }
-                    }).setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialogInterface, int i2) {
-                        }
-                    }).show();
+                        }).setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i2) ->  {
+                        }).show();
                 }
-            }
-        });
+            });
         this.reset_radioGroup.setOnCheckedChangeListener(this.resetResourceChangeListener);
         int i2 = this.resetType;
         if (i2 == 0) {
@@ -372,12 +354,9 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         } else {
             this.spend_radioGroup.check(this.static_button.getId());
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i3) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
                 SetOffenseAbilityDialog.this.setName();
-            }
-        });
+            });
         return builder.create();
     }
 

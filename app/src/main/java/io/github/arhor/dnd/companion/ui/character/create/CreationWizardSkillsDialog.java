@@ -37,9 +37,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
     public int[] beastTigerTotem = {0, 3, 16, 17};
     public int[] knightFighterSkills = {1, 6, 7, 12};
     public int[] displayCode = {1, 9, 4, 0, 14, 5, 10, 15, 6, 11, 7, 12, 16, 17, 8, 2, 3, 13};
-    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 CreationWizardSkillsDialog.this.chosen_skills++;
                 if (CreationWizardSkillsDialog.this.chosen_skills == CreationWizardSkillsDialog.this.total_skills) {
@@ -60,8 +58,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
                 }
             }
             CreationWizardSkillsDialog.this.chosen_skills--;
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -86,12 +83,9 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         for (int i3 = 0; i3 < 18; i3++) {
             this.skills_checkBox[i3].setOnCheckedChangeListener(this.skillsCheckedChangeListener);
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardSkillsDialog.this.setSkills();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

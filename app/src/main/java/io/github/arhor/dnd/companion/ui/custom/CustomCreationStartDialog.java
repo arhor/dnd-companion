@@ -132,17 +132,11 @@ public class CustomCreationStartDialog extends DialogFragment {
             }
         }
         this.race_spinner.setOnItemSelectedListener(this.raceItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_next, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i4) -> {
                 CustomCreationStartDialog.this.processCharacter();
-            }
-        });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
-            }
-        });
+            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i4) -> {
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCanceledOnTouchOutside(false);
         setCancelable(false);

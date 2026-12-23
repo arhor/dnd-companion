@@ -57,12 +57,9 @@ public class SetLevelDialog extends DialogFragment {
         }
         this.level_change_text.setText(this.levelChange);
         this.level_change_text.addTextChangedListener(this.levelChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
                 SetLevelDialog.this.setLevel();
-            }
-        });
+            });
         return builder.create();
     }
 

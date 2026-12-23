@@ -26,9 +26,7 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
     public int pact_boon;
     public int total_invocations;
     public CheckBox[] invocations_checkBox = new CheckBox[32];
-    public CompoundButton.OnCheckedChangeListener invocationsCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
+    public CompoundButton.OnCheckedChangeListener invocationsCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             if (z) {
                 CreationWizardWarlockInvocationsDialog.this.chosen_invocations++;
@@ -59,8 +57,7 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
                 i++;
             }
             CreationWizardWarlockInvocationsDialog.this.invocations_info_textView.setText(stringArray[i4]);
-        }
-    };
+        };
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -94,12 +91,9 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
             this.invocations_checkBox[i3].setOnCheckedChangeListener(this.invocationsCheckedChangeListener);
         }
         checkOldInvocations();
-        builder.setPositiveButton(R.string.alert_dialog_ok, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i4) {
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {
                 CreationWizardWarlockInvocationsDialog.this.setInvocations();
-            }
-        });
+            });
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);
