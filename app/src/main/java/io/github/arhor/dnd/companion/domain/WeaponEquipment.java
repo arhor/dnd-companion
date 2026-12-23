@@ -14,35 +14,23 @@ public class WeaponEquipment extends ArmorEquipment {
         if (obj == null) {
             return null;
         }
-        boolean z1 = false;
-        boolean z2 = true;
         WeaponEquipment equipment = new WeaponEquipment();
         equipment.showOnlyIfProficient = obj.optBoolean("checkforproficiency");
         equipment.quantity = obj.optInt("quantity", 1);
 
-        if (obj.opt("name") instanceof String name && !name.isEmpty()) {
+        boolean hasData = false;
+
+        if (obj.opt("name") instanceof String name && (hasData |= !name.isEmpty())) {
             equipment.name = name;
-            return equipment;
         }
-
-        if (obj.opt("type") instanceof String type && !type.isEmpty()) {
+        if (obj.opt("type") instanceof String type && (hasData |= !type.isEmpty())) {
             equipment.type = type;
-            z1 = true;
+        }
+        if (obj.opt("range") instanceof String range && (hasData |= !range.isEmpty())) {
+            equipment.range = range;
         }
 
-        if (obj.opt("range") instanceof String range) {
-            if (range.isEmpty()) {
-                z2 = z1;
-            } else {
-                equipment.range = range;
-            }
-        } else {
-            z2 = z1;
-        }
-        if (z2) {
-            return equipment;
-        }
-        return null;
+        return hasData ? equipment : null;
     }
 
     @Override
