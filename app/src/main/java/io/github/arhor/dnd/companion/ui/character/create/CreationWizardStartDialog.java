@@ -3,7 +3,6 @@ package io.github.arhor.dnd.companion.ui.character.create;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.os.Bundle;

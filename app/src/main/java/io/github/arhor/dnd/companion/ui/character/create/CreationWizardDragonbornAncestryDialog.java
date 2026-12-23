@@ -3,7 +3,6 @@ package io.github.arhor.dnd.companion.ui.character.create;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RadioButton;

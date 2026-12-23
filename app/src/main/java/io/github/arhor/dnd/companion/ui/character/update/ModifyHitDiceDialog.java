@@ -2,7 +2,6 @@ package io.github.arhor.dnd.companion.ui.character.update;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.ContextThemeWrapper;
 import android.view.View;
@@ -11,6 +10,7 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
