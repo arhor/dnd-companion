@@ -13,80 +13,93 @@ public class SelectEquipment extends Equipment {
     public List<Equipment> entries = new ArrayList<>();
     public boolean selection = false;
 
-    public static SelectEquipment parseJSONArrayIntoSelectEquipment(JSONArray jSONArray, boolean selection) {
-        if (jSONArray == null) {
+    public static SelectEquipment parseJSONArrayIntoSelectEquipment(final JSONArray array, final boolean selection) {
+        if (array == null) {
             return null;
         }
         SelectEquipment selectEquipment = new SelectEquipment();
         selectEquipment.selection = selection;
-        for (int i = 0; i < jSONArray.length(); i++) {
-            Equipment objectIntoEquipment = Equipment.parseObjectIntoEquipment(jSONArray.opt(i));
-            if (objectIntoEquipment != null) {
-                selectEquipment.entries.add(objectIntoEquipment);
+
+        for (int i = 0; i < array.length(); i++) {
+            Object opj = array.opt(i);
+            Equipment equipment = Equipment.parseObjectIntoEquipment(opj);
+
+            if (equipment != null) {
+                selectEquipment.entries.add(equipment);
             }
         }
-        if (!selectEquipment.entries.isEmpty()) {
-            return selectEquipment;
-        }
-        return null;
+        return !selectEquipment.entries.isEmpty() ? selectEquipment : null;
     }
 
     @Override
     public Object getEquipmentAsObject() {
-        JSONArray jSONArray = new JSONArray();
-        for (int i = 0; i < this.entries.size(); i++) {
-            jSONArray.put(this.entries.get(i).getEquipmentAsObject());
+        JSONArray array = new JSONArray();
+        for (int i = 0; i < entries.size(); i++) {
+            Equipment equipment = entries.get(i);
+            if (equipment == null) {
+                continue;
+            }
+            array.put(equipment.getEquipmentAsObject());
         }
-        if (!this.selection) {
-            return jSONArray;
+        if (!selection) {
+            return array;
         }
-        JSONObject jSONObject = new JSONObject();
+        JSONObject obj = new JSONObject();
         try {
-            jSONObject.put("selection", jSONArray);
-            return jSONObject;
+            obj.put("selection", array);
+            return obj;
         } catch (JSONException e) {
             Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
+            return obj;
         }
     }
 
     @Override
     public String getName() {
-        StringBuilder str = new StringBuilder();
-        if (!this.selection) {
-            for (int i = 0; i < this.entries.size(); i++) {
-                if (this.entries.get(i) != null) {
-                    String name = this.entries.get(i).getName();
-                    if (!name.isEmpty()) {
-                        if (!str.isEmpty()) {
-                            str.append(", ");
-                        }
-                        str.append(name);
-                    }
-                }
-            }
+        if (selection) {
+            return "";
         }
-        return str.toString();
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < entries.size(); i++) {
+            Equipment equipment = entries.get(i);
+            if (equipment == null) {
+                continue;
+            }
+            String name = equipment.getName();
+            if (name.isEmpty()) {
+                continue;
+            }
+            if (!result.isEmpty()) {
+                result.append(", ");
+            }
+            result.append(name);
+        }
+        return result.toString();
     }
 
     public int totalWeaponChoices() {
-        int i = 0;
-        for (int i2 = 0; i2 < this.entries.size(); i2++) {
-            if (this.entries.get(i2) instanceof WeaponEquipment) {
-                if (((WeaponEquipment) this.entries.get(i2)).weaponChoice()) {
-                    i++;
+        int result = 0;
+        for (int i = 0; i < entries.size(); i++) {
+            Equipment equipment = entries.get(i);
+            if (equipment == null) {
+                continue;
+            }
+            if (equipment instanceof WeaponEquipment eq) {
+                if (eq.weaponChoice()) {
+                    result++;
                 }
-            } else if (this.selection && (this.entries.get(i2) instanceof SelectEquipment)) {
-                i += ((SelectEquipment) this.entries.get(i2)).totalWeaponChoices();
+            } else if (selection && (equipment instanceof SelectEquipment eq)) {
+                result += eq.totalWeaponChoices();
             }
         }
-        return i;
+        return result;
     }
 
     @Override
     public boolean isEmpty() {
-        for (int i = 0; i < this.entries.size(); i++) {
-            if (!this.entries.get(i).isEmpty()) {
+        for (int i = 0; i < entries.size(); i++) {
+            Equipment equipment = entries.get(i);
+            if (equipment != null && !equipment.isEmpty()) {
                 return false;
             }
         }
