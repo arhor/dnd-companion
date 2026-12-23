@@ -5,7 +5,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 public class CustomRace implements Comparable<CustomRace> {
@@ -50,13 +49,13 @@ public class CustomRace implements Comparable<CustomRace> {
         return this.abilityScores;
     }
 
-    public boolean importCustomRaceAsJSONObject(JSONObject jSONObject) throws JSONException {
-        this.abilityScores = new ArrayList();
-        this.languages = new ArrayList();
-        this.levels = new ArrayList();
+    public void importCustomRaceAsJSONObject(JSONObject jSONObject) throws JSONException {
+        this.abilityScores = new ArrayList<>();
+        this.languages = new ArrayList<>();
+        this.levels = new ArrayList<>();
         try {
             if (jSONObject.length() == 1 && jSONObject.has("license")) {
-                return true;
+                return;
             }
             this.name = jSONObject.getString(NAME);
             this.displayName = jSONObject.optString("displayname");
@@ -86,10 +85,6 @@ public class CustomRace implements Comparable<CustomRace> {
                     }
                 }
             }
-            Object objOpt4 = jSONObject.opt("languagechoices");
-            if (!(objOpt4 instanceof JSONObject)) {
-                boolean z = objOpt4 instanceof JSONArray;
-            }
             JSONObject jSONObjectOptJSONObject = jSONObject.optJSONObject("level");
             if (jSONObjectOptJSONObject != null) {
                 CustomClass.parseJSONObjectAndFillLevelsList(jSONObjectOptJSONObject, this.levels);
@@ -101,11 +96,10 @@ public class CustomRace implements Comparable<CustomRace> {
                     this.levels.add(objectIntoClassLevel);
                 }
             }
-            return false;
         } catch (JSONException e) {
             throw e;
         } catch (Exception unused) {
-            return false;
+            // Preserve the existing behavior of ignoring malformed optional data.
         }
     }
 
@@ -121,7 +115,7 @@ public class CustomRace implements Comparable<CustomRace> {
             }
             if (this.basicScores) {
                 jSONObject.put("basicscores", "true");
-            } else if (this.abilityScores.size() > 0) {
+            } else if (!this.abilityScores.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
                 for (int i = 0; i < this.abilityScores.size(); i++) {
                     jSONArray.put(this.abilityScores.get(i).getAbilityScoreBonusAsJSON());
@@ -135,10 +129,10 @@ public class CustomRace implements Comparable<CustomRace> {
             if (this.noArmor) {
                 jSONObject.put("noarmor", "true");
             }
-            if (this.languages.size() > 0) {
-                jSONObject.put("languages", new JSONArray((Collection) this.languages));
+            if (!this.languages.isEmpty()) {
+                jSONObject.put("languages", new JSONArray(this.languages));
             }
-            if (this.levels.size() > 0) {
+            if (!this.levels.isEmpty()) {
                 if (this.levels.size() == 1 && this.levels.get(0).level == 1) {
                     JSONArray jSONArray2 = new JSONArray();
                     for (int i3 = 0; i3 < this.levels.get(0).features.size(); i3++) {
@@ -174,6 +168,7 @@ public class CustomRace implements Comparable<CustomRace> {
                 }
             }
         } catch (JSONException unused) {
+            return jSONObject;
         }
         return jSONObject;
     }
