@@ -16,9 +16,6 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 public class SetDeathSaveDialog extends DialogFragment {
     TextView death_result_textView;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -32,7 +29,6 @@ public class SetDeathSaveDialog extends DialogFragment {
                 SetDeathSaveDialog.this.passSave(true);
             });
         builder.setNeutralButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                SetDeathSaveDialog.this.cancelDialog();
             });
         builder.setNegativeButton(R.string.alert_dialog_fail, (dialogInterface, i) -> {
                 SetDeathSaveDialog.this.passSave(false);

@@ -20,9 +20,6 @@ public class DeleteCharacterDialog extends DialogFragment {
     boolean backup = false;
     boolean deleting = false;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -36,9 +33,7 @@ public class DeleteCharacterDialog extends DialogFragment {
         builder.setPositiveButton(R.string.alert_dialog_delete, (dialogInterface, i) -> {
                 DeleteCharacterDialog.this.deleteCharacter();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                DeleteCharacterDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         return builder.create();
     }
 

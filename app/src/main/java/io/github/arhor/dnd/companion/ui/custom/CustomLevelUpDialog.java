@@ -45,10 +45,7 @@ public class CustomLevelUpDialog extends DialogFragment {
     public TextView levelUp_textView;
     public Button multiclass_button;
     public TextView primary_textView;
-    public List<CustomClass> classList = new ArrayList();
-
-    public void cancelDialog() {
-    }
+    public List<CustomClass> classList = new ArrayList<>();
 
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
@@ -141,9 +138,7 @@ public class CustomLevelUpDialog extends DialogFragment {
                     CustomLevelUpDialog.this.levelCharacter();
                 });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i2) -> {
-                CustomLevelUpDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i2) -> {});
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

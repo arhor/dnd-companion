@@ -184,7 +184,7 @@ private fun LabeledWeaponInput(
                 },
             singleLine = true,
             textStyle = TextStyle(
-                color = androidx.compose.ui.graphics.Color.Black,
+                color = Color.Black,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
             ),

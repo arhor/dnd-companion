@@ -16,9 +16,6 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
     public TextView replace_invocation_textView;
     public int warlockLevel;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
@@ -32,9 +29,7 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
         builder.setPositiveButton(R.string.alert_dialog_yes, (dialogInterface, i) -> {
                 CreationWizardWarlockReplaceInvocationDialog.this.replaceInvocation();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                CreationWizardWarlockReplaceInvocationDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

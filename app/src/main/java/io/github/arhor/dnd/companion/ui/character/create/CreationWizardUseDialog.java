@@ -16,9 +16,6 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 public class CreationWizardUseDialog extends DialogFragment {
     public TextView use_wizard_textView;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -31,9 +28,7 @@ public class CreationWizardUseDialog extends DialogFragment {
         builder.setPositiveButton(R.string.alert_dialog_yes, (dialogInterface, i) -> {
                 CreationWizardUseDialog.this.useWizard();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                CreationWizardUseDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

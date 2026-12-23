@@ -2,7 +2,6 @@ package io.github.arhor.dnd.companion.ui;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -81,9 +80,6 @@ public class CharacterSettingsDialog extends DialogFragment {
             CharacterSettingsDialog.this.updatePageLayouts();
         };
 
-    public void cancelDialog() {
-    }
-
     private class pageNumber {
         public int page;
         public boolean show;
@@ -139,9 +135,7 @@ public class CharacterSettingsDialog extends DialogFragment {
         builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i3) -> {
                 CharacterSettingsDialog.this.setPageLayout();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {
-                CharacterSettingsDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {});
         return builder.create();
     }
 

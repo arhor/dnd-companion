@@ -19,9 +19,6 @@ public class LoadBackupDialog extends DialogFragment {
     DialogInterface.OnDismissListener dismissListener;
     boolean loading = false;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -35,9 +32,7 @@ public class LoadBackupDialog extends DialogFragment {
         builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i) -> {
                 LoadBackupDialog.this.loadBackup();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                LoadBackupDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         return builder.create();
     }
 

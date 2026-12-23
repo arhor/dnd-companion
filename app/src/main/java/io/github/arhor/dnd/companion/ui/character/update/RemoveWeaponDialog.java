@@ -18,9 +18,6 @@ public class RemoveWeaponDialog extends DialogFragment {
     public String weaponName;
     public int weaponNumber;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -34,9 +31,7 @@ public class RemoveWeaponDialog extends DialogFragment {
         builder.setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i) -> {
                 RemoveWeaponDialog.this.removeWeapon();
             });
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                RemoveWeaponDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         return builder.create();
     }
 

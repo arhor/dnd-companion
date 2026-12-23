@@ -45,9 +45,6 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
             }
         };
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
@@ -106,9 +103,7 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
                     CreationWizardLevelUpDialog.this.levelCharacter();
                 });
         }
-        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {
-                CreationWizardLevelUpDialog.this.cancelDialog();
-            });
+        builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i3) -> {});
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

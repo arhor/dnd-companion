@@ -21,9 +21,6 @@ public class RestDialog extends DialogFragment {
     TextView rest_title_textView;
     RadioButton short_radioButton;
 
-    public void cancelDialog() {
-    }
-
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -42,7 +39,6 @@ public class RestDialog extends DialogFragment {
                 RestDialog.this.applyRest();
             });
         builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {
-                RestDialog.this.cancelDialog();
             });
         return builder.create();
     }
