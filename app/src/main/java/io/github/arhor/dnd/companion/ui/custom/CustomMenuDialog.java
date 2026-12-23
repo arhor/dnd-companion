@@ -1,6 +1,7 @@
 package io.github.arhor.dnd.companion.ui.custom;
 
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
@@ -8,7 +9,6 @@ import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -17,13 +17,13 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.core.internal.view.SupportMenu;
 import androidx.fragment.app.DialogFragment;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CustomManager;
@@ -32,61 +32,58 @@ import io.github.arhor.dnd.companion.domain.CustomMenuEntry;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CustomMenuDialog extends DialogFragment {
-    private final View.OnTouchListener menuTouchListener = new View.OnTouchListener() {
-        @Override
-        public boolean onTouch(View view, MotionEvent motionEvent) {
-            int id = view.getId() - CustomMenuDialog.this.baseID;
-            if (CustomMenuDialog.this.entryList.size() <= id) {
-                return false;
-            }
-            CustomMenuDialog.this.entry_info_textView.setText(CustomMenuDialog.this.entryList.get(id).previewText.getString(CustomMenuDialog.this.customManager));
+    @SuppressLint("ClickableViewAccessibility")
+    private final View.OnTouchListener menuTouchListener = (view, motionEvent) -> {
+        int id = view.getId() - CustomMenuDialog.this.baseID;
+        if (CustomMenuDialog.this.entryList.size() <= id) {
             return false;
         }
+        CustomMenuDialog.this.entry_info_textView.setText(CustomMenuDialog.this.entryList.get(id).previewText.getString(CustomMenuDialog.this.customManager));
+        return false;
     };
     private final CompoundButton.OnCheckedChangeListener menuCheckedChangeListener = (compoundButton, z) -> {
-            compoundButton.getId();
-            int i = CustomMenuDialog.this.baseID;
-            if (z) {
-                CustomMenuDialog.this.chosenEntries++;
-                if (CustomMenuDialog.this.chosenEntries == CustomMenuDialog.this.totalSelections) {
-                    for (int i2 = 0; i2 < CustomMenuDialog.this.checkBoxList.size(); i2++) {
-                        if (!CustomMenuDialog.this.checkBoxList.get(i2).isChecked() && CustomMenuDialog.this.checkBoxList.get(i2).isEnabled()) {
-                            CustomMenuDialog.this.checkBoxList.get(i2).setEnabled(false);
+        compoundButton.getId();
+        if (z) {
+            CustomMenuDialog.this.chosenEntries++;
+            if (CustomMenuDialog.this.chosenEntries == CustomMenuDialog.this.totalSelections) {
+                for (int i2 = 0; i2 < CustomMenuDialog.this.checkBoxList.size(); i2++) {
+                    if (!CustomMenuDialog.this.checkBoxList.get(i2).isChecked() && CustomMenuDialog.this.checkBoxList.get(i2).isEnabled()) {
+                        CustomMenuDialog.this.checkBoxList.get(i2).setEnabled(false);
+                    }
+                }
+            }
+            if (CustomMenuDialog.this.replacementCheckBoxList.contains(compoundButton)) {
+                if (CustomMenuDialog.this.replacementsChanged == CustomMenuDialog.this.replacements) {
+                    for (int i3 = 0; i3 < CustomMenuDialog.this.replacementCheckBoxList.size(); i3++) {
+                        if (CustomMenuDialog.this.replacementCheckBoxList.get(i3).isChecked() && !CustomMenuDialog.this.replacementCheckBoxList.get(i3).isEnabled()) {
+                            CustomMenuDialog.this.replacementCheckBoxList.get(i3).setEnabled(true);
                         }
                     }
                 }
-                if (CustomMenuDialog.this.replacementCheckBoxList.contains(compoundButton)) {
-                    if (CustomMenuDialog.this.replacementsChanged == CustomMenuDialog.this.replacements) {
-                        for (int i3 = 0; i3 < CustomMenuDialog.this.replacementCheckBoxList.size(); i3++) {
-                            if (CustomMenuDialog.this.replacementCheckBoxList.get(i3).isChecked() && !CustomMenuDialog.this.replacementCheckBoxList.get(i3).isEnabled()) {
-                                CustomMenuDialog.this.replacementCheckBoxList.get(i3).setEnabled(true);
-                            }
-                        }
-                    }
-                    CustomMenuDialog.this.replacementsChanged--;
-                    return;
-                }
+                CustomMenuDialog.this.replacementsChanged--;
                 return;
             }
-            if (CustomMenuDialog.this.chosenEntries == CustomMenuDialog.this.totalSelections) {
-                for (int i4 = 0; i4 < CustomMenuDialog.this.checkBoxList.size(); i4++) {
-                    if (!CustomMenuDialog.this.checkBoxList.get(i4).isChecked() && !CustomMenuDialog.this.checkBoxList.get(i4).isEnabled() && !CustomMenuDialog.this.notEligible.contains(CustomMenuDialog.this.checkBoxList.get(i4))) {
-                        CustomMenuDialog.this.checkBoxList.get(i4).setEnabled(true);
+            return;
+        }
+        if (CustomMenuDialog.this.chosenEntries == CustomMenuDialog.this.totalSelections) {
+            for (int i4 = 0; i4 < CustomMenuDialog.this.checkBoxList.size(); i4++) {
+                if (!CustomMenuDialog.this.checkBoxList.get(i4).isChecked() && !CustomMenuDialog.this.checkBoxList.get(i4).isEnabled() && !CustomMenuDialog.this.notEligible.contains(CustomMenuDialog.this.checkBoxList.get(i4))) {
+                    CustomMenuDialog.this.checkBoxList.get(i4).setEnabled(true);
+                }
+            }
+        }
+        CustomMenuDialog.this.chosenEntries--;
+        if (CustomMenuDialog.this.replacementCheckBoxList.contains(compoundButton)) {
+            CustomMenuDialog.this.replacementsChanged++;
+            if (CustomMenuDialog.this.replacementsChanged == CustomMenuDialog.this.replacements) {
+                for (int i5 = 0; i5 < CustomMenuDialog.this.replacementCheckBoxList.size(); i5++) {
+                    if (CustomMenuDialog.this.replacementCheckBoxList.get(i5).isChecked() && CustomMenuDialog.this.replacementCheckBoxList.get(i5).isEnabled()) {
+                        CustomMenuDialog.this.replacementCheckBoxList.get(i5).setEnabled(false);
                     }
                 }
             }
-            CustomMenuDialog.this.chosenEntries--;
-            if (CustomMenuDialog.this.replacementCheckBoxList.contains(compoundButton)) {
-                CustomMenuDialog.this.replacementsChanged++;
-                if (CustomMenuDialog.this.replacementsChanged == CustomMenuDialog.this.replacements) {
-                    for (int i5 = 0; i5 < CustomMenuDialog.this.replacementCheckBoxList.size(); i5++) {
-                        if (CustomMenuDialog.this.replacementCheckBoxList.get(i5).isChecked() && CustomMenuDialog.this.replacementCheckBoxList.get(i5).isEnabled()) {
-                            CustomMenuDialog.this.replacementCheckBoxList.get(i5).setEnabled(false);
-                        }
-                    }
-                }
-            }
-        };
+        }
+    };
     public CustomManager customManager;
     public List<CustomMenuEntry> entryList;
     public TextView entry_info_textView;
@@ -107,25 +104,27 @@ public class CustomMenuDialog extends DialogFragment {
     public List<String> preselected = null;
     public List<String> prereplaced = null;
     public RadioGroup.OnCheckedChangeListener menuRadioChangeListener = (radioGroup, i) -> {
-            int i2 = i - CustomMenuDialog.this.baseID;
-            if (CustomMenuDialog.this.entryList.size() > i2) {
-                CustomMenuDialog.this.entry_info_textView.setText(CustomMenuDialog.this.entryList.get(i2).previewText.getString(CustomMenuDialog.this.customManager));
-            }
-        };
+        int i2 = i - CustomMenuDialog.this.baseID;
+        if (CustomMenuDialog.this.entryList.size() > i2) {
+            CustomMenuDialog.this.entry_info_textView.setText(CustomMenuDialog.this.entryList.get(i2).previewText.getString(CustomMenuDialog.this.customManager));
+        }
+    };
 
+    @NonNull
+    @SuppressLint({"RestrictedApi", "ClickableViewAccessibility"})
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         String str;
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.custom_menu_dialog, null);
+        View viewInflate = requireActivity().getLayoutInflater().inflate(R.layout.custom_menu_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         this.entry_info_textView = viewInflate.findViewById(R.id.entry_info_textView);
         this.menu_layout = viewInflate.findViewById(R.id.menu_layout);
         this.menu_radioGroup = viewInflate.findViewById(R.id.menu_radio_group);
         this.entry_info_textView.setMovementMethod(new ScrollingMovementMethod());
-        this.entryList = new ArrayList();
-        int iApplyDimension = (int) TypedValue.applyDimension(1, 26.0f, getResources().getDisplayMetrics());
+        this.entryList = new ArrayList<>();
+        int iApplyDimension = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 26.0f, getResources().getDisplayMetrics());
         CustomMenu customMenu = this.menuData;
         if (customMenu == null || this.customManager == null) {
             str = "";
@@ -143,21 +142,21 @@ public class CustomMenuDialog extends DialogFragment {
             }
             str = this.menuData.text;
             if (this.menuData.hidePreviewText) {
-                this.entry_info_textView.setVisibility(8);
+                this.entry_info_textView.setVisibility(View.GONE);
             }
             if (!this.menuData.name.isEmpty() && this.customManager.getCharacter().customData.menuSelections.containsKey(this.menuData.name.toLowerCase())) {
                 this.previousSelections = this.customManager.getCharacter().customData.menuSelections.get(this.menuData.name.toLowerCase());
             }
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
+            ArrayList<CheckBox> arrayList = new ArrayList<>();
+            ArrayList<CheckBox> arrayList2 = new ArrayList<>();
             this.entryList.addAll(this.menuData.entries);
             Log.i("CUSTOM JSON", "Entry Check");
             List<CustomMenuEntry> menuEntryListForMenu = this.customManager.getMenuEntryListForMenu(this.menuData.name);
             Log.i("CUSTOM JSON", "Entry Count: " + menuEntryListForMenu.size());
             mergeEntryLists(menuEntryListForMenu);
             if (this.singleSelectionMode) {
-                this.menu_layout.setVisibility(8);
-                this.menu_radioGroup.setVisibility(0);
+                this.menu_layout.setVisibility(View.GONE);
+                this.menu_radioGroup.setVisibility(View.VISIBLE);
                 int i2 = this.baseID;
                 for (int i3 = 0; i3 < this.entryList.size(); i3++) {
                     RadioButton radioButton = new RadioButton(viewInflate.getContext());
@@ -181,7 +180,7 @@ public class CustomMenuDialog extends DialogFragment {
                     checkBox.setId(this.baseID + i4);
                     checkBox.setText(this.entryList.get(i4).getName());
                     checkBox.setHeight(iApplyDimension);
-                    if (this.previousSelections.size() > 0) {
+                    if (!this.previousSelections.isEmpty()) {
                         if (this.previousSelections.contains(this.entryList.get(i4).name)) {
                             checkBox.setChecked(true);
                             this.replacementCheckBoxList.add(checkBox);
@@ -219,21 +218,21 @@ public class CustomMenuDialog extends DialogFragment {
                 }
             }
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                ((CheckBox) arrayList2.get(i5)).setChecked(false);
+                arrayList2.get(i5).setChecked(false);
             }
             for (int i6 = 0; i6 < arrayList.size(); i6++) {
-                ((CheckBox) arrayList.get(i6)).setChecked(true);
+                arrayList.get(i6).setChecked(true);
             }
         }
         if (!this.singleSelectionMode) {
             String str2 = this.totalSelections > 0 ? "Select " + this.totalSelections : "";
             if (this.replacements > 0) {
-                if (str2.length() > 0) {
+                if (!str2.isEmpty()) {
                     str2 = str2 + " ";
                 }
                 str2 = str2 + "(Replace " + this.replacements + ")";
             }
-            if (str2.length() > 0) {
+            if (!str2.isEmpty()) {
                 str = str + "\n" + str2;
             }
         }
@@ -243,16 +242,10 @@ public class CustomMenuDialog extends DialogFragment {
         mainActivity.setTextStyle(this.menu_title_textView, 1);
         mainActivity.setTextStyle(this.entry_info_textView, 0);
         if (this.preselected != null) {
-            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i7) -> {
-                    CustomMenuDialog.this.menuFinished();
-                });
-            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i7) -> {
-                    CustomMenuDialog.this.goBack();
-                });
+            builder.setPositiveButton(R.string.alert_dialog_next, (dialogInterface, i7) -> CustomMenuDialog.this.menuFinished());
+            builder.setNegativeButton(R.string.alert_dialog_back, (dialogInterface, i7) -> CustomMenuDialog.this.goBack());
         } else {
-            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i7) -> {
-                    CustomMenuDialog.this.menuFinished();
-                });
+            builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i7) -> CustomMenuDialog.this.menuFinished());
         }
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
@@ -273,16 +266,11 @@ public class CustomMenuDialog extends DialogFragment {
                 this.entryList.add(customMenuEntry);
             }
         }
-        Collections.sort(this.entryList, new Comparator<CustomMenuEntry>() {
-            @Override
-            public int compare(CustomMenuEntry customMenuEntry2, CustomMenuEntry customMenuEntry3) {
-                return customMenuEntry2.getName().compareToIgnoreCase(customMenuEntry3.getName());
-            }
-        });
+        this.entryList.sort((customMenuEntry2, customMenuEntry3) -> customMenuEntry2.getName().compareToIgnoreCase(customMenuEntry3.getName()));
     }
 
     private List<String> getSelections() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         if (this.menuData != null) {
             if (this.singleSelectionMode) {
                 int checkedRadioButtonId = this.menu_radioGroup.getCheckedRadioButtonId() - this.baseID;
@@ -302,7 +290,7 @@ public class CustomMenuDialog extends DialogFragment {
     }
 
     private List<String> getReplaced() {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         if (this.menuData != null && this.replacementsChanged > 0) {
             for (int i = 0; i < this.replacementCheckBoxList.size(); i++) {
                 if (!this.replacementCheckBoxList.get(i).isChecked()) {

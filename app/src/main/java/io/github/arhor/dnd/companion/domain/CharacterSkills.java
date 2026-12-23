@@ -35,7 +35,7 @@ public class CharacterSkills {
     public CharacterSkills(String str) {
         this.separator = (char) 8864;
         if (str != null) {
-            ArrayList arrayList = new ArrayList(Arrays.asList(str.split(String.valueOf(this.separator))));
+            ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(String.valueOf(this.separator))));
             if (arrayList.size() == 90) {
                 this.skills = new boolean[19];
                 this.bonus = new int[19];
