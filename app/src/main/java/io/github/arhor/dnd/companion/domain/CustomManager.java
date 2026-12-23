@@ -320,11 +320,10 @@ public class CustomManager extends CustomListContainer {
                 if (featuresForLevel3 != null && !featuresForLevel3.isEmpty()) {
                     pushFeatureListToStack(featuresForLevel3);
                     processFeatureStack();
-                    return;
                 } else {
                     finishedCreationStep();
-                    return;
                 }
+                return;
             }
             Log.i("Class 2", "NULL");
             return;
@@ -341,11 +340,10 @@ public class CustomManager extends CustomListContainer {
             if (featuresForLevel4 != null && !featuresForLevel4.isEmpty()) {
                 pushFeatureListToStack(featuresForLevel4);
                 processFeatureStack();
-                return;
             } else {
                 finishedCreationStep();
-                return;
             }
+            return;
         }
         if (this.creationManager.progress == 8) {
             for (int i3 = 0; i3 < this.creationManager.getCharacter().creationFeatSelections; i3++) {
@@ -382,7 +380,8 @@ public class CustomManager extends CustomListContainer {
             String str = note + " " + note2 + " " + note3;
             try {
                 z = getCharacter().customData.classList.get(0).roundUp;
-            } catch (Throwable unused) {
+            } catch (Throwable exception) {
+                Log.w("CustomManager", "No class data available to determine spell rounding", exception);
             }
             getCharacter().spellList.updateSpellsPerLevelAndChangeRemaining(z);
             new AlertDialog.Builder(new ContextThemeWrapper(fragmentActivity, R.style.CharacterDialog))
@@ -483,11 +482,10 @@ public class CustomManager extends CustomListContainer {
             getCharacter().customData.armorType = 1;
             if (iIndexOf < 2) {
                 getCharacter().armorBonus = 11;
-                return;
             } else {
                 getCharacter().armorBonus = 12;
-                return;
             }
+            return;
         }
         int iIndexOf2 = listAsList2.indexOf(str.toLowerCase());
         if (iIndexOf2 >= 0) {
@@ -595,10 +593,10 @@ public class CustomManager extends CustomListContainer {
         getCharacter().noteList.setNote(7, characterClassListAsString);
         getCharacter().noteList.setNote(16, characterClassListAsString);
         this.characterData.hitDiceList.addNumberByValue(customClassByName.hitDie);
-        FeatureTracker featureTracker = new FeatureTracker(new ArrayList());
+        FeatureTracker featureTracker = new FeatureTracker(new ArrayList<>());
         featureTracker.position = -4936;
         this.featureStack.push(featureTracker);
-        FeatureTracker featureTracker2 = new FeatureTracker(new ArrayList());
+        FeatureTracker featureTracker2 = new FeatureTracker(new ArrayList<>());
         featureTracker2.position = -3702;
         this.featureStack.push(featureTracker2);
         int totalLevel = this.characterData.customData.getTotalLevel();
@@ -614,7 +612,7 @@ public class CustomManager extends CustomListContainer {
             pushFeatureListToStack(featuresForLevel);
         }
         if (this.characterData.getArchetypeNameForClass(str).isEmpty()) {
-            FeatureTracker featureTracker3 = new FeatureTracker(new ArrayList());
+            FeatureTracker featureTracker3 = new FeatureTracker(new ArrayList<>());
             featureTracker3.position = -2468;
             this.featureStack.push(featureTracker3);
         } else {
@@ -644,7 +642,7 @@ public class CustomManager extends CustomListContainer {
         CustomArchetype customArchetypeByName = getCustomArchetypeByName(this.characterData.getArchetypeNameForClass(this.activeClass), this.activeClass);
         int classLevel = getCharacter().customData.getClassLevel(this.activeClass);
         getCharacter().updateCasterLevel();
-        if (customArchetypeByName == null || classLevel <= 0 || (featuresForLevel = getFeaturesForLevel(customArchetypeByName.levels, classLevel)) == null || featuresForLevel.size() <= 0) {
+        if (customArchetypeByName == null || classLevel <= 0 || (featuresForLevel = getFeaturesForLevel(customArchetypeByName.levels, classLevel)) == null || featuresForLevel.isEmpty()) {
             return false;
         }
         pushFeatureListToStack(featuresForLevel);
@@ -678,7 +676,7 @@ public class CustomManager extends CustomListContainer {
 
     public boolean performNextFeatureOnStack() {
         Stack<FeatureTracker> stack = this.featureStack;
-        if (stack == null || stack.size() <= 0) {
+        if (stack == null || stack.isEmpty()) {
             return false;
         }
         FeatureTracker featureTrackerPeek = this.featureStack.peek();
@@ -719,8 +717,10 @@ public class CustomManager extends CustomListContainer {
             return;
         }
         this.processing = true;
-        while (performNextFeatureOnStack()) {
-        }
+        boolean processedFeature;
+        do {
+            processedFeature = performNextFeatureOnStack();
+        } while (processedFeature);
         this.processing = false;
         if (this.featureStack.isEmpty() && this.creationManager.creating) {
             finishedCreationStep();
@@ -732,7 +732,7 @@ public class CustomManager extends CustomListContainer {
             if (this.sharedFeatures.get(i).name.equalsIgnoreCase(str)) {
                 if (map != null) {
                     this.sharedVariableStack.push(map);
-                    FeatureTracker featureTracker = new FeatureTracker(new ArrayList());
+                    FeatureTracker featureTracker = new FeatureTracker(new ArrayList<>());
                     featureTracker.position = -1234;
                     this.featureStack.push(featureTracker);
                 }
@@ -750,7 +750,7 @@ public class CustomManager extends CustomListContainer {
                 arrayList.add(this.sharedFeatureMenus.get(size));
                 if (map != null) {
                     this.sharedVariableStack.push(map);
-                    FeatureTracker featureTracker = new FeatureTracker(new ArrayList());
+                    FeatureTracker featureTracker = new FeatureTracker(new ArrayList<>());
                     featureTracker.position = -1234;
                     this.featureStack.push(featureTracker);
                 }
@@ -773,8 +773,9 @@ public class CustomManager extends CustomListContainer {
         }
         pushFeatureListToStack(customMenu.effects);
         List<String> arrayList = new ArrayList<>();
-        if (character.customData.menuSelections.containsKey(customMenu.name.toLowerCase())) {
-            arrayList = character.customData.menuSelections.get(customMenu.name.toLowerCase());
+        List<String> savedSelections = character.customData.menuSelections.get(customMenu.name.toLowerCase());
+        if (savedSelections != null) {
+            arrayList = savedSelections;
         }
         for (int i = 0; i < list.size(); i++) {
             arrayList.add(list.get(i));
@@ -794,11 +795,7 @@ public class CustomManager extends CustomListContainer {
             character.customData.menuSelections.put(customMenu.name.toLowerCase(), arrayList);
         }
         if (customMenu.advancedFeatures && customMenu.useEntryPreviewText) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= list.size()) {
-                    break;
-                }
+            for (int i3 = 0; i3 < list.size(); i3++) {
                 CustomMenuEntry entryForCustomMenu3 = getEntryForCustomMenu(customMenu, list.get(i3));
                 if (entryForCustomMenu3 != null) {
                     String str = customMenu.useBullet ? "• " : "";
@@ -807,7 +804,6 @@ public class CustomManager extends CustomListContainer {
                     }
                     character.noteList.appendNote(0, str + entryForCustomMenu3.previewText.getString(this) + "\n");
                 }
-                i3++;
             }
             if (customMenu.removeFeatureTextIfReplaced) {
                 for (int i4 = 0; i4 < list2.size(); i4++) {
@@ -848,11 +844,10 @@ public class CustomManager extends CustomListContainer {
             if (this.creationManager.creating) {
                 this.creationManager.addArchetypeSelection(customArchetype.name, customArchetype.className, false);
                 this.creationManager.getCharacter().creationArchetype = customArchetype;
-                return;
             } else {
                 this.characterData.setArchetypeForClass(customArchetype);
-                return;
             }
+            return;
         }
         Log.i("Add Archetype", "Archetype is NULL");
     }
@@ -909,25 +904,25 @@ public class CustomManager extends CustomListContainer {
 
     public void applyCustomEquipmentSelections(CustomClass customClass, List<Integer> list, List<String> list2) {
         this.creationManager.addGearMenuSelections(customClass.name, list, list2);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
+        ArrayList<WeaponEquipment> arrayList = new ArrayList<>();
+        ArrayList<ArmorEquipment> arrayList2 = new ArrayList<>();
+        ArrayList<Equipment> arrayList3 = new ArrayList<>();
+        ArrayList<Integer> arrayList4 = new ArrayList<>();
         int i = 0;
         for (int i2 = 0; i2 < customClass.equipment.size(); i2++) {
             if (customClass.equipment.get(i2) instanceof WeaponEquipment) {
-                arrayList.add(customClass.equipment.get(i2));
+                arrayList.add((WeaponEquipment) customClass.equipment.get(i2));
                 if (((WeaponEquipment) customClass.equipment.get(i2)).weaponChoice()) {
                     arrayList4.add(i);
                     i++;
                 }
             } else if (customClass.equipment.get(i2) instanceof ArmorEquipment) {
-                arrayList2.add(customClass.equipment.get(i2));
+                arrayList2.add((ArmorEquipment) customClass.equipment.get(i2));
             } else if (customClass.equipment.get(i2) instanceof SelectEquipment selectEquipment) {
                 for (int i3 = 0; i3 < selectEquipment.entries.size(); i3++) {
                     if (selectEquipment.entries.get(i3) instanceof WeaponEquipment) {
-                        if (list.size() > i2 && list.get(i2).intValue() == i3) {
-                            arrayList.add(selectEquipment.entries.get(i3));
+                        if (list.size() > i2 && list.get(i2) == i3) {
+                            arrayList.add((WeaponEquipment) selectEquipment.entries.get(i3));
                             if (((WeaponEquipment) selectEquipment.entries.get(i3)).weaponChoice()) {
                                 arrayList4.add(i);
                                 i++;
@@ -936,24 +931,24 @@ public class CustomManager extends CustomListContainer {
                     } else if (selectEquipment.entries.get(i3) instanceof SelectEquipment selectEquipment2) {
                         for (int i4 = 0; i4 < selectEquipment2.entries.size(); i4++) {
                             if (selectEquipment2.entries.get(i4) instanceof WeaponEquipment) {
-                                if (list.size() > i2 && list.get(i2).intValue() == i3) {
-                                    arrayList.add(selectEquipment2.entries.get(i4));
+                                if (list.size() > i2 && list.get(i2) == i3) {
+                                    arrayList.add((WeaponEquipment) selectEquipment2.entries.get(i4));
                                     if (((WeaponEquipment) selectEquipment2.entries.get(i4)).weaponChoice()) {
                                         arrayList4.add(i);
                                         i++;
                                     }
                                 }
-                            } else if (list.size() > i2 && list.get(i2).intValue() == i3) {
+                            } else if (list.size() > i2 && list.get(i2) == i3) {
                                 if (selectEquipment2.entries.get(i4) instanceof ArmorEquipment) {
-                                    arrayList2.add(selectEquipment2.entries.get(i4));
+                                    arrayList2.add((ArmorEquipment) selectEquipment2.entries.get(i4));
                                 } else if (!(selectEquipment2.entries.get(i4) instanceof SelectEquipment) && selectEquipment2.entries.get(i4) != null) {
                                     arrayList3.add(selectEquipment2.entries.get(i4));
                                 }
                             }
                         }
-                    } else if (list.size() > i2 && list.get(i2).intValue() == i3) {
+                    } else if (list.size() > i2 && list.get(i2) == i3) {
                         if (selectEquipment.entries.get(i3) instanceof ArmorEquipment) {
-                            arrayList2.add(selectEquipment.entries.get(i3));
+                            arrayList2.add((ArmorEquipment) selectEquipment.entries.get(i3));
                         } else if (selectEquipment.entries.get(i3) != null) {
                             arrayList3.add(selectEquipment.entries.get(i3));
                         }
@@ -966,15 +961,15 @@ public class CustomManager extends CustomListContainer {
         ArmorEquipment armorEquipment = null;
         int size = 0;
         while (size < arrayList2.size()) {
-            if (((ArmorEquipment) arrayList2.get(size)).name.toLowerCase().contains("shield")) {
-                armorEquipment = (ArmorEquipment) arrayList2.get(size);
+            if (arrayList2.get(size).name.toLowerCase().contains("shield")) {
+                armorEquipment = arrayList2.get(size);
                 arrayList2.remove(size);
                 size = arrayList2.size();
             }
             size++;
         }
         if (!arrayList2.isEmpty() && getCharacter().creationArmor) {
-            setStartingArmor(((ArmorEquipment) arrayList2.get(0)).name);
+            setStartingArmor(arrayList2.get(0).name);
         }
         if (armorEquipment != null) {
             getCharacter().shieldBonus = 2;
@@ -983,22 +978,22 @@ public class CustomManager extends CustomListContainer {
         ArrayList<String> arrayList6 = new ArrayList<>();
         int i5 = 0;
         for (int i6 = 0; i6 < arrayList.size(); i6++) {
-            if (((WeaponEquipment) arrayList.get(i6)).weaponChoice()) {
-                if (i5 < arrayList4.size() && ((Integer) arrayList4.get(i5)).intValue() < list2.size()) {
-                    arrayList5.add(list2.get(((Integer) arrayList4.get(i5)).intValue()));
-                    arrayList6.add(list2.get(((Integer) arrayList4.get(i5)).intValue()));
+            if (arrayList.get(i6).weaponChoice()) {
+                if (i5 < arrayList4.size() && arrayList4.get(i5) < list2.size()) {
+                    arrayList5.add(list2.get(arrayList4.get(i5)));
+                    arrayList6.add(list2.get(arrayList4.get(i5)));
                 } else {
                     Log.i("Weapon Error", "Button data not found");
                 }
                 i5++;
             } else {
-                arrayList5.add(((WeaponEquipment) arrayList.get(i6)).name);
-                arrayList6.add(((WeaponEquipment) arrayList.get(i6)).getName());
+                arrayList5.add(arrayList.get(i6).name);
+                arrayList6.add(arrayList.get(i6).getName());
             }
         }
         setStartingWeapons(arrayList5);
         for (int i7 = 0; i7 < arrayList2.size(); i7++) {
-            this.creationManager.getCharacter().noteList.appendNote(5, ((ArmorEquipment) arrayList2.get(i7)).getName() + "\n");
+            this.creationManager.getCharacter().noteList.appendNote(5, arrayList2.get(i7).getName() + "\n");
         }
         if (armorEquipment != null) {
             this.creationManager.getCharacter().noteList.appendNote(5, armorEquipment.getName() + "\n");
@@ -1007,7 +1002,7 @@ public class CustomManager extends CustomListContainer {
             this.creationManager.getCharacter().noteList.appendNote(5, arrayList6.get(i8) + "\n");
         }
         for (int i9 = 0; i9 < arrayList3.size(); i9++) {
-            this.creationManager.getCharacter().noteList.appendNote(5, ((Equipment) arrayList3.get(i9)).getName() + "\n");
+            this.creationManager.getCharacter().noteList.appendNote(5, arrayList3.get(i9).getName() + "\n");
         }
         CustomBackground customBackgroundByName = getCustomBackgroundByName(this.creationManager.backgroundName);
         if (customBackgroundByName != null) {
@@ -1051,8 +1046,8 @@ public class CustomManager extends CustomListContainer {
                 customMenuDialog.preselected = currentMenuList.get(this.creationManager.menuCount).selections;
                 customMenuDialog.prereplaced = currentMenuList.get(this.creationManager.menuCount).replacements;
             } else {
-                customMenuDialog.preselected = new ArrayList();
-                customMenuDialog.prereplaced = new ArrayList();
+                customMenuDialog.preselected = new ArrayList<>();
+                customMenuDialog.prereplaced = new ArrayList<>();
             }
         } else {
             Log.i("I have no idea", "why");
@@ -1207,7 +1202,8 @@ public class CustomManager extends CustomListContainer {
                 if (i2 > 0) {
                     return i2;
                 }
-            } catch (Exception unused) {
+            } catch (NumberFormatException exception) {
+                Log.w("CustomManager", "Invalid replacement count: " + sharedVariable, exception);
             }
         }
         return i;
@@ -1221,7 +1217,8 @@ public class CustomManager extends CustomListContainer {
                 if (i2 >= 0) {
                     return i2;
                 }
-            } catch (Exception unused) {
+            } catch (NumberFormatException exception) {
+                Log.w("CustomManager", "Invalid replacement count: " + sharedVariable, exception);
             }
         }
         return i;
@@ -1252,7 +1249,7 @@ public class CustomManager extends CustomListContainer {
     }
 
     public List<CustomWeapon> getListOfClassWeapons(CustomClass customClass) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList<CustomWeapon> arrayList = new ArrayList<>();
         if (customClass != null) {
             ArrayList<String> arrayList2 = new ArrayList<>();
             for (int i = 0; i < customClass.weapons.size(); i++) {
@@ -1295,22 +1292,22 @@ public class CustomManager extends CustomListContainer {
 
     public String getCharacterClassListAsString() {
         CustomClass customClassByName;
-        String str = "";
+        StringBuilder classList = new StringBuilder();
         for (int i = 0; i < getCharacter().customData.classList.size(); i++) {
             int i2 = getCharacter().customData.classList.get(i).level;
             if (i2 > 0 && (customClassByName = getCustomClassByName(getCharacter().customData.classList.get(i).className)) != null) {
-                if (!str.isEmpty()) {
-                    str = str + ", ";
+                if (!classList.toString().isEmpty()) {
+                    classList.append(", ");
                 }
-                str = str + customClassByName.getName() + " " + i2;
+                classList.append(customClassByName.getName()).append(" ").append(i2);
             }
         }
-        return str;
+        return classList.toString();
     }
 
     public void unarmedStrikeDamageHasChanged() {
         Character character = getCharacter();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList = new ArrayList<>();
         arrayList.add("unarmed strike");
         for (int i = 0; i < character.customData.classWeaponsUseUnarmedDamage.size(); i++) {
             Log.i("Weap Class", i + ": " + character.customData.classWeaponsUseUnarmedDamage.get(i));
@@ -1336,16 +1333,9 @@ public class CustomManager extends CustomListContainer {
         int i4;
         int i5;
         int i6;
-        int i7 = 2;
         int i8;
         int i9;
-        boolean z;
-        boolean z2 = false;
         int i10;
-        boolean z3;
-        boolean z4 = false;
-        boolean z5;
-        boolean z6 = false;
         String[] stringArray = this.fragmentActivity.getResources().getStringArray(R.array.background_array);
         String[] stringArray2 = this.fragmentActivity.getResources().getStringArray(R.array.race_array);
         String[] stringArray3 = this.fragmentActivity.getResources().getStringArray(R.array.class_names_array);
@@ -1423,25 +1413,25 @@ public class CustomManager extends CustomListContainer {
             if (i18 >= classList.size()) {
                 break;
             }
-            if (classList.get(i18).intValue() >= 0) {
+            if (classList.get(i18) >= 0) {
                 i3 = i11;
-                if (classList.get(i18).intValue() < stringArray3.length) {
-                    CustomClass customClassByName = getCustomClassByName(stringArray3[classList.get(i18).intValue()]);
+                if (classList.get(i18) < stringArray3.length) {
+                    CustomClass customClassByName = getCustomClassByName(stringArray3[classList.get(i18)]);
                     if (customClassByName != null) {
                         List<CustomArchetype> unsortedListOfBaseArchetypesForClass = getUnsortedListOfBaseArchetypesForClass(customClassByName.name);
                         character.customData.addClass(customClassByName);
                         i2 = i12;
-                        int classLevel = character.classTracker.getClassLevel(classList.get(i18).intValue());
+                        int classLevel = character.classTracker.getClassLevel(classList.get(i18));
                         character.customData.setClassLevel(customClassByName.name, classLevel);
-                        int archetype = character.classTracker.getArchetype(classList.get(i18).intValue());
+                        int archetype = character.classTracker.getArchetype(classList.get(i18));
                         if (archetype >= 0 && archetype < unsortedListOfBaseArchetypesForClass.size()) {
                             character.customData.setArchetypeForClass(unsortedListOfBaseArchetypesForClass.get(archetype));
                         }
-                        if (classList.get(i18).intValue() == i16) {
+                        if (classList.get(i18) == i16) {
                             convertFightingStyleData(i16);
                             boolean z8 = z7;
                             if (classLevel >= i14) {
-                                z8 = i16 != 0;
+                                z8 = true;
                             }
                             if (classLevel >= i13 && archetype == i16) {
                                 convertCombatSuperiorityData();
@@ -1449,17 +1439,17 @@ public class CustomManager extends CustomListContainer {
                             i = i14;
                             z7 = z8;
                         } else {
-                            int iIntValue = classList.get(i18).intValue();
-                            boolean z9 = i16 != 0;
-                            int i19 = i14;
+                            int iIntValue = classList.get(i18);
+                            boolean z9 = true;
+
                             if (iIntValue == i15) {
                                 String[] strArr = new String[19];
                                 strArr[i17] = "Athletics";
-                                strArr[z9 ? 1 : 0] = "Acrobatics";
+                                strArr[1] = "Acrobatics";
                                 strArr[i15] = "Sleight of Hand";
                                 strArr[i13] = "Stealth";
                                 strArr[4] = "Arcana";
-                                strArr[i19] = "History";
+                                strArr[i14] = "History";
                                 strArr[6] = "Investigation";
                                 strArr[7] = "Nature";
                                 strArr[i2] = "Religion";
@@ -1474,34 +1464,28 @@ public class CustomManager extends CustomListContainer {
                                 strArr[17] = "Persuasion";
                                 strArr[18] = "Thieves' Tools";
                                 List<String> arrayList = new ArrayList<>();
-                                if (character.customData.menuSelections.containsKey("expertise")) {
-                                    arrayList = character.customData.menuSelections.get("expertise");
+                                List<String> existingExpertise = character.customData.menuSelections.get("expertise");
+                                if (existingExpertise != null) {
+                                    arrayList = existingExpertise;
                                 }
                                 List<Integer> featureList = character.classTracker.getFeatureList(i15, i17);
                                 for (int i20 = i17; i20 < featureList.size(); i20++) {
-                                    if (featureList.get(i20).intValue() >= 0 && featureList.get(i20).intValue() < 19) {
-                                        arrayList.add(strArr[featureList.get(i20).intValue()]);
+                                    if (featureList.get(i20) >= 0 && featureList.get(i20) < 19) {
+                                        arrayList.add(strArr[featureList.get(i20)]);
                                     }
                                 }
                                 if (!arrayList.isEmpty()) {
                                     character.customData.menuSelections.put("expertise", arrayList);
                                 }
                             } else {
-                                if (classList.get(i18).intValue() != i13) {
-                                    if (classList.get(i18).intValue() == 4) {
+                                if (classList.get(i18) != i13) {
+                                    if (classList.get(i18) == 4) {
                                         character.customData.addClassFeature("Unarmored Defense");
-                                        boolean z10 = z7;
-                                        if (classLevel >= i19) {
-                                            z10 = z9;
-                                        }
                                         if (classLevel >= 20) {
                                             character.setOrModifyAbilityScoreMax(z9, i17, 24);
                                             character.setOrModifyAbilityScoreMax(z9, 2, 24);
                                         }
-                                        i17 = i17;
-                                        i13 = i13;
-                                        z6 = z10;
-                                    } else if (classList.get(i18).intValue() == 5) {
+                                    } else if (classList.get(i18) == 5) {
                                         if (classLevel >= i13) {
                                             String[] strArr2 = new String[19];
                                             strArr2[i17] = "athletics";
@@ -1524,54 +1508,29 @@ public class CustomManager extends CustomListContainer {
                                             strArr2[17] = "persuasion";
                                             strArr2[18] = "thieves' tools";
                                             List<String> arrayList2 = new ArrayList<>();
-                                            if (character.customData.menuSelections.containsKey("expertise")) {
-                                                arrayList2 = character.customData.menuSelections.get("expertise");
+                                            List<String> existingExpertise = character.customData.menuSelections.get("expertise");
+                                            if (existingExpertise != null) {
+                                                arrayList2 = existingExpertise;
                                             }
-                                            i4 = i13;
                                             List<Integer> featureList2 = character.classTracker.getFeatureList(5, i17);
                                             for (int i21 = i17; i21 < featureList2.size(); i21++) {
-                                                if (featureList2.get(i21).intValue() >= 0 && featureList2.get(i21).intValue() < 19) {
-                                                    arrayList2.add(strArr2[featureList2.get(i21).intValue()]);
+                                                if (featureList2.get(i21) >= 0 && featureList2.get(i21) < 19) {
+                                                    arrayList2.add(strArr2[featureList2.get(i21)]);
                                                 }
                                             }
-                                            if (arrayList2.size() > 0) {
+                                            if (!arrayList2.isEmpty()) {
                                                 character.customData.menuSelections.put("expertise", arrayList2);
                                             }
-                                        } else {
-                                            i4 = i13;
                                         }
                                         if (archetype == 1) {
                                             if (classLevel >= 6) {
-                                                i3 = i3;
-                                                i13 = i4;
-                                                i17 = 0;
-                                                i = 5;
-                                                i15 = 2;
-                                                i16 = 1;
                                                 z7 = true;
-                                                i2 = 8;
                                             }
-                                            i13 = i4;
-                                            i17 = 0;
-                                            z6 = z7;
-                                        } else {
-                                            i16 = 1;
-                                            i3 = i3;
-                                            i13 = i4;
-                                            i17 = 0;
-                                            i = 5;
                                         }
                                     } else {
                                         i4 = i13;
-                                        if (classList.get(i18).intValue() == 6) {
-                                            if (classLevel < 2 || archetype != 0) {
-                                                i15 = 2;
-                                                i3 = i3;
-                                                i13 = i4;
-                                                i17 = 0;
-                                                i = 5;
-                                                z4 = z7;
-                                            } else {
+                                        if (classList.get(i18) == 6) {
+                                            if (classLevel >= 2 && archetype == 0) {
                                                 int feature = character.classTracker.getFeature(6, 0, 0);
                                                 String[] strArr3 = new String[8];
                                                 strArr3[0] = "Arctic";
@@ -1585,24 +1544,17 @@ public class CustomManager extends CustomListContainer {
                                                 if (feature >= 0 && feature < 8) {
                                                     character.customData.addClassFeature("Circle Spells - " + strArr3[feature]);
                                                 }
-                                                i13 = i4;
-                                                i17 = 0;
-                                                z6 = z7;
                                             }
-                                            i16 = 1;
-                                            z7 = z4;
-                                            i2 = 8;
+
                                         } else {
-                                            if (classList.get(i18).intValue() == 7) {
+                                            if (classList.get(i18) == 7) {
                                                 character.customData.addClassFeature("Unarmored Defense");
                                                 character.customData.addClassToUseUnarmedDamage("monk");
                                                 character.customData.addClassToMeleeCanUseDex("monk");
                                                 if (classLevel >= 5) {
                                                     i10 = 6;
-                                                    z3 = true;
                                                 } else {
                                                     i10 = 4;
-                                                    z3 = z7;
                                                 }
                                                 if (classLevel >= i3) {
                                                     i10 = 8;
@@ -1611,9 +1563,7 @@ public class CustomManager extends CustomListContainer {
                                                     i10 = 10;
                                                 }
                                                 character.customData.unarmoredStrikeDieNumber = i10;
-                                                z2 = z3;
                                                 if (classLevel >= i4) {
-                                                    z2 = z3;
                                                     if (archetype == 2) {
                                                         String[] strArr4 = new String[16];
                                                         strArr4[0] = "Breath of Winter";
@@ -1633,62 +1583,34 @@ public class CustomManager extends CustomListContainer {
                                                         strArr4[14] = "Water Whip";
                                                         strArr4[15] = "Wave of Rolling Earth";
                                                         convertClassFeatureToCustomDataUsingList(7, 1, strArr4, "elemental disciplines");
-                                                        z2 = z3;
                                                     }
                                                 }
-                                            } else if (classList.get(i18).intValue() == 8) {
+                                            } else if (classList.get(i18) == 8) {
                                                 if (classLevel >= 2) {
                                                     convertFightingStyleData(8);
                                                 }
-                                                i = 5;
-                                                i15 = 2;
-                                                i17 = 0;
-                                                i3 = 11;
-                                                i13 = 3;
-                                                i16 = 1;
-                                                i16 = 1;
-                                                z7 = z7;
                                                 if (classLevel >= 5) {
                                                     z7 = true;
                                                 }
-                                                i2 = 8;
                                             } else {
                                                 i = 5;
-                                                if (classList.get(i18).intValue() == 9) {
+                                                if (classList.get(i18) == 9) {
                                                     if (classLevel >= 2) {
                                                         convertFightingStyleData(9);
                                                     }
-                                                    i17 = 0;
-                                                    i3 = 11;
-                                                    i13 = 3;
-                                                    i15 = 2;
-                                                    i16 = 1;
-                                                    i16 = 1;
-                                                    z7 = z7;
                                                     if (classLevel >= 5) {
                                                         z7 = true;
                                                     }
-                                                    i2 = 8;
-                                                } else if (classList.get(i18).intValue() == 10) {
+                                                } else if (classList.get(i18) == 10) {
+                                                    i9 = 1;
                                                     if (classLevel >= 3) {
-                                                        i9 = 1;
                                                         convertClassFeatureToCustomDataUsingList(10, 1, new String[]{"Careful Spell", "Distant Spell", "Empowered Spell", "Extended Spell", "Heightened Spell", "Quickened Spell", "Subtle Spell", "Twinned Spell"}, "metamagic");
-                                                    } else {
-                                                        i9 = 1;
                                                     }
                                                     if (archetype == 0) {
                                                         character.customData.hitPointsLevelUpBonus += i9;
-                                                        z2 = z7;
-                                                    } else {
-                                                        i16 = i9;
-                                                        i17 = 0;
-                                                        i3 = 11;
-                                                        i = 5;
-                                                        i13 = 3;
                                                     }
                                                 } else {
-                                                    i3 = 11;
-                                                    if (classList.get(i18).intValue() == 11) {
+                                                    if (classList.get(i18) == 11) {
                                                         if (classLevel >= 2) {
                                                             String[] strArr5 = new String[32];
                                                             strArr5[0] = "Agonizing Blast";
@@ -1741,16 +1663,11 @@ public class CustomManager extends CustomListContainer {
                                                                 if (feature2 == i6) {
                                                                     character.customData.addClassFeature("Pact of the Blade");
                                                                 } else {
-                                                                    i7 = 2;
                                                                     if (feature2 == 2) {
                                                                         character.customData.addClassFeature("Pact of the Tome");
                                                                     }
                                                                 }
-                                                                if (classLevel >= i7) {
-                                                                    i8 = 2;
-                                                                } else {
-                                                                    i8 = 1;
-                                                                }
+                                                                i8 = 2;
                                                                 i3 = 11;
                                                                 if (classLevel >= 11) {
                                                                     i8++;
@@ -1790,8 +1707,7 @@ public class CustomManager extends CustomListContainer {
                                                         } else {
                                                             i17 = 0;
                                                         }
-                                                        i7 = 2;
-                                                        if (classLevel >= i7) {
+                                                        if (classLevel >= 2) {
                                                             i8 = 2;
                                                         } else {
                                                             i8 = 1;
@@ -1833,97 +1749,92 @@ public class CustomManager extends CustomListContainer {
                                                         i16 = 1;
                                                     } else {
                                                         i17 = 0;
-                                                        z = z7;
                                                         i = 5;
                                                         i13 = 3;
-                                                        z5 = z;
+
                                                         i15 = 2;
-                                                        z4 = z5;
+
                                                         i16 = 1;
-                                                        z7 = z4;
+
                                                         i2 = 8;
                                                     }
                                                 }
                                             }
                                             i17 = 0;
                                             i3 = 11;
-                                            z = z2;
                                             i = 5;
                                             i13 = 3;
-                                            z5 = z;
+
                                             i15 = 2;
-                                            z4 = z5;
-                                            i16 = 1;
-                                            z7 = z4;
-                                            i2 = 8;
+
                                         }
+                                        i16 = 1;
+                                        i2 = 8;
                                     }
                                     i = 5;
-                                    z5 = z6;
+
                                     i15 = 2;
-                                    z4 = z5;
+
                                     i16 = 1;
-                                    z7 = z4;
+
                                     i2 = 8;
                                 } else if (classLevel >= 6) {
                                     if (archetype == i2) {
-                                        i17 = i17;
-                                        i2 = i2;
-                                        i16 = z9 ? 1 : 0;
-                                        z7 = i16 != 0;
-                                    } else {
-                                        i2 = i2;
+
+
+                                        i16 = 1;
+                                        z7 = true;
                                     }
-                                    i = i19;
+                                    i = i14;
                                     i15 = 2;
                                 } else {
-                                    i17 = i17;
-                                    i13 = i13;
-                                    i3 = i3;
-                                    i16 = z9 ? 1 : 0;
-                                    i = i19;
+
+
+
+                                    i16 = 1;
+                                    i = i14;
                                 }
                                 i15 = 2;
-                                z7 = z7;
+
                                 i2 = 8;
                             }
-                            i16 = z9 ? 1 : 0;
-                            z7 = z7;
-                            i = i19;
+                            i16 = 1;
+
+                            i = i14;
                             i15 = 2;
                         }
                     } else {
                         int i22 = i14;
-                        i13 = i13;
+
                         i = i22;
-                        i17 = i17;
+
                         i2 = i12;
-                        i3 = i3;
+
                         Log.i("Class Update", "Class Not Found");
                     }
                 } else {
                     i = i14;
                     i2 = i12;
-                    z7 = z7;
+
                 }
-                i3 = i3;
+
             } else {
                 int i23 = i14;
-                i13 = i13;
+
                 i = i23;
                 i2 = i12;
                 i3 = i11;
-                i17 = i17;
+
             }
             i18++;
             int i24 = i13;
             i14 = i;
             i13 = i24;
-            i17 = i17;
+
             i11 = i3;
             c = c2;
             i12 = i2;
-            z7 = z7;
+
         }
         int i25 = i17;
         if (z7) {
@@ -1946,9 +1857,9 @@ public class CustomManager extends CustomListContainer {
 
     private void convertClassFeatureToCustomDataUsingList(int i, int i2, String[] strArr, String str) {
         Character character = getCharacter();
-        List<String> arrayList = new ArrayList<>();
-        if (character.customData.menuSelections.containsKey(str)) {
-            arrayList = character.customData.menuSelections.get(str);
+        List<String> arrayList = character.customData.menuSelections.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList<>();
         }
         List<Integer> featureList = character.classTracker.getFeatureList(i, i2);
         for (int i3 = 0; i3 < featureList.size(); i3++) {
@@ -1956,7 +1867,7 @@ public class CustomManager extends CustomListContainer {
                 arrayList.add(strArr[featureList.get(i3).intValue()]);
             }
         }
-        if (arrayList != null && !arrayList.isEmpty()) {
+        if (!arrayList.isEmpty()) {
             character.customData.menuSelections.put(str, arrayList);
         }
     }
@@ -2001,10 +1912,11 @@ public class CustomManager extends CustomListContainer {
                     stringWriter.write(cArr, 0, i);
                 }
             }
-        } catch (Exception unused) {
+        } catch (Exception exception) {
+            Log.e("CustomManager", "Failed to read custom master list", exception);
         }
         String str = stringWriter + getPolicy();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<java.lang.Character> arrayList = new ArrayList<>();
         char c = '\uFFFF';
         char c2 = 0;
         for (int i2 = 0; i2 < str.length(); i2++) {
@@ -2015,17 +1927,17 @@ public class CustomManager extends CustomListContainer {
             if (cCharAt < c) {
                 c = cCharAt;
             }
-            if (!arrayList.contains(java.lang.Character.valueOf(cCharAt))) {
-                arrayList.add(java.lang.Character.valueOf(cCharAt));
+            if (!arrayList.contains(cCharAt)) {
+                arrayList.add(cCharAt);
             }
         }
         Log.i("CHARTEST", "-> " + c + " : " + c2 + " (" + ((int) c) + ") : (" + ((int) c2) + ")");
         Log.i("CHARTEST", "-? " + arrayList.size());
         Collections.sort(arrayList);
         Log.i("CHARTEST", "-! " + arrayList);
-        ArrayList arrayList2 = new ArrayList();
+        ArrayList<Integer> arrayList2 = new ArrayList<>();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(Integer.valueOf(((java.lang.Character) arrayList.get(i3)).charValue()));
+            arrayList2.add((int) arrayList.get(i3));
         }
         Log.i("CHARTEST", "-= " + arrayList2);
         Log.i("CHARTEST", "-{ ~, ");
