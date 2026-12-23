@@ -63,52 +63,52 @@ public class DefenseFragment extends Fragment {
     Button[] deathSavePassButton = new Button[3];
     boolean wrap_mirror = false;
     int wrap_position = -1;
-    private View.OnLongClickListener statsLongClickListener = view -> {
+    private final View.OnLongClickListener statsLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(1);
             return false;
         };
-    private View.OnLongClickListener initLongClickListener = view -> {
+    private final View.OnLongClickListener initLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(2);
             return false;
         };
-    private View.OnClickListener healthClickListener = view -> {
+    private final View.OnClickListener healthClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(3);
         };
-    private View.OnLongClickListener healthLongClickListener = view -> {
+    private final View.OnLongClickListener healthLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(4);
             return true;
         };
-    private View.OnLongClickListener speedLongClickListener = view -> {
+    private final View.OnLongClickListener speedLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(5);
             return false;
         };
-    private View.OnLongClickListener hitDiceLongClickListener = view -> {
+    private final View.OnLongClickListener hitDiceLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(6);
             return true;
         };
-    private View.OnClickListener hitDiceClickListener = view -> {
+    private final View.OnClickListener hitDiceClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(7);
         };
-    private View.OnLongClickListener armorLongClickListener = view -> {
+    private final View.OnLongClickListener armorLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(8);
             return false;
         };
-    private View.OnLongClickListener proficiencyLongClickListener = view -> {
+    private final View.OnLongClickListener proficiencyLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(9);
             return false;
         };
-    private View.OnLongClickListener nameLongClickListener = view -> {
+    private final View.OnLongClickListener nameLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(10);
             return false;
         };
-    private View.OnLongClickListener levelLongClickListener = view -> {
+    private final View.OnLongClickListener levelLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(11);
             return false;
         };
-    private View.OnClickListener deathSavesClickListener = view -> {
+    private final View.OnClickListener deathSavesClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(12);
         };
-    private View.OnLongClickListener deathSavesLongClickListener = view -> {
+    private final View.OnLongClickListener deathSavesLongClickListener = view -> {
             ((MainActivity) DefenseFragment.this.getActivity()).onButtonPress(13);
             return true;
         };

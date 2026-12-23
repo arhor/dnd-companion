@@ -32,7 +32,7 @@ public class ModifyHealthDialog extends DialogFragment {
     RadioGroup radioGroupHealth;
     RadioButton radioHeal;
     RadioButton radioTemp;
-    private TextWatcher healthChangeListener = new TextWatcher() {
+    private final TextWatcher healthChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -50,7 +50,7 @@ public class ModifyHealthDialog extends DialogFragment {
             }
         }
     };
-    private View.OnClickListener healthClickListener = view -> {
+    private final View.OnClickListener healthClickListener = view -> {
             int i = view.getId() == ModifyHealthDialog.this.hpPlus.getId() ? 1 : -1;
             ModifyHealthDialog.this.healthChange += i;
             if (ModifyHealthDialog.this.healthChange <= 0) {
@@ -61,7 +61,7 @@ public class ModifyHealthDialog extends DialogFragment {
             ModifyHealthDialog.this.hp_change_text.setText(Integer.toString(ModifyHealthDialog.this.healthChange));
             ModifyHealthDialog.this.hp_change_text.setSelection(ModifyHealthDialog.this.hp_change_text.getText().length());
         };
-    private RadioGroup.OnCheckedChangeListener radioChangeListener = (radioGroup, i) -> {
+    private final RadioGroup.OnCheckedChangeListener radioChangeListener = (radioGroup, i) -> {
             ModifyHealthDialog modifyHealthDialog = ModifyHealthDialog.this;
             modifyHealthDialog.healthSelection = modifyHealthDialog.radioGroupHealth.getCheckedRadioButtonId();
         };

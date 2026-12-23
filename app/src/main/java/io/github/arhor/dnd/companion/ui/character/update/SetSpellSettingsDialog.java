@@ -56,7 +56,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
     EditText[] spell_slots_editText = new EditText[9];
     TextView[] spell_slots_textView = new TextView[9];
     int[] customSlots = new int[9];
-    private TextWatcher spellSettingsChangeListener = new TextWatcher() {
+    private final TextWatcher spellSettingsChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -96,7 +96,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }
     };
-    private AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+    private final AdapterView.OnItemSelectedListener abilityItemSelectedListener = new AdapterView.OnItemSelectedListener() {
         @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }
@@ -125,7 +125,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }
     };
-    private AdapterView.OnItemSelectedListener spellSlotsItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+    private final AdapterView.OnItemSelectedListener spellSlotsItemSelectedListener = new AdapterView.OnItemSelectedListener() {
         @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }

@@ -19,7 +19,7 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 public class SetNameDialog extends DialogFragment {
     TextView label_textView;
     String nameChange;
-    private TextWatcher nameChangeListener = new TextWatcher() {
+    private final TextWatcher nameChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }

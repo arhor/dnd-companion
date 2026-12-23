@@ -19,7 +19,7 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 public class SetProficiencyDialog extends DialogFragment {
     TextView label_textView;
     int proficiencyBonus;
-    private TextWatcher proficiencyChangeListener = new TextWatcher() {
+    private final TextWatcher proficiencyChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }

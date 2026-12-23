@@ -51,7 +51,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
     int[] damageDieNumber = new int[4];
     int[] damageDieSize = new int[4];
     boolean[] dieChecked = new boolean[3];
-    private TextWatcher weaponDamageChangeListener = new TextWatcher() {
+    private final TextWatcher weaponDamageChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -92,12 +92,12 @@ public class SetWeaponDamageDialog extends DialogFragment {
             SetWeaponDamageDialog.this.updateDamageTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
             SetWeaponDamageDialog.this.add_ability_to_damage = z;
             SetWeaponDamageDialog.this.enableAbilityBox(z);
             SetWeaponDamageDialog.this.updateDamageTextViews();
         };
-    private CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener extraDamageDieChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetWeaponDamageDialog.this.damage_die_checkBox[0].getId()) {
                 SetWeaponDamageDialog.this.dieChecked[0] = z;
             } else if (compoundButton.getId() == SetWeaponDamageDialog.this.damage_die_checkBox[1].getId()) {

@@ -19,7 +19,7 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 public class SetLevelDialog extends DialogFragment {
     TextView label_textView;
     String levelChange;
-    private TextWatcher levelChangeListener = new TextWatcher() {
+    private final TextWatcher levelChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }

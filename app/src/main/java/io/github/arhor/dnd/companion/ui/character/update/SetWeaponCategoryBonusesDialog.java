@@ -41,7 +41,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
     int rangeCode = 0;
     int handedCode = 0;
     boolean saveChanges = false;
-    private TextWatcher bonusChangeListener = new TextWatcher() {
+    private final TextWatcher bonusChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -61,7 +61,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
             SetWeaponCategoryBonusesDialog.this.globalBonus[SetWeaponCategoryBonusesDialog.this.attackDamageCode][SetWeaponCategoryBonusesDialog.this.handedCode][SetWeaponCategoryBonusesDialog.this.rangeCode] = i4;
         }
     };
-    private AdapterView.OnItemSelectedListener spinnerItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+    private final AdapterView.OnItemSelectedListener spinnerItemSelectedListener = new AdapterView.OnItemSelectedListener() {
         @Override
         public void onNothingSelected(AdapterView<?> adapterView) {
         }

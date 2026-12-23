@@ -44,7 +44,7 @@ public class SetInitDialog extends DialogFragment {
     int proficiencyBonus;
     CheckBox round_up_checkBox;
     final int FEAT_BONUS = 5;
-    private TextWatcher dexModChangeListener = new TextWatcher() {
+    private final TextWatcher dexModChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -63,7 +63,7 @@ public class SetInitDialog extends DialogFragment {
             SetInitDialog.this.updateInitButton();
         }
     };
-    private TextWatcher miscModChangeListener = new TextWatcher() {
+    private final TextWatcher miscModChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -82,7 +82,7 @@ public class SetInitDialog extends DialogFragment {
             SetInitDialog.this.updateInitButton();
         }
     };
-    private CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetInitDialog.this.add_proficiency_checkBox.getId()) {
                 if (z) {
                     SetInitDialog.this.double_proficiency_checkBox.setVisibility(0);

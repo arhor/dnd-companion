@@ -33,7 +33,7 @@ public class SetHitDiceDialog extends DialogFragment {
     int[] hitDieNumber = new int[4];
     int[] hitDieSize = new int[4];
     boolean[] dieChecked = new boolean[3];
-    private TextWatcher hitDiceChangeListener = new TextWatcher() {
+    private final TextWatcher hitDiceChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -65,11 +65,11 @@ public class SetHitDiceDialog extends DialogFragment {
             }
         }
     };
-    private CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener additionalHitDiceChangeListener = (compoundButton, z) -> {
             SetHitDiceDialog.this.additionalHitDieSizes = z;
             SetHitDiceDialog.this.updateExtraDiceLayouts();
         };
-    private CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener extraHitDieChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetHitDiceDialog.this.hit_die_checkBox[0].getId()) {
                 SetHitDiceDialog.this.dieChecked[0] = z;
             } else if (compoundButton.getId() == SetHitDiceDialog.this.hit_die_checkBox[1].getId()) {

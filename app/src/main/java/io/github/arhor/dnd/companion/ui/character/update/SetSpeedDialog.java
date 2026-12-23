@@ -37,7 +37,7 @@ public class SetSpeedDialog extends DialogFragment {
     int speed_misc_mod;
     RadioButton swimRadio;
     RadioButton walkRadio;
-    private TextWatcher dexModChangeListener = new TextWatcher() {
+    private final TextWatcher dexModChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -56,7 +56,7 @@ public class SetSpeedDialog extends DialogFragment {
             SetSpeedDialog.this.updateSpeedButton();
         }
     };
-    private TextWatcher miscModChangeListener = new TextWatcher() {
+    private final TextWatcher miscModChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -75,7 +75,7 @@ public class SetSpeedDialog extends DialogFragment {
             SetSpeedDialog.this.updateSpeedButton();
         }
     };
-    private RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = (radioGroup, i) -> {
+    private final RadioGroup.OnCheckedChangeListener speedFirstRadioChangeListener = (radioGroup, i) -> {
             if (i != -1) {
                 SetSpeedDialog.this.speedSecondRadioGroup.check(-1);
                 SetSpeedDialog.this.movement_radio = i;
@@ -90,7 +90,7 @@ public class SetSpeedDialog extends DialogFragment {
                 SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.movement_mode);
             }
         };
-    private RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = (radioGroup, i) -> {
+    private final RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = (radioGroup, i) -> {
             if (i != -1) {
                 SetSpeedDialog.this.speedFirstRadioGroup.check(-1);
                 SetSpeedDialog.this.movement_radio = i;

@@ -19,7 +19,7 @@ public class SkillsFragment extends Fragment {
     Button[] skillButtons = new Button[18];
     boolean wrap_mirror = false;
     int wrap_position = -1;
-    private View.OnLongClickListener skillLongClickListener = view -> {
+    private final View.OnLongClickListener skillLongClickListener = view -> {
             ((MainActivity) SkillsFragment.this.getActivity()).onSkillsButtonPress(SkillsFragment.this.getResources().getResourceEntryName(view.getId()), ((Button) view).getText().toString());
             return false;
         };

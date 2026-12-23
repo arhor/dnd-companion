@@ -46,7 +46,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
             ModifyHitDiceDialog.this.current[iIndexOfChild] = i;
             ModifyHitDiceDialog.this.updateHitDieRadio(iIndexOfChild);
         };
-    private RadioGroup.OnCheckedChangeListener selectDieSizeListener = (radioGroup, i) -> {
+    private final RadioGroup.OnCheckedChangeListener selectDieSizeListener = (radioGroup, i) -> {
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(i));
             ModifyHitDiceDialog.this.use_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] > 0);
             ModifyHitDiceDialog.this.regain_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] < ModifyHitDiceDialog.this.max[iIndexOfChild]);

@@ -25,7 +25,7 @@ public class SetSpellNameDialog extends DialogFragment {
     int spellSlot;
     int MAX_SPELLS = 25;
     boolean newSlot = false;
-    private TextWatcher nameChangeListener = new TextWatcher() {
+    private final TextWatcher nameChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -47,7 +47,7 @@ public class SetSpellNameDialog extends DialogFragment {
             SetSpellNameDialog.this.remove_spell_checkBox.setChecked(false);
         }
     };
-    private CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener removeSpellCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 SetSpellNameDialog.this.nameChange = "";
                 SetSpellNameDialog.this.name_change_text.setText(SetSpellNameDialog.this.nameChange);

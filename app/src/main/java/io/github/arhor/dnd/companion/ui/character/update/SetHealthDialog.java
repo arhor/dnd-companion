@@ -21,7 +21,7 @@ import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class SetHealthDialog extends DialogFragment {
     int healthChange;
-    private TextWatcher healthChangeListener = new TextWatcher() {
+    private final TextWatcher healthChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }

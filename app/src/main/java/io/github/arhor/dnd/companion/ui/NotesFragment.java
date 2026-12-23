@@ -154,10 +154,10 @@ public class NotesFragment extends Fragment {
             }
         }
     };
-    private View.OnClickListener notesClickListener = view -> {
+    private final View.OnClickListener notesClickListener = view -> {
             NotesFragment.this.main.waitForInput = false;
         };
-    private ViewTreeObserver.OnScrollChangedListener notesScrollListener = () -> {
+    private final ViewTreeObserver.OnScrollChangedListener notesScrollListener = () -> {
             if (NotesFragment.this.selfReference.isVisible()) {
                 NotesFragment.this.main.updateWrapPagesScroll(4, NotesFragment.this.notes_scrollView.getScrollY());
             }

@@ -35,7 +35,7 @@ public class CharacterSettingsDialog extends DialogFragment {
     Button[] downArrow = new Button[5];
     int[] layout = new int[5];
     ArrayList<pageNumber> page_positions = new ArrayList<>(5);
-    private View.OnClickListener upArrowClickListener = view -> {
+    private final View.OnClickListener upArrowClickListener = view -> {
         int i = 0;
         while (i < 5) {
             if (view.getId() == CharacterSettingsDialog.this.upArrow[i].getId()) {
@@ -49,7 +49,7 @@ public class CharacterSettingsDialog extends DialogFragment {
             i++;
         }
     };
-    private View.OnClickListener downArrowClickListener = view -> {
+    private final View.OnClickListener downArrowClickListener = view -> {
             int i = 0;
             while (i < 5) {
                 if (view.getId() == CharacterSettingsDialog.this.downArrow[i].getId()) {
@@ -63,7 +63,7 @@ public class CharacterSettingsDialog extends DialogFragment {
                 i++;
             }
         };
-    private CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener pageCheckedChangeListener = (compoundButton, z) -> {
             int i = 0;
             while (i < 5) {
                 if (compoundButton.getId() == CharacterSettingsDialog.this.pageLayout[i].getId()) {

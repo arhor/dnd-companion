@@ -23,7 +23,7 @@ public class IncreaseAbilityScoresDialog extends DialogFragment {
     CheckBox[] ability_checkBox = new CheckBox[6];
     int[] ability_scores = new int[6];
     final int MAX_ABILITY = 20;
-    private CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener abilityBoostCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 IncreaseAbilityScoresDialog.this.abilities_chosen++;
                 if (IncreaseAbilityScoresDialog.this.abilities_chosen == 2) {

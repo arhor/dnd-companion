@@ -43,7 +43,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
     EditText weapon_magic_bonus_editText;
     EditText weapon_misc_bonus_editText;
     CheckBox weapon_proficiency_checkBox;
-    private TextWatcher weaponAttackChangeListener = new TextWatcher() {
+    private final TextWatcher weaponAttackChangeListener = new TextWatcher() {
         @Override
         public void afterTextChanged(Editable editable) {
         }
@@ -72,7 +72,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
             SetWeaponAttackDialog.this.updateAttackTextViews();
         }
     };
-    private CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
+    private final CompoundButton.OnCheckedChangeListener weaponProficiencyChangeListener = (compoundButton, z) -> {
             SetWeaponAttackDialog.this.proficient_with_weapon = z;
             SetWeaponAttackDialog.this.enableProficiencyBox(z);
             SetWeaponAttackDialog.this.updateAttackTextViews();
