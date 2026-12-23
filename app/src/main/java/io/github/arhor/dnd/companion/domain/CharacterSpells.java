@@ -1,5 +1,7 @@
 package io.github.arhor.dnd.companion.domain;
 
+import androidx.annotation.NonNull;
+
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -545,37 +547,59 @@ public class CharacterSpells {
         return this.hide_cantrips;
     }
 
-    public String print(boolean z) {
-        if (z) {
-            this.saveData = false;
+    public String print(final boolean clearSaveData) {
+        if (clearSaveData) {
+            saveData = false;
         }
-        String str = this.currentStorageVersion + this.separator;
+        StringBuilder str = new StringBuilder(currentStorageVersion);
+        str.append(separator);
         for (int i = 0; i < 10; i++) {
-            str = str + this.remaining[i] + this.subdivider;
+            str.append(remaining[i]).append(subdivider);
         }
-        String str2 = str + this.separator;
-        for (int i2 = 0; i2 < 10; i2++) {
-            str2 = str2 + this.show_level[i2] + this.subdivider;
+        str.append(separator);
+        for (int i = 0; i < 10; i++) {
+            str.append(show_level[i]).append(subdivider);
         }
-        String str3 = str2 + this.separator;
-        for (int i3 = 0; i3 < 9; i3++) {
-            str3 = str3 + this.custom_slots[i3] + this.subdivider;
+        str.append(separator);
+        for (int i = 0; i < 9; i++) {
+            str.append(custom_slots[i]).append(subdivider);
         }
-        String str4 = str3 + this.separator;
-        for (int i4 = 0; i4 < 9; i4++) {
-            str4 = str4 + this.custom_restore_on_rest[i4] + this.subdivider;
+        str.append(separator);
+        for (int i = 0; i < 9; i++) {
+            str.append(custom_restore_on_rest[i]).append(subdivider);
         }
-        String str5 = str4 + this.separator + this.progression + this.separator + this.caster_level + this.separator + this.hide_cantrips + this.separator;
-        String str6 = "";
-        for (int i5 = 0; i5 < 10; i5++) {
-            for (int i6 = 0; i6 < this.spells_known.get(i5).size(); i6++) {
-                str6 = str6 + this.spells_known.get(i5).get(i6).print(this.spelldivider.charAt(0)) + this.subdivider;
+        str.append(separator);
+        str.append(progression);
+        str.append(separator);
+        str.append(caster_level);
+        str.append(separator);
+        str.append(hide_cantrips);
+        str.append(separator);
+
+        String spellsData = getSerializedSpellsData();
+
+        if (spellsData.isEmpty()) {
+            return str.append(spelldivider).toString();
+        } else {
+            return str.append(spellsData).toString();
+        }
+    }
+
+    @NonNull
+    private String getSerializedSpellsData() {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < 10; i++) {
+            List<Spell> spells = spells_known.get(i);
+
+            for (int j = 0; j < spells.size(); j++) {
+                Spell spell = spells.get(j);
+                String spellData = spell.print(spelldivider.charAt(0));
+
+                result.append(spellData);
+                result.append(subdivider);
             }
         }
-        if (!str6.isEmpty()) {
-            return str5 + str6;
-        }
-        return str5 + this.spelldivider;
+        return result.toString();
     }
 
     private void setSpellsPerLevel() {
