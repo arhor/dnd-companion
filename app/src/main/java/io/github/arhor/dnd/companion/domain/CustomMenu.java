@@ -12,7 +12,6 @@ import java.util.List;
 public class CustomMenu extends CustomFeature {
     public List<CustomMenuEntry> entries = new ArrayList<>();
     public int selections = 0;
-    public int maxSelections = 0;
     public int replacements = 0;
     public boolean singleSelection = false;
     public boolean hidePreviewText = false;
@@ -50,10 +49,7 @@ public class CustomMenu extends CustomFeature {
             }
         } else if (objOpt3 instanceof JSONArray jSONArray) {
             int i = 0;
-            while (true) {
-                if (i >= jSONArray.length()) {
-                    break;
-                }
+            while (i < jSONArray.length()) {
                 JSONObject jSONObjectOptJSONObject = jSONArray.optJSONObject(i);
                 if (jSONObjectOptJSONObject != null) {
                     String strOptString3 = jSONObjectOptJSONObject.optString(NAME);
@@ -72,7 +68,7 @@ public class CustomMenu extends CustomFeature {
             customMenu.useBullet = jSONObjectOptJSONObject2.optBoolean("usebullet", false);
             customMenu.prefixWithEntryName = jSONObjectOptJSONObject2.optBoolean("prefixwithentryname", false);
             String strOptString4 = jSONObjectOptJSONObject2.optString("prefixseperator");
-            if (strOptString4.equals("")) {
+            if (strOptString4.isEmpty()) {
                 strOptString4 = jSONObjectOptJSONObject2.optString("prefixseparator");
             }
             customMenu.prefixSeperator = strOptString4;
@@ -90,7 +86,7 @@ public class CustomMenu extends CustomFeature {
                 customMenu.addEffect(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArrayOptJSONArray2.optJSONObject(i3)));
             }
         }
-        if (customMenu.entries.size() > 0) {
+        if (!customMenu.entries.isEmpty()) {
             return customMenu;
         }
         Log.i("Parse Custom Menu", "NULL: " + jSONObject);
@@ -120,7 +116,7 @@ public class CustomMenu extends CustomFeature {
             if (this.hidePreviewText) {
                 jSONObject.put("hidepreviewtext", "true");
             }
-            if (this.storeString.size() > 0) {
+            if (!this.storeString.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
                 for (int i3 = 0; i3 < this.storeString.size(); i3++) {
                     JSONObject jSONObject2 = new JSONObject();
@@ -131,32 +127,16 @@ public class CustomMenu extends CustomFeature {
                 jSONObject.put("storestring", jSONArray);
             }
             if (this.advancedFeatures) {
-                JSONObject jSONObject3 = new JSONObject();
-                if (this.useEntryPreviewText) {
-                    jSONObject3.put("useentrypreviewtext", "true");
-                }
-                if (this.useBullet) {
-                    jSONObject3.put("usebullet", "true");
-                }
-                if (this.prefixWithEntryName) {
-                    jSONObject3.put("prefixwithentryname", "true");
-                }
-                if (!this.prefixSeperator.isEmpty()) {
-                    jSONObject3.put("prefixseparator", this.prefixSeperator);
-                }
-                if (this.removeFeatureTextIfReplaced) {
-                    jSONObject3.put("removefeaturetextifreplaced", "true");
-                }
-                jSONObject.put("advancedfeaturetext", jSONObject3);
+                jSONObject.put("advancedfeaturetext", getAdvancedFeaturesAsJSON());
             }
-            if (this.entries.size() > 0) {
+            if (!this.entries.isEmpty()) {
                 JSONArray jSONArray2 = new JSONArray();
                 for (int i4 = 0; i4 < this.entries.size(); i4++) {
                     jSONArray2.put(this.entries.get(i4).getCustomMenuEntryAsJSON());
                 }
                 jSONObject.put("entries", jSONArray2);
             }
-            if (this.effects.size() > 0) {
+            if (!this.effects.isEmpty()) {
                 JSONArray jSONArray3 = new JSONArray();
                 for (int i5 = 0; i5 < this.effects.size(); i5++) {
                     jSONArray3.put(this.effects.get(i5).getCustomFeatureAsJSON());
@@ -168,6 +148,26 @@ public class CustomMenu extends CustomFeature {
             Log.w(getClass().getSimpleName(), e);
             return jSONObject;
         }
+    }
+
+    private JSONObject getAdvancedFeaturesAsJSON() throws JSONException {
+        JSONObject advancedFeaturesJSON = new JSONObject();
+        if (this.useEntryPreviewText) {
+            advancedFeaturesJSON.put("useentrypreviewtext", "true");
+        }
+        if (this.useBullet) {
+            advancedFeaturesJSON.put("usebullet", "true");
+        }
+        if (this.prefixWithEntryName) {
+            advancedFeaturesJSON.put("prefixwithentryname", "true");
+        }
+        if (!this.prefixSeperator.isEmpty()) {
+            advancedFeaturesJSON.put("prefixseparator", this.prefixSeperator);
+        }
+        if (this.removeFeatureTextIfReplaced) {
+            advancedFeaturesJSON.put("removefeaturetextifreplaced", "true");
+        }
+        return advancedFeaturesJSON;
     }
 
     @Override
