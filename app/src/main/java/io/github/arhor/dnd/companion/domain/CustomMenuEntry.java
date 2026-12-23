@@ -16,11 +16,10 @@ public class CustomMenuEntry {
     public CustomAndCondition prerequisites = new CustomAndCondition();
     public boolean hideIfNotEligible = false;
     public CustomString previewText = new CustomString();
-    public List<CustomFeature> features = new ArrayList();
-    public List<CustomFeature> replacementActions = new ArrayList();
+    public List<CustomFeature> features = new ArrayList<>();
+    public List<CustomFeature> replacementActions = new ArrayList<>();
 
     public static CustomMenuEntry parseJSONObjectIntoCustomMenuEntry(JSONObject jSONObject) {
-        CustomAndCondition objectIntoCustomAndCondition;
         CustomString objectIntoCustomString;
         CustomMenuEntry customMenuEntry = new CustomMenuEntry();
         customMenuEntry.name = jSONObject.optString(CustomFeature.NAME);
@@ -35,32 +34,22 @@ public class CustomMenuEntry {
             customMenuEntry.previewText = objectIntoCustomString;
         }
         Object objOpt2 = jSONObject.opt("prerequisites");
-        if (objOpt2 != null && (objectIntoCustomAndCondition = CustomAndCondition.parseObjectIntoCustomAndCondition(objOpt2)) != null) {
-            customMenuEntry.prerequisites = objectIntoCustomAndCondition;
+        if (objOpt2 != null) {
+            customMenuEntry.prerequisites = CustomAndCondition.parseObjectIntoCustomAndCondition(objOpt2);
         }
         customMenuEntry.hideIfNotEligible = jSONObject.optBoolean("hideifprerequisitesnotmet");
         Object objOpt3 = jSONObject.opt("effects");
-        int i = 0;
         if (objOpt3 instanceof JSONArray jSONArray) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= jSONArray.length()) {
-                    break;
-                }
-                customMenuEntry.addFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray.optJSONObject(i2)));
-                i2++;
+            for (int i = 0; i < jSONArray.length(); i++) {
+                customMenuEntry.addFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray.optJSONObject(i)));
             }
         } else if (objOpt3 instanceof JSONObject) {
             customMenuEntry.addFeature(CustomFeature.parseJSONObjectIntoCustomFeature((JSONObject) objOpt3));
         }
         Object objOpt4 = jSONObject.opt("replacementeffects");
         if (objOpt4 instanceof JSONArray jSONArray2) {
-            while (true) {
-                if (i >= jSONArray2.length()) {
-                    break;
-                }
+            for (int i = 0; i < jSONArray2.length(); i++) {
                 customMenuEntry.addReplacementFeature(CustomFeature.parseJSONObjectIntoCustomFeature(jSONArray2.optJSONObject(i)));
-                i++;
             }
         } else if (objOpt4 instanceof JSONObject) {
             customMenuEntry.addReplacementFeature(CustomFeature.parseJSONObjectIntoCustomFeature((JSONObject) objOpt4));
@@ -81,23 +70,23 @@ public class CustomMenuEntry {
             if (!this.previewText.isEmpty()) {
                 jSONObject.put("previewtext", this.previewText.getCustomFeatureAsObject());
             }
-            if (this.prerequisites.conditions.size() > 0) {
+            if (!this.prerequisites.conditions.isEmpty()) {
                 jSONObject.put("prerequisites", this.prerequisites.getConditionsAsJSONArray());
             }
             if (this.hideIfNotEligible) {
                 jSONObject.put("hideifprerequisitesnotmet", "true");
             }
-            if (this.features.size() > 0) {
+            if (!this.features.isEmpty()) {
                 JSONArray jSONArray = new JSONArray();
-                for (int i = 0; i < this.features.size(); i++) {
-                    jSONArray.put(this.features.get(i).getCustomFeatureAsJSON());
+                for (CustomFeature feature : this.features) {
+                    jSONArray.put(feature.getCustomFeatureAsJSON());
                 }
                 jSONObject.put("effects", jSONArray);
             }
-            if (this.replacementActions.size() > 0) {
+            if (!this.replacementActions.isEmpty()) {
                 JSONArray jSONArray2 = new JSONArray();
-                for (int i2 = 0; i2 < this.replacementActions.size(); i2++) {
-                    jSONArray2.put(this.replacementActions.get(i2).getCustomFeatureAsJSON());
+                for (CustomFeature feature : this.replacementActions) {
+                    jSONArray2.put(feature.getCustomFeatureAsJSON());
                 }
                 jSONObject.put("replacementeffects", jSONArray2);
             }
