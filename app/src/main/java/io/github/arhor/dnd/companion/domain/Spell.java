@@ -14,18 +14,6 @@ public class Spell {
     public String save;
     public String text;
 
-    public Spell() {
-        this.name = "";
-        this.range = "";
-        this.casting_time = "";
-        this.save = "";
-        this.duration = "";
-        this.text = "";
-        this.prepared = true;
-        this.level = 0;
-        this.color = 0;
-    }
-
     public Spell(int level, String name) {
         this.name = name;
         this.range = "";
