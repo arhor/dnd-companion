@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomClass implements Comparable<CustomClass> {
+    private static final String TAG = "CustomClass";
+
     public static final String NAME = "name";
     public static String[] abilityStrings = {"strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"};
     public static String[] skillStrings = {"athletics", "acrobatics", "sleight of hand", "stealth", "arcana", "history", "investigation", "nature", "religion", "animal handling", "insight", "medicine", "perception", "survival", "deception", "intimidation", "performance", "persuasion"};
@@ -81,7 +83,7 @@ public class CustomClass implements Comparable<CustomClass> {
         return this.displayName;
     }
 
-    public boolean importCustomClassAsJSONObject(JSONObject jSONObject) throws JSONException {
+    public void importCustomClassAsJSONObject(JSONObject json) throws JSONException {
         this.armor = new ArrayList<>();
         this.weapons = new ArrayList<>();
         this.tools = new ArrayList<>();
@@ -94,27 +96,26 @@ public class CustomClass implements Comparable<CustomClass> {
         this.multiclassLanguages = new ArrayList<>();
         this.levels = new ArrayList<>();
         try {
-            if (jSONObject.length() == 1 && jSONObject.has("license")) {
-                return true;
+            if (json.length() == 1 && json.has("license")) {
+                return;
             }
-            this.name = jSONObject.getString(NAME);
-            this.displayName = jSONObject.optString("displayname");
-            this.defaultClass = jSONObject.optBoolean("default", false);
-            this.hitDie = jSONObject.optInt("hitdie", 8);
-            this.skillCount = jSONObject.optInt("skillcount");
-            Object objOpt = jSONObject.opt("spellprogression");
-            if (objOpt instanceof String) {
+            this.name = json.getString(NAME);
+            this.displayName = json.optString("displayname");
+            this.defaultClass = json.optBoolean("default", false);
+            this.hitDie = json.optInt("hitdie", 8);
+            this.skillCount = json.optInt("skillcount");
+            if (json.opt("spellprogression") instanceof String objOpt) {
                 int i = 0;
                 while (i < 4) {
-                    if (((String) objOpt).equalsIgnoreCase(castStrings[i])) {
+                    if (objOpt.equalsIgnoreCase(castStrings[i])) {
                         this.spellProgression = i;
                         i = 5;
                     }
                     i++;
                 }
             }
-            this.spellRoundUp = jSONObject.optBoolean("spellroundup");
-            String strOptString = jSONObject.optString("spellcastingability");
+            this.spellRoundUp = json.optBoolean("spellroundup");
+            String strOptString = json.optString("spellcastingability");
             if (!strOptString.isEmpty()) {
                 int i2 = 0;
                 while (true) {
@@ -130,14 +131,14 @@ public class CustomClass implements Comparable<CustomClass> {
                 }
             }
             String[] strArr2 = {"armorproficiencies", "weaponproficiencies", "toolproficiencies", "languages"};
-            List<List<String>> stringLists = parseStringLists(jSONObject, strArr2);
+            List<List<String>> stringLists = parseStringLists(json, strArr2);
             if (stringLists.size() == 4) {
                 this.armor = stringLists.get(0);
                 this.weapons = stringLists.get(1);
                 this.tools = stringLists.get(2);
                 this.languages = stringLists.get(3);
             }
-            Object objOpt2 = jSONObject.opt("equipment");
+            Object objOpt2 = json.opt("equipment");
             if (objOpt2 instanceof JSONArray) {
                 for (int i3 = 0; i3 < ((JSONArray) objOpt2).length(); i3++) {
                     Equipment objectIntoEquipment = Equipment.parseObjectIntoEquipment(((JSONArray) objOpt2).opt(i3));
@@ -153,7 +154,7 @@ public class CustomClass implements Comparable<CustomClass> {
             } else if ((objOpt2 instanceof String) && !((String) objOpt2).isEmpty()) {
                 this.equipment.add(new Equipment((String) objOpt2));
             }
-            JSONArray jSONArrayOptJSONArray = jSONObject.optJSONArray("saveproficiencies");
+            JSONArray jSONArrayOptJSONArray = json.optJSONArray("saveproficiencies");
             if (jSONArrayOptJSONArray != null) {
                 ArrayList<String> arrayList = new ArrayList<>();
                 for (int i4 = 0; i4 < jSONArrayOptJSONArray.length(); i4++) {
@@ -169,7 +170,7 @@ public class CustomClass implements Comparable<CustomClass> {
                     i5++;
                 }
             }
-            JSONArray jSONArrayOptJSONArray2 = jSONObject.optJSONArray("classskills");
+            JSONArray jSONArrayOptJSONArray2 = json.optJSONArray("classskills");
             if (jSONArrayOptJSONArray2 != null) {
                 ArrayList<String> arrayList2 = new ArrayList<>();
                 for (int i6 = 0; i6 < jSONArrayOptJSONArray2.length(); i6++) {
@@ -187,7 +188,7 @@ public class CustomClass implements Comparable<CustomClass> {
                     i7++;
                 }
             }
-            JSONObject jSONObjectOptJSONObject = jSONObject.optJSONObject("multiclass");
+            JSONObject jSONObjectOptJSONObject = json.optJSONObject("multiclass");
             if (jSONObjectOptJSONObject != null) {
                 Object objOpt3 = jSONObjectOptJSONObject.opt("abilityscoreprerequisites");
                 if (objOpt3 != null) {
@@ -236,20 +237,18 @@ public class CustomClass implements Comparable<CustomClass> {
                     }
                 }
             }
-            JSONObject jSONObjectOptJSONObject2 = jSONObject.optJSONObject("level");
+            JSONObject jSONObjectOptJSONObject2 = json.optJSONObject("level");
             if (jSONObjectOptJSONObject2 != null) {
                 this.maxLevel = jSONObjectOptJSONObject2.optInt("maxlevel", 20);
                 parseJSONObjectAndFillLevelsList(jSONObjectOptJSONObject2, this.levels);
             } else {
                 Log.i("Class Json", "level is NULL");
             }
-            return false;
         } catch (JSONException e) {
-            Log.i("JSON", "Class Exception");
+            Log.i(TAG, "Unexpected exception parsing custom class JSON", e);
             throw e;
-        } catch (Exception e2) {
-            Log.i("Exception?", e2.toString());
-            return false;
+        } catch (Exception e) {
+            Log.i(TAG, "Failed parsing custom class JSON", e);
         }
     }
 
