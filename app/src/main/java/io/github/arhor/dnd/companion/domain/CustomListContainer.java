@@ -12,7 +12,6 @@ import java.util.List;
 public class CustomListContainer {
     private static final String TAG = "CustomListContainer";
     public boolean repeat = false;
-    public int version = 0;
     public List<CustomBackground> backgrounds = new ArrayList<>();
     public List<CustomRace> races = new ArrayList<>();
     public List<CustomSubRace> subraces = new ArrayList<>();
@@ -26,8 +25,6 @@ public class CustomListContainer {
     public List<CustomArmor> armor = new ArrayList<>();
 
     public void importCustomDataAsJSONObject(JSONObject jsonObject) {
-        version = jsonObject.optInt("version");
-
         importItems(jsonObject, "backgrounds", item -> {
             CustomBackground background = new CustomBackground();
             background.importCustomBackgroundAsJSONObject(item);

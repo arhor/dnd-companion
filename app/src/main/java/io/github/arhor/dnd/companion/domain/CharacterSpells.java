@@ -16,7 +16,6 @@ public class CharacterSpells {
     public int[] max_spell_slots;
     public int progression;
     public int[] remaining;
-    public boolean saveData;
     public char separator;
     public boolean[] show_level;
     public String spelldivider;
@@ -44,7 +43,6 @@ public class CharacterSpells {
             this.spells_known.add(new ArrayList<>());
         }
         setSpellsPerLevel();
-        this.saveData = true;
     }
 
     public CharacterSpells(String str) {
@@ -131,7 +129,6 @@ public class CharacterSpells {
                         }
                         i10 = i11;
                     }
-                    this.saveData = false;
                     return;
                 }
             }
@@ -147,7 +144,6 @@ public class CharacterSpells {
             this.spells_known.add(new ArrayList<>());
             i++;
         }
-        this.saveData = true;
     }
 
     public static int safeParseInt(String str) {
@@ -178,103 +174,6 @@ public class CharacterSpells {
             return false;
         }
         this.spells_known.get(i).get(i2).name = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public String getSpellRange(int i, int i2) {
-        if (!validSlot(i, i2)) {
-            return "";
-        }
-        return this.spells_known.get(i).get(i2).range;
-    }
-
-    public boolean setSpellRange(int i, int i2, String str) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).range = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public String getSpellCastingTime(int i, int i2) {
-        if (!validSlot(i, i2)) {
-            return "";
-        }
-        return this.spells_known.get(i).get(i2).casting_time;
-    }
-
-    public boolean setSpellCastingTime(int i, int i2, String str) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).casting_time = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public String getSpellSave(int i, int i2) {
-        if (!validSlot(i, i2)) {
-            return "";
-        }
-        return this.spells_known.get(i).get(i2).save;
-    }
-
-    public boolean setSpellSave(int i, int i2, String str) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).save = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public String getSpellDuration(int i, int i2) {
-        if (!validSlot(i, i2)) {
-            return "";
-        }
-        return this.spells_known.get(i).get(i2).duration;
-    }
-
-    public boolean setSpellDuration(int i, int i2, String str) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).duration = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public String getSpellText(int i, int i2) {
-        if (!validSlot(i, i2)) {
-            return "";
-        }
-        return this.spells_known.get(i).get(i2).text;
-    }
-
-    public boolean setSpellText(int i, int i2, String str) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).text = str;
-        this.saveData = true;
-        return true;
-    }
-
-    public boolean getSpellIsPrepared(int i, int i2) {
-        if (validSlot(i, i2)) {
-            return this.spells_known.get(i).get(i2).prepared;
-        }
-        return false;
-    }
-
-    public boolean setSpellisPrepared(int i, int i2, boolean z) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).prepared = z;
-        this.saveData = true;
         return true;
     }
 
@@ -283,32 +182,6 @@ public class CharacterSpells {
             return false;
         }
         this.spells_known.get(i).get(i2).prepared = !this.spells_known.get(i).get(i2).prepared;
-        this.saveData = true;
-        return true;
-    }
-
-    public int getSpellColor(int i, int i2) {
-        if (validSlot(i, i2)) {
-            return this.spells_known.get(i).get(i2).color;
-        }
-        return 0;
-    }
-
-    public boolean setSpellColor(int i, int i2, int i3) {
-        if (!validSlot(i, i2)) {
-            return false;
-        }
-        this.spells_known.get(i).get(i2).color = i3;
-        this.saveData = true;
-        return true;
-    }
-
-    public boolean addSpell(int i, Spell spell) {
-        if (i < 0 || i > 9) {
-            return false;
-        }
-        this.spells_known.get(i).add(spell);
-        this.saveData = true;
         return true;
     }
 
@@ -317,7 +190,6 @@ public class CharacterSpells {
             return false;
         }
         this.spells_known.get(i).add(new Spell(i, str));
-        this.saveData = true;
         return true;
     }
 
@@ -326,7 +198,6 @@ public class CharacterSpells {
             return false;
         }
         this.spells_known.get(i).remove(i2);
-        this.saveData = true;
         return true;
     }
 
@@ -391,15 +262,6 @@ public class CharacterSpells {
         return this.remaining[i];
     }
 
-    public boolean setSpellsRemaining(int i, int i2) {
-        if (i < 0 || i > 9) {
-            return false;
-        }
-        this.remaining[i] = i2;
-        this.saveData = true;
-        return true;
-    }
-
     public boolean castSpell(int i) {
         int[] iArr;
         int i2;
@@ -407,7 +269,6 @@ public class CharacterSpells {
             return false;
         }
         iArr[i] = i2 - 1;
-        this.saveData = true;
         return true;
     }
 
@@ -417,7 +278,6 @@ public class CharacterSpells {
         }
         int[] iArr = this.remaining;
         iArr[i] = iArr[i] + 1;
-        this.saveData = true;
         return true;
     }
 
@@ -460,7 +320,6 @@ public class CharacterSpells {
             return false;
         }
         this.show_level[i] = z;
-        this.saveData = true;
         return true;
     }
 
@@ -470,7 +329,6 @@ public class CharacterSpells {
         }
         boolean[] zArr = this.show_level;
         zArr[i] = !zArr[i];
-        this.saveData = true;
         return true;
     }
 
@@ -486,7 +344,6 @@ public class CharacterSpells {
             return false;
         }
         this.custom_slots[i] = i2;
-        this.saveData = true;
         return true;
     }
 
@@ -495,7 +352,6 @@ public class CharacterSpells {
             return false;
         }
         this.custom_slots = iArr;
-        this.saveData = true;
         return true;
     }
 
@@ -522,7 +378,6 @@ public class CharacterSpells {
             return;
         }
         this.progression = i;
-        this.saveData = true;
     }
 
     public int getCasterLevel() {
@@ -535,21 +390,10 @@ public class CharacterSpells {
         } else {
             this.caster_level = i;
         }
-        this.saveData = true;
-    }
-
-    public void hideCantrips(boolean z) {
-        this.hide_cantrips = z;
-        this.saveData = true;
-    }
-
-    public boolean getHideCantrips() {
-        return this.hide_cantrips;
     }
 
     public String print(final boolean clearSaveData) {
         if (clearSaveData) {
-            saveData = false;
         }
         StringBuilder str = new StringBuilder(currentStorageVersion);
         str.append(separator);

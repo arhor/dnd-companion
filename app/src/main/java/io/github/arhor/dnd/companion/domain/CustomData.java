@@ -69,7 +69,7 @@ public class CustomData {
                 ArrayList<String> arrayList2 = new ArrayList<>(Arrays.asList(arrayList.get(0).split(divider)));
                 for (int i = 0; i < arrayList2.size(); i++) {
                     if (!arrayList2.get(i).isEmpty()) {
-                        this.classList.add(new ClassEntry(this, arrayList2.get(i)));
+                        this.classList.add(new ClassEntry(arrayList2.get(i)));
                     }
                 }
                 this.classFeatures = new ArrayList<>(Arrays.asList(arrayList.get(1).split(divider)));

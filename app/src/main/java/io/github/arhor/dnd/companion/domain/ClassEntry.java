@@ -18,7 +18,7 @@ public class ClassEntry {
         this.roundUp = false;
     }
 
-    public ClassEntry(CustomData customData, String str) {
+    public ClassEntry(String str) {
         this();
         if (str != null) {
             ArrayList<String> arrayList = new ArrayList<>(Arrays.asList(str.split(CustomData.subdivider)));

@@ -3,7 +3,6 @@ package io.github.arhor.dnd.companion.domain;
 import android.util.Log;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat> {
@@ -39,39 +38,6 @@ public class CustomFeat extends CustomMenuEntry implements Comparable<CustomFeat
             customFeat.addFeature(CustomFeature.parseJSONObjectIntoCustomFeature((JSONObject) objOpt3));
         }
         return customFeat;
-    }
-
-    public JSONObject getCustomFeatAsJSON() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put(CustomFeature.NAME, this.name);
-            if (!this.displayName.isEmpty()) {
-                jSONObject.put("displayname", this.displayName);
-            }
-            if (!this.previewText.isEmpty()) {
-                jSONObject.put("previewtext", this.previewText.getCustomFeatureAsObject());
-            }
-            if (!this.prerequisites.conditions.isEmpty()) {
-                jSONObject.put("prerequisites", this.prerequisites.getConditionsAsJSONArray());
-            }
-            if (this.hideIfNotEligible) {
-                jSONObject.put("hideifprerequisitesnotmet", "true");
-            }
-            if (this.previewAsFeatureText) {
-                jSONObject.put("usepreviewtextasfeaturetext", "true");
-            }
-            JSONArray jSONArray = new JSONArray();
-            for (int i = 0; i < this.features.size(); i++) {
-                jSONArray.put(this.features.get(i).getCustomFeatureAsJSON());
-            }
-            if (jSONArray.length() > 0) {
-                jSONObject.put("effects", jSONArray);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
-        }
     }
 
     @Override

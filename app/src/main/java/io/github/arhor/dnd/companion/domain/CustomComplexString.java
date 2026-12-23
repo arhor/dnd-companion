@@ -55,10 +55,6 @@ public class CustomComplexString extends CustomString {
         return str.toString();
     }
 
-    public void addString(String str) {
-        addCustomString(CustomString.parseObjectIntoCustomString(str));
-    }
-
     public void addCustomString(CustomString customString) {
         if (customString != null) {
             this.stringList.add(customString);

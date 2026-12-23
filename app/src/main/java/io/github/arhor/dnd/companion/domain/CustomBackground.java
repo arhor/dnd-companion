@@ -5,7 +5,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class CustomBackground implements Comparable<CustomBackground> {
@@ -47,57 +46,6 @@ public class CustomBackground implements Comparable<CustomBackground> {
             return this.displayName;
         }
         return this.name;
-    }
-
-    public JSONObject getCustomBackgroundAsJSON() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put(NAME, this.name);
-            if (!this.displayName.isEmpty()) {
-                jSONObject.put("displayname", this.displayName);
-            }
-            if (this.defaultBackground) {
-                jSONObject.put("default", "true");
-            }
-            if (!this.skills.isEmpty()) {
-                ArrayList<String> skillNames = new ArrayList<>();
-                for (int i = 0; i < this.skills.size(); i++) {
-                    if (this.skills.get(i) >= 0 && this.skills.get(i) < CharacterSkills.skillNames.length) {
-                        skillNames.add(CharacterSkills.skillNames[this.skills.get(i)]);
-                    }
-                }
-                Collections.sort(skillNames);
-                jSONObject.put("skills", new JSONArray(skillNames));
-            }
-            if (!this.languages.isEmpty()) {
-                jSONObject.put("languages", new JSONArray(this.languages));
-            }
-            if (!this.tools.isEmpty()) {
-                jSONObject.put("toolproficiencies", new JSONArray(this.tools));
-            }
-            if (!this.equipment.isEmpty()) {
-                jSONObject.put("equipment", new JSONArray(this.equipment));
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            for (int i2 = 0; i2 < 5; i2++) {
-                int i3 = this.currency[i2];
-                if (i3 > 0) {
-                    jSONObject2.put(coins[i2], Integer.toString(i3));
-                }
-            }
-            if (jSONObject2.length() > 0) {
-                jSONObject.put("currency", jSONObject2);
-            }
-            if (!this.features.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                for (int i4 = 0; i4 < this.features.size(); i4++) {
-                    jSONArray.put(this.features.get(i4).getCustomFeatureAsJSON());
-                }
-                jSONObject.put("features", jSONArray);
-            }
-        } catch (JSONException ignored) {
-        }
-        return jSONObject;
     }
 
     public void importCustomBackgroundAsJSONObject(JSONObject jSONObject) throws JSONException {

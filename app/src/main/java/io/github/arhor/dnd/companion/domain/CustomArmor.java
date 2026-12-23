@@ -1,8 +1,5 @@
 package io.github.arhor.dnd.companion.domain;
 
-import android.util.Log;
-
-import org.json.JSONException;
 import org.json.JSONObject;
 
 public class CustomArmor implements Comparable<CustomArmor> {
@@ -129,67 +126,4 @@ public class CustomArmor implements Comparable<CustomArmor> {
         return !this.properties.isEmpty() ? str3 + "\n" + this.properties : str3;
     }
 
-    public JSONObject getCustomArmorAsJSON() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put(NAME, this.name);
-            if (!this.displayName.isEmpty()) {
-                jSONObject.put("displayname", this.displayName);
-            }
-            String str = "light";
-            int i = this.type;
-            if (i == 1) {
-                str = "medium";
-            } else if (i == 2) {
-                str = "heavy";
-            }
-            jSONObject.put("type", str);
-            int i2 = this.gp;
-            if (i2 > 0 && this.cp == 0 && this.sp == 0 && this.ep == 0 && this.pp == 0) {
-                jSONObject.put("cost", Integer.toString(i2));
-            } else {
-                JSONObject jSONObject2 = new JSONObject();
-                int i3 = this.cp;
-                if (i3 > 0) {
-                    jSONObject2.put("cp", Integer.toString(i3));
-                }
-                int i4 = this.sp;
-                if (i4 > 0) {
-                    jSONObject2.put("sp", Integer.toString(i4));
-                }
-                int i5 = this.ep;
-                if (i5 > 0) {
-                    jSONObject2.put("ep", Integer.toString(i5));
-                }
-                int i6 = this.gp;
-                if (i6 > 0) {
-                    jSONObject2.put("gp", Integer.toString(i6));
-                }
-                int i7 = this.pp;
-                if (i7 > 0) {
-                    jSONObject2.put("pp", Integer.toString(i7));
-                }
-                if (jSONObject2.length() > 0) {
-                    jSONObject.put("cost", jSONObject2);
-                }
-            }
-            jSONObject.put("armorClass", Integer.toString(this.armorClass));
-            if (!this.strength.isEmpty()) {
-                jSONObject.put("minstrength", this.strength);
-            }
-            if (this.stealth) {
-                jSONObject.put("stealthdisadvantage", "true");
-            }
-            if (!this.weight.isEmpty()) {
-                jSONObject.put("weight", this.weight);
-            }
-            if (!this.properties.isEmpty()) {
-                jSONObject.put("properties", this.properties);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
-        }
-    }
 }

@@ -7,8 +7,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 
 public class CustomClass implements Comparable<CustomClass> {
@@ -255,131 +253,6 @@ public class CustomClass implements Comparable<CustomClass> {
         }
     }
 
-    public JSONObject getCustomClassAsJSON() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put(NAME, this.name);
-            if (!this.displayName.isEmpty()) {
-                jSONObject.put("displayname", this.displayName);
-            }
-            if (this.defaultClass) {
-                jSONObject.put("default", "true");
-            }
-            jSONObject.put("hitdie", Integer.toString(this.hitDie));
-            if (!this.armor.isEmpty()) {
-                jSONObject.put("armorproficiencies", new JSONArray((Collection) this.armor));
-            }
-            if (!this.weapons.isEmpty()) {
-                jSONObject.put("weaponproficiencies", new JSONArray((Collection) this.weapons));
-            }
-            if (!this.tools.isEmpty()) {
-                jSONObject.put("toolproficiencies", new JSONArray((Collection) this.tools));
-            }
-            if (!this.languages.isEmpty()) {
-                jSONObject.put("languages", new JSONArray((Collection) this.languages));
-            }
-            if (!this.equipment.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                for (int i = 0; i < this.equipment.size(); i++) {
-                    jSONArray.put(this.equipment.get(i).getEquipmentAsObject());
-                }
-                jSONObject.put("equipment", jSONArray);
-            }
-            JSONArray jSONArray2 = new JSONArray();
-            for (int i2 = 0; i2 < 6; i2++) {
-                if (this.saves[i2]) {
-                    jSONArray2.put(abilityStrings[i2]);
-                }
-            }
-            if (jSONArray2.length() > 0) {
-                jSONObject.put("saveproficiencies", jSONArray2);
-            }
-            if (!this.classSkills.isEmpty()) {
-                ArrayList<String> arrayList = new ArrayList<>(this.classSkills);
-                Collections.sort(arrayList);
-                jSONObject.put("classskills", new JSONArray((Collection) arrayList));
-            }
-            int i3 = this.skillCount;
-            if (i3 > 0) {
-                jSONObject.put("skillcount", Integer.toString(i3));
-            }
-            int i4 = this.spellProgression;
-            if (i4 >= 0 && i4 < 4) {
-                jSONObject.put("spellprogression", castStrings[i4]);
-            }
-            if (this.spellRoundUp) {
-                jSONObject.put("spellroundup", "true");
-            }
-            int i5 = this.spellcastingAbility;
-            if (i5 >= 0 && i5 < 6) {
-                jSONObject.put("spellcastingability", abilityStrings[i5]);
-            }
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("abilityscoreprerequisites", this.multiclassAbilities.getConditionsAsJSONArray());
-            if (!this.multiclassArmor.isEmpty()) {
-                jSONObject2.put("armorproficiencies", new JSONArray((Collection) this.multiclassArmor));
-            }
-            if (!this.multiclassWeapons.isEmpty()) {
-                jSONObject2.put("weaponproficiencies", new JSONArray((Collection) this.multiclassWeapons));
-            }
-            if (!this.multiclassTools.isEmpty()) {
-                jSONObject2.put("toolproficiencies", new JSONArray((Collection) this.multiclassTools));
-            }
-            if (!this.multiclassLanguages.isEmpty()) {
-                jSONObject2.put("languages", new JSONArray((Collection) this.multiclassLanguages));
-            }
-            int i6 = this.multiclassSkillCount;
-            if (i6 > 0) {
-                jSONObject2.put("skillcount", Integer.toString(i6));
-            }
-            JSONArray jSONArray3 = new JSONArray();
-            for (int i7 = 0; i7 < 6; i7++) {
-                if (this.multiclassSaves[i7]) {
-                    jSONArray3.put(abilityStrings[i7]);
-                }
-            }
-            if (jSONArray3.length() > 0) {
-                jSONObject2.put("saveproficiencies", jSONArray3);
-            }
-            if (!this.multiclassSkills.isEmpty()) {
-                ArrayList<String> arrayList2 = new ArrayList<>(this.multiclassSkills);
-                Collections.sort(arrayList2);
-                jSONObject2.put("skillproficiencies", new JSONArray((Collection) arrayList2));
-            }
-            if (jSONObject2.length() > 0) {
-                jSONObject.put("multiclass", jSONObject2);
-            }
-            if (!this.levels.isEmpty()) {
-                JSONObject jSONObject3 = new JSONObject();
-                JSONArray jSONArray4 = null;
-                for (int i8 = 0; i8 < this.levels.size(); i8++) {
-                    if (this.levels.get(i8).level == -1) {
-                        jSONArray4 = new JSONArray();
-                        for (int i9 = 0; i9 < this.levels.get(i8).features.size(); i9++) {
-                            jSONArray4.put(this.levels.get(i8).features.get(i9).getCustomFeatureAsJSON());
-                        }
-                    } else {
-                        JSONArray jSONArray5 = new JSONArray();
-                        for (int i10 = 0; i10 < this.levels.get(i8).features.size(); i10++) {
-                            jSONArray5.put(this.levels.get(i8).features.get(i10).getCustomFeatureAsJSON());
-                        }
-                        jSONObject3.put(Integer.toString(this.levels.get(i8).level), jSONArray5);
-                    }
-                }
-                if (jSONArray4 != null) {
-                    jSONObject3.put("all", jSONArray4);
-                }
-                if (jSONObject3.length() > 0) {
-                    jSONObject.put("level", jSONObject3);
-                }
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            Log.w(getClass().getSimpleName(), e);
-            return jSONObject;
-        }
-    }
-
     public List<List<String>> parseStringLists(JSONObject jSONObject, String[] strArr) {
         ArrayList<List<String>> arrayList = new ArrayList<>();
         for (String str : strArr) {
@@ -391,7 +264,7 @@ public class CustomClass implements Comparable<CustomClass> {
                     if (objOpt2 instanceof String) {
                         arrayList2.add(jSONArray.optString(i));
                     } else if (objOpt2 instanceof JSONObject) {
-                        arrayList2.add(parseComplexString((JSONObject) objOpt2));
+                        arrayList2.add("");
                     }
                 }
             } else if (objOpt instanceof String) {
@@ -401,10 +274,4 @@ public class CustomClass implements Comparable<CustomClass> {
         }
         return arrayList;
     }
-
-    public String parseComplexString(JSONObject jSONObject) {
-        return "";
-    }
-
-
 }

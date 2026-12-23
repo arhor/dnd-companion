@@ -11,7 +11,6 @@ public class MulticlassData {
     private static final int CLASS_RECORD_HEADER_SIZE = 5;
 
     public List<SingleClass> data;
-    public boolean saveData;
     public int totalClasses;
     public int totalLevel;
 
@@ -60,13 +59,11 @@ public class MulticlassData {
                 );
                 i = currRecordEndIdx;
             }
-            saveData = false;
             return;
         }
         totalClasses = 0;
         totalLevel = 0;
         data = new ArrayList<>();
-        saveData = true;
     }
 
     public void newClass(final int classCode) {
@@ -86,7 +83,6 @@ public class MulticlassData {
             totalClasses++;
         }
         totalLevel++;
-        saveData = true;
     }
 
     public int getClass(final int classIdx) {
@@ -106,7 +102,6 @@ public class MulticlassData {
         }
         data.get(iFindClass).setLevel(data.get(iFindClass).getLevel() + 1);
         totalLevel++;
-        saveData = true;
     }
 
     public int getClassLevel(final int classCode) {
@@ -123,7 +118,6 @@ public class MulticlassData {
         }
         data.add(new SingleClass(classCode));
         totalClasses++;
-        saveData = true;
     }
 
     public void setArchetype(int i, int i2) {
@@ -132,7 +126,6 @@ public class MulticlassData {
             return;
         }
         data.get(iFindClass).setArchetypeCode(i2);
-        saveData = true;
     }
 
     public int getArchetype(int i) {
@@ -153,7 +146,6 @@ public class MulticlassData {
         } else {
             data.get(classIdx).getFeatureB().add(featureCode);
         }
-        saveData = true;
     }
 
     public int getFeature(int classCode, int i2, int featureCode) {
@@ -184,10 +176,8 @@ public class MulticlassData {
 
             if (i2 == 0 && featureA.contains(i3)) {
                 featureA.remove((Integer) i3);
-                saveData = true;
             } else if (i2 == 1 && featureB.contains(i3)) {
                 featureB.remove((Integer) i3);
-                saveData = true;
             }
         }
     }
@@ -237,7 +227,6 @@ public class MulticlassData {
 
     public String print(boolean z) {
         if (z) {
-            saveData = false;
         }
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < data.size(); i++) {

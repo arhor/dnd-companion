@@ -10,11 +10,6 @@ public class ClassLevel implements Comparable<ClassLevel> {
     List<CustomFeature> features;
     int level;
 
-    public ClassLevel() {
-        this.level = 0;
-        this.features = new ArrayList<>();
-    }
-
     public ClassLevel(int i) {
         this.level = i;
         this.features = new ArrayList<>();

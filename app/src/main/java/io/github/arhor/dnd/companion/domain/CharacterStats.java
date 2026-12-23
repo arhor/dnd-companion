@@ -5,7 +5,6 @@ import java.util.Arrays;
 
 public class CharacterStats {
     int abilityToAllSaves;
-    boolean saveData;
     int[] save_bonus;
     boolean[] saves;
     int[] scores;
@@ -17,7 +16,6 @@ public class CharacterStats {
         this.saves = new boolean[]{false, false, false, false, false, false};
         this.save_bonus = new int[]{0, 0, 0, 0, 0, 0};
         this.abilityToAllSaves = 0;
-        this.saveData = true;
     }
 
     public CharacterStats(String str) {
@@ -34,7 +32,6 @@ public class CharacterStats {
                     this.save_bonus[i] = safeParseInt((String) arrayList.get(i + 12));
                 }
                 this.abilityToAllSaves = safeParseInt((String) arrayList.get(18));
-                this.saveData = false;
                 return;
             }
         }
@@ -42,12 +39,6 @@ public class CharacterStats {
         this.saves = new boolean[]{false, false, false, false, false, false};
         this.save_bonus = new int[]{0, 0, 0, 0, 0, 0};
         this.abilityToAllSaves = 0;
-        this.saveData = true;
-    }
-
-    public void setSaves(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.saves = new boolean[]{z, z2, z3, z4, z5, z6};
-        this.saveData = true;
     }
 
     public void setSave(int i, boolean z) {
@@ -55,7 +46,6 @@ public class CharacterStats {
             return;
         }
         this.saves[i] = z;
-        this.saveData = true;
     }
 
     public void setBonus(int i, int i2) {
@@ -63,7 +53,6 @@ public class CharacterStats {
             return;
         }
         this.save_bonus[i] = i2;
-        this.saveData = true;
     }
 
     public int getScore(int i) {
@@ -78,7 +67,6 @@ public class CharacterStats {
             return false;
         }
         this.scores[i] = i2;
-        this.saveData = true;
         return true;
     }
 
@@ -94,7 +82,6 @@ public class CharacterStats {
             if (i5 > i3) {
                 iArr[i] = i3;
             }
-            this.saveData = true;
         }
         return true;
     }
@@ -104,7 +91,6 @@ public class CharacterStats {
             return false;
         }
         this.scores = iArr;
-        this.saveData = true;
         return true;
     }
 
@@ -127,11 +113,6 @@ public class CharacterStats {
         return this.scores;
     }
 
-    public boolean useFinesse() {
-        int[] iArr = this.scores;
-        return iArr[1] / 2 > iArr[0] / 2;
-    }
-
     public int getBonus(int i) {
         if (i < 0 || i > 5) {
             return 0;
@@ -148,7 +129,6 @@ public class CharacterStats {
             return false;
         }
         this.save_bonus = iArr;
-        this.saveData = true;
         return true;
     }
 
@@ -168,7 +148,6 @@ public class CharacterStats {
             return;
         }
         this.abilityToAllSaves = i;
-        this.saveData = true;
     }
 
     public int getAbilityToAllSaves() {
@@ -177,7 +156,6 @@ public class CharacterStats {
 
     public String print(boolean z) {
         if (z) {
-            this.saveData = false;
         }
         String str = "";
         for (int i = 0; i < 6; i++) {

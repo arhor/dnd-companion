@@ -8,10 +8,6 @@ import org.json.JSONObject;
 public class CustomAdvancedCondition extends CustomCondition {
     String advanced;
 
-    public CustomAdvancedCondition() {
-        this.advanced = "";
-    }
-
     public CustomAdvancedCondition(String str, String str2, String str3) {
         super(str, str2);
         this.advanced = str3;
