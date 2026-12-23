@@ -1322,7 +1322,6 @@ public class CustomManager extends CustomListContainer {
     }
 
     public void updateCharacterToUseCustomData() {
-        int i;
         int i2;
         int i3;
         int i4;
@@ -1403,11 +1402,7 @@ public class CustomManager extends CustomListContainer {
         int i17 = 0;
         int i18 = 0;
         boolean z7 = false;
-        while (true) {
-            char c2 = c;
-            if (i18 >= classList.size()) {
-                break;
-            }
+        while (i18 < classList.size()) {
             if (classList.get(i18) >= 0) {
                 i3 = i11;
                 if (classList.get(i18) < stringArray3.length) {
@@ -1431,7 +1426,6 @@ public class CustomManager extends CustomListContainer {
                             if (classLevel >= i13 && archetype == i16) {
                                 convertCombatSuperiorityData();
                             }
-                            i = i14;
                             z7 = z8;
                         } else {
                             int iIntValue = classList.get(i18);
@@ -1452,7 +1446,7 @@ public class CustomManager extends CustomListContainer {
                                 strArr[10] = "Insight";
                                 strArr[i3] = "Medicine";
                                 strArr[12] = "Perception";
-                                strArr[c2] = "Survival";
+                                strArr[c] = "Survival";
                                 strArr[14] = "Deception";
                                 strArr[15] = "Intimidation";
                                 strArr[16] = "Performance";
@@ -1496,7 +1490,7 @@ public class CustomManager extends CustomListContainer {
                                             strArr2[10] = "insight";
                                             strArr2[i3] = "medicine";
                                             strArr2[12] = "perception";
-                                            strArr2[c2] = "survival";
+                                            strArr2[c] = "survival";
                                             strArr2[14] = "deception";
                                             strArr2[15] = "intimidation";
                                             strArr2[16] = "performance";
@@ -1574,7 +1568,7 @@ public class CustomManager extends CustomListContainer {
                                                         strArr4[10] = "River of Hungry Flame";
                                                         strArr4[11] = "Rush of the Gale Spirits";
                                                         strArr4[12] = "Shape the Flowing River";
-                                                        strArr4[c2] = "Sweeping Cinder Strike";
+                                                        strArr4[c] = "Sweeping Cinder Strike";
                                                         strArr4[14] = "Water Whip";
                                                         strArr4[15] = "Wave of Rolling Earth";
                                                         convertClassFeatureToCustomDataUsingList(7, 1, strArr4, "elemental disciplines");
@@ -1588,7 +1582,6 @@ public class CustomManager extends CustomListContainer {
                                                     z7 = true;
                                                 }
                                             } else {
-                                                i = 5;
                                                 if (classList.get(i18) == 9) {
                                                     if (classLevel >= 2) {
                                                         convertFightingStyleData(9);
@@ -1616,13 +1609,12 @@ public class CustomManager extends CustomListContainer {
                                                             strArr5[5] = "Bewitching Whispers";
                                                             strArr5[6] = "Book of Ancient Secrets";
                                                             strArr5[7] = "Chains of Carceri";
-                                                            i2 = 8;
                                                             strArr5[8] = "Devil's Sight";
                                                             strArr5[9] = "Dreadful Word";
                                                             strArr5[10] = "Eldritch Sight";
                                                             strArr5[11] = "Eldritch Spear";
                                                             strArr5[12] = "Eyes of the Rune Keeper";
-                                                            strArr5[c2] = "Fiendish Vigor";
+                                                            strArr5[c] = "Fiendish Vigor";
                                                             strArr5[14] = "Gaze of Two Minds";
                                                             strArr5[15] = "Lifedrinker";
                                                             strArr5[16] = "Mask of Many Faces";
@@ -1647,10 +1639,8 @@ public class CustomManager extends CustomListContainer {
                                                         } else {
                                                             i5 = 11;
                                                             i6 = 1;
-                                                            i2 = 8;
                                                         }
                                                         if (classLevel >= 3) {
-                                                            i17 = 0;
                                                             int feature2 = character.classTracker.getFeature(i5, 0, 0);
                                                             if (feature2 == 0) {
                                                                 character.customData.addClassFeature("Pact of the Chain");
@@ -1663,7 +1653,6 @@ public class CustomManager extends CustomListContainer {
                                                                     }
                                                                 }
                                                                 i8 = 2;
-                                                                i3 = 11;
                                                                 if (classLevel >= 11) {
                                                                     i8++;
                                                                 }
@@ -1671,43 +1660,23 @@ public class CustomManager extends CustomListContainer {
                                                                     i8++;
                                                                 }
                                                                 if (classLevel >= 9) {
-                                                                    i = 5;
                                                                     character.spellList.setCustomRestoreOnRestAtLevel(5, i8);
                                                                 } else {
-                                                                    i = 5;
                                                                     if (classLevel >= 7) {
                                                                         character.spellList.setCustomRestoreOnRestAtLevel(4, i8);
                                                                     } else if (classLevel >= 5) {
-                                                                        i13 = 3;
                                                                         character.spellList.setCustomRestoreOnRestAtLevel(3, i8);
-                                                                        i15 = 2;
-                                                                        i16 = 1;
                                                                     } else {
-                                                                        i13 = 3;
-                                                                        if (classLevel >= 3) {
-                                                                            i15 = 2;
-                                                                            character.spellList.setCustomRestoreOnRestAtLevel(2, i8);
-                                                                            i16 = 1;
-                                                                        } else {
-                                                                            i15 = 2;
-                                                                            i16 = 1;
-                                                                            character.spellList.setCustomRestoreOnRestAtLevel(1, i8);
-                                                                        }
+                                                                        character.spellList.setCustomRestoreOnRestAtLevel(2, i8);
                                                                     }
                                                                 }
-                                                                i13 = 3;
-                                                                i15 = 2;
-                                                                i16 = 1;
                                                             }
-                                                        } else {
-                                                            i17 = 0;
                                                         }
                                                         if (classLevel >= 2) {
                                                             i8 = 2;
                                                         } else {
                                                             i8 = 1;
                                                         }
-                                                        i3 = 11;
                                                         if (classLevel >= 11) {
                                                             i8++;
                                                         }
@@ -1715,127 +1684,43 @@ public class CustomManager extends CustomListContainer {
                                                             i8++;
                                                         }
                                                         if (classLevel >= 9) {
-                                                            i = 5;
                                                             character.spellList.setCustomRestoreOnRestAtLevel(5, i8);
                                                         } else {
-                                                            i = 5;
                                                             if (classLevel >= 7) {
                                                                 character.spellList.setCustomRestoreOnRestAtLevel(4, i8);
                                                             } else if (classLevel >= 5) {
-                                                                i13 = 3;
                                                                 character.spellList.setCustomRestoreOnRestAtLevel(3, i8);
-                                                                i15 = 2;
-                                                                i16 = 1;
                                                             } else {
-                                                                i13 = 3;
                                                                 if (classLevel >= 3) {
-                                                                    i15 = 2;
                                                                     character.spellList.setCustomRestoreOnRestAtLevel(2, i8);
-                                                                    i16 = 1;
                                                                 } else {
-                                                                    i15 = 2;
-                                                                    i16 = 1;
                                                                     character.spellList.setCustomRestoreOnRestAtLevel(1, i8);
                                                                 }
                                                             }
                                                         }
-                                                        i13 = 3;
-                                                        i15 = 2;
-                                                        i16 = 1;
-                                                    } else {
-                                                        i17 = 0;
-                                                        i = 5;
-                                                        i13 = 3;
-
-                                                        i15 = 2;
-
-                                                        i16 = 1;
-
-                                                        i2 = 8;
                                                     }
                                                 }
                                             }
-                                            i17 = 0;
-                                            i3 = 11;
-                                            i = 5;
-                                            i13 = 3;
-
-                                            i15 = 2;
-
                                         }
-                                        i16 = 1;
-                                        i2 = 8;
                                     }
-                                    i = 5;
-
-                                    i15 = 2;
-
-                                    i16 = 1;
-
-                                    i2 = 8;
                                 } else if (classLevel >= 6) {
                                     if (archetype == i2) {
-
-
-                                        i16 = 1;
                                         z7 = true;
                                     }
-                                    i = i14;
-                                    i15 = 2;
-                                } else {
-
-
-
-                                    i16 = 1;
-                                    i = i14;
                                 }
-                                i15 = 2;
-
-                                i2 = 8;
                             }
-                            i16 = 1;
-
-                            i = i14;
-                            i15 = 2;
                         }
                     } else {
-                        int i22 = i14;
-
-                        i = i22;
-
-                        i2 = i12;
-
                         Log.i("Class Update", "Class Not Found");
                     }
-                } else {
-                    i = i14;
-                    i2 = i12;
-
                 }
-
-            } else {
-                int i23 = i14;
-
-                i = i23;
-                i2 = i12;
-                i3 = i11;
-
             }
             i18++;
-            int i24 = i13;
-            i14 = i;
-            i13 = i24;
-
-            i11 = i3;
-            c = c2;
-            i12 = i2;
-
         }
-        int i25 = i17;
         if (z7) {
             character.customData.addClassFeature("Extra Attack");
         }
-        for (int i26 = i25; i26 < character.featCode.size(); i26++) {
+        for (int i26 = i17; i26 < character.featCode.size(); i26++) {
             int i27 = character.featCode.get(i26);
             if (i27 >= 0 && i27 < this.feats.size()) {
                 character.customData.addFeat(this.feats.get(i27).name);
