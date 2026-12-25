@@ -674,89 +674,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 6) {
                 onLevel6(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
             } else if (classLevel == 7) {
-                if (classCode != 0) {
-                    if (classCode == 1) {
-                        if (archetypeCode == 0) {
-                            for (int skill = 0; skill < 4; skill++) {
-                                activity.allData.skillInfo.setHalf(skill, true);
-                                activity.allData.skillInfo.setRoundUp(skill, true);
-                            }
-                        } else if (archetypeCode == 1) {
-                            if (activity.allData.featCode.contains(22)) {
-                                i7 = 6;
-                            } else {
-                                i7 = 5;
-                            }
-                            activity.allData.setResourceValue(7, i7);
-                            FragmentManager supportFragmentManager112 = activity.getSupportFragmentManager();
-                            CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog4 = new CreationWizardFighterManeuversDialog();
-                            creationWizardFighterManeuversDialog4.setStartingVariables(classLevel, 0);
-                            creationWizardFighterManeuversDialog4.show(supportFragmentManager112, "fragment_edit_name");
-                        } else if (archetypeCode == 3) {
-                            if (!activity.allData.skillInfo.getSkill(17)) {
-                                activity.allData.skillInfo.setSkill(17, true);
-                            } else {
-                                activity.levelingChoiceSkillsDialog(1);
-                            }
-                            activity.allData.skillInfo.setDouble(17, true);
-                        }
-                    } else if (classCode == 6) {
-                        feature2 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                        if (feature2 >= 0) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
-                        }
-                    } else if (classCode == 9) {
-                        if (archetypeCode == 0) {
-                            FragmentManager supportFragmentManager113 = activity.getSupportFragmentManager();
-                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog8 = new CreationWizardLevelingChoicesDialog();
-                            creationWizardLevelingChoicesDialog8.class_code = classCode;
-                            creationWizardLevelingChoicesDialog8.level_code = classLevel;
-                            creationWizardLevelingChoicesDialog8.show(supportFragmentManager113, "fragment_edit_name");
-                        }
-                    } else if (classCode == 11) {
-                        activity.characterWarlockInvocation(classLevel);
-                    }
-                } else if (classCode == 1) {
-                    if (archetypeCode == 0) {
-                        for (int skill = 0; skill < 4; skill++) {
-                            activity.allData.skillInfo.setHalf(skill, true);
-                            activity.allData.skillInfo.setRoundUp(skill, true);
-                        }
-                    } else if (archetypeCode == 1) {
-                        if (activity.allData.featCode.contains(22)) {
-                            i7 = 6;
-                        } else {
-                            i7 = 5;
-                        }
-                        activity.allData.setResourceValue(7, i7);
-                        FragmentManager supportFragmentManager114 = activity.getSupportFragmentManager();
-                        CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog5 = new CreationWizardFighterManeuversDialog();
-                        creationWizardFighterManeuversDialog5.setStartingVariables(classLevel, 0);
-                        creationWizardFighterManeuversDialog5.show(supportFragmentManager114, "fragment_edit_name");
-                    } else if (archetypeCode == 3) {
-                        if (!activity.allData.skillInfo.getSkill(17)) {
-                            activity.allData.skillInfo.setSkill(17, true);
-                        } else {
-                            activity.levelingChoiceSkillsDialog(1);
-                        }
-                        activity.allData.skillInfo.setDouble(17, true);
-                    }
-                } else if (classCode == 6) {
-                    feature2 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                    if (feature2 >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
-                    }
-                } else if (classCode == 9) {
-                    if (archetypeCode == 0) {
-                        FragmentManager supportFragmentManager115 = activity.getSupportFragmentManager();
-                        CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog9 = new CreationWizardLevelingChoicesDialog();
-                        creationWizardLevelingChoicesDialog9.class_code = classCode;
-                        creationWizardLevelingChoicesDialog9.level_code = classLevel;
-                        creationWizardLevelingChoicesDialog9.show(supportFragmentManager115, "fragment_edit_name");
-                    }
-                } else if (classCode == 11) {
-                    activity.characterWarlockInvocation(classLevel);
-                }
+                onLevel7(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 9) {
                 if (classCode != 0) {
                     if (classCode == 1) {
@@ -1275,6 +1193,54 @@ public final class CharacterLevelUpHandler {
             }
         } else if (classCode == 8) {
             activity.allData.abilityScores.setAbilityToAllSaves(6);
+        }
+    }
+
+    private static void onLevel7(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        int feature2;
+        int i7;
+        if (classCode != 0) {
+            if (classCode == 1) {
+                if (archetypeCode == 0) {
+                    for (int skill = 0; skill < 4; skill++) {
+                        activity.allData.skillInfo.setHalf(skill, true);
+                        activity.allData.skillInfo.setRoundUp(skill, true);
+                    }
+                } else if (archetypeCode == 1) {
+                    if (activity.allData.featCode.contains(22)) {
+                        i7 = 6;
+                    } else {
+                        i7 = 5;
+                    }
+                    activity.allData.setResourceValue(7, i7);
+                    FragmentManager supportFragmentManager112 = activity.getSupportFragmentManager();
+                    CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog4 = new CreationWizardFighterManeuversDialog();
+                    creationWizardFighterManeuversDialog4.setStartingVariables(classLevel, 0);
+                    creationWizardFighterManeuversDialog4.show(supportFragmentManager112, "fragment_edit_name");
+                } else if (archetypeCode == 3) {
+                    if (!activity.allData.skillInfo.getSkill(17)) {
+                        activity.allData.skillInfo.setSkill(17, true);
+                    } else {
+                        activity.levelingChoiceSkillsDialog(1);
+                    }
+                    activity.allData.skillInfo.setDouble(17, true);
+                }
+            } else if (classCode == 6) {
+                feature2 = activity.allData.classTracker.getFeature(classCode, 0, 0);
+                if (feature2 >= 0) {
+                    activity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
+                }
+            } else if (classCode == 9) {
+                if (archetypeCode == 0) {
+                    FragmentManager supportFragmentManager113 = activity.getSupportFragmentManager();
+                    CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog8 = new CreationWizardLevelingChoicesDialog();
+                    creationWizardLevelingChoicesDialog8.class_code = classCode;
+                    creationWizardLevelingChoicesDialog8.level_code = classLevel;
+                    creationWizardLevelingChoicesDialog8.show(supportFragmentManager113, "fragment_edit_name");
+                }
+            } else if (classCode == 11) {
+                activity.characterWarlockInvocation(classLevel);
+            }
         }
     }
 
