@@ -670,77 +670,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 3) {
                 onLevel3(activity, classCode, classLevel);
             } else if (classLevel == 5) {
-                if (classCode != 0) {
-                    if (classCode == 1) {
-                        if (activity.allData.classTracker.getClassLevel(4) < 5) {
-                            levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                        }
-                    } else if (classCode == 4) {
-                        activity.allData.speedMiscMod += 10;
-                        activity.allData.saveToDB |= 32;
-                        if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                        }
-                    } else if (classCode == 5) {
-                        activity.allData.setResourceExtra(2, 8);
-                    } else if (classCode == 6) {
-                        feature3 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                        if (feature3 >= 0) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
-                        }
-                    } else if (classCode == 7) {
-                        if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                        }
-                    } else if (classCode == 8) {
-                        if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                        }
-                        if (archetypeCode >= 0) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
-                        }
-                    } else if (classCode == 9) {
-                        if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                        }
-                    } else if (classCode == 11) {
-                        activity.characterWarlockInvocation(classLevel);
-                    }
-                } else if (classCode == 1) {
-                    if (activity.allData.classTracker.getClassLevel(4) < 5) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 4) {
-                    activity.allData.speedMiscMod += 10;
-                    activity.allData.saveToDB |= 32;
-                    if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 5) {
-                    activity.allData.setResourceExtra(2, 8);
-                } else if (classCode == 6) {
-                    feature3 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                    if (feature3 >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
-                    }
-                } else if (classCode == 7) {
-                    if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 8) {
-                    if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                    if (archetypeCode >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
-                    }
-                } else if (classCode == 9) {
-                    if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 11) {
-                    activity.characterWarlockInvocation(classLevel);
-                }
+                onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
             } else if (classLevel == 6) {
                 if (classCode == 0) {
                     activity.allData.setResourceValue(3, 2);
@@ -1302,6 +1232,45 @@ public final class CharacterLevelUpHandler {
                 creationWizardSorcererMetamagicDialog11.setLevel(classLevel);
                 creationWizardSorcererMetamagicDialog11.show(supportFragmentManager37, "fragment_edit_name");
             }
+        }
+    }
+
+    private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
+        int feature3;
+        if (classCode == 1) {
+            if (activity.allData.classTracker.getClassLevel(4) < 5) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 4) {
+            activity.allData.speedMiscMod += 10;
+            activity.allData.saveToDB |= 32;
+            if (activity.allData.classTracker.getClassLevel(1) < 5) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 5) {
+            activity.allData.setResourceExtra(2, 8);
+        } else if (classCode == 6) {
+            feature3 = activity.allData.classTracker.getFeature(classCode, 0, 0);
+            if (feature3 >= 0) {
+                activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
+            }
+        } else if (classCode == 7) {
+            if (activity.allData.classTracker.getClassLevel(1) < 5) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 8) {
+            if (activity.allData.classTracker.getClassLevel(1) < 5) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+            if (archetypeCode >= 0) {
+                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+            }
+        } else if (classCode == 9) {
+            if (activity.allData.classTracker.getClassLevel(1) < 5) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 11) {
+            activity.characterWarlockInvocation(classLevel);
         }
     }
 
