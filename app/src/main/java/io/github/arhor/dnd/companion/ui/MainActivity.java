@@ -1116,12 +1116,12 @@ public class MainActivity extends AppCompatActivity {
         onButtonPress(10);
     }
 
-    public void characterLevelUp(int classCode, int i2) {
-        if (this.allData.classTracker.totalLevel <= 0 || this.allData.classTracker.totalLevel > 19 || i2 <= 0 || i2 > 20) {
+    public void characterLevelUp(int classCode, int classLevel) {
+        if (this.allData.classTracker.totalLevel <= 0 || this.allData.classTracker.totalLevel > 19 || classLevel <= 0 || classLevel > 20) {
             return;
         }
         createCharacterBackup();
-        if (i2 > 1) {
+        if (classLevel > 1) {
             this.allData.classTracker.levelUpClass(classCode);
         } else {
             this.allData.classTracker.newClass(classCode);
@@ -1130,7 +1130,7 @@ public class MainActivity extends AppCompatActivity {
         Character characterVar = this.allData;
         characterVar.proficiencyBonus = ((characterVar.classTracker.totalLevel - 1) / 4) + 2;
         this.allData.saveToDB |= 320;
-        Levelisher.levelishness(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), i2);
+        Levelisher.levelishness(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), classLevel);
     }
 
     public void characterArchetypeCheck(int classCode) {

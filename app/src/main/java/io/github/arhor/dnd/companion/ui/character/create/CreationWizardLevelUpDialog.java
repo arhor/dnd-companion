@@ -156,17 +156,17 @@ public class CreationWizardLevelUpDialog extends DialogFragment {
     }
 
     public void levelCharacter() {
-        int iIntValue;
+        int classCode;
         MainActivity mainActivity = (MainActivity) getActivity();
         int checkedRadioButtonId = this.levelUp_radioGroup.getCheckedRadioButtonId();
         int classLevel = 1;
         if (checkedRadioButtonId == this.multiclass_button.getId()) {
-            iIntValue = this.class_code_conversion[this.levelUp_spinner.getSelectedItemPosition()];
+            classCode = this.class_code_conversion[this.levelUp_spinner.getSelectedItemPosition()];
         } else {
-            iIntValue = this.classes.get(checkedRadioButtonId - 2153).intValue();
-            classLevel = 1 + mainActivity.allData.classTracker.getClassLevel(iIntValue);
+            classCode = this.classes.get(checkedRadioButtonId - 2153).intValue();
+            classLevel = 1 + mainActivity.allData.classTracker.getClassLevel(classCode);
         }
-        mainActivity.characterLevelUp(iIntValue, classLevel);
+        mainActivity.characterLevelUp(classCode, classLevel);
     }
 
     private class CustomAdapter extends ArrayAdapter<CharSequence> {
