@@ -668,69 +668,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 2) {
                 onLevel2(activity, classCode);
             } else if (classLevel == 3) {
-                if (classCode == 0) {
-                    if (classCode >= 1) {
-                        i9 = 6;
-                        if (classCode != i9) {
-                            if (classCode == 10) {
-                                FragmentManager supportFragmentManager30 = activity.getSupportFragmentManager();
-                                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog4 = new CreationWizardSorcererMetamagicDialog();
-                                creationWizardSorcererMetamagicDialog4.setLevel(classLevel);
-                                creationWizardSorcererMetamagicDialog4.show(supportFragmentManager30, "fragment_edit_name");
-                            }
-                        } else if (classCode == 10) {
-                            FragmentManager supportFragmentManager31 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog5 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog5.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog5.show(supportFragmentManager31, "fragment_edit_name");
-                        }
-                    } else {
-                        i9 = 6;
-                        if (classCode != i9) {
-                            if (classCode == 10) {
-                                FragmentManager supportFragmentManager32 = activity.getSupportFragmentManager();
-                                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog6 = new CreationWizardSorcererMetamagicDialog();
-                                creationWizardSorcererMetamagicDialog6.setLevel(classLevel);
-                                creationWizardSorcererMetamagicDialog6.show(supportFragmentManager32, "fragment_edit_name");
-                            }
-                        } else if (classCode == 10) {
-                            FragmentManager supportFragmentManager33 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog7 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog7.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog7.show(supportFragmentManager33, "fragment_edit_name");
-                        }
-                    }
-                } else if (classCode >= 1) {
-                    i9 = 6;
-                    if (classCode != i9) {
-                        if (classCode == 10) {
-                            FragmentManager supportFragmentManager34 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog8 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog8.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog8.show(supportFragmentManager34, "fragment_edit_name");
-                        }
-                    } else if (classCode == 10) {
-                        FragmentManager supportFragmentManager35 = activity.getSupportFragmentManager();
-                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog9 = new CreationWizardSorcererMetamagicDialog();
-                        creationWizardSorcererMetamagicDialog9.setLevel(classLevel);
-                        creationWizardSorcererMetamagicDialog9.show(supportFragmentManager35, "fragment_edit_name");
-                    }
-                } else {
-                    i9 = 6;
-                    if (classCode != i9) {
-                        if (classCode == 10) {
-                            FragmentManager supportFragmentManager36 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog10 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog10.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog10.show(supportFragmentManager36, "fragment_edit_name");
-                        }
-                    } else if (classCode == 10) {
-                        FragmentManager supportFragmentManager37 = activity.getSupportFragmentManager();
-                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog11 = new CreationWizardSorcererMetamagicDialog();
-                        creationWizardSorcererMetamagicDialog11.setLevel(classLevel);
-                        creationWizardSorcererMetamagicDialog11.show(supportFragmentManager37, "fragment_edit_name");
-                    }
-                }
+                onLevel3(activity, classCode, classLevel);
             } else if (classLevel == 5) {
                 if (classCode != 0) {
                     if (classCode == 1) {
@@ -1297,6 +1235,73 @@ public final class CharacterLevelUpHandler {
             CreationWizardArchetypeDialog creationWizardArchetypeDialog4 = new CreationWizardArchetypeDialog();
             creationWizardArchetypeDialog4.class_code = classCode;
             creationWizardArchetypeDialog4.show(supportFragmentManager29, "fragment_edit_name");
+        }
+    }
+
+    private static void onLevel3(MainActivity activity, int classCode, int classLevel) {
+        int i9;
+        if (classCode == 0) {
+            if (classCode >= 1) {
+                i9 = 6;
+                if (classCode != i9) {
+                    if (classCode == 10) {
+                        FragmentManager supportFragmentManager30 = activity.getSupportFragmentManager();
+                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog4 = new CreationWizardSorcererMetamagicDialog();
+                        creationWizardSorcererMetamagicDialog4.setLevel(classLevel);
+                        creationWizardSorcererMetamagicDialog4.show(supportFragmentManager30, "fragment_edit_name");
+                    }
+                } else if (classCode == 10) {
+                    FragmentManager supportFragmentManager31 = activity.getSupportFragmentManager();
+                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog5 = new CreationWizardSorcererMetamagicDialog();
+                    creationWizardSorcererMetamagicDialog5.setLevel(classLevel);
+                    creationWizardSorcererMetamagicDialog5.show(supportFragmentManager31, "fragment_edit_name");
+                }
+            } else {
+                i9 = 6;
+                if (classCode != i9) {
+                    if (classCode == 10) {
+                        FragmentManager supportFragmentManager32 = activity.getSupportFragmentManager();
+                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog6 = new CreationWizardSorcererMetamagicDialog();
+                        creationWizardSorcererMetamagicDialog6.setLevel(classLevel);
+                        creationWizardSorcererMetamagicDialog6.show(supportFragmentManager32, "fragment_edit_name");
+                    }
+                } else if (classCode == 10) {
+                    FragmentManager supportFragmentManager33 = activity.getSupportFragmentManager();
+                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog7 = new CreationWizardSorcererMetamagicDialog();
+                    creationWizardSorcererMetamagicDialog7.setLevel(classLevel);
+                    creationWizardSorcererMetamagicDialog7.show(supportFragmentManager33, "fragment_edit_name");
+                }
+            }
+        } else if (classCode >= 1) {
+            i9 = 6;
+            if (classCode != i9) {
+                if (classCode == 10) {
+                    FragmentManager supportFragmentManager34 = activity.getSupportFragmentManager();
+                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog8 = new CreationWizardSorcererMetamagicDialog();
+                    creationWizardSorcererMetamagicDialog8.setLevel(classLevel);
+                    creationWizardSorcererMetamagicDialog8.show(supportFragmentManager34, "fragment_edit_name");
+                }
+            } else if (classCode == 10) {
+                FragmentManager supportFragmentManager35 = activity.getSupportFragmentManager();
+                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog9 = new CreationWizardSorcererMetamagicDialog();
+                creationWizardSorcererMetamagicDialog9.setLevel(classLevel);
+                creationWizardSorcererMetamagicDialog9.show(supportFragmentManager35, "fragment_edit_name");
+            }
+        } else {
+            i9 = 6;
+            if (classCode != i9) {
+                if (classCode == 10) {
+                    FragmentManager supportFragmentManager36 = activity.getSupportFragmentManager();
+                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog10 = new CreationWizardSorcererMetamagicDialog();
+                    creationWizardSorcererMetamagicDialog10.setLevel(classLevel);
+                    creationWizardSorcererMetamagicDialog10.show(supportFragmentManager36, "fragment_edit_name");
+                }
+            } else if (classCode == 10) {
+                FragmentManager supportFragmentManager37 = activity.getSupportFragmentManager();
+                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog11 = new CreationWizardSorcererMetamagicDialog();
+                creationWizardSorcererMetamagicDialog11.setLevel(classLevel);
+                creationWizardSorcererMetamagicDialog11.show(supportFragmentManager37, "fragment_edit_name");
+            }
         }
     }
 
