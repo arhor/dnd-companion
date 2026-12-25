@@ -80,7 +80,7 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
             i = i2;
         }
         this.chosen_invocations = 0;
-        if (!mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27) && (mainActivity.allData.classTracker.getClassLevel(1) >= 5 || mainActivity.allData.classTracker.getClassLevel(4) >= 5 || mainActivity.allData.classTracker.getClassLevel(7) >= 5 || mainActivity.allData.classTracker.getClassLevel(8) >= 5 || mainActivity.allData.classTracker.getClassLevel(9) >= 5 || (mainActivity.allData.classTracker.getClassLevel(5) >= 6 && mainActivity.allData.classTracker.getArchetype(5) == 1))) {
+        if (!mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27) && (mainActivity.allData.classTracker.getClassLevel(1) >= 5 || mainActivity.allData.classTracker.getClassLevel(4) >= 5 || mainActivity.allData.classTracker.getClassLevel(7) >= 5 || mainActivity.allData.classTracker.getClassLevel(8) >= 5 || mainActivity.allData.classTracker.getClassLevel(9) >= 5 || (mainActivity.allData.classTracker.getClassLevel(5) >= 6 && mainActivity.allData.classTracker.getArchetypeCode(5) == 1))) {
             z = false;
         }
         this.no_extra_attack = z;

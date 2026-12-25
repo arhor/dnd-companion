@@ -1413,7 +1413,7 @@ public class CustomManager extends CustomListContainer {
                         i2 = i12;
                         int classLevel = character.classTracker.getClassLevel(classList.get(i18));
                         character.customData.setClassLevel(customClassByName.name, classLevel);
-                        int archetype = character.classTracker.getArchetype(classList.get(i18));
+                        int archetype = character.classTracker.getArchetypeCode(classList.get(i18));
                         if (archetype >= 0 && archetype < unsortedListOfBaseArchetypesForClass.size()) {
                             character.customData.setArchetypeForClass(unsortedListOfBaseArchetypesForClass.get(archetype));
                         }

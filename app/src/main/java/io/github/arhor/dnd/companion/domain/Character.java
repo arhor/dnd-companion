@@ -207,7 +207,7 @@ public class Character {
         int i3;
         int archetype;
         int i4 = this.classTracker.getClass(0);
-        int archetype2 = this.classTracker.getArchetype(i4);
+        int archetype2 = this.classTracker.getArchetypeCode(i4);
         if (i4 != 0) {
             if (i4 == 1) {
                 return 3;
@@ -243,7 +243,7 @@ public class Character {
             if (this.classTracker.totalClasses > 1) {
                 for (i2 = 1; i2 < this.classTracker.totalClasses; i2++) {
                     i3 = this.classTracker.getClass(i2);
-                    archetype = this.classTracker.getArchetype(i3);
+                    archetype = this.classTracker.getArchetypeCode(i3);
                     if (i3 == 0) {
                         if (archetype != 1 || archetype == 3 || archetype == 4 || archetype == 6) {
                             return 3;
@@ -279,7 +279,7 @@ public class Character {
             i2 = 1;
             while (i2 < this.classTracker.totalClasses) {
                 i3 = this.classTracker.getClass(i2);
-                archetype = this.classTracker.getArchetype(i3);
+                archetype = this.classTracker.getArchetypeCode(i3);
                 if (i3 == 0) {
                     if (archetype != 1) {
                     }

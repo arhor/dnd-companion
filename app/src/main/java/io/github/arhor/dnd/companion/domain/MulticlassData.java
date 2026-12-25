@@ -128,12 +128,12 @@ public class MulticlassData {
         data.get(iFindClass).setArchetypeCode(i2);
     }
 
-    public int getArchetype(int i) {
-        int iFindClass = findClass(i);
-        if (iFindClass < 0) {
+    public int getArchetypeCode(int classCode) {
+        int classIdx = findClass(classCode);
+        if (classIdx < 0) {
             return -1;
         }
-        return data.get(iFindClass).getArchetypeCode();
+        return data.get(classIdx).getArchetypeCode();
     }
 
     public void addFeature(int classCode, int i2, int featureCode) {

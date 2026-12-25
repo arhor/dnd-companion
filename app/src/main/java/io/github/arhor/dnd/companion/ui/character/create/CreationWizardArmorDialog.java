@@ -49,7 +49,7 @@ public class CreationWizardArmorDialog extends DialogFragment {
         int i = mainActivity.allData.classTracker.data.get(0).getClassCode();
         this.classCode = i;
         if (i == 0) {
-            this.archetypeCode = mainActivity.allData.classTracker.getArchetype(0);
+            this.archetypeCode = mainActivity.allData.classTracker.getArchetypeCode(0);
         }
         int i2 = this.classCode;
         if (i2 == 0) {

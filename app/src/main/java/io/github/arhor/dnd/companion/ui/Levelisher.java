@@ -22,7 +22,7 @@ public final class Levelisher {
     public static void levelishness(
         MainActivity mainActivity,
         int classCode,
-        int i2,
+        int archetypeCode,
         int i3
     ) {
         boolean z;
@@ -61,139 +61,139 @@ public final class Levelisher {
         Resources resources = mainActivity.getResources();
         try {
             if (classCode == 0) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.cleric_knowledge_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.cleric_life_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.cleric_light_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.cleric_nature_features);
-                } else if (i2 == 4) {
+                } else if (archetypeCode == 4) {
                     stringArray2 = resources.getStringArray(R.array.cleric_tempest_features);
-                } else if (i2 == 5) {
+                } else if (archetypeCode == 5) {
                     stringArray2 = resources.getStringArray(R.array.cleric_trickery_features);
-                } else if (i2 == 6) {
+                } else if (archetypeCode == 6) {
                     stringArray2 = resources.getStringArray(R.array.cleric_war_features);
-                } else if (i2 == 7) {
+                } else if (archetypeCode == 7) {
                     stringArray2 = resources.getStringArray(R.array.cleric_death_features);
-                } else if (i2 == 8) {
+                } else if (archetypeCode == 8) {
                     stringArray2 = resources.getStringArray(R.array.cleric_arcana_features);
                 }
             } else if (classCode == 1) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.fighter_champion_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.fighter_master_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.fighter_eldritch_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.fighter_knight_features);
                 }
             } else if (classCode == 2) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.rogue_thief_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.rogue_assassin_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.rogue_trickster_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.rogue_mastermind_features);
-                } else if (i2 == 4) {
+                } else if (archetypeCode == 4) {
                     stringArray2 = resources.getStringArray(R.array.rogue_swashbuckler_features);
                 }
             } else if (classCode == 3) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.wizard_abjuration_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.wizard_conjuration_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.wizard_divination_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.wizard_enchantment_features);
-                } else if (i2 == 4) {
+                } else if (archetypeCode == 4) {
                     stringArray2 = resources.getStringArray(R.array.wizard_evocation_features);
-                } else if (i2 == 5) {
+                } else if (archetypeCode == 5) {
                     stringArray2 = resources.getStringArray(R.array.wizard_illusion_features);
-                } else if (i2 == 6) {
+                } else if (archetypeCode == 6) {
                     stringArray2 = resources.getStringArray(R.array.wizard_necromancy_features);
-                } else if (i2 == 7) {
+                } else if (archetypeCode == 7) {
                     stringArray2 = resources.getStringArray(R.array.wizard_transmutation_features);
-                } else if (i2 == 8) {
+                } else if (archetypeCode == 8) {
                     stringArray2 = resources.getStringArray(R.array.wizard_blade_features);
                 }
             } else if (classCode == 4) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.barbarian_berserker_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.barbarian_totem_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.barbarian_battlerager_features);
                 }
             } else if (classCode == 5) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.bard_lore_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.bard_valor_features);
                 }
             } else if (classCode == 6) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.druid_land_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.druid_moon_features);
                 }
             } else if (classCode == 7) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.monk_hand_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.monk_shadow_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.monk_elements_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.monk_death_features);
-                } else if (i2 == 4) {
+                } else if (archetypeCode == 4) {
                     stringArray2 = resources.getStringArray(R.array.monk_light_features);
                 }
             } else if (classCode == 8) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.paladin_devotion_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.paladin_ancients_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.paladin_vengeance_features);
-                } else if (i2 == 3) {
+                } else if (archetypeCode == 3) {
                     stringArray2 = resources.getStringArray(R.array.paladin_oathbreaker_features);
-                } else if (i2 == 4) {
+                } else if (archetypeCode == 4) {
                     stringArray2 = resources.getStringArray(R.array.paladin_crown_features);
                 }
             } else if (classCode == 9) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.ranger_hunter_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.ranger_beastmaster_features);
                 }
             } else if (classCode == 10) {
-                if (i2 == 0) {
+                if (archetypeCode == 0) {
                     stringArray2 = resources.getStringArray(R.array.sorcerer_draconic_features);
-                } else if (i2 == 1) {
+                } else if (archetypeCode == 1) {
                     stringArray2 = resources.getStringArray(R.array.sorcerer_wild_features);
-                } else if (i2 == 2) {
+                } else if (archetypeCode == 2) {
                     stringArray2 = resources.getStringArray(R.array.sorcerer_storm_features);
                 }
             } else {
                 if (classCode == 11) {
                     stringArray = resources.getStringArray(R.array.warlock_features_array);
-                    if (i2 == 0) {
+                    if (archetypeCode == 0) {
                         stringArray2 = resources.getStringArray(R.array.warlock_archfey_features);
-                    } else if (i2 == 1) {
+                    } else if (archetypeCode == 1) {
                         stringArray2 = resources.getStringArray(R.array.warlock_fiend_features);
-                    } else if (i2 == 2) {
+                    } else if (archetypeCode == 2) {
                         stringArray2 = resources.getStringArray(R.array.warlock_oldone_features);
-                    } else if (i2 == 3) {
+                    } else if (archetypeCode == 3) {
                         stringArray2 = resources.getStringArray(R.array.warlock_undead_features);
                     }
                 }
-                if (i2 < 0) {
+                if (archetypeCode < 0) {
                     stringArray2 = null;
                 }
                 z = true;
@@ -206,7 +206,7 @@ public final class Levelisher {
                     } else {
                         i4 = classCode == 4 ? 7 : 5;
                     }
-                    if (classCode == 10 && i2 == 0) {
+                    if (classCode == 10 && archetypeCode == 0) {
                         i4++;
                     }
                     if (mainActivity.allData.raceCode == 0 && mainActivity.allData.subraceCode == 0) {
@@ -312,7 +312,7 @@ public final class Levelisher {
                             mainActivity.characterWarlockInvocation(i3);
                         }
                     } else if (i3 == 3) {
-                        if (classCode == 0 || i2 < 0 || i2 > 7) {
+                        if (classCode == 0 || archetypeCode < 0 || archetypeCode > 7) {
                             if (classCode >= 1 || classCode > 9 || classCode == 3) {
                                 i9 = 6;
                             } else {
@@ -324,7 +324,7 @@ public final class Levelisher {
                                     creationWizardArchetypeDialog2.show(supportFragmentManager6, "fragment_edit_name");
                                 }
                             }
-                            if ((classCode != i9 && i2 == 0) || classCode == 11) {
+                            if ((classCode != i9 && archetypeCode == 0) || classCode == 11) {
                                 FragmentManager supportFragmentManager7 = mainActivity.getSupportFragmentManager();
                                 CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog = new CreationWizardLevelingChoicesDialog();
                                 creationWizardLevelingChoicesDialog.class_code = classCode;
@@ -337,19 +337,19 @@ public final class Levelisher {
                                 creationWizardSorcererMetamagicDialog.show(supportFragmentManager8, "fragment_edit_name");
                             }
                         } else {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 2);
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                         }
                     } else if (i3 == 5) {
-                        if (classCode != 0 && i2 >= 0 && i2 <= 7) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 3);
+                        if (classCode != 0 && archetypeCode >= 0 && archetypeCode <= 7) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
                         } else if (classCode == 1) {
-                            if (mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8))) {
+                            if (mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 4) {
                             mainActivity.allData.speedMiscMod += 10;
                             mainActivity.allData.saveToDB |= 32;
-                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8))) {
+                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 5) {
@@ -360,18 +360,18 @@ public final class Levelisher {
                                 mainActivity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
                             }
                         } else if (classCode == 7) {
-                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8))) {
+                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 8) {
-                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8))) {
+                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
-                            if (i2 >= 0 && i2 <= 3) {
-                                mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 2);
+                            if (archetypeCode >= 0 && archetypeCode <= 3) {
+                                mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                             }
                         } else if (classCode == 9) {
-                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8))) {
+                            if (mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(5) != 1) && (mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 11) {
@@ -389,18 +389,18 @@ public final class Levelisher {
                             creationWizardRogueExpertiseDialog.continue_wizard = false;
                             creationWizardRogueExpertiseDialog.show(supportFragmentManager9, "fragment_edit_name");
                         } else if (classCode == 3) {
-                            if (i2 == 6) {
+                            if (archetypeCode == 6) {
                                 if (!mainActivity.allData.spellList.containsSpell(3, "Animate Dead")) {
                                     if (mainActivity.allData.spellList.getSlotsUsed(3) > 24) {
                                         mainActivity.allData.spellList.removeSpell(3, mainActivity.allData.spellList.getSlotsUsed(3) - 1);
                                     }
                                     mainActivity.allData.spellList.addSpell(3, "Animate Dead");
                                 }
-                            } else if (i2 == 8 && mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 1) && (mainActivity.allData.classTracker.getClassLevel(11) < 5 || !mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27)))) {
+                            } else if (archetypeCode == 8 && mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(5) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 1) && (mainActivity.allData.classTracker.getClassLevel(11) < 5 || !mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27)))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 4) {
-                            if (i2 == 1) {
+                            if (archetypeCode == 1) {
                                 FragmentManager supportFragmentManager10 = mainActivity.getSupportFragmentManager();
                                 CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog2 = new CreationWizardLevelingChoicesDialog();
                                 creationWizardLevelingChoicesDialog2.class_code = classCode;
@@ -408,13 +408,13 @@ public final class Levelisher {
                                 creationWizardLevelingChoicesDialog2.show(supportFragmentManager10, "fragment_edit_name");
                             }
                         } else if (classCode == 5) {
-                            if (i2 == 1 && mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetype(3) != 8) && (mainActivity.allData.classTracker.getClassLevel(11) < 5 || !mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27)))) {
+                            if (archetypeCode == 1 && mainActivity.allData.classTracker.getClassLevel(1) < 5 && mainActivity.allData.classTracker.getClassLevel(4) < 5 && mainActivity.allData.classTracker.getClassLevel(7) < 5 && mainActivity.allData.classTracker.getClassLevel(8) < 5 && mainActivity.allData.classTracker.getClassLevel(9) < 5 && ((mainActivity.allData.classTracker.getClassLevel(3) < 6 || mainActivity.allData.classTracker.getArchetypeCode(3) != 8) && (mainActivity.allData.classTracker.getClassLevel(11) < 5 || !mainActivity.allData.classTracker.getFeatureList(11, 1).contains(27)))) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == 7) {
                             mainActivity.allData.speedMiscMod += 5;
                             mainActivity.allData.saveToDB |= 32;
-                            if (i2 == 2) {
+                            if (archetypeCode == 2) {
                                 FragmentManager supportFragmentManager11 = mainActivity.getSupportFragmentManager();
                                 CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog = new CreationWizardMonkDisciplinesDialog();
                                 creationWizardMonkDisciplinesDialog.setLevel(i3);
@@ -424,15 +424,15 @@ public final class Levelisher {
                             mainActivity.allData.abilityScores.setAbilityToAllSaves(6);
                         }
                     } else if (i3 == 7) {
-                        if (classCode != 0 && i2 >= 0 && i2 <= 7) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 4);
+                        if (classCode != 0 && archetypeCode >= 0 && archetypeCode <= 7) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
                         } else if (classCode == 1) {
-                            if (i2 == 0) {
+                            if (archetypeCode == 0) {
                                 for (i8 = 0; i8 < 4; i8++) {
                                     mainActivity.allData.skillInfo.setHalf(i8, true);
                                     mainActivity.allData.skillInfo.setRoundUp(i8, true);
                                 }
-                            } else if (i2 == 1) {
+                            } else if (archetypeCode == 1) {
                                 if (mainActivity.allData.featCode.contains(22)) {
                                     i7 = 6;
                                 } else {
@@ -443,7 +443,7 @@ public final class Levelisher {
                                 CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
                                 creationWizardFighterManeuversDialog.setStartingVariables(i3, 0);
                                 creationWizardFighterManeuversDialog.show(supportFragmentManager12, "fragment_edit_name");
-                            } else if (i2 == 3) {
+                            } else if (archetypeCode == 3) {
                                 if (!mainActivity.allData.skillInfo.getSkill(17)) {
                                     mainActivity.allData.skillInfo.setSkill(17, true);
                                 } else {
@@ -457,7 +457,7 @@ public final class Levelisher {
                                 mainActivity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
                             }
                         } else if (classCode == 9) {
-                            if (i2 == 0) {
+                            if (archetypeCode == 0) {
                                 FragmentManager supportFragmentManager13 = mainActivity.getSupportFragmentManager();
                                 CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog3 = new CreationWizardLevelingChoicesDialog();
                                 creationWizardLevelingChoicesDialog3.class_code = classCode;
@@ -468,8 +468,8 @@ public final class Levelisher {
                             mainActivity.characterWarlockInvocation(i3);
                         }
                     } else if (i3 == 9) {
-                        if (classCode != 0 && i2 >= 0 && i2 <= 7) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 5);
+                        if (classCode != 0 && archetypeCode >= 0 && archetypeCode <= 7) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
                         } else if (classCode == 1) {
                             mainActivity.allData.setOffenseResourceWithRemaining(2, 6, 1);
                         } else if (classCode == 6) {
@@ -478,21 +478,21 @@ public final class Levelisher {
                                 mainActivity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
                             }
                         } else if (classCode == 8) {
-                            if (i2 >= 0 && i2 <= 3) {
-                                mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 3);
+                            if (archetypeCode >= 0 && archetypeCode <= 3) {
+                                mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
                             }
                         } else if (classCode == 11) {
                             mainActivity.characterWarlockInvocation(i3);
                         }
                     } else if (i3 == 10) {
                         if (classCode == 1) {
-                            if (i2 == 0) {
+                            if (archetypeCode == 0) {
                                 FragmentManager supportFragmentManager14 = mainActivity.getSupportFragmentManager();
                                 CreationWizardFighterStyleDialog creationWizardFighterStyleDialog2 = new CreationWizardFighterStyleDialog();
                                 creationWizardFighterStyleDialog2.class_code = 1;
                                 creationWizardFighterStyleDialog2.continue_wizard = false;
                                 creationWizardFighterStyleDialog2.show(supportFragmentManager14, "fragment_edit_name");
-                            } else if (i2 == 1) {
+                            } else if (archetypeCode == 1) {
                                 mainActivity.allData.setResourceExtra(7, 10);
                                 FragmentManager supportFragmentManager15 = mainActivity.getSupportFragmentManager();
                                 CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog2 = new CreationWizardFighterManeuversDialog();
@@ -502,7 +502,7 @@ public final class Levelisher {
                         } else if (classCode == 2) {
                             mainActivity.characterStatIncrease();
                         } else if (classCode == 3) {
-                            if (i2 == 7) {
+                            if (archetypeCode == 7) {
                                 if (mainActivity.allData.spellList.getSlotsUsed(4) > 24) {
                                     mainActivity.allData.spellList.removeSpell(4, mainActivity.allData.spellList.getSlotsUsed(4) - 1);
                                 }
@@ -526,13 +526,13 @@ public final class Levelisher {
                         }
                     } else if (i3 == 11) {
                         if (classCode == 7) {
-                            if (i2 == 2) {
+                            if (archetypeCode == 2) {
                                 FragmentManager supportFragmentManager18 = mainActivity.getSupportFragmentManager();
                                 CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog2 = new CreationWizardMonkDisciplinesDialog();
                                 creationWizardMonkDisciplinesDialog2.setLevel(i3);
                                 creationWizardMonkDisciplinesDialog2.show(supportFragmentManager18, "fragment_edit_name");
                             }
-                        } else if (classCode == 9 && i2 == 0) {
+                        } else if (classCode == 9 && archetypeCode == 0) {
                             FragmentManager supportFragmentManager19 = mainActivity.getSupportFragmentManager();
                             CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog4 = new CreationWizardLevelingChoicesDialog();
                             creationWizardLevelingChoicesDialog4.class_code = classCode;
@@ -548,14 +548,14 @@ public final class Levelisher {
                     } else if (i3 == 13) {
                         if (classCode == 1) {
                             mainActivity.allData.setResourceValue(6, 2);
-                        } else if (classCode == 8 && i2 >= 0 && i2 <= 3) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 4);
+                        } else if (classCode == 8 && archetypeCode >= 0 && archetypeCode <= 3) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
                         }
                     } else if (i3 == 14) {
                         if (classCode == 1) {
                             mainActivity.characterStatIncrease();
                         } else if (classCode == 4) {
-                            if (i2 == 1) {
+                            if (archetypeCode == 1) {
                                 FragmentManager supportFragmentManager20 = mainActivity.getSupportFragmentManager();
                                 CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog5 = new CreationWizardLevelingChoicesDialog();
                                 creationWizardLevelingChoicesDialog5.class_code = classCode;
@@ -574,7 +574,7 @@ public final class Levelisher {
                         }
                     } else if (i3 == 15) {
                         if (classCode == 1) {
-                            if (i2 == 1) {
+                            if (archetypeCode == 1) {
                                 if (mainActivity.allData.featCode.contains(22)) {
                                     i5 = 7;
                                 } else {
@@ -591,7 +591,7 @@ public final class Levelisher {
                         } else if (classCode == 5) {
                             mainActivity.allData.setResourceExtra(2, 12);
                         } else if (classCode == 9) {
-                            if (i2 == 0) {
+                            if (archetypeCode == 0) {
                                 FragmentManager supportFragmentManager22 = mainActivity.getSupportFragmentManager();
                                 CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog6 = new CreationWizardLevelingChoicesDialog();
                                 creationWizardLevelingChoicesDialog6.class_code = classCode;
@@ -607,15 +607,15 @@ public final class Levelisher {
                             mainActivity.allData.setResourceValue(6, 3);
                         }
                         if (classCode == 7) {
-                            if (i2 == 2) {
+                            if (archetypeCode == 2) {
                                 FragmentManager supportFragmentManager23 = mainActivity.getSupportFragmentManager();
                                 CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog3 = new CreationWizardMonkDisciplinesDialog();
                                 creationWizardMonkDisciplinesDialog3.setLevel(i3);
                                 creationWizardMonkDisciplinesDialog3.show(supportFragmentManager23, "fragment_edit_name");
                             }
                         } else if (classCode == 8) {
-                            if (i2 >= 0 && i2 <= 3) {
-                                mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 5);
+                            if (archetypeCode >= 0 && archetypeCode <= 3) {
+                                mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
                             }
                         } else if (classCode == 10) {
                             FragmentManager supportFragmentManager24 = mainActivity.getSupportFragmentManager();
@@ -626,7 +626,7 @@ public final class Levelisher {
                     } else if (i3 == 18) {
                         if (classCode == 0) {
                             mainActivity.allData.setResourceValue(3, 3);
-                        } else if (classCode != 1 && i2 == 1) {
+                        } else if (classCode != 1 && archetypeCode == 1) {
                             mainActivity.allData.setResourceExtra(7, 12);
                         } else if (classCode == 7) {
                             mainActivity.allData.speedMiscMod += 5;
@@ -730,7 +730,7 @@ public final class Levelisher {
                 }
                 mainActivity.updateAllFragments();
             }
-            if (i2 < 0) {
+            if (archetypeCode < 0) {
                 stringArray2 = null;
             }
             z = true;
@@ -918,8 +918,8 @@ public final class Levelisher {
                         if (mainActivity.allData.classTracker.getClassLevel(1) < 5) {
                             str = str + resources.getString(R.string.feature_extra_attack);
                         }
-                        if (i2 >= 0) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 2);
+                        if (archetypeCode >= 0) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                         }
                     } else if (classCode == 9) {
                         if (mainActivity.allData.classTracker.getClassLevel(1) < 5) {
@@ -953,8 +953,8 @@ public final class Levelisher {
                     if (mainActivity.allData.classTracker.getClassLevel(1) < 5) {
                         str = str + resources.getString(R.string.feature_extra_attack);
                     }
-                    if (i2 >= 0) {
-                        mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 2);
+                    if (archetypeCode >= 0) {
+                        mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                     }
                 } else if (classCode == 9) {
                     if (mainActivity.allData.classTracker.getClassLevel(1) < 5) {
@@ -975,18 +975,18 @@ public final class Levelisher {
                     creationWizardRogueExpertiseDialog3.continue_wizard = false;
                     creationWizardRogueExpertiseDialog3.show(supportFragmentManager38, "fragment_edit_name");
                 } else if (classCode == 3) {
-                    if (i2 == 6) {
+                    if (archetypeCode == 6) {
                         if (!mainActivity.allData.spellList.containsSpell(3, "Animate Dead")) {
                             if (mainActivity.allData.spellList.getSlotsUsed(3) > 24) {
                                 mainActivity.allData.spellList.removeSpell(3, mainActivity.allData.spellList.getSlotsUsed(3) - 1);
                             }
                             mainActivity.allData.spellList.addSpell(3, "Animate Dead");
                         }
-                    } else if (i2 == 8) {
+                    } else if (archetypeCode == 8) {
                         str = str + resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 4) {
-                    if (i2 == 1) {
+                    if (archetypeCode == 1) {
                         FragmentManager supportFragmentManager110 = mainActivity.getSupportFragmentManager();
                         CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog7 = new CreationWizardLevelingChoicesDialog();
                         creationWizardLevelingChoicesDialog7.class_code = classCode;
@@ -994,13 +994,13 @@ public final class Levelisher {
                         creationWizardLevelingChoicesDialog7.show(supportFragmentManager110, "fragment_edit_name");
                     }
                 } else if (classCode == 5) {
-                    if (i2 == 1) {
+                    if (archetypeCode == 1) {
                         str = str + resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 7) {
                     mainActivity.allData.speedMiscMod += 5;
                     mainActivity.allData.saveToDB |= 32;
-                    if (i2 == 2) {
+                    if (archetypeCode == 2) {
                         FragmentManager supportFragmentManager111 = mainActivity.getSupportFragmentManager();
                         CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog4 = new CreationWizardMonkDisciplinesDialog();
                         creationWizardMonkDisciplinesDialog4.setLevel(i3);
@@ -1012,12 +1012,12 @@ public final class Levelisher {
             } else if (i3 == 7) {
                 if (classCode != 0) {
                     if (classCode == 1) {
-                        if (i2 == 0) {
+                        if (archetypeCode == 0) {
                             for (int skill = 0; skill < 4; skill++) {
                                 mainActivity.allData.skillInfo.setHalf(skill, true);
                                 mainActivity.allData.skillInfo.setRoundUp(skill, true);
                             }
-                        } else if (i2 == 1) {
+                        } else if (archetypeCode == 1) {
                             if (mainActivity.allData.featCode.contains(22)) {
                                 i7 = 6;
                             } else {
@@ -1028,7 +1028,7 @@ public final class Levelisher {
                             CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog4 = new CreationWizardFighterManeuversDialog();
                             creationWizardFighterManeuversDialog4.setStartingVariables(i3, 0);
                             creationWizardFighterManeuversDialog4.show(supportFragmentManager112, "fragment_edit_name");
-                        } else if (i2 == 3) {
+                        } else if (archetypeCode == 3) {
                             if (!mainActivity.allData.skillInfo.getSkill(17)) {
                                 mainActivity.allData.skillInfo.setSkill(17, true);
                             } else {
@@ -1042,7 +1042,7 @@ public final class Levelisher {
                             mainActivity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
                         }
                     } else if (classCode == 9) {
-                        if (i2 == 0) {
+                        if (archetypeCode == 0) {
                             FragmentManager supportFragmentManager113 = mainActivity.getSupportFragmentManager();
                             CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog8 = new CreationWizardLevelingChoicesDialog();
                             creationWizardLevelingChoicesDialog8.class_code = classCode;
@@ -1053,12 +1053,12 @@ public final class Levelisher {
                         mainActivity.characterWarlockInvocation(i3);
                     }
                 } else if (classCode == 1) {
-                    if (i2 == 0) {
+                    if (archetypeCode == 0) {
                         for (int skill = 0; skill < 4; skill++) {
                             mainActivity.allData.skillInfo.setHalf(skill, true);
                             mainActivity.allData.skillInfo.setRoundUp(skill, true);
                         }
-                    } else if (i2 == 1) {
+                    } else if (archetypeCode == 1) {
                         if (mainActivity.allData.featCode.contains(22)) {
                             i7 = 6;
                         } else {
@@ -1069,7 +1069,7 @@ public final class Levelisher {
                         CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog5 = new CreationWizardFighterManeuversDialog();
                         creationWizardFighterManeuversDialog5.setStartingVariables(i3, 0);
                         creationWizardFighterManeuversDialog5.show(supportFragmentManager114, "fragment_edit_name");
-                    } else if (i2 == 3) {
+                    } else if (archetypeCode == 3) {
                         if (!mainActivity.allData.skillInfo.getSkill(17)) {
                             mainActivity.allData.skillInfo.setSkill(17, true);
                         } else {
@@ -1083,7 +1083,7 @@ public final class Levelisher {
                         mainActivity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
                     }
                 } else if (classCode == 9) {
-                    if (i2 == 0) {
+                    if (archetypeCode == 0) {
                         FragmentManager supportFragmentManager115 = mainActivity.getSupportFragmentManager();
                         CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog9 = new CreationWizardLevelingChoicesDialog();
                         creationWizardLevelingChoicesDialog9.class_code = classCode;
@@ -1103,8 +1103,8 @@ public final class Levelisher {
                             mainActivity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
                         }
                     } else if (classCode == 8) {
-                        if (i2 >= 0) {
-                            mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 3);
+                        if (archetypeCode >= 0) {
+                            mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
                         }
                     } else if (classCode == 11) {
                         mainActivity.characterWarlockInvocation(i3);
@@ -1117,21 +1117,21 @@ public final class Levelisher {
                         mainActivity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
                     }
                 } else if (classCode == 8) {
-                    if (i2 >= 0) {
-                        mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 3);
+                    if (archetypeCode >= 0) {
+                        mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
                     }
                 } else if (classCode == 11) {
                     mainActivity.characterWarlockInvocation(i3);
                 }
             } else if (i3 == 10) {
                 if (classCode == 1) {
-                    if (i2 == 0) {
+                    if (archetypeCode == 0) {
                         FragmentManager supportFragmentManager116 = mainActivity.getSupportFragmentManager();
                         CreationWizardFighterStyleDialog creationWizardFighterStyleDialog3 = new CreationWizardFighterStyleDialog();
                         creationWizardFighterStyleDialog3.class_code = 1;
                         creationWizardFighterStyleDialog3.continue_wizard = false;
                         creationWizardFighterStyleDialog3.show(supportFragmentManager116, "fragment_edit_name");
-                    } else if (i2 == 1) {
+                    } else if (archetypeCode == 1) {
                         mainActivity.allData.setResourceExtra(7, 10);
                         FragmentManager supportFragmentManager117 = mainActivity.getSupportFragmentManager();
                         CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog6 = new CreationWizardFighterManeuversDialog();
@@ -1141,7 +1141,7 @@ public final class Levelisher {
                 } else if (classCode == 2) {
                     mainActivity.characterStatIncrease();
                 } else if (classCode == 3) {
-                    if (i2 == 7) {
+                    if (archetypeCode == 7) {
                         if (mainActivity.allData.spellList.getSlotsUsed(4) > 24) {
                             mainActivity.allData.spellList.removeSpell(4, mainActivity.allData.spellList.getSlotsUsed(4) - 1);
                         }
@@ -1165,7 +1165,7 @@ public final class Levelisher {
                 }
             } else if (i3 == 11) {
                 if (classCode == 7) {
-                    if (i2 == 2) {
+                    if (archetypeCode == 2) {
                         FragmentManager supportFragmentManager120 = mainActivity.getSupportFragmentManager();
                         CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog5 = new CreationWizardMonkDisciplinesDialog();
                         creationWizardMonkDisciplinesDialog5.setLevel(i3);
@@ -1188,13 +1188,13 @@ public final class Levelisher {
                 if (classCode == 1) {
                     mainActivity.allData.setResourceValue(6, 2);
                 } else if (classCode == 8) {
-                    mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 4);
+                    mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
                 }
             } else if (i3 == 14) {
                 if (classCode == 1) {
                     mainActivity.characterStatIncrease();
                 } else if (classCode == 4) {
-                    if (i2 == 1) {
+                    if (archetypeCode == 1) {
                         FragmentManager supportFragmentManager210 = mainActivity.getSupportFragmentManager();
                         CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog11 = new CreationWizardLevelingChoicesDialog();
                         creationWizardLevelingChoicesDialog11.class_code = classCode;
@@ -1212,7 +1212,7 @@ public final class Levelisher {
                 }
             } else if (i3 == 15) {
                 if (classCode == 1) {
-                    if (i2 == 1) {
+                    if (archetypeCode == 1) {
                         if (mainActivity.allData.featCode.contains(22)) {
                             i5 = 7;
                         } else {
@@ -1229,7 +1229,7 @@ public final class Levelisher {
                 } else if (classCode == 5) {
                     mainActivity.allData.setResourceExtra(2, 12);
                 } else if (classCode == 9) {
-                    if (i2 == 0) {
+                    if (archetypeCode == 0) {
                         FragmentManager supportFragmentManager212 = mainActivity.getSupportFragmentManager();
                         CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog12 = new CreationWizardLevelingChoicesDialog();
                         creationWizardLevelingChoicesDialog12.class_code = classCode;
@@ -1245,15 +1245,15 @@ public final class Levelisher {
                     mainActivity.allData.setResourceValue(6, 3);
                 }
                 if (classCode == 7) {
-                    if (i2 == 2) {
+                    if (archetypeCode == 2) {
                         FragmentManager supportFragmentManager213 = mainActivity.getSupportFragmentManager();
                         CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog6 = new CreationWizardMonkDisciplinesDialog();
                         creationWizardMonkDisciplinesDialog6.setLevel(i3);
                         creationWizardMonkDisciplinesDialog6.show(supportFragmentManager213, "fragment_edit_name");
                     }
                 } else if (classCode == 8) {
-                    if (i2 >= 0) {
-                        mainActivity.addArchetypeSpellsToSpellbook(classCode, i2, 5);
+                    if (archetypeCode >= 0) {
+                        mainActivity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
                     }
                 } else if (classCode == 10) {
                     FragmentManager supportFragmentManager214 = mainActivity.getSupportFragmentManager();

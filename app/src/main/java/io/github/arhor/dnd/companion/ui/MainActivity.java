@@ -36,11 +36,8 @@ import java.io.InputStreamReader;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.TimeZone;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.data.CharacterDataMapper;
@@ -59,7 +56,6 @@ import io.github.arhor.dnd.companion.domain.CustomManager;
 import io.github.arhor.dnd.companion.domain.MulticlassData;
 import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.domain.Weapon;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArchetypeDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArmorDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardClericDomainDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardDragonbornAncestryDialog;
@@ -70,7 +66,6 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardLevelingC
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardMonkDisciplinesDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardRogueExpertiseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererMetamagicDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererOriginDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardStatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog;
@@ -1121,43 +1116,43 @@ public class MainActivity extends AppCompatActivity {
         onButtonPress(10);
     }
 
-    public void characterLevelUp(int i, int i2) {
+    public void characterLevelUp(int classCode, int i2) {
         if (this.allData.classTracker.totalLevel <= 0 || this.allData.classTracker.totalLevel > 19 || i2 <= 0 || i2 > 20) {
             return;
         }
         createCharacterBackup();
         if (i2 > 1) {
-            this.allData.classTracker.levelUpClass(i);
+            this.allData.classTracker.levelUpClass(classCode);
         } else {
-            this.allData.classTracker.newClass(i);
+            this.allData.classTracker.newClass(classCode);
         }
-        this.allData.hitDiceList.addNumberByValue(getResources().getIntArray(R.array.class_hit_die)[i]);
+        this.allData.hitDiceList.addNumberByValue(getResources().getIntArray(R.array.class_hit_die)[classCode]);
         Character characterVar = this.allData;
         characterVar.proficiencyBonus = ((characterVar.classTracker.totalLevel - 1) / 4) + 2;
         this.allData.saveToDB |= 320;
-        Levelisher.levelishness(this, i, this.allData.classTracker.getArchetype(i), i2);
+        Levelisher.levelishness(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), i2);
     }
 
-    public void characterArchetypeCheck(int i) {
+    public void characterArchetypeCheck(int classCode) {
         updateAllFragments();
-        int archetype = this.allData.classTracker.getArchetype(i);
-        if (i == 1 && archetype == 1) {
+        int archetypeCode = this.allData.classTracker.getArchetypeCode(classCode);
+        if (classCode == 1 && archetypeCode == 1) {
             FragmentManager supportFragmentManager = getSupportFragmentManager();
             CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
             creationWizardFighterManeuversDialog.setStartingVariables(3, 0);
             creationWizardFighterManeuversDialog.show(supportFragmentManager, "fragment_edit_name");
             return;
         }
-        if (i == 4 && archetype == 1) {
+        if (classCode == 4 && archetypeCode == 1) {
             FragmentManager supportFragmentManager2 = getSupportFragmentManager();
             CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog = new CreationWizardLevelingChoicesDialog();
-            creationWizardLevelingChoicesDialog.class_code = i;
+            creationWizardLevelingChoicesDialog.class_code = classCode;
             creationWizardLevelingChoicesDialog.level_code = 3;
             creationWizardLevelingChoicesDialog.show(supportFragmentManager2, "fragment_edit_name");
             return;
         }
-        if (i == 5) {
-            if (archetype == 0) {
+        if (classCode == 5) {
+            if (archetypeCode == 0) {
                 FragmentManager supportFragmentManager3 = getSupportFragmentManager();
                 CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
                 creationWizardSkillsDialog.bonus = 3;
@@ -1168,17 +1163,17 @@ public class MainActivity extends AppCompatActivity {
             characterBardExpertise();
             return;
         }
-        if (i == 7 && archetype == 2) {
+        if (classCode == 7 && archetypeCode == 2) {
             FragmentManager supportFragmentManager4 = getSupportFragmentManager();
             CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog = new CreationWizardMonkDisciplinesDialog();
             creationWizardMonkDisciplinesDialog.setLevel(3);
             creationWizardMonkDisciplinesDialog.show(supportFragmentManager4, "fragment_edit_name");
             return;
         }
-        if (i == 9 && archetype == 0) {
+        if (classCode == 9 && archetypeCode == 0) {
             FragmentManager supportFragmentManager5 = getSupportFragmentManager();
             CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog2 = new CreationWizardLevelingChoicesDialog();
-            creationWizardLevelingChoicesDialog2.class_code = i;
+            creationWizardLevelingChoicesDialog2.class_code = classCode;
             creationWizardLevelingChoicesDialog2.level_code = 3;
             creationWizardLevelingChoicesDialog2.show(supportFragmentManager5, "fragment_edit_name");
         }
@@ -1358,7 +1353,7 @@ public class MainActivity extends AppCompatActivity {
             int i10 = this.allData.classTracker.getClass(i6);
             int classLevel = this.allData.classTracker.getClassLevel(i10);
             if (classLevel > 0) {
-                int archetype = this.allData.classTracker.getArchetype(i10);
+                int archetype = this.allData.classTracker.getArchetypeCode(i10);
                 if (i10 == 0 || i10 == 3 || i10 == 5 || i10 == i3 || i10 == 10) {
                     i6 = i6;
                     c = 2;
