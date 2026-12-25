@@ -201,29 +201,6 @@ public class Character {
         this.creationFeatSelections = characterVar.creationFeatSelections;
     }
 
-    public boolean isCaster() {
-        int i;
-        if (this.featCode.contains(21) || this.featCode.contains(30)) {
-            return true;
-        }
-        for (int i2 = 0; i2 < this.classTracker.totalClasses; i2++) {
-            int i3 = this.classTracker.getClass(i2);
-            int classLevel = this.classTracker.getClassLevel(i3);
-            int archetype = this.classTracker.getArchetype(i3);
-            int i4 = this.raceCode;
-            if ((i4 == 1 && ((i = this.subraceCode) == 0 || i == 2 || i == 3)) || ((i4 == 5 && this.subraceCode == 0) || i4 == 10 || i4 == 11 || i3 == 0 || i3 == 3 || i3 == 5 || i3 == 6 || i3 == 10 || i3 == 11)) {
-                return true;
-            }
-            if (classLevel >= 2 && (i3 == 8 || i3 == 9)) {
-                return true;
-            }
-            if (classLevel >= 3 && archetype == 2 && (i3 == 1 || i3 == 2 || i3 == 7)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public int getMaxArmor() {
         int i;
         int i2;

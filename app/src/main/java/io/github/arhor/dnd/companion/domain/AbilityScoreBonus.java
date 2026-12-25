@@ -115,16 +115,6 @@ public class AbilityScoreBonus {
         return true;
     }
 
-    public int getCount() {
-        int i = 0;
-        for (int i2 = 0; i2 < 6; i2++) {
-            if (this.bonus[i2] != 0) {
-                i++;
-            }
-        }
-        return i;
-    }
-
     public int getSingleBonus() {
         int i = 0;
         for (int i2 = 0; i2 < 6; i2++) {

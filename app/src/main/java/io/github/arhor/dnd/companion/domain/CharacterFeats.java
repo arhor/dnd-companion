@@ -11,13 +11,11 @@ public class CharacterFeats {
     private static final Pattern PATTERN = Pattern.compile("\\s*,\\s*");
 
     List<Integer> feats;
-    boolean saveData;
     String separator;
 
     public CharacterFeats() {
         this.separator = ",";
         this.feats = new ArrayList<>();
-        this.saveData = true;
     }
 
     public CharacterFeats(final String input) {
@@ -35,13 +33,11 @@ public class CharacterFeats {
                     // no-op
                 }
             }
-            this.saveData = false;
         }
     }
 
     public void add(int i) {
         this.feats.add(i);
-        this.saveData = true;
     }
 
     public int get(final int featIdx) {
@@ -66,7 +62,6 @@ public class CharacterFeats {
 
     public String print(final boolean clearSave) {
         if (clearSave) {
-            saveData = false;
         }
         return feats.stream()
             .map(String::valueOf)
