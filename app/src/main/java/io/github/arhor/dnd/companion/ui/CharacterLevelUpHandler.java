@@ -1,6 +1,7 @@
 package io.github.arhor.dnd.companion.ui;
 
 import android.content.res.Resources;
+import android.util.Log;
 
 import androidx.fragment.app.FragmentManager;
 
@@ -16,6 +17,7 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDia
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererMetamagicDialog;
 
 public final class CharacterLevelUpHandler {
+    private static final String TAG = "CharacterLevelUpHandler";
 
     private CharacterLevelUpHandler() {}
 
@@ -57,46 +59,38 @@ public final class CharacterLevelUpHandler {
         int iIndexOf8;
         int i13;
         String[] stringArray = new String[20];
-        String[] stringArray2 = new String[20];
+        String[] archetypeFeatures = new String[20];
         Resources resources = activity.getResources();
         try {
             if (classCode == 0) {
-                stringArray2 = getClericFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getClericFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 1) {
-                stringArray2 = getFighterFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getFighterFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 2) {
-                stringArray2 = getRogueFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getRogueFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 3) {
-                stringArray2 = getWizardFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getWizardFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 4) {
-                stringArray2 = getBarbarianFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getBarbarianFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 5) {
-                stringArray2 = getBardFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getBardFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 6) {
-                stringArray2 = getDruidFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getDruidFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 7) {
-                stringArray2 = getMonkFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getMonkFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 8) {
-                stringArray2 = getPaladinFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getPaladinFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 9) {
-                stringArray2 = getRangerFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getRangerFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 10) {
-                stringArray2 = getSorcererFeatures(archetypeCode, resources, stringArray2);
+                archetypeFeatures = getSorcererFeatures(archetypeCode, resources, archetypeFeatures);
             } else {
                 if (classCode == 11) {
                     stringArray = resources.getStringArray(R.array.warlock_features_array);
-                    if (archetypeCode == 0) {
-                        stringArray2 = resources.getStringArray(R.array.warlock_archfey_features);
-                    } else if (archetypeCode == 1) {
-                        stringArray2 = resources.getStringArray(R.array.warlock_fiend_features);
-                    } else if (archetypeCode == 2) {
-                        stringArray2 = resources.getStringArray(R.array.warlock_oldone_features);
-                    } else if (archetypeCode == 3) {
-                        stringArray2 = resources.getStringArray(R.array.warlock_undead_features);
-                    }
+                    archetypeFeatures = getWarlockFeatures(archetypeCode, resources, archetypeFeatures);
                 }
                 if (archetypeCode < 0) {
-                    stringArray2 = null;
+                    archetypeFeatures = null;
                 }
                 z = true;
                 if (z) {
@@ -127,10 +121,10 @@ public final class CharacterLevelUpHandler {
                             str = "";
                         }
                     }
-                    if (stringArray2 != null && stringArray2.length >= classLevel) {
+                    if (archetypeFeatures != null && archetypeFeatures.length >= classLevel) {
                         i13 = classLevel - 1;
-                        if (!stringArray2[i13].isEmpty()) {
-                            str = str + stringArray2[i13];
+                        if (!archetypeFeatures[i13].isEmpty()) {
+                            str = str + archetypeFeatures[i13];
                         }
                     }
                     activity.setCasterLevel();
@@ -633,12 +627,14 @@ public final class CharacterLevelUpHandler {
                 activity.updateAllFragments();
             }
             if (archetypeCode < 0) {
-                stringArray2 = null;
+                archetypeFeatures = null;
             }
             z = true;
-        } catch (Resources.NotFoundException unused) {
+        } catch (Resources.NotFoundException e) {
+            Log.w(TAG, e);
             z = false;
         }
+
         if (z) {
             String levelString2 = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
             i4 = 4;
@@ -652,10 +648,10 @@ public final class CharacterLevelUpHandler {
                 i4 += 2;
             }
             str = "";
-            if (stringArray2 != null) {
+            if (archetypeFeatures != null) {
                 i13 = classLevel - 1;
-                if (!stringArray2[i13].isEmpty()) {
-                    str = str + stringArray2[i13];
+                if (!archetypeFeatures[i13].isEmpty()) {
+                    str = str + archetypeFeatures[i13];
                 }
             }
             activity.setCasterLevel();
@@ -1400,6 +1396,16 @@ public final class CharacterLevelUpHandler {
             case 1 -> resources.getStringArray(R.array.sorcerer_wild_features);
             case 2 -> resources.getStringArray(R.array.sorcerer_storm_features);
             default -> fallback;
+        };
+    }
+
+    private static String[] getWarlockFeatures(int archetypeCode, Resources resources, String[] archetypeFeatures) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.warlock_archfey_features);
+            case 1 -> resources.getStringArray(R.array.warlock_fiend_features);
+            case 2 -> resources.getStringArray(R.array.warlock_oldone_features);
+            case 3 -> resources.getStringArray(R.array.warlock_undead_features);
+            default -> archetypeFeatures;
         };
     }
 }
