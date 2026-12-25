@@ -22,10 +22,10 @@ public final class CharacterLevelUpHandler {
     private CharacterLevelUpHandler() {}
 
     public static void handleCharacterLevelUp(
-        MainActivity activity,
-        int classCode,
-        int archetypeCode,
-        int classLevel
+        final MainActivity activity,
+        final int classCode,
+        final int archetypeCode,
+        final int classLevel
     ) {
         boolean z;
         int i4;
