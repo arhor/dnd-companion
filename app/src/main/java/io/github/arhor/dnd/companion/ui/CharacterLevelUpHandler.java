@@ -61,125 +61,27 @@ public final class CharacterLevelUpHandler {
         Resources resources = activity.getResources();
         try {
             if (classCode == 0) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_knowledge_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_life_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_light_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_nature_features);
-                } else if (archetypeCode == 4) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_tempest_features);
-                } else if (archetypeCode == 5) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_trickery_features);
-                } else if (archetypeCode == 6) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_war_features);
-                } else if (archetypeCode == 7) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_death_features);
-                } else if (archetypeCode == 8) {
-                    stringArray2 = resources.getStringArray(R.array.cleric_arcana_features);
-                }
+                stringArray2 = getClericFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 1) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.fighter_champion_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.fighter_master_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.fighter_eldritch_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.fighter_knight_features);
-                }
+                stringArray2 = getFighterFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 2) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.rogue_thief_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.rogue_assassin_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.rogue_trickster_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.rogue_mastermind_features);
-                } else if (archetypeCode == 4) {
-                    stringArray2 = resources.getStringArray(R.array.rogue_swashbuckler_features);
-                }
+                stringArray2 = getRogueFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 3) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_abjuration_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_conjuration_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_divination_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_enchantment_features);
-                } else if (archetypeCode == 4) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_evocation_features);
-                } else if (archetypeCode == 5) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_illusion_features);
-                } else if (archetypeCode == 6) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_necromancy_features);
-                } else if (archetypeCode == 7) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_transmutation_features);
-                } else if (archetypeCode == 8) {
-                    stringArray2 = resources.getStringArray(R.array.wizard_blade_features);
-                }
+                stringArray2 = getWizardFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 4) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.barbarian_berserker_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.barbarian_totem_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.barbarian_battlerager_features);
-                }
+                stringArray2 = getBarbarianFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 5) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.bard_lore_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.bard_valor_features);
-                }
+                stringArray2 = getBardFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 6) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.druid_land_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.druid_moon_features);
-                }
+                stringArray2 = getDruidFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 7) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.monk_hand_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.monk_shadow_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.monk_elements_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.monk_death_features);
-                } else if (archetypeCode == 4) {
-                    stringArray2 = resources.getStringArray(R.array.monk_light_features);
-                }
+                stringArray2 = getMonkFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 8) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.paladin_devotion_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.paladin_ancients_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.paladin_vengeance_features);
-                } else if (archetypeCode == 3) {
-                    stringArray2 = resources.getStringArray(R.array.paladin_oathbreaker_features);
-                } else if (archetypeCode == 4) {
-                    stringArray2 = resources.getStringArray(R.array.paladin_crown_features);
-                }
+                stringArray2 = getPaladinFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 9) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.ranger_hunter_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.ranger_beastmaster_features);
-                }
+                stringArray2 = getRangerFeatures(archetypeCode, resources, stringArray2);
             } else if (classCode == 10) {
-                if (archetypeCode == 0) {
-                    stringArray2 = resources.getStringArray(R.array.sorcerer_draconic_features);
-                } else if (archetypeCode == 1) {
-                    stringArray2 = resources.getStringArray(R.array.sorcerer_wild_features);
-                } else if (archetypeCode == 2) {
-                    stringArray2 = resources.getStringArray(R.array.sorcerer_storm_features);
-                }
+                stringArray2 = getSorcererFeatures(archetypeCode, resources, stringArray2);
             } else {
                 if (classCode == 11) {
                     stringArray = resources.getStringArray(R.array.warlock_features_array);
@@ -1384,5 +1286,120 @@ public final class CharacterLevelUpHandler {
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static String[] getClericFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.cleric_knowledge_features);
+            case 1 -> resources.getStringArray(R.array.cleric_life_features);
+            case 2 -> resources.getStringArray(R.array.cleric_light_features);
+            case 3 -> resources.getStringArray(R.array.cleric_nature_features);
+            case 4 -> resources.getStringArray(R.array.cleric_tempest_features);
+            case 5 -> resources.getStringArray(R.array.cleric_trickery_features);
+            case 6 -> resources.getStringArray(R.array.cleric_war_features);
+            case 7 -> resources.getStringArray(R.array.cleric_death_features);
+            case 8 -> resources.getStringArray(R.array.cleric_arcana_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getFighterFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.fighter_champion_features);
+            case 1 -> resources.getStringArray(R.array.fighter_master_features);
+            case 2 -> resources.getStringArray(R.array.fighter_eldritch_features);
+            case 3 -> resources.getStringArray(R.array.fighter_knight_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getRogueFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.rogue_thief_features);
+            case 1 -> resources.getStringArray(R.array.rogue_assassin_features);
+            case 2 -> resources.getStringArray(R.array.rogue_trickster_features);
+            case 3 -> resources.getStringArray(R.array.rogue_mastermind_features);
+            case 4 -> resources.getStringArray(R.array.rogue_swashbuckler_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getWizardFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.wizard_abjuration_features);
+            case 1 -> resources.getStringArray(R.array.wizard_conjuration_features);
+            case 2 -> resources.getStringArray(R.array.wizard_divination_features);
+            case 3 -> resources.getStringArray(R.array.wizard_enchantment_features);
+            case 4 -> resources.getStringArray(R.array.wizard_evocation_features);
+            case 5 -> resources.getStringArray(R.array.wizard_illusion_features);
+            case 6 -> resources.getStringArray(R.array.wizard_necromancy_features);
+            case 7 -> resources.getStringArray(R.array.wizard_transmutation_features);
+            case 8 -> resources.getStringArray(R.array.wizard_blade_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getBarbarianFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.barbarian_berserker_features);
+            case 1 -> resources.getStringArray(R.array.barbarian_totem_features);
+            case 2 -> resources.getStringArray(R.array.barbarian_battlerager_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getBardFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.bard_lore_features);
+            case 1 -> resources.getStringArray(R.array.bard_valor_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getDruidFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.druid_land_features);
+            case 1 -> resources.getStringArray(R.array.druid_moon_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getMonkFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.monk_hand_features);
+            case 1 -> resources.getStringArray(R.array.monk_shadow_features);
+            case 2 -> resources.getStringArray(R.array.monk_elements_features);
+            case 3 -> resources.getStringArray(R.array.monk_death_features);
+            case 4 -> resources.getStringArray(R.array.monk_light_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getPaladinFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.paladin_devotion_features);
+            case 1 -> resources.getStringArray(R.array.paladin_ancients_features);
+            case 2 -> resources.getStringArray(R.array.paladin_vengeance_features);
+            case 3 -> resources.getStringArray(R.array.paladin_oathbreaker_features);
+            case 4 -> resources.getStringArray(R.array.paladin_crown_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getRangerFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.ranger_hunter_features);
+            case 1 -> resources.getStringArray(R.array.ranger_beastmaster_features);
+            default -> fallback;
+        };
+    }
+
+    private static String[] getSorcererFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+        return switch (archetypeCode) {
+            case 0 -> resources.getStringArray(R.array.sorcerer_draconic_features);
+            case 1 -> resources.getStringArray(R.array.sorcerer_wild_features);
+            case 2 -> resources.getStringArray(R.array.sorcerer_storm_features);
+            default -> fallback;
+        };
     }
 }
