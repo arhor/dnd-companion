@@ -672,51 +672,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 5) {
                 onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
             } else if (classLevel == 6) {
-                if (classCode == 0) {
-                    activity.allData.setResourceValue(3, 2);
-                } else if (classCode == 1) {
-                    activity.characterStatIncrease();
-                } else if (classCode == 2) {
-                    FragmentManager supportFragmentManager38 = activity.getSupportFragmentManager();
-                    CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog3 = new CreationWizardRogueExpertiseDialog();
-                    creationWizardRogueExpertiseDialog3.classNum = 2;
-                    creationWizardRogueExpertiseDialog3.continue_wizard = false;
-                    creationWizardRogueExpertiseDialog3.show(supportFragmentManager38, "fragment_edit_name");
-                } else if (classCode == 3) {
-                    if (archetypeCode == 6) {
-                        if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
-                            if (activity.allData.spellList.getSlotsUsed(3) > 24) {
-                                activity.allData.spellList.removeSpell(3, activity.allData.spellList.getSlotsUsed(3) - 1);
-                            }
-                            activity.allData.spellList.addSpell(3, "Animate Dead");
-                        }
-                    } else if (archetypeCode == 8) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 4) {
-                    if (archetypeCode == 1) {
-                        FragmentManager supportFragmentManager110 = activity.getSupportFragmentManager();
-                        CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog7 = new CreationWizardLevelingChoicesDialog();
-                        creationWizardLevelingChoicesDialog7.class_code = classCode;
-                        creationWizardLevelingChoicesDialog7.level_code = classLevel;
-                        creationWizardLevelingChoicesDialog7.show(supportFragmentManager110, "fragment_edit_name");
-                    }
-                } else if (classCode == 5) {
-                    if (archetypeCode == 1) {
-                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
-                    }
-                } else if (classCode == 7) {
-                    activity.allData.speedMiscMod += 5;
-                    activity.allData.saveToDB |= 32;
-                    if (archetypeCode == 2) {
-                        FragmentManager supportFragmentManager111 = activity.getSupportFragmentManager();
-                        CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog4 = new CreationWizardMonkDisciplinesDialog();
-                        creationWizardMonkDisciplinesDialog4.setLevel(classLevel);
-                        creationWizardMonkDisciplinesDialog4.show(supportFragmentManager111, "fragment_edit_name");
-                    }
-                } else if (classCode == 8) {
-                    activity.allData.abilityScores.setAbilityToAllSaves(6);
-                }
+                onLevel6(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
             } else if (classLevel == 7) {
                 if (classCode != 0) {
                     if (classCode == 1) {
@@ -1271,6 +1227,54 @@ public final class CharacterLevelUpHandler {
             }
         } else if (classCode == 11) {
             activity.characterWarlockInvocation(classLevel);
+        }
+    }
+
+    private static void onLevel6(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
+        if (classCode == 0) {
+            activity.allData.setResourceValue(3, 2);
+        } else if (classCode == 1) {
+            activity.characterStatIncrease();
+        } else if (classCode == 2) {
+            FragmentManager supportFragmentManager38 = activity.getSupportFragmentManager();
+            CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog3 = new CreationWizardRogueExpertiseDialog();
+            creationWizardRogueExpertiseDialog3.classNum = 2;
+            creationWizardRogueExpertiseDialog3.continue_wizard = false;
+            creationWizardRogueExpertiseDialog3.show(supportFragmentManager38, "fragment_edit_name");
+        } else if (classCode == 3) {
+            if (archetypeCode == 6) {
+                if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
+                    if (activity.allData.spellList.getSlotsUsed(3) > 24) {
+                        activity.allData.spellList.removeSpell(3, activity.allData.spellList.getSlotsUsed(3) - 1);
+                    }
+                    activity.allData.spellList.addSpell(3, "Animate Dead");
+                }
+            } else if (archetypeCode == 8) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 4) {
+            if (archetypeCode == 1) {
+                FragmentManager supportFragmentManager110 = activity.getSupportFragmentManager();
+                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog7 = new CreationWizardLevelingChoicesDialog();
+                creationWizardLevelingChoicesDialog7.class_code = classCode;
+                creationWizardLevelingChoicesDialog7.level_code = classLevel;
+                creationWizardLevelingChoicesDialog7.show(supportFragmentManager110, "fragment_edit_name");
+            }
+        } else if (classCode == 5) {
+            if (archetypeCode == 1) {
+                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            }
+        } else if (classCode == 7) {
+            activity.allData.speedMiscMod += 5;
+            activity.allData.saveToDB |= 32;
+            if (archetypeCode == 2) {
+                FragmentManager supportFragmentManager111 = activity.getSupportFragmentManager();
+                CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog4 = new CreationWizardMonkDisciplinesDialog();
+                creationWizardMonkDisciplinesDialog4.setLevel(classLevel);
+                creationWizardMonkDisciplinesDialog4.show(supportFragmentManager111, "fragment_edit_name");
+            }
+        } else if (classCode == 8) {
+            activity.allData.abilityScores.setAbilityToAllSaves(6);
         }
     }
 
