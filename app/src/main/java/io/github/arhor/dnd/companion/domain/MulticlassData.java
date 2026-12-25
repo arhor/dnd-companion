@@ -254,7 +254,7 @@ public class MulticlassData {
         return result.toString();
     }
 
-    public String getLevelString(String[] strArr) {
+    public String getLevelString(final String[] classNames) {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < totalClasses; i++) {
             SingleClass singleClass = data.get(i);
@@ -263,7 +263,7 @@ public class MulticlassData {
                 if (result.length() > 1) {
                     result.append(", ");
                 }
-                result.append(singleClass.printLevel(strArr));
+                result.append(singleClass.printLevel(classNames));
             }
         }
         return result.toString();

@@ -27,7 +27,7 @@ public final class CharacterLevelUpHandler {
         final int archetypeCode,
         final int classLevel
     ) {
-        boolean z;
+        boolean levelUpSucceeded;
         int i4;
         String str;
         int i5;
@@ -92,8 +92,8 @@ public final class CharacterLevelUpHandler {
                 if (archetypeCode < 0) {
                     archetypeFeatures = null;
                 }
-                z = true;
-                if (z) {
+                levelUpSucceeded = true;
+                if (levelUpSucceeded) {
                     String levelString = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
                     if (classCode != 3) {
                         i4 = 4;
@@ -629,14 +629,19 @@ public final class CharacterLevelUpHandler {
             if (archetypeCode < 0) {
                 archetypeFeatures = null;
             }
-            z = true;
+            levelUpSucceeded = true;
         } catch (Resources.NotFoundException e) {
             Log.w(TAG, e);
-            z = false;
+            levelUpSucceeded = false;
         }
 
-        if (z) {
-            String levelString2 = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
+        if (levelUpSucceeded) {
+            String characterLevelSummary =
+                activity
+                    .allData
+                    .classTracker
+                    .getLevelString(resources.getStringArray(R.array.class_names_array));
+
             i4 = 4;
             if (classCode == 10) {
                 i4++;
@@ -647,14 +652,16 @@ public final class CharacterLevelUpHandler {
             if (activity.allData.featCode.contains(39)) {
                 i4 += 2;
             }
-            str = "";
+            ////////////////////////////////
+            String str10 = "";
             if (archetypeFeatures != null) {
                 i13 = classLevel - 1;
                 if (!archetypeFeatures[i13].isEmpty()) {
-                    str = str + archetypeFeatures[i13];
+                    str10 += archetypeFeatures[i13];
                 }
             }
             activity.setCasterLevel();
+
             if (classLevel == 1) {
                 activity.characterMulticlassProficiencies(classCode);
                 activity.characterWizardStartingFeatureSelections(classCode);
@@ -668,7 +675,7 @@ public final class CharacterLevelUpHandler {
                 } else if (classCode == 4) {
                     activity.characterMulticlassProficiencies(classCode);
                     if (activity.allData.classTracker.getClassLevel(7) > 0) {
-                        str = str + resources.getString(R.string.feature_unarmored_defense_barbarian);
+                        str10 += resources.getString(R.string.feature_unarmored_defense_barbarian);
                     }
                 } else if (classCode == 5) {
                     io.github.arhor.dnd.companion.domain.Character characterVar4 = activity.allData;
@@ -685,7 +692,7 @@ public final class CharacterLevelUpHandler {
                 } else if (classCode == 7) {
                     activity.characterMulticlassProficiencies(classCode);
                     if (activity.allData.classTracker.getClassLevel(4) > 0) {
-                        str = str + resources.getString(R.string.feature_unarmored_defense_monk);
+                        str10 += resources.getString(R.string.feature_unarmored_defense_monk);
                     }
                 } else if (classCode == 8) {
                     activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
@@ -793,13 +800,13 @@ public final class CharacterLevelUpHandler {
                 if (classCode != 0) {
                     if (classCode == 1) {
                         if (activity.allData.classTracker.getClassLevel(4) < 5) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            str10 += resources.getString(R.string.feature_extra_attack);
                         }
                     } else if (classCode == 4) {
                         activity.allData.speedMiscMod += 10;
                         activity.allData.saveToDB |= 32;
                         if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            str10 += resources.getString(R.string.feature_extra_attack);
                         }
                     } else if (classCode == 5) {
                         activity.allData.setResourceExtra(2, 8);
@@ -810,31 +817,31 @@ public final class CharacterLevelUpHandler {
                         }
                     } else if (classCode == 7) {
                         if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            str10 += resources.getString(R.string.feature_extra_attack);
                         }
                     } else if (classCode == 8) {
                         if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            str10 += resources.getString(R.string.feature_extra_attack);
                         }
                         if (archetypeCode >= 0) {
                             activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                         }
                     } else if (classCode == 9) {
                         if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            str10 += resources.getString(R.string.feature_extra_attack);
                         }
                     } else if (classCode == 11) {
                         activity.characterWarlockInvocation(classLevel);
                     }
                 } else if (classCode == 1) {
                     if (activity.allData.classTracker.getClassLevel(4) < 5) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 4) {
                     activity.allData.speedMiscMod += 10;
                     activity.allData.saveToDB |= 32;
                     if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 5) {
                     activity.allData.setResourceExtra(2, 8);
@@ -845,18 +852,18 @@ public final class CharacterLevelUpHandler {
                     }
                 } else if (classCode == 7) {
                     if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 8) {
                     if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                     if (archetypeCode >= 0) {
                         activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                     }
                 } else if (classCode == 9) {
                     if (activity.allData.classTracker.getClassLevel(1) < 5) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 11) {
                     activity.characterWarlockInvocation(classLevel);
@@ -881,7 +888,7 @@ public final class CharacterLevelUpHandler {
                             activity.allData.spellList.addSpell(3, "Animate Dead");
                         }
                     } else if (archetypeCode == 8) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 4) {
                     if (archetypeCode == 1) {
@@ -893,7 +900,7 @@ public final class CharacterLevelUpHandler {
                     }
                 } else if (classCode == 5) {
                     if (archetypeCode == 1) {
-                        str = str + resources.getString(R.string.feature_extra_attack);
+                        str10 += resources.getString(R.string.feature_extra_attack);
                     }
                 } else if (classCode == 7) {
                     activity.allData.speedMiscMod += 5;
@@ -1273,9 +1280,9 @@ public final class CharacterLevelUpHandler {
             activity.allData.maxHealth += i4 + activity.allData.abilityScores.getMod(2);
             Character characterVar6 = activity.allData;
             characterVar6.currentHealth = characterVar6.maxHealth;
-            activity.allData.noteList.appendNote(0, str);
-            activity.allData.noteList.setNote(7, levelString2);
-            activity.allData.noteList.setNote(16, levelString2);
+            activity.allData.noteList.appendNote(0, str10);
+            activity.allData.noteList.setNote(7, characterLevelSummary);
+            activity.allData.noteList.setNote(16, characterLevelSummary);
             activity.allData.saveToDB |= 66;
             if (classCode == 11) {
                 activity.characterWarlockReplaceInvocation(classLevel);
