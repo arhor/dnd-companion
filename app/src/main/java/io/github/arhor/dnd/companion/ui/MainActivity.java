@@ -1130,7 +1130,7 @@ public class MainActivity extends AppCompatActivity {
         Character characterVar = this.allData;
         characterVar.proficiencyBonus = ((characterVar.classTracker.totalLevel - 1) / 4) + 2;
         this.allData.saveToDB |= 320;
-        Levelisher.handleCharacterLevelUp(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), classLevel);
+        CharacterLevelUpHandler.handleCharacterLevelUp(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), classLevel);
     }
 
     public void characterArchetypeCheck(int classCode) {

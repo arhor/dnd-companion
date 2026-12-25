@@ -15,9 +15,9 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardRogueExpe
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererMetamagicDialog;
 
-public final class Levelisher {
+public final class CharacterLevelUpHandler {
 
-    private Levelisher() {}
+    private CharacterLevelUpHandler() {}
 
     public static void handleCharacterLevelUp(
         MainActivity activity,
