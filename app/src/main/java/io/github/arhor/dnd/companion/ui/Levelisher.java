@@ -19,7 +19,7 @@ public final class Levelisher {
 
     private Levelisher() {}
 
-    public static void levelishness(
+    public static void handleCharacterLevelUp(
         MainActivity activity,
         int classCode,
         int archetypeCode,
