@@ -676,35 +676,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 7) {
                 onLevel7(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 9) {
-                if (classCode != 0) {
-                    if (classCode == 1) {
-                        activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
-                    } else if (classCode == 6) {
-                        feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                        if (feature >= 0) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
-                        }
-                    } else if (classCode == 8) {
-                        if (archetypeCode >= 0) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
-                        }
-                    } else if (classCode == 11) {
-                        activity.characterWarlockInvocation(classLevel);
-                    }
-                } else if (classCode == 1) {
-                    activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
-                } else if (classCode == 6) {
-                    feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                    if (feature >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
-                    }
-                } else if (classCode == 8) {
-                    if (archetypeCode >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
-                    }
-                } else if (classCode == 11) {
-                    activity.characterWarlockInvocation(classLevel);
-                }
+                onLevel9(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 10) {
                 if (classCode == 1) {
                     if (archetypeCode == 0) {
@@ -1241,6 +1213,24 @@ public final class CharacterLevelUpHandler {
             } else if (classCode == 11) {
                 activity.characterWarlockInvocation(classLevel);
             }
+        }
+    }
+
+    private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        int feature;
+        if (classCode == 1) {
+            activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
+        } else if (classCode == 6) {
+            feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+            if (feature >= 0) {
+                activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
+            }
+        } else if (classCode == 8) {
+            if (archetypeCode >= 0) {
+                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+            }
+        } else if (classCode == 11) {
+            activity.characterWarlockInvocation(classLevel);
         }
     }
 
