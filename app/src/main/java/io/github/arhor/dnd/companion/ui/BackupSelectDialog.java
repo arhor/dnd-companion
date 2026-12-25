@@ -32,47 +32,40 @@ public class BackupSelectDialog extends DialogFragment {
     List<String> backup_names;
     ListView character_listView;
 
-    private final AdapterView.OnItemClickListener characterSelectedListener = (AdapterView<?> parent, View view, int position, long id) -> {
-        final FragmentActivity activity = getActivity();
+    private final AdapterView.OnItemClickListener characterSelectedListener = (parent, view, position, id) -> {
+        if (getActivity() instanceof MainActivity activity) {
+            final BackupStub backup = backupInfo.get(position);
+            final String characterName = backup_names.get(position);
 
-        if (!(activity instanceof MainActivity)) {
+            if (backup == null || characterName == null) {
+                Log.d(TAG, "Skip [select character] event: backup or character name is null");
+                return;
+            }
+
+            activity.askToLoadBackup(backup.getDataId(), characterName, dialog -> dismiss());
+        } else {
             Log.d(TAG, "Skip [select character] event: activity is not MainActivity");
-            return;
         }
-
-        final BackupStub backup = backupInfo.get(position);
-        final String characterName = backup_names.get(position);
-
-        if (backup == null || characterName == null) {
-            Log.d(TAG, "Skip [select character] event: backup or character name is null");
-            return;
-        }
-
-        ((MainActivity) activity).askToLoadBackup(backup.getDataId(), characterName, dialog -> dismiss());
     };
 
     private final View.OnClickListener deleteCharacterClickListener = view -> {
-        final FragmentActivity activity = getActivity();
-        final Object tag = view.getTag();
+        if (getActivity() instanceof MainActivity activity &&
+            view.getTag() instanceof Integer tag) {
+            final BackupStub backup = backupInfo.get(tag);
+            final String characterName = backup_names.get(tag);
 
-        if (!(activity instanceof MainActivity) || !(tag instanceof Integer)) {
+            if (backup == null || characterName == null) {
+                Log.d(TAG, "Skip [delete character] event: backup or character name is null");
+                return;
+            }
+
+            activity.askToDeleteBackup(backup.getDataId(), characterName, dialog -> {
+                backup_names.remove(tag);
+                customAdapter.notifyDataSetChanged();
+            });
+        } else {
             Log.d(TAG, "Skip [delete character] event: activity is not MainActivity or tag is not Integer");
-            return;
         }
-
-        final int intTag = (Integer) tag;
-        final BackupStub backup = backupInfo.get(intTag);
-        final String characterName = backup_names.get(intTag);
-
-        if (backup == null || characterName == null) {
-            Log.d(TAG, "Skip [delete character] event: backup or character name is null");
-            return;
-        }
-
-        ((MainActivity) activity).askToDeleteBackup(backup.getDataId(), characterName, dialog -> {
-            backup_names.remove(intTag);
-            customAdapter.notifyDataSetChanged();
-        });
     };
 
     @NonNull
