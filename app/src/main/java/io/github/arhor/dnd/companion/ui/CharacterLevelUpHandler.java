@@ -62,7 +62,7 @@ public final class CharacterLevelUpHandler {
         String[] archetypeFeatures = new String[20];
         Resources resources = activity.getResources();
         try {
-            if (classCode == 0) {
+            if (classCode == Cleric.CODE) {
                 archetypeFeatures = getClericFeatures(archetypeCode, resources, archetypeFeatures);
             } else if (classCode == 1) {
                 archetypeFeatures = getFighterFeatures(archetypeCode, resources, archetypeFeatures);
@@ -1235,15 +1235,15 @@ public final class CharacterLevelUpHandler {
 
     private static String[] getClericFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
         return switch (archetypeCode) {
-            case 0 -> resources.getStringArray(R.array.cleric_knowledge_features);
-            case 1 -> resources.getStringArray(R.array.cleric_life_features);
-            case 2 -> resources.getStringArray(R.array.cleric_light_features);
-            case 3 -> resources.getStringArray(R.array.cleric_nature_features);
-            case 4 -> resources.getStringArray(R.array.cleric_tempest_features);
-            case 5 -> resources.getStringArray(R.array.cleric_trickery_features);
-            case 6 -> resources.getStringArray(R.array.cleric_war_features);
-            case 7 -> resources.getStringArray(R.array.cleric_death_features);
-            case 8 -> resources.getStringArray(R.array.cleric_arcana_features);
+            case Cleric.Domain.KNOWLEDGE -> resources.getStringArray(R.array.cleric_knowledge_features);
+            case Cleric.Domain.LIFE -> resources.getStringArray(R.array.cleric_life_features);
+            case Cleric.Domain.LIGHT -> resources.getStringArray(R.array.cleric_light_features);
+            case Cleric.Domain.NATURE -> resources.getStringArray(R.array.cleric_nature_features);
+            case Cleric.Domain.TEMPEST -> resources.getStringArray(R.array.cleric_tempest_features);
+            case Cleric.Domain.TRICKERY -> resources.getStringArray(R.array.cleric_trickery_features);
+            case Cleric.Domain.WAR -> resources.getStringArray(R.array.cleric_war_features);
+            case Cleric.Domain.DEATH -> resources.getStringArray(R.array.cleric_death_features);
+            case Cleric.Domain.ARCANA -> resources.getStringArray(R.array.cleric_arcana_features);
             default -> fallback;
         };
     }
