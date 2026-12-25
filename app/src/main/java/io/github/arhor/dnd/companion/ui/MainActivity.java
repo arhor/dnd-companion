@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.TimeZone;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.data.CharacterDataMapper;
 import io.github.arhor.dnd.companion.data.DBTools;
 import io.github.arhor.dnd.companion.domain.AttackPane;
 import io.github.arhor.dnd.companion.domain.BackupStub;
@@ -2844,63 +2845,63 @@ public class MainActivity extends AppCompatActivity {
         String str3;
         int i3;
         int i4 = 1;
-        if (str == "Dagger" || str == "Dart") {
+        if ("Dagger".equals(str) || "Dart".equals(str)) {
             i3 = 4;
             str3 = "20/60";
             i4 = 1;
         } else {
             i4 = 2;
-            if (str == "Greataxe") {
+            if ("Greataxe".equals(str)) {
                 i3 = 12;
                 str3 = "5 feet";
                 i4 = 2;
             } else {
-                if (str == "Greatsword") {
+                if ("Greatsword".equals(str)) {
                     i4 = 2;
                 } else {
-                    if (str == "Handaxe") {
+                    if ("Handaxe".equals(str)) {
                         str3 = "20/60";
                     } else {
-                        if (str == "Javelin") {
+                        if ("Javelin".equals(str)) {
                             str2 = "30/120";
                         } else {
                             str2 = "80/320";
-                            if (str == "Light Crossbow") {
+                            if ("Light Crossbow".equals(str)) {
                                 str3 = str2;
                                 i4 = 1;
                                 i4 = 1;
                                 i3 = 8;
-                            } else if (str == "Longbow") {
+                            } else if ("Longbow".equals(str)) {
                                 str2 = "150/600";
                                 str3 = str2;
                                 i4 = 1;
                                 i4 = 1;
                                 i3 = 8;
-                            } else if (str == "Longsword") {
+                            } else if ("Longsword".equals(str)) {
                                 i4 = 2;
                                 str3 = "5 feet";
                                 i3 = 8;
-                            } else if (str == "Mace") {
+                            } else if ("Mace".equals(str)) {
                                 str3 = "5 feet";
                                 i3 = 6;
                                 i4 = 0;
-                            } else if (str == "Monk Unarmed Strike") {
+                            } else if ("Monk Unarmed Strike".equals(str)) {
                                 i3 = 4;
                                 str3 = "5 feet";
                                 i4 = 0;
-                            } else if (str == "Quarterstaff") {
+                            } else if ("Quarterstaff".equals(str)) {
                                 str3 = "5 feet";
                                 i3 = 6;
                                 i4 = 0;
-                            } else if (str == "Rapier") {
+                            } else if ("Rapier".equals(str)) {
                                 i4 = 1;
                                 i4 = 1;
                                 str3 = "5 feet";
                                 i3 = 8;
-                            } else if (str == "Scimitar") {
+                            } else if ("Scimitar".equals(str)) {
                                 str3 = "5 feet";
-                            } else if (str != "Shortbow") {
-                                if (str == "Shortsword") {
+                            } else if (!"Shortbow".equals(str)) {
+                                if ("Shortsword".equals(str)) {
                                     i4 = 1;
                                     i4 = 1;
                                 } else {
@@ -3291,129 +3292,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setUpNewDB() {
-        HashMap<String, String> map = new HashMap<>();
-        map.put("dataId", Integer.toString(this.allData.characterNumber + 1));
-        map.put("initMiscMod", Integer.toString(this.allData.initMiscMod));
-        map.put("improvedInitiative", Integer.toString(this.allData.improvedInitiative));
-        map.put("currentHealth", Integer.toString(this.allData.currentHealth));
-        map.put("maxHealth", Integer.toString(this.allData.maxHealth));
-        map.put("currentTempHP", Integer.toString(this.allData.currentTempHP));
-        map.put("armorBonus", Integer.toString(this.allData.armorBonus));
-        map.put("shieldBonus", Integer.toString(this.allData.shieldBonus));
-        map.put("miscArmorBonus", Integer.toString(this.allData.miscArmorBonus));
-        map.put("maxDex", Integer.toString(this.allData.maxDex));
-        map.put("proficiencyBonus", Integer.toString(this.allData.proficiencyBonus));
-        map.put("miscSpellAttackBonus", Integer.toString(this.allData.miscSpellAttackBonus));
-        map.put("miscSpellDCBonus", Integer.toString(this.allData.miscSpellDCBonus));
-        map.put("castingStatCode", Integer.toString(this.allData.castingStatCode));
-        map.put("offenseAbilityDisplay", Integer.toString(this.allData.offenseAbilityDisplay));
-        map.put("deathSaveSuccesses", Integer.toString(this.allData.deathSaveSuccesses));
-        map.put("deathSaveFailures", Integer.toString(this.allData.deathSaveFailures));
-        map.put("showDeathSaves", Boolean.toString(this.allData.showDeathSaves));
-        map.put("baseSpeed", Integer.toString(this.allData.baseSpeed));
-        map.put("speedMiscMod", Integer.toString(this.allData.speedMiscMod));
-        map.put("movementMode", this.allData.movementMode);
-        map.put("raceCode", Integer.toString(this.allData.raceCode));
-        map.put("subraceCode", Integer.toString(this.allData.subraceCode));
-        map.put("backgroundCode", Integer.toString(this.allData.backgroundCode));
-        for (int i = 0; i < 5; i++) {
-            map.put("pagePosition" + i, Integer.toString(this.allData.pagePosition[i]));
-        }
-        map.put("unarmoredDefense", Integer.toString(this.allData.unarmoredDefense));
-        map.put("featCode", this.allData.printFeatCodeAndCustomData(true));
-        map.put("multiclassFeatures", this.allData.classTracker.print(true));
-        map.put("weaponList", this.allData.weaponList.print(true));
-        map.put("abilityScores", this.allData.abilityScores.print(true));
-        map.put("skillInfo", this.allData.skillInfo.print(true));
-        map.put("spellList", this.allData.spellList.print(true));
-        map.put("noteList", this.allData.noteList.print(true));
-        map.put("hitDiceList", this.allData.hitDiceList.print(true));
-        map.put("classResource", this.allData.classResource.print(true));
-        this.dbTools.insertData(map);
+        this.dbTools.insertData(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, true, true));
         this.allData.saveToDB = 0;
     }
 
     private void saveCharacterDataToDB() {
-        HashMap<String, String> map = new HashMap<>();
-        map.put("dataId", Integer.toString(this.allData.characterNumber + 1));
-        map.put("initMiscMod", Integer.toString(this.allData.initMiscMod));
-        map.put("improvedInitiative", Integer.toString(this.allData.improvedInitiative));
-        map.put("currentHealth", Integer.toString(this.allData.currentHealth));
-        map.put("maxHealth", Integer.toString(this.allData.maxHealth));
-        map.put("currentTempHP", Integer.toString(this.allData.currentTempHP));
-        map.put("armorBonus", Integer.toString(this.allData.armorBonus));
-        map.put("shieldBonus", Integer.toString(this.allData.shieldBonus));
-        map.put("miscArmorBonus", Integer.toString(this.allData.miscArmorBonus));
-        map.put("maxDex", Integer.toString(this.allData.maxDex));
-        map.put("unarmoredDefense", Integer.toString(this.allData.unarmoredDefense));
-        map.put("miscSpellAttackBonus", Integer.toString(this.allData.miscSpellAttackBonus));
-        map.put("miscSpellDCBonus", Integer.toString(this.allData.miscSpellDCBonus));
-        map.put("castingStatCode", Integer.toString(this.allData.castingStatCode));
-        map.put("offenseAbilityDisplay", Integer.toString(this.allData.offenseAbilityDisplay));
-        map.put("deathSaveSuccesses", Integer.toString(this.allData.deathSaveSuccesses));
-        map.put("deathSaveFailures", Integer.toString(this.allData.deathSaveFailures));
-        map.put("showDeathSaves", Boolean.toString(this.allData.showDeathSaves));
-        map.put("baseSpeed", Integer.toString(this.allData.baseSpeed));
-        map.put("speedMiscMod", Integer.toString(this.allData.speedMiscMod));
-        map.put("movementMode", this.allData.movementMode);
-        map.put("proficiencyBonus", Integer.toString(this.allData.proficiencyBonus));
-        map.put("raceCode", Integer.toString(this.allData.raceCode));
-        map.put("subraceCode", Integer.toString(this.allData.subraceCode));
-        map.put("backgroundCode", Integer.toString(this.allData.backgroundCode));
-        for (int i = 0; i < 5; i++) {
-            map.put("pagePosition" + i, Integer.toString(this.allData.pagePosition[i]));
-        }
-        map.put("featCode", this.allData.printFeatCodeAndCustomData(true));
-        map.put("multiclassFeatures", this.allData.classTracker.print(true));
-        map.put("weaponList", this.allData.weaponList.print(true));
-        map.put("abilityScores", this.allData.abilityScores.print(true));
-        map.put("skillInfo", this.allData.skillInfo.print(true));
-        map.put("spellList", this.allData.spellList.print(true));
-        map.put("noteList", this.allData.noteList.print(true));
-        map.put("hitDiceList", this.allData.hitDiceList.print(true));
-        map.put("classResource", this.allData.classResource.print(true));
-        this.dbTools.updateData(map);
+        this.dbTools.updateData(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, true, true));
     }
 
     public void createCharacterBackup() {
-        HashMap<String, String> map = new HashMap<>();
-        map.put("initMiscMod", Integer.toString(this.allData.initMiscMod));
-        map.put("improvedInitiative", Integer.toString(this.allData.improvedInitiative));
-        map.put("currentHealth", Integer.toString(this.allData.currentHealth));
-        map.put("maxHealth", Integer.toString(this.allData.maxHealth));
-        map.put("currentTempHP", Integer.toString(this.allData.currentTempHP));
-        map.put("armorBonus", Integer.toString(this.allData.armorBonus));
-        map.put("shieldBonus", Integer.toString(this.allData.shieldBonus));
-        map.put("miscArmorBonus", Integer.toString(this.allData.miscArmorBonus));
-        map.put("maxDex", Integer.toString(this.allData.maxDex));
-        map.put("proficiencyBonus", Integer.toString(this.allData.proficiencyBonus));
-        map.put("miscSpellAttackBonus", Integer.toString(this.allData.miscSpellAttackBonus));
-        map.put("miscSpellDCBonus", Integer.toString(this.allData.miscSpellDCBonus));
-        map.put("castingStatCode", Integer.toString(this.allData.castingStatCode));
-        map.put("offenseAbilityDisplay", Integer.toString(this.allData.offenseAbilityDisplay));
-        map.put("deathSaveSuccesses", Integer.toString(this.allData.deathSaveSuccesses));
-        map.put("deathSaveFailures", Integer.toString(this.allData.deathSaveFailures));
-        map.put("showDeathSaves", Boolean.toString(this.allData.showDeathSaves));
-        map.put("baseSpeed", Integer.toString(this.allData.baseSpeed));
-        map.put("speedMiscMod", Integer.toString(this.allData.speedMiscMod));
-        map.put("movementMode", this.allData.movementMode);
-        map.put("raceCode", Integer.toString(this.allData.raceCode));
-        map.put("subraceCode", Integer.toString(this.allData.subraceCode));
-        map.put("backgroundCode", Integer.toString(this.allData.backgroundCode));
-        for (int i = 0; i < 5; i++) {
-            map.put("pagePosition" + i, Integer.toString(this.allData.pagePosition[i]));
-        }
-        map.put("unarmoredDefense", Integer.toString(this.allData.unarmoredDefense));
-        map.put("featCode", this.allData.printFeatCodeAndCustomData(false));
-        map.put("multiclassFeatures", this.allData.classTracker.print(false));
-        map.put("weaponList", this.allData.weaponList.print(false));
-        map.put("abilityScores", this.allData.abilityScores.print(false));
-        map.put("skillInfo", this.allData.skillInfo.print(false));
-        map.put("spellList", this.allData.spellList.print(false));
-        map.put("noteList", this.allData.noteList.print(false));
-        map.put("hitDiceList", this.allData.hitDiceList.print(false));
-        map.put("classResource", this.allData.classResource.print(false));
-        this.dbTools.insertBackup(map, this.MAX_BACKUP_ENTRIES);
+        this.dbTools.insertBackup(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, false, false), this.MAX_BACKUP_ENTRIES);
     }
 
     public void loadCharacterBackup(int characterNumber) {
@@ -3456,12 +3344,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String getDate(Timestamp timestamp) {
-        Calendar calendar = Calendar.getInstance();
-        TimeZone timeZone = TimeZone.getDefault();
-        calendar.setTimeInMillis(timestamp.getTime());
-        calendar.add(14, timeZone.getOffset(calendar.getTimeInMillis()));
-        calendar.getTime();
-        return new SimpleDateFormat("MMM dd, yyyy h:mm a").format(calendar.getTime());
+        return new SimpleDateFormat("MMM dd, yyyy h:mm a", java.util.Locale.getDefault())
+            .format(timestamp);
     }
 
     public void deleteBackup(int characterNumber) {
