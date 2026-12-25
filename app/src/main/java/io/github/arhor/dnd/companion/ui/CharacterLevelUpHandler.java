@@ -664,53 +664,7 @@ public final class CharacterLevelUpHandler {
             activity.setCasterLevel();
 
             if (classLevel == 1) {
-                activity.characterMulticlassProficiencies(classCode);
-                activity.characterWizardStartingFeatureSelections(classCode);
-                if (classCode == 2) {
-                    activity.characterMulticlassProficiencies(classCode);
-                    FragmentManager supportFragmentManager25 = activity.getSupportFragmentManager();
-                    CreationWizardSkillsDialog creationWizardSkillsDialog4 = new CreationWizardSkillsDialog();
-                    creationWizardSkillsDialog4.bonus = 1;
-                    creationWizardSkillsDialog4.exitCode = 5;
-                    creationWizardSkillsDialog4.show(supportFragmentManager25, "fragment_edit_name");
-                } else if (classCode == 4) {
-                    activity.characterMulticlassProficiencies(classCode);
-                    if (activity.allData.classTracker.getClassLevel(7) > 0) {
-                        levelUpNotes.append(resources.getString(R.string.feature_unarmored_defense_barbarian));
-                    }
-                } else if (classCode == 5) {
-                    io.github.arhor.dnd.companion.domain.Character characterVar4 = activity.allData;
-                    characterVar4.setOffenseResourceWithRemaining(2, 2, characterVar4.abilityScores.getMod(5));
-                    activity.allData.setResourceExtra(2, 6);
-                    activity.characterMulticlassProficiencies(classCode);
-                    FragmentManager supportFragmentManager26 = activity.getSupportFragmentManager();
-                    CreationWizardSkillsDialog creationWizardSkillsDialog5 = new CreationWizardSkillsDialog();
-                    creationWizardSkillsDialog5.bonus = 1;
-                    creationWizardSkillsDialog5.exitCode = 4;
-                    creationWizardSkillsDialog5.show(supportFragmentManager26, "fragment_edit_name");
-                } else if (classCode == 6) {
-                    activity.characterMulticlassProficiencies(classCode);
-                } else if (classCode == 7) {
-                    activity.characterMulticlassProficiencies(classCode);
-                    if (activity.allData.classTracker.getClassLevel(4) > 0) {
-                        levelUpNotes.append(resources.getString(R.string.feature_unarmored_defense_monk));
-                    }
-                } else if (classCode == 8) {
-                    activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
-                    activity.characterMulticlassProficiencies(classCode);
-                } else if (classCode == 9) {
-                    activity.characterMulticlassProficiencies(classCode);
-                    FragmentManager supportFragmentManager27 = activity.getSupportFragmentManager();
-                    CreationWizardSkillsDialog creationWizardSkillsDialog6 = new CreationWizardSkillsDialog();
-                    creationWizardSkillsDialog6.bonus = 1;
-                    creationWizardSkillsDialog6.exitCode = 6;
-                    creationWizardSkillsDialog6.show(supportFragmentManager27, "fragment_edit_name");
-                } else if (classCode == 10) {
-                    activity.characterWizardStartingFeatureSelections(classCode);
-                } else if (classCode == 11) {
-                    activity.characterMulticlassProficiencies(classCode);
-                    activity.characterWizardStartingFeatureSelections(classCode);
-                }
+                onLevel1(activity, classCode, levelUpNotes, resources);
             } else if (classLevel == 2) {
                 if (classCode == 0) {
                     activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
@@ -1290,6 +1244,56 @@ public final class CharacterLevelUpHandler {
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static void onLevel1(MainActivity activity, int classCode, StringBuilder levelUpNotes, Resources resources) {
+        activity.characterMulticlassProficiencies(classCode);
+        activity.characterWizardStartingFeatureSelections(classCode);
+        if (classCode == 2) {
+            activity.characterMulticlassProficiencies(classCode);
+            FragmentManager supportFragmentManager25 = activity.getSupportFragmentManager();
+            CreationWizardSkillsDialog creationWizardSkillsDialog4 = new CreationWizardSkillsDialog();
+            creationWizardSkillsDialog4.bonus = 1;
+            creationWizardSkillsDialog4.exitCode = 5;
+            creationWizardSkillsDialog4.show(supportFragmentManager25, "fragment_edit_name");
+        } else if (classCode == 4) {
+            activity.characterMulticlassProficiencies(classCode);
+            if (activity.allData.classTracker.getClassLevel(7) > 0) {
+                levelUpNotes.append(resources.getString(R.string.feature_unarmored_defense_barbarian));
+            }
+        } else if (classCode == 5) {
+            Character characterVar4 = activity.allData;
+            characterVar4.setOffenseResourceWithRemaining(2, 2, characterVar4.abilityScores.getMod(5));
+            activity.allData.setResourceExtra(2, 6);
+            activity.characterMulticlassProficiencies(classCode);
+            FragmentManager supportFragmentManager26 = activity.getSupportFragmentManager();
+            CreationWizardSkillsDialog creationWizardSkillsDialog5 = new CreationWizardSkillsDialog();
+            creationWizardSkillsDialog5.bonus = 1;
+            creationWizardSkillsDialog5.exitCode = 4;
+            creationWizardSkillsDialog5.show(supportFragmentManager26, "fragment_edit_name");
+        } else if (classCode == 6) {
+            activity.characterMulticlassProficiencies(classCode);
+        } else if (classCode == 7) {
+            activity.characterMulticlassProficiencies(classCode);
+            if (activity.allData.classTracker.getClassLevel(4) > 0) {
+                levelUpNotes.append(resources.getString(R.string.feature_unarmored_defense_monk));
+            }
+        } else if (classCode == 8) {
+            activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
+            activity.characterMulticlassProficiencies(classCode);
+        } else if (classCode == 9) {
+            activity.characterMulticlassProficiencies(classCode);
+            FragmentManager supportFragmentManager27 = activity.getSupportFragmentManager();
+            CreationWizardSkillsDialog creationWizardSkillsDialog6 = new CreationWizardSkillsDialog();
+            creationWizardSkillsDialog6.bonus = 1;
+            creationWizardSkillsDialog6.exitCode = 6;
+            creationWizardSkillsDialog6.show(supportFragmentManager27, "fragment_edit_name");
+        } else if (classCode == 10) {
+            activity.characterWizardStartingFeatureSelections(classCode);
+        } else if (classCode == 11) {
+            activity.characterMulticlassProficiencies(classCode);
+            activity.characterWizardStartingFeatureSelections(classCode);
+        }
     }
 
     private static String[] getClericFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
