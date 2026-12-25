@@ -1217,11 +1217,10 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
-        int feature;
         if (classCode == 1) {
             activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
         } else if (classCode == 6) {
-            feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+            int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
             if (feature >= 0) {
                 activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
             }
