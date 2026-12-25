@@ -666,27 +666,7 @@ public final class CharacterLevelUpHandler {
             if (classLevel == 1) {
                 onLevel1(activity, classCode, levelUpNotes, resources);
             } else if (classLevel == 2) {
-                if (classCode == 0) {
-                    activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
-                } else if (classCode == 1) {
-                    activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
-                } else if (classCode != 3) {
-                    if (classCode == 6) {
-                        activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
-                    }
-                    FragmentManager supportFragmentManager28 = activity.getSupportFragmentManager();
-                    CreationWizardArchetypeDialog creationWizardArchetypeDialog3 = new CreationWizardArchetypeDialog();
-                    creationWizardArchetypeDialog3.class_code = classCode;
-                    creationWizardArchetypeDialog3.show(supportFragmentManager28, "fragment_edit_name");
-                } else {
-                    if (classCode == 6) {
-                        activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
-                    }
-                    FragmentManager supportFragmentManager29 = activity.getSupportFragmentManager();
-                    CreationWizardArchetypeDialog creationWizardArchetypeDialog4 = new CreationWizardArchetypeDialog();
-                    creationWizardArchetypeDialog4.class_code = classCode;
-                    creationWizardArchetypeDialog4.show(supportFragmentManager29, "fragment_edit_name");
-                }
+                onLevel2(activity, classCode);
             } else if (classLevel == 3) {
                 if (classCode == 0) {
                     if (classCode >= 1) {
@@ -1293,6 +1273,30 @@ public final class CharacterLevelUpHandler {
         } else if (classCode == 11) {
             activity.characterMulticlassProficiencies(classCode);
             activity.characterWizardStartingFeatureSelections(classCode);
+        }
+    }
+
+    private static void onLevel2(MainActivity activity, int classCode) {
+        if (classCode == 0) {
+            activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
+        } else if (classCode == 1) {
+            activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
+        } else if (classCode != 3) {
+            if (classCode == 6) {
+                activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+            }
+            FragmentManager supportFragmentManager28 = activity.getSupportFragmentManager();
+            CreationWizardArchetypeDialog creationWizardArchetypeDialog3 = new CreationWizardArchetypeDialog();
+            creationWizardArchetypeDialog3.class_code = classCode;
+            creationWizardArchetypeDialog3.show(supportFragmentManager28, "fragment_edit_name");
+        } else {
+            if (classCode == 6) {
+                activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+            }
+            FragmentManager supportFragmentManager29 = activity.getSupportFragmentManager();
+            CreationWizardArchetypeDialog creationWizardArchetypeDialog4 = new CreationWizardArchetypeDialog();
+            creationWizardArchetypeDialog4.class_code = classCode;
+            creationWizardArchetypeDialog4.show(supportFragmentManager29, "fragment_edit_name");
         }
     }
 
