@@ -527,11 +527,7 @@ public final class CharacterLevelUpHandler {
                             creationWizardLevelingChoicesDialog4.show(supportFragmentManager19, "fragment_edit_name");
                         }
                     } else if (classLevel == 12) {
-                        if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        } else {
-                            activity.characterStatIncrease();
-                        }
+                        onLevel12(activity, classCode, classLevel);
                     } else if (classLevel == 13) {
                         if (classCode == Fighter.CODE) {
                             activity.allData.setResourceValue(6, 2);
@@ -770,11 +766,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 11) {
                 onLevel11(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 12) {
-                if (classCode == Warlock.CODE) {
-                    activity.characterWarlockInvocation(classLevel);
-                } else {
-                    activity.characterStatIncrease();
-                }
+                onLevel12(activity, classCode, classLevel);
             } else if (classLevel == 13) {
                 if (classCode == Fighter.CODE) {
                     activity.allData.setResourceValue(6, 2);
@@ -1358,6 +1350,14 @@ public final class CharacterLevelUpHandler {
                 dialog.level_code = classLevel;
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
+        }
+    }
+
+    private static void onLevel12(MainActivity activity, int classCode, int classLevel) {
+        if (classCode == Warlock.CODE) {
+            activity.characterWarlockInvocation(classLevel);
+        } else {
+            activity.characterStatIncrease();
         }
     }
 
