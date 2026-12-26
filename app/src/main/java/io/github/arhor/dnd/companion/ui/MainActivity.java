@@ -1270,61 +1270,54 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void addArchetypeSpellsToSpellbook(int i, int i2, int i3) {
-        int i4;
+    public void addArchetypeSpellsToSpellbook(int classCode, int archetypeCode, int spellCode) {
+        int spellsResId = switch (classCode) {
+            case Cleric.CODE -> switch (spellCode) {
+                case 1 -> R.array.cleric_domain_spells_1st;
+                case 2 -> R.array.cleric_domain_spells_2nd;
+                case 3 -> R.array.cleric_domain_spells_3rd;
+                case 4 -> R.array.cleric_domain_spells_4th;
+                case 5 -> R.array.cleric_domain_spells_5th;
+                default -> 0;
+            };
+
+            case Druid.CODE -> switch (spellCode) {
+                case 2 -> R.array.druid_circle_spells_2nd;
+                case 3 -> R.array.druid_circle_spells_3rd;
+                case 4 -> R.array.druid_circle_spells_4th;
+                case 5 -> R.array.druid_circle_spells_5th;
+                default -> 0;
+            };
+
+            case Paladin.CODE -> switch (spellCode) {
+                case 1 -> R.array.paladin_oath_spells_1st;
+                case 2 -> R.array.paladin_oath_spells_2nd;
+                case 3 -> R.array.paladin_oath_spells_3rd;
+                case 4 -> R.array.paladin_oath_spells_4th;
+                case 5 -> R.array.paladin_oath_spells_5th;
+                default -> 0;
+            };
+
+            default -> 0;
+        };
+
+        if (spellsResId == 0) {
+            return;
+        }
+        if (allData.spellList.getSlotsUsed(spellCode) > 24) {
+            allData.spellList.removeSpell(spellCode, 24);
+        }
+        if (allData.spellList.getSlotsUsed(spellCode) > 23) {
+            allData.spellList.removeSpell(spellCode, 23);
+        }
+
+        // Each archetype contributes 2 spells per spell level, stored back to back in the array
+        int firstSpellIndex = archetypeCode * 2;
         Resources resources = getResources();
-        if (i == 0) {
-            if (i3 == 1) {
-                i4 = R.array.cleric_domain_spells_1st;
-            } else if (i3 == 2) {
-                i4 = R.array.cleric_domain_spells_2nd;
-            } else if (i3 == 3) {
-                i4 = R.array.cleric_domain_spells_3rd;
-            } else if (i3 == 4) {
-                i4 = R.array.cleric_domain_spells_4th;
-            } else if (i3 == 5) {
-                i4 = R.array.cleric_domain_spells_5th;
-            } else {
-                i4 = 0;
-            }
-        } else if (i == 6) {
-            if (i3 == 2) {
-                i4 = R.array.druid_circle_spells_2nd;
-            } else if (i3 == 3) {
-                i4 = R.array.druid_circle_spells_3rd;
-            } else if (i3 == 4) {
-                i4 = R.array.druid_circle_spells_4th;
-            } else if (i3 == 5) {
-                i4 = R.array.druid_circle_spells_5th;
-            } else {
-                i4 = 0;
-            }
-        } else if (i != 8) {
-            i4 = 0;
-        } else if (i3 == 1) {
-            i4 = R.array.paladin_oath_spells_1st;
-        } else if (i3 == 2) {
-            i4 = R.array.paladin_oath_spells_2nd;
-        } else if (i3 == 3) {
-            i4 = R.array.paladin_oath_spells_3rd;
-        } else if (i3 == 4) {
-            i4 = R.array.paladin_oath_spells_4th;
-        } else if (i3 == 5) {
-            i4 = R.array.paladin_oath_spells_5th;
-        } else {
-            i4 = 0;
-        }
-        if (i4 != 0) {
-            if (this.allData.spellList.getSlotsUsed(i3) > 24) {
-                this.allData.spellList.removeSpell(i3, 24);
-            }
-            if (this.allData.spellList.getSlotsUsed(i3) > 23) {
-                this.allData.spellList.removeSpell(i3, 23);
-            }
-            int i5 = i2 * 2;
-            this.allData.spellList.addSpell(i3, resources.getStringArray(i4)[i5]);
-            this.allData.spellList.addSpell(i3, resources.getStringArray(i4)[i5 + 1]);
-        }
+        String[] spellNames = resources.getStringArray(spellsResId);
+
+        allData.spellList.addSpell(spellCode, spellNames[firstSpellIndex]);
+        allData.spellList.addSpell(spellCode, spellNames[firstSpellIndex + 1]);
     }
 
     public void setCasterLevel() {
