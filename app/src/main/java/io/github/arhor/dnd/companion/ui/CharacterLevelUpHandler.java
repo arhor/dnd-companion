@@ -239,13 +239,37 @@ public final class CharacterLevelUpHandler {
                         if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
                             activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
                         } else if (classCode == Fighter.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR) && (activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER))) {
+                            if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Barbarian.CODE) {
                             activity.allData.speedMiscMod += 10;
                             activity.allData.saveToDB |= 32;
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR) && (activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER))) {
+                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Bard.CODE) {
@@ -256,18 +280,54 @@ public final class CharacterLevelUpHandler {
                                 activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
                             }
                         } else if (classCode == Monk.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR) && (activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER))) {
+                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Paladin.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR) && (activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER))) {
+                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                             if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
                                 activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                             }
                         } else if (classCode == Ranger.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR) && (activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER))) {
+                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Warlock.CODE) {
@@ -292,7 +352,21 @@ public final class CharacterLevelUpHandler {
                                     }
                                     activity.allData.spellList.addSpell(3, "Animate Dead");
                                 }
-                            } else if (archetypeCode == Wizard.Archetype.BLADESINGER && activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != 1) && (activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 || !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)))) {
+                            } else if (archetypeCode == Wizard.Archetype.BLADESINGER &&
+                                activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != 1
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
+                                            !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Barbarian.CODE) {
@@ -304,7 +378,21 @@ public final class CharacterLevelUpHandler {
                                 creationWizardLevelingChoicesDialog2.show(supportFragmentManager10, "fragment_edit_name");
                             }
                         } else if (classCode == Bard.CODE) {
-                            if (archetypeCode == Bard.Archetype.VALOR && activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 && activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 && activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 && activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 && activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 && ((activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 || activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER) && (activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 || !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)))) {
+                            if (archetypeCode == Bard.Archetype.VALOR &&
+                                activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                                (
+                                    (
+                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                    ) && (
+                                        activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
+                                            !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
+                                    )
+                                )) {
                                 str = str + resources.getString(R.string.feature_extra_attack);
                             }
                         } else if (classCode == Monk.CODE) {
