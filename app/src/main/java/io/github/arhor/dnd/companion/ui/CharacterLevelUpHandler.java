@@ -768,20 +768,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 10) {
                 onLevel10(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 11) {
-                if (classCode == Monk.CODE) {
-                    if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                        CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
-
-                        dialog.setLevel(classLevel);
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Ranger.CODE) {
-                    CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
-
-                    dialog.class_code = classCode;
-                    dialog.level_code = classLevel;
-                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                }
+                onLevel11(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 12) {
                 if (classCode == Warlock.CODE) {
                     activity.characterWarlockInvocation(classLevel);
@@ -1348,6 +1335,27 @@ public final class CharacterLevelUpHandler {
                 CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
                 dialog.setLevel(classLevel);
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+        }
+    }
+
+    private static void onLevel11(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        switch (classCode) {
+            case Monk.CODE -> {
+                if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                    CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
+
+                    dialog.setLevel(classLevel);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
+            }
+
+            case Ranger.CODE -> {
+                CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                dialog.class_code = classCode;
+                dialog.level_code = classLevel;
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
         }
