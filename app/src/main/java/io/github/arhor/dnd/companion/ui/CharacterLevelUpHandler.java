@@ -37,14 +37,6 @@ public final class CharacterLevelUpHandler {
         boolean levelUpSucceeded;
         int i4;
         String str;
-        int i5;
-        int i6;
-        int feature;
-        int feature2;
-        int i7;
-        int i8;
-        int feature3;
-        int i9;
         int i10;
         String str2;
         String note;
@@ -54,7 +46,6 @@ public final class CharacterLevelUpHandler {
         String note2;
         int iIndexOf3;
         int iIndexOf4;
-        int i11;
         int i12;
         String str4;
         String note3;
@@ -65,6 +56,7 @@ public final class CharacterLevelUpHandler {
         int iIndexOf7;
         int iIndexOf8;
         int i13;
+
         String[] stringArray = new String[20];
         String[] archetypeFeatures = new String[20];
         Resources resources = activity.getResources();
@@ -99,609 +91,615 @@ public final class CharacterLevelUpHandler {
                 if (archetypeCode < 0) {
                     archetypeFeatures = null;
                 }
-                levelUpSucceeded = true;
-                if (levelUpSucceeded) {
-                    String levelString = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
-                    if (classCode != Wizard.CODE) {
-                        i4 = 4;
-                    } else if (classCode == Fighter.CODE || classCode == Paladin.CODE || classCode == Ranger.CODE) {
-                        i4 = 6;
+                String levelString = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
+                if (classCode != Wizard.CODE) {
+                    i4 = 4;
+                } else if (classCode == Fighter.CODE || classCode == Paladin.CODE || classCode == Ranger.CODE) {
+                    i4 = 6;
+                } else {
+                    i4 = classCode == Barbarian.CODE ? 7 : 5;
+                }
+                if (classCode == Sorcerer.CODE && archetypeCode == Sorcerer.Archetype.DRACONIC) {
+                    i4++;
+                }
+                if (activity.allData.raceCode == 0 && activity.allData.subraceCode == 0) {
+                    i4++;
+                }
+                if (activity.allData.featCode.contains(39)) {
+                    i4 += 2;
+                }
+                if (stringArray != null || stringArray.length < classLevel) {
+                    str = "";
+                } else {
+                    int i14 = classLevel - 1;
+                    if (!stringArray[i14].isEmpty()) {
+                        str = stringArray[i14];
                     } else {
-                        i4 = classCode == Barbarian.CODE ? 7 : 5;
-                    }
-                    if (classCode == Sorcerer.CODE && archetypeCode == Sorcerer.Archetype.DRACONIC) {
-                        i4++;
-                    }
-                    if (activity.allData.raceCode == 0 && activity.allData.subraceCode == 0) {
-                        i4++;
-                    }
-                    if (activity.allData.featCode.contains(39)) {
-                        i4 += 2;
-                    }
-                    if (stringArray != null || stringArray.length < classLevel) {
                         str = "";
+                    }
+                }
+                if (archetypeFeatures != null && archetypeFeatures.length >= classLevel) {
+                    i13 = classLevel - 1;
+                    if (!archetypeFeatures[i13].isEmpty()) {
+                        str = str + archetypeFeatures[i13];
+                    }
+                }
+                activity.setCasterLevel();
+                if (classLevel == 1) {
+                    if (classCode == Cleric.CODE || classCode == Fighter.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        activity.characterWizardStartingFeatureSelections(classCode);
+                    } else if (classCode == Rogue.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        FragmentManager supportFragmentManager = activity.getSupportFragmentManager();
+                        CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
+                        creationWizardSkillsDialog.bonus = 1;
+                        creationWizardSkillsDialog.exitCode = 5;
+                        creationWizardSkillsDialog.show(supportFragmentManager, "fragment_edit_name");
+                    } else if (classCode == Barbarian.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
+                            str = str + resources.getString(R.string.feature_unarmored_defense_barbarian);
+                        }
+                    } else if (classCode == Bard.CODE) {
+                        Character characterVar = activity.allData;
+                        characterVar.setOffenseResourceWithRemaining(2, 2, characterVar.abilityScores.getMod(5));
+                        activity.allData.setResourceExtra(2, 6);
+                        activity.characterMulticlassProficiencies(classCode);
+                        FragmentManager supportFragmentManager2 = activity.getSupportFragmentManager();
+                        CreationWizardSkillsDialog creationWizardSkillsDialog2 = new CreationWizardSkillsDialog();
+                        creationWizardSkillsDialog2.bonus = 1;
+                        creationWizardSkillsDialog2.exitCode = 4;
+                        creationWizardSkillsDialog2.show(supportFragmentManager2, "fragment_edit_name");
+                    } else if (classCode == Druid.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                    } else if (classCode == Monk.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) > 0) {
+                            str = str + resources.getString(R.string.feature_unarmored_defense_monk);
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
+                        activity.characterMulticlassProficiencies(classCode);
+                    } else if (classCode == Ranger.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        FragmentManager supportFragmentManager3 = activity.getSupportFragmentManager();
+                        CreationWizardSkillsDialog creationWizardSkillsDialog3 = new CreationWizardSkillsDialog();
+                        creationWizardSkillsDialog3.bonus = 1;
+                        creationWizardSkillsDialog3.exitCode = 6;
+                        creationWizardSkillsDialog3.show(supportFragmentManager3, "fragment_edit_name");
+                    } else if (classCode == Sorcerer.CODE) {
+                        activity.characterWizardStartingFeatureSelections(classCode);
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterMulticlassProficiencies(classCode);
+                        activity.characterWizardStartingFeatureSelections(classCode);
+                    }
+                } else if (classLevel == 2) {
+                    if (classCode == Cleric.CODE) {
+                        activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
+                    } else if (classCode == Fighter.CODE) {
+                        activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
+                    } else if (classCode != Wizard.CODE) {
+                        if (classCode == Druid.CODE) {
+                            activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+                        }
+                        FragmentManager supportFragmentManager4 = activity.getSupportFragmentManager();
+                        CreationWizardArchetypeDialog creationWizardArchetypeDialog = new CreationWizardArchetypeDialog();
+                        creationWizardArchetypeDialog.class_code = classCode;
+                        creationWizardArchetypeDialog.show(supportFragmentManager4, "fragment_edit_name");
+                    } else if (classCode == Bard.CODE) {
+                        for (int i15 = 0; i15 < 18; i15++) {
+                            activity.allData.skillInfo.setHalf(i15, true);
+                        }
+                    } else if (classCode == Monk.CODE) {
+                        activity.allData.speedMiscMod += 10;
+                        activity.allData.saveToDB |= 32;
+                    } else if (classCode == Paladin.CODE || classCode == Ranger.CODE) {
+                        FragmentManager supportFragmentManager5 = activity.getSupportFragmentManager();
+                        CreationWizardFighterStyleDialog creationWizardFighterStyleDialog = new CreationWizardFighterStyleDialog();
+                        creationWizardFighterStyleDialog.class_code = classCode;
+                        creationWizardFighterStyleDialog.continue_wizard = false;
+                        creationWizardFighterStyleDialog.show(supportFragmentManager5, "fragment_edit_name");
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 3) {
+                    if (classCode == Cleric.CODE || archetypeCode < 0 || archetypeCode > 7) {
+                        if (classCode >= Fighter.CODE || classCode > Ranger.CODE || classCode == Wizard.CODE) {
+                        } else {
+                            if (classCode != Druid.CODE) {
+                                FragmentManager supportFragmentManager6 = activity.getSupportFragmentManager();
+                                CreationWizardArchetypeDialog creationWizardArchetypeDialog2 = new CreationWizardArchetypeDialog();
+                                creationWizardArchetypeDialog2.class_code = classCode;
+                                creationWizardArchetypeDialog2.show(supportFragmentManager6, "fragment_edit_name");
+                            }
+                        }
+
+                        if ((classCode != Druid.CODE && archetypeCode == 0) || classCode == Warlock.CODE) {
+                            FragmentManager supportFragmentManager7 = activity.getSupportFragmentManager();
+                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog = new CreationWizardLevelingChoicesDialog();
+                            creationWizardLevelingChoicesDialog.class_code = classCode;
+                            creationWizardLevelingChoicesDialog.level_code = classLevel;
+                            creationWizardLevelingChoicesDialog.show(supportFragmentManager7, "fragment_edit_name");
+                        } else if (classCode == Sorcerer.CODE) {
+                            FragmentManager supportFragmentManager8 = activity.getSupportFragmentManager();
+                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog = new CreationWizardSorcererMetamagicDialog();
+                            creationWizardSorcererMetamagicDialog.setLevel(classLevel);
+                            creationWizardSorcererMetamagicDialog.show(supportFragmentManager8, "fragment_edit_name");
+                        }
                     } else {
-                        int i14 = classLevel - 1;
-                        if (!stringArray[i14].isEmpty()) {
-                            str = stringArray[i14];
-                        } else {
-                            str = "";
-                        }
+                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
                     }
-                    if (archetypeFeatures != null && archetypeFeatures.length >= classLevel) {
-                        i13 = classLevel - 1;
-                        if (!archetypeFeatures[i13].isEmpty()) {
-                            str = str + archetypeFeatures[i13];
-                        }
-                    }
-                    activity.setCasterLevel();
-                    if (classLevel == 1) {
-                        if (classCode == Cleric.CODE || classCode == Fighter.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            activity.characterWizardStartingFeatureSelections(classCode);
-                        }
-                        if (classCode == Rogue.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            FragmentManager supportFragmentManager = activity.getSupportFragmentManager();
-                            CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
-                            creationWizardSkillsDialog.bonus = 1;
-                            creationWizardSkillsDialog.exitCode = 5;
-                            creationWizardSkillsDialog.show(supportFragmentManager, "fragment_edit_name");
-                        } else if (classCode == Barbarian.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
-                                str = str + resources.getString(R.string.feature_unarmored_defense_barbarian);
-                            }
-                        } else if (classCode == Bard.CODE) {
-                            io.github.arhor.dnd.companion.domain.Character characterVar = activity.allData;
-                            characterVar.setOffenseResourceWithRemaining(2, 2, characterVar.abilityScores.getMod(5));
-                            activity.allData.setResourceExtra(2, 6);
-                            activity.characterMulticlassProficiencies(classCode);
-                            FragmentManager supportFragmentManager2 = activity.getSupportFragmentManager();
-                            CreationWizardSkillsDialog creationWizardSkillsDialog2 = new CreationWizardSkillsDialog();
-                            creationWizardSkillsDialog2.bonus = 1;
-                            creationWizardSkillsDialog2.exitCode = 4;
-                            creationWizardSkillsDialog2.show(supportFragmentManager2, "fragment_edit_name");
-                        } else if (classCode == Druid.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                        } else if (classCode == Monk.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) > 0) {
-                                str = str + resources.getString(R.string.feature_unarmored_defense_monk);
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
-                            activity.characterMulticlassProficiencies(classCode);
-                        } else if (classCode == Ranger.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            FragmentManager supportFragmentManager3 = activity.getSupportFragmentManager();
-                            CreationWizardSkillsDialog creationWizardSkillsDialog3 = new CreationWizardSkillsDialog();
-                            creationWizardSkillsDialog3.bonus = 1;
-                            creationWizardSkillsDialog3.exitCode = 6;
-                            creationWizardSkillsDialog3.show(supportFragmentManager3, "fragment_edit_name");
-                        } else if (classCode == Sorcerer.CODE) {
-                            activity.characterWizardStartingFeatureSelections(classCode);
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterMulticlassProficiencies(classCode);
-                            activity.characterWizardStartingFeatureSelections(classCode);
-                        }
-                    } else if (classLevel == 2) {
-                        if (classCode == Cleric.CODE) {
-                            activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
-                        } else if (classCode == Fighter.CODE) {
-                            activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
-                        } else if (classCode != Wizard.CODE) {
-                            if (classCode == Druid.CODE) {
-                                activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
-                            }
-                            FragmentManager supportFragmentManager4 = activity.getSupportFragmentManager();
-                            CreationWizardArchetypeDialog creationWizardArchetypeDialog = new CreationWizardArchetypeDialog();
-                            creationWizardArchetypeDialog.class_code = classCode;
-                            creationWizardArchetypeDialog.show(supportFragmentManager4, "fragment_edit_name");
-                        } else if (classCode == Bard.CODE) {
-                            for (int i15 = 0; i15 < 18; i15++) {
-                                activity.allData.skillInfo.setHalf(i15, true);
-                            }
-                        } else if (classCode == Monk.CODE) {
-                            activity.allData.speedMiscMod += 10;
-                            activity.allData.saveToDB |= 32;
-                        } else if (classCode == Paladin.CODE || classCode == Ranger.CODE) {
-                            FragmentManager supportFragmentManager5 = activity.getSupportFragmentManager();
-                            CreationWizardFighterStyleDialog creationWizardFighterStyleDialog = new CreationWizardFighterStyleDialog();
-                            creationWizardFighterStyleDialog.class_code = classCode;
-                            creationWizardFighterStyleDialog.continue_wizard = false;
-                            creationWizardFighterStyleDialog.show(supportFragmentManager5, "fragment_edit_name");
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 3) {
-                        if (classCode == Cleric.CODE || archetypeCode < 0 || archetypeCode > 7) {
-                            if (classCode >= Fighter.CODE || classCode > Ranger.CODE || classCode == Wizard.CODE) {
-                                i9 = Druid.CODE;
-                            } else {
-                                i9 = Druid.CODE;
-                                if (classCode != Druid.CODE) {
-                                    FragmentManager supportFragmentManager6 = activity.getSupportFragmentManager();
-                                    CreationWizardArchetypeDialog creationWizardArchetypeDialog2 = new CreationWizardArchetypeDialog();
-                                    creationWizardArchetypeDialog2.class_code = classCode;
-                                    creationWizardArchetypeDialog2.show(supportFragmentManager6, "fragment_edit_name");
-                                }
-                            }
-                            if ((classCode != i9 && archetypeCode == 0) || classCode == Warlock.CODE) {
-                                FragmentManager supportFragmentManager7 = activity.getSupportFragmentManager();
-                                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog = new CreationWizardLevelingChoicesDialog();
-                                creationWizardLevelingChoicesDialog.class_code = classCode;
-                                creationWizardLevelingChoicesDialog.level_code = classLevel;
-                                creationWizardLevelingChoicesDialog.show(supportFragmentManager7, "fragment_edit_name");
-                            } else if (classCode == Sorcerer.CODE) {
-                                FragmentManager supportFragmentManager8 = activity.getSupportFragmentManager();
-                                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog = new CreationWizardSorcererMetamagicDialog();
-                                creationWizardSorcererMetamagicDialog.setLevel(classLevel);
-                                creationWizardSorcererMetamagicDialog.show(supportFragmentManager8, "fragment_edit_name");
-                            }
-                        } else {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
-                        }
-                    } else if (classLevel == 5) {
-                        if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
-                        } else if (classCode == Fighter.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                } else if (classLevel == 5) {
+                    if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
+                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+                    } else if (classCode == Fighter.CODE) {
+                        if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
                                 (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Barbarian.CODE) {
-                            activity.allData.speedMiscMod += 10;
-                            activity.allData.saveToDB |= 32;
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Bard.CODE) {
-                            activity.allData.setResourceExtra(2, 8);
-                        } else if (classCode == Druid.CODE) {
-                            feature3 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                            if (feature3 >= 0 && feature3 < 8) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
-                            }
-                        } else if (classCode == Monk.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                            if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
-                            }
-                        } else if (classCode == Ranger.CODE) {
-                            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 6) {
-                        if (classCode == Cleric.CODE) {
-                            activity.allData.setResourceValue(3, 2);
-                        } else if (classCode == Fighter.CODE) {
-                            activity.characterStatIncrease();
-                        } else if (classCode == Rogue.CODE) {
-                            FragmentManager supportFragmentManager9 = activity.getSupportFragmentManager();
-                            CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog = new CreationWizardRogueExpertiseDialog();
-                            creationWizardRogueExpertiseDialog.classNum = 2;
-                            creationWizardRogueExpertiseDialog.continue_wizard = false;
-                            creationWizardRogueExpertiseDialog.show(supportFragmentManager9, "fragment_edit_name");
-                        } else if (classCode == Wizard.CODE) {
-                            if (archetypeCode == Wizard.Archetype.NECROMANCY) {
-                                if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
-                                    if (activity.allData.spellList.getSlotsUsed(3) > 24) {
-                                        activity.allData.spellList.removeSpell(3, activity.allData.spellList.getSlotsUsed(3) - 1);
-                                    }
-                                    activity.allData.spellList.addSpell(3, "Animate Dead");
-                                }
-                            } else if (archetypeCode == Wizard.Archetype.BLADESINGER &&
-                                activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != 1
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
-                                            !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Barbarian.CODE) {
-                            if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
-                                FragmentManager supportFragmentManager10 = activity.getSupportFragmentManager();
-                                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog2 = new CreationWizardLevelingChoicesDialog();
-                                creationWizardLevelingChoicesDialog2.class_code = classCode;
-                                creationWizardLevelingChoicesDialog2.level_code = classLevel;
-                                creationWizardLevelingChoicesDialog2.show(supportFragmentManager10, "fragment_edit_name");
-                            }
-                        } else if (classCode == Bard.CODE) {
-                            if (archetypeCode == Bard.Archetype.VALOR &&
-                                activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
-                                activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
-                                (
-                                    (
-                                        activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
-                                            activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
-                                    ) && (
-                                        activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
-                                            !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
-                                    )
-                                )) {
-                                str = str + resources.getString(R.string.feature_extra_attack);
-                            }
-                        } else if (classCode == Monk.CODE) {
-                            activity.allData.speedMiscMod += 5;
-                            activity.allData.saveToDB |= 32;
-                            if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                                FragmentManager supportFragmentManager11 = activity.getSupportFragmentManager();
-                                CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog = new CreationWizardMonkDisciplinesDialog();
-                                creationWizardMonkDisciplinesDialog.setLevel(classLevel);
-                                creationWizardMonkDisciplinesDialog.show(supportFragmentManager11, "fragment_edit_name");
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            activity.allData.abilityScores.setAbilityToAllSaves(6);
-                        }
-                    } else if (classLevel == 7) {
-                        if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
-                        } else if (classCode == Fighter.CODE) {
-                            if (archetypeCode == Fighter.Archetype.CHAMPION) {
-                                for (i8 = 0; i8 < 4; i8++) {
-                                    activity.allData.skillInfo.setHalf(i8, true);
-                                    activity.allData.skillInfo.setRoundUp(i8, true);
-                                }
-                            } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                                int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
-
-                                activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
-                                FragmentManager supportFragmentManager12 = activity.getSupportFragmentManager();
-                                CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
-                                creationWizardFighterManeuversDialog.setStartingVariables(classLevel, 0);
-                                creationWizardFighterManeuversDialog.show(supportFragmentManager12, "fragment_edit_name");
-                            } else if (archetypeCode == Fighter.Archetype.BANNERET) {
-                                if (!activity.allData.skillInfo.getSkill(17)) {
-                                    activity.allData.skillInfo.setSkill(17, true);
-                                } else {
-                                    activity.levelingChoiceSkillsDialog(1);
-                                }
-                                activity.allData.skillInfo.setDouble(17, true);
-                            }
-                        } else if (classCode == Druid.CODE) {
-                            feature2 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                            if (feature2 >= 0 && feature2 < 8) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, feature2, 4);
-                            }
-                        } else if (classCode == Ranger.CODE) {
-                            if (archetypeCode == Ranger.Archetype.HUNTER) {
-                                FragmentManager supportFragmentManager13 = activity.getSupportFragmentManager();
-                                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog3 = new CreationWizardLevelingChoicesDialog();
-                                creationWizardLevelingChoicesDialog3.class_code = classCode;
-                                creationWizardLevelingChoicesDialog3.level_code = classLevel;
-                                creationWizardLevelingChoicesDialog3.show(supportFragmentManager13, "fragment_edit_name");
-                            }
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 9) {
-                        if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
-                        } else if (classCode == Fighter.CODE) {
-                            activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
-                        } else if (classCode == Druid.CODE) {
-                            feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
-                            if (feature >= 0 && feature < 8) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
-                            }
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 10) {
-                        if (classCode == Fighter.CODE) {
-                            if (archetypeCode == Fighter.Archetype.CHAMPION) {
-                                FragmentManager supportFragmentManager14 = activity.getSupportFragmentManager();
-                                CreationWizardFighterStyleDialog creationWizardFighterStyleDialog2 = new CreationWizardFighterStyleDialog();
-                                creationWizardFighterStyleDialog2.class_code = Fighter.CODE;
-                                creationWizardFighterStyleDialog2.continue_wizard = false;
-                                creationWizardFighterStyleDialog2.show(supportFragmentManager14, "fragment_edit_name");
-                            } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                                activity.allData.setResourceExtra(7, 10);
-                                FragmentManager supportFragmentManager15 = activity.getSupportFragmentManager();
-                                CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog2 = new CreationWizardFighterManeuversDialog();
-                                creationWizardFighterManeuversDialog2.setStartingVariables(classLevel, 0);
-                                creationWizardFighterManeuversDialog2.show(supportFragmentManager15, "fragment_edit_name");
-                            }
-                        } else if (classCode == Rogue.CODE) {
-                            activity.characterStatIncrease();
-                        } else if (classCode == Wizard.CODE) {
-                            if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
-                                if (activity.allData.spellList.getSlotsUsed(4) > 24) {
-                                    activity.allData.spellList.removeSpell(4, activity.allData.spellList.getSlotsUsed(4) - 1);
-                                }
-                                activity.allData.spellList.addSpell(4, "Polymorph");
-                            }
-                        } else if (classCode == Bard.CODE) {
-                            activity.allData.setResourceExtra(2, 10);
-                            FragmentManager supportFragmentManager16 = activity.getSupportFragmentManager();
-                            CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog2 = new CreationWizardRogueExpertiseDialog();
-                            creationWizardRogueExpertiseDialog2.classNum = 5;
-                            creationWizardRogueExpertiseDialog2.continue_wizard = false;
-                            creationWizardRogueExpertiseDialog2.show(supportFragmentManager16, "fragment_edit_name");
-                        } else if (classCode == Monk.CODE) {
-                            activity.allData.speedMiscMod += 5;
-                            activity.allData.saveToDB |= 32;
-                        } else if (classCode == Sorcerer.CODE) {
-                            FragmentManager supportFragmentManager17 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog2 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog2.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog2.show(supportFragmentManager17, "fragment_edit_name");
-                        }
-                    } else if (classLevel == 11) {
-                        if (classCode == Monk.CODE) {
-                            if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                                FragmentManager supportFragmentManager18 = activity.getSupportFragmentManager();
-                                CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog2 = new CreationWizardMonkDisciplinesDialog();
-                                creationWizardMonkDisciplinesDialog2.setLevel(classLevel);
-                                creationWizardMonkDisciplinesDialog2.show(supportFragmentManager18, "fragment_edit_name");
-                            }
-                        } else if (classCode == Ranger.CODE && archetypeCode == Ranger.Archetype.HUNTER) {
-                            FragmentManager supportFragmentManager19 = activity.getSupportFragmentManager();
-                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog4 = new CreationWizardLevelingChoicesDialog();
-                            creationWizardLevelingChoicesDialog4.class_code = classCode;
-                            creationWizardLevelingChoicesDialog4.level_code = classLevel;
-                            creationWizardLevelingChoicesDialog4.show(supportFragmentManager19, "fragment_edit_name");
-                        }
-                    } else if (classLevel == 12) {
-                        onLevel12(activity, classCode);
-                    } else if (classLevel == 13) {
-                        onLevel13(activity, classCode, archetypeCode);
-                    } else if (classLevel == 14) {
-                        if (classCode == Fighter.CODE) {
-                            activity.characterStatIncrease();
-                        } else if (classCode == Barbarian.CODE) {
-                            if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
-                                FragmentManager supportFragmentManager20 = activity.getSupportFragmentManager();
-                                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog5 = new CreationWizardLevelingChoicesDialog();
-                                creationWizardLevelingChoicesDialog5.class_code = classCode;
-                                creationWizardLevelingChoicesDialog5.level_code = classLevel;
-                                creationWizardLevelingChoicesDialog5.show(supportFragmentManager20, "fragment_edit_name");
-                            }
-                        } else if (classCode == Monk.CODE) {
-                            activity.allData.speedMiscMod += 5;
-                            activity.allData.saveToDB |= 32;
-                            for (i6 = 0; i6 < 6; i6++) {
-                                activity.allData.abilityScores.setSave(i6, true);
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            io.github.arhor.dnd.companion.domain.Character characterVar2 = activity.allData;
-                            characterVar2.setOffenseResourceWithRemaining(2, 9, characterVar2.abilityScores.getMod(5));
-                        }
-                    } else if (classLevel == 15) {
-                        if (classCode == Fighter.CODE) {
-                            if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                                int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
-
-                                activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
-                                FragmentManager supportFragmentManager21 = activity.getSupportFragmentManager();
-                                CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog3 = new CreationWizardFighterManeuversDialog();
-                                creationWizardFighterManeuversDialog3.setStartingVariables(classLevel, 0);
-                                creationWizardFighterManeuversDialog3.show(supportFragmentManager21, "fragment_edit_name");
-                            }
-                        } else if (classCode == Rogue.CODE) {
-                            activity.allData.abilityScores.setSave(4, true);
-                        } else if (classCode == Bard.CODE) {
-                            activity.allData.setResourceExtra(2, 12);
-                        } else if (classCode == Ranger.CODE) {
-                            if (archetypeCode == Ranger.Archetype.HUNTER) {
-                                FragmentManager supportFragmentManager22 = activity.getSupportFragmentManager();
-                                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog6 = new CreationWizardLevelingChoicesDialog();
-                                creationWizardLevelingChoicesDialog6.class_code = classCode;
-                                creationWizardLevelingChoicesDialog6.level_code = classLevel;
-                                creationWizardLevelingChoicesDialog6.show(supportFragmentManager22, "fragment_edit_name");
-                            }
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 17) {
-                        if (classCode == Fighter.CODE) {
-                            activity.allData.setResourceValue(5, 2);
-                            activity.allData.setResourceValue(6, 3);
-                        }
-                        if (classCode == Monk.CODE) {
-                            if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                                FragmentManager supportFragmentManager23 = activity.getSupportFragmentManager();
-                                CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog3 = new CreationWizardMonkDisciplinesDialog();
-                                creationWizardMonkDisciplinesDialog3.setLevel(classLevel);
-                                creationWizardMonkDisciplinesDialog3.show(supportFragmentManager23, "fragment_edit_name");
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
-                            }
-                        } else if (classCode == Sorcerer.CODE) {
-                            FragmentManager supportFragmentManager24 = activity.getSupportFragmentManager();
-                            CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog3 = new CreationWizardSorcererMetamagicDialog();
-                            creationWizardSorcererMetamagicDialog3.setLevel(classLevel);
-                            creationWizardSorcererMetamagicDialog3.show(supportFragmentManager24, "fragment_edit_name");
-                        }
-                    } else if (classLevel == 18) {
-                        if (classCode == Cleric.CODE) {
-                            activity.allData.setResourceValue(3, 3);
-                        } else if (classCode != Fighter.CODE && archetypeCode == 1) {
-                            activity.allData.setResourceExtra(7, 12);
-                        } else if (classCode == Monk.CODE) {
-                            activity.allData.speedMiscMod += 5;
-                            activity.allData.saveToDB |= 32;
-                        } else if (classCode == Warlock.CODE) {
-                            activity.characterWarlockInvocation(classLevel);
-                        }
-                    } else if (classLevel == 20) {
-                        onLevel20(activity, classCode);
-                    } else if (classLevel != 4) {
-                        activity.characterStatIncrease();
-                    }
-
-                    if (classCode == Rogue.CODE) {
-                        int i16 = (classLevel + 1) / 2;
-                        activity.allData.setOffenseResourceWithRemaining(2, 11, i16);
-                        activity.allData.setResourceExtra(11, 6);
-                        str5 = "Sneak Attack (" + i16 + "d6)\n";
-                        note4 = activity.allData.noteList.getNote(0);
-                        iIndexOf7 = note4.indexOf("Sneak Attack");
-                        if (iIndexOf7 > 0 && (iIndexOf8 = note4.indexOf("\n", iIndexOf7)) > 0) {
-                            activity.allData.noteList.setNote(0, note4.substring(0, iIndexOf7) + str5 + note4.substring(iIndexOf8 + 1));
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
                         }
                     } else if (classCode == Barbarian.CODE) {
-                        if (classLevel >= 17) {
-                            i12 = 6;
-                        } else if (classLevel >= 12) {
-                            i12 = 5;
-                        } else if (classLevel >= 6) {
-                            i12 = 4;
-                        } else if (classLevel >= 3) {
-                            i12 = 3;
-                        } else {
-                            i12 = 2;
+                        activity.allData.speedMiscMod += 10;
+                        activity.allData.saveToDB |= 32;
+                        if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
                         }
-                        activity.allData.setOffenseResourceWithRemaining(2, 1, i12);
-                        str4 = "Rage: " + i12;
-                        note3 = activity.allData.noteList.getNote(0);
-                        iIndexOf5 = note3.indexOf("Rages: ");
-                        if (iIndexOf5 > 0 && (iIndexOf6 = note3.indexOf("/day", iIndexOf5)) > 0) {
-                            activity.allData.noteList.setNote(0, note3.substring(0, iIndexOf5) + str4 + note3.substring(iIndexOf6));
+                    } else if (classCode == Bard.CODE) {
+                        activity.allData.setResourceExtra(2, 8);
+                    } else if (classCode == Druid.CODE) {
+                        int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+                        if (feature >= 0 && feature < 8) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 3);
                         }
+                    } else if (classCode == Monk.CODE) {
+                        if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
+                        }
+                        if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+                        }
+                    } else if (classCode == Ranger.CODE) {
+                        if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Bard.CODE) != Bard.Archetype.VALOR
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
+                        }
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 6) {
+                    if (classCode == Cleric.CODE) {
+                        activity.allData.setResourceValue(3, 2);
+                    } else if (classCode == Fighter.CODE) {
+                        activity.characterStatIncrease();
+                    } else if (classCode == Rogue.CODE) {
+                        FragmentManager supportFragmentManager9 = activity.getSupportFragmentManager();
+                        CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog = new CreationWizardRogueExpertiseDialog();
+                        creationWizardRogueExpertiseDialog.classNum = 2;
+                        creationWizardRogueExpertiseDialog.continue_wizard = false;
+                        creationWizardRogueExpertiseDialog.show(supportFragmentManager9, "fragment_edit_name");
+                    } else if (classCode == Wizard.CODE) {
+                        if (archetypeCode == Wizard.Archetype.NECROMANCY) {
+                            if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
+                                if (activity.allData.spellList.getSlotsUsed(3) > 24) {
+                                    activity.allData.spellList.removeSpell(3, activity.allData.spellList.getSlotsUsed(3) - 1);
+                                }
+                                activity.allData.spellList.addSpell(3, "Animate Dead");
+                            }
+                        } else if (archetypeCode == Wizard.Archetype.BLADESINGER &&
+                            activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Bard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != 1
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
+                                        !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
+                        }
+                    } else if (classCode == Barbarian.CODE) {
+                        if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
+                            FragmentManager supportFragmentManager10 = activity.getSupportFragmentManager();
+                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog2 = new CreationWizardLevelingChoicesDialog();
+                            creationWizardLevelingChoicesDialog2.class_code = classCode;
+                            creationWizardLevelingChoicesDialog2.level_code = classLevel;
+                            creationWizardLevelingChoicesDialog2.show(supportFragmentManager10, "fragment_edit_name");
+                        }
+                    } else if (classCode == Bard.CODE) {
+                        if (archetypeCode == Bard.Archetype.VALOR &&
+                            activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Paladin.CODE) < 5 &&
+                            activity.allData.classTracker.getClassLevel(Ranger.CODE) < 5 &&
+                            (
+                                (
+                                    activity.allData.classTracker.getClassLevel(Wizard.CODE) < 6 ||
+                                        activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
+                                ) && (
+                                    activity.allData.classTracker.getClassLevel(Warlock.CODE) < 5 ||
+                                        !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
+                                )
+                            )) {
+                            str = str + resources.getString(R.string.feature_extra_attack);
+                        }
+                    } else if (classCode == Monk.CODE) {
+                        activity.allData.speedMiscMod += 5;
+                        activity.allData.saveToDB |= 32;
+                        if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                            FragmentManager supportFragmentManager11 = activity.getSupportFragmentManager();
+                            CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog = new CreationWizardMonkDisciplinesDialog();
+                            creationWizardMonkDisciplinesDialog.setLevel(classLevel);
+                            creationWizardMonkDisciplinesDialog.show(supportFragmentManager11, "fragment_edit_name");
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        activity.allData.abilityScores.setAbilityToAllSaves(6);
+                    }
+                } else if (classLevel == 7) {
+                    if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
+                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
+                    } else if (classCode == Fighter.CODE) {
+                        if (archetypeCode == Fighter.Archetype.CHAMPION) {
+                            for (int i = 0; i < 4; i++) {
+                                activity.allData.skillInfo.setHalf(i, true);
+                                activity.allData.skillInfo.setRoundUp(i, true);
+                            }
+                        } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
+                            int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                            activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
+                            FragmentManager supportFragmentManager12 = activity.getSupportFragmentManager();
+                            CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
+                            creationWizardFighterManeuversDialog.setStartingVariables(classLevel, 0);
+                            creationWizardFighterManeuversDialog.show(supportFragmentManager12, "fragment_edit_name");
+                        } else if (archetypeCode == Fighter.Archetype.BANNERET) {
+                            if (!activity.allData.skillInfo.getSkill(17)) {
+                                activity.allData.skillInfo.setSkill(17, true);
+                            } else {
+                                activity.levelingChoiceSkillsDialog(1);
+                            }
+                            activity.allData.skillInfo.setDouble(17, true);
+                        }
+                    } else if (classCode == Druid.CODE) {
+                        int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+                        if (feature >= 0 && feature < 8) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 4);
+                        }
+                    } else if (classCode == Ranger.CODE) {
+                        if (archetypeCode == Ranger.Archetype.HUNTER) {
+                            FragmentManager supportFragmentManager13 = activity.getSupportFragmentManager();
+                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog3 = new CreationWizardLevelingChoicesDialog();
+                            creationWizardLevelingChoicesDialog3.class_code = classCode;
+                            creationWizardLevelingChoicesDialog3.level_code = classLevel;
+                            creationWizardLevelingChoicesDialog3.show(supportFragmentManager13, "fragment_edit_name");
+                        }
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 9) {
+                    if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
+                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+                    } else if (classCode == Fighter.CODE) {
+                        activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
+                    } else if (classCode == Druid.CODE) {
+                        int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+                        if (feature >= 0 && feature < 8) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+                        }
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 10) {
+                    if (classCode == Fighter.CODE) {
+                        if (archetypeCode == Fighter.Archetype.CHAMPION) {
+                            FragmentManager supportFragmentManager14 = activity.getSupportFragmentManager();
+                            CreationWizardFighterStyleDialog creationWizardFighterStyleDialog2 = new CreationWizardFighterStyleDialog();
+                            creationWizardFighterStyleDialog2.class_code = Fighter.CODE;
+                            creationWizardFighterStyleDialog2.continue_wizard = false;
+                            creationWizardFighterStyleDialog2.show(supportFragmentManager14, "fragment_edit_name");
+                        } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
+                            activity.allData.setResourceExtra(7, 10);
+                            FragmentManager supportFragmentManager15 = activity.getSupportFragmentManager();
+                            CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog2 = new CreationWizardFighterManeuversDialog();
+                            creationWizardFighterManeuversDialog2.setStartingVariables(classLevel, 0);
+                            creationWizardFighterManeuversDialog2.show(supportFragmentManager15, "fragment_edit_name");
+                        }
+                    } else if (classCode == Rogue.CODE) {
+                        activity.characterStatIncrease();
+                    } else if (classCode == Wizard.CODE) {
+                        if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
+                            if (activity.allData.spellList.getSlotsUsed(4) > 24) {
+                                activity.allData.spellList.removeSpell(4, activity.allData.spellList.getSlotsUsed(4) - 1);
+                            }
+                            activity.allData.spellList.addSpell(4, "Polymorph");
+                        }
+                    } else if (classCode == Bard.CODE) {
+                        activity.allData.setResourceExtra(2, 10);
+                        FragmentManager supportFragmentManager16 = activity.getSupportFragmentManager();
+                        CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog2 = new CreationWizardRogueExpertiseDialog();
+                        creationWizardRogueExpertiseDialog2.classNum = 5;
+                        creationWizardRogueExpertiseDialog2.continue_wizard = false;
+                        creationWizardRogueExpertiseDialog2.show(supportFragmentManager16, "fragment_edit_name");
+                    } else if (classCode == Monk.CODE) {
+                        activity.allData.speedMiscMod += 5;
+                        activity.allData.saveToDB |= 32;
+                    } else if (classCode == Sorcerer.CODE) {
+                        FragmentManager supportFragmentManager17 = activity.getSupportFragmentManager();
+                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog2 = new CreationWizardSorcererMetamagicDialog();
+                        creationWizardSorcererMetamagicDialog2.setLevel(classLevel);
+                        creationWizardSorcererMetamagicDialog2.show(supportFragmentManager17, "fragment_edit_name");
+                    }
+                } else if (classLevel == 11) {
+                    if (classCode == Monk.CODE) {
+                        if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                            FragmentManager supportFragmentManager18 = activity.getSupportFragmentManager();
+                            CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog2 = new CreationWizardMonkDisciplinesDialog();
+                            creationWizardMonkDisciplinesDialog2.setLevel(classLevel);
+                            creationWizardMonkDisciplinesDialog2.show(supportFragmentManager18, "fragment_edit_name");
+                        }
+                    } else if (classCode == Ranger.CODE && archetypeCode == Ranger.Archetype.HUNTER) {
+                        FragmentManager supportFragmentManager19 = activity.getSupportFragmentManager();
+                        CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog4 = new CreationWizardLevelingChoicesDialog();
+                        creationWizardLevelingChoicesDialog4.class_code = classCode;
+                        creationWizardLevelingChoicesDialog4.level_code = classLevel;
+                        creationWizardLevelingChoicesDialog4.show(supportFragmentManager19, "fragment_edit_name");
+                    }
+                } else if (classLevel == 12) {
+                    onLevel12(activity, classCode);
+                } else if (classLevel == 13) {
+                    onLevel13(activity, classCode, archetypeCode);
+                } else if (classLevel == 14) {
+                    if (classCode == Fighter.CODE) {
+                        activity.characterStatIncrease();
+                    } else if (classCode == Barbarian.CODE) {
+                        if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
+                            FragmentManager supportFragmentManager20 = activity.getSupportFragmentManager();
+                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog5 = new CreationWizardLevelingChoicesDialog();
+                            creationWizardLevelingChoicesDialog5.class_code = classCode;
+                            creationWizardLevelingChoicesDialog5.level_code = classLevel;
+                            creationWizardLevelingChoicesDialog5.show(supportFragmentManager20, "fragment_edit_name");
+                        }
+                    } else if (classCode == Monk.CODE) {
+                        activity.allData.speedMiscMod += 5;
+                        activity.allData.saveToDB |= 32;
+                        for (int i = 0; i < 6; i++) {
+                            activity.allData.abilityScores.setSave(i, true);
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        Character characterVar2 = activity.allData;
+                        characterVar2.setOffenseResourceWithRemaining(2, 9, characterVar2.abilityScores.getMod(5));
+                    }
+                } else if (classLevel == 15) {
+                    if (classCode == Fighter.CODE) {
+                        if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
+                            int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                            activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
+                            FragmentManager supportFragmentManager21 = activity.getSupportFragmentManager();
+                            CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog3 = new CreationWizardFighterManeuversDialog();
+                            creationWizardFighterManeuversDialog3.setStartingVariables(classLevel, 0);
+                            creationWizardFighterManeuversDialog3.show(supportFragmentManager21, "fragment_edit_name");
+                        }
+                    } else if (classCode == Rogue.CODE) {
+                        activity.allData.abilityScores.setSave(4, true);
+                    } else if (classCode == Bard.CODE) {
+                        activity.allData.setResourceExtra(2, 12);
+                    } else if (classCode == Ranger.CODE) {
+                        if (archetypeCode == Ranger.Archetype.HUNTER) {
+                            FragmentManager supportFragmentManager22 = activity.getSupportFragmentManager();
+                            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog6 = new CreationWizardLevelingChoicesDialog();
+                            creationWizardLevelingChoicesDialog6.class_code = classCode;
+                            creationWizardLevelingChoicesDialog6.level_code = classLevel;
+                            creationWizardLevelingChoicesDialog6.show(supportFragmentManager22, "fragment_edit_name");
+                        }
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 17) {
+                    if (classCode == Fighter.CODE) {
+                        activity.allData.setResourceValue(5, 2);
+                        activity.allData.setResourceValue(6, 3);
+                    }
+                    if (classCode == Monk.CODE) {
+                        if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                            FragmentManager supportFragmentManager23 = activity.getSupportFragmentManager();
+                            CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog3 = new CreationWizardMonkDisciplinesDialog();
+                            creationWizardMonkDisciplinesDialog3.setLevel(classLevel);
+                            creationWizardMonkDisciplinesDialog3.show(supportFragmentManager23, "fragment_edit_name");
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
+                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+                        }
+                    } else if (classCode == Sorcerer.CODE) {
+                        FragmentManager supportFragmentManager24 = activity.getSupportFragmentManager();
+                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog3 = new CreationWizardSorcererMetamagicDialog();
+                        creationWizardSorcererMetamagicDialog3.setLevel(classLevel);
+                        creationWizardSorcererMetamagicDialog3.show(supportFragmentManager24, "fragment_edit_name");
+                    }
+                } else if (classLevel == 18) {
+                    if (classCode == Cleric.CODE) {
+                        activity.allData.setResourceValue(3, 3);
+                    } else if (classCode != Fighter.CODE && archetypeCode == 1) {
+                        activity.allData.setResourceExtra(7, 12);
+                    } else if (classCode == Monk.CODE) {
+                        activity.allData.speedMiscMod += 5;
+                        activity.allData.saveToDB |= 32;
+                    } else if (classCode == Warlock.CODE) {
+                        activity.characterWarlockInvocation(classLevel);
+                    }
+                } else if (classLevel == 20) {
+                    onLevel20(activity, classCode);
+                } else if (classLevel != 4) {
+                    activity.characterStatIncrease();
+                }
+
+                if (classCode == Rogue.CODE) {
+                    int i16 = (classLevel + 1) / 2;
+                    activity.allData.setOffenseResourceWithRemaining(2, 11, i16);
+                    activity.allData.setResourceExtra(11, 6);
+                    str5 = "Sneak Attack (" + i16 + "d6)\n";
+                    note4 = activity.allData.noteList.getNote(0);
+                    iIndexOf7 = note4.indexOf("Sneak Attack");
+                    if (iIndexOf7 > 0 && (iIndexOf8 = note4.indexOf("\n", iIndexOf7)) > 0) {
+                        activity.allData.noteList.setNote(0, note4.substring(0, iIndexOf7) + str5 + note4.substring(iIndexOf8 + 1));
+                    }
+                } else if (classCode == Barbarian.CODE) {
+                    if (classLevel >= 17) {
+                        i12 = 6;
+                    } else if (classLevel >= 12) {
+                        i12 = 5;
+                    } else if (classLevel >= 6) {
+                        i12 = 4;
+                    } else if (classLevel >= 3) {
+                        i12 = 3;
                     } else {
-                        i10 = 6;
-                        if (classCode == Monk.CODE) {
-                            if (classLevel > 1) {
-                                activity.allData.setOffenseResourceWithRemaining(2, 8, classLevel);
+                        i12 = 2;
+                    }
+                    activity.allData.setOffenseResourceWithRemaining(2, 1, i12);
+                    str4 = "Rage: " + i12;
+                    note3 = activity.allData.noteList.getNote(0);
+                    iIndexOf5 = note3.indexOf("Rages: ");
+                    if (iIndexOf5 > 0 && (iIndexOf6 = note3.indexOf("/day", iIndexOf5)) > 0) {
+                        activity.allData.noteList.setNote(0, note3.substring(0, iIndexOf5) + str4 + note3.substring(iIndexOf6));
+                    }
+                } else {
+                    i10 = 6;
+                    if (classCode == Monk.CODE) {
+                        if (classLevel > 1) {
+                            activity.allData.setOffenseResourceWithRemaining(2, 8, classLevel);
+                        }
+                        if (classLevel >= 17) {
+                            i10 = 10;
+                        } else if (classLevel >= 11) {
+                            i10 = 8;
+                        } else if (classLevel < 5) {
+                            i10 = 4;
+                        }
+                        for (int i = 0; i < activity.allData.weaponList.weaponCount; i++) {
+                            if (activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("unarmed")) {
+                                activity.allData.weaponList.setWeaponDieSize(i, i10);
+                            } else if ((!activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("shortsword") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("handaxe") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("javelin") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("light hammer") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("mace") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("quarterstaff") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("sickle") || activity.allData.weaponList.getWeaponName(i).toLowerCase().contains("spear")) && activity.allData.weaponList.getWeaponDieSize(i) < i10) {
+                                activity.allData.weaponList.setWeaponDieSize(i, i10);
                             }
-                            if (classLevel >= 17) {
-                                i10 = 10;
-                            } else if (classLevel >= 11) {
-                                i10 = 8;
-                            } else if (classLevel < 5) {
-                                i10 = 4;
-                            }
-                            for (i11 = 0; i11 < activity.allData.weaponList.weaponCount; i11++) {
-                                if (activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("unarmed")) {
-                                    activity.allData.weaponList.setWeaponDieSize(i11, i10);
-                                } else if ((!activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("shortsword") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("handaxe") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("javelin") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("light hammer") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("mace") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("quarterstaff") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("sickle") || activity.allData.weaponList.getWeaponName(i11).toLowerCase().contains("spear")) && activity.allData.weaponList.getWeaponDieSize(i11) < i10) {
-                                    activity.allData.weaponList.setWeaponDieSize(i11, i10);
-                                }
-                            }
-                        } else if (classCode == Paladin.CODE) {
-                            int i17 = classLevel * 5;
-                            activity.allData.setOffenseResourceWithRemaining(2, 10, i17);
-                            str3 = "healing power (" + i17 + ")";
-                            note2 = activity.allData.noteList.getNote(0);
-                            iIndexOf3 = note2.indexOf("healing power (");
-                            if (iIndexOf3 > 0 && (iIndexOf4 = note2.indexOf(")", iIndexOf3)) > 0) {
-                                activity.allData.noteList.setNote(0, note2.substring(0, iIndexOf3) + str3 + note2.substring(iIndexOf4 + 1));
-                            }
-                        } else if (classCode == Sorcerer.CODE) {
-                            if (classLevel > 1) {
-                                activity.allData.setOffenseResourceWithRemaining(2, 12, classLevel);
-                            }
-                            if (classLevel > 2) {
-                                str2 = "You have a max of " + classLevel;
-                                note = activity.allData.noteList.getNote(0);
-                                iIndexOf = note.indexOf("You have a max of ");
-                                if (iIndexOf > 0 && (iIndexOf2 = note.indexOf("sorcery", iIndexOf)) > 0) {
-                                    activity.allData.noteList.setNote(0, note.substring(0, iIndexOf) + str2 + note.substring(iIndexOf2));
-                                }
+                        }
+                    } else if (classCode == Paladin.CODE) {
+                        int i17 = classLevel * 5;
+                        activity.allData.setOffenseResourceWithRemaining(2, 10, i17);
+                        str3 = "healing power (" + i17 + ")";
+                        note2 = activity.allData.noteList.getNote(0);
+                        iIndexOf3 = note2.indexOf("healing power (");
+                        if (iIndexOf3 > 0 && (iIndexOf4 = note2.indexOf(")", iIndexOf3)) > 0) {
+                            activity.allData.noteList.setNote(0, note2.substring(0, iIndexOf3) + str3 + note2.substring(iIndexOf4 + 1));
+                        }
+                    } else if (classCode == Sorcerer.CODE) {
+                        if (classLevel > 1) {
+                            activity.allData.setOffenseResourceWithRemaining(2, 12, classLevel);
+                        }
+                        if (classLevel > 2) {
+                            str2 = "You have a max of " + classLevel;
+                            note = activity.allData.noteList.getNote(0);
+                            iIndexOf = note.indexOf("You have a max of ");
+                            if (iIndexOf > 0 && (iIndexOf2 = note.indexOf("sorcery", iIndexOf)) > 0) {
+                                activity.allData.noteList.setNote(0, note.substring(0, iIndexOf) + str2 + note.substring(iIndexOf2));
                             }
                         }
                     }
-                    if (activity.allData.raceCode == 4) {
-                        activity.characterDragonbornUpdate();
-                    }
-                    activity.allData.maxHealth += i4 + activity.allData.abilityScores.getMod(2);
-                    io.github.arhor.dnd.companion.domain.Character characterVar3 = activity.allData;
-                    characterVar3.currentHealth = characterVar3.maxHealth;
-                    activity.allData.noteList.appendNote(0, str);
-                    activity.allData.noteList.setNote(7, levelString);
-                    activity.allData.noteList.setNote(16, levelString);
-                    activity.allData.saveToDB |= 66;
-                    if (classCode == Warlock.CODE && classLevel != 1 && classLevel != 2 && classLevel != 3 && classLevel != 5 && classLevel != 7 && classLevel != 9 && classLevel != 12 && classLevel != 15 && classLevel != 18) {
-                        activity.characterWarlockReplaceInvocation(classLevel);
-                    }
+                }
+                if (activity.allData.raceCode == 4) {
+                    activity.characterDragonbornUpdate();
+                }
+
+                activity.allData.maxHealth += i4 + activity.allData.abilityScores.getMod(2);
+                activity.allData.currentHealth = activity.allData.maxHealth;
+                activity.allData.noteList.appendNote(0, str);
+                activity.allData.noteList.setNote(7, levelString);
+                activity.allData.noteList.setNote(16, levelString);
+                activity.allData.saveToDB |= 66;
+
+                if (classCode == Warlock.CODE &&
+                    classLevel != 1 &&
+                    classLevel != 2 &&
+                    classLevel != 3 &&
+                    classLevel != 5 &&
+                    classLevel != 7 &&
+                    classLevel != 9 &&
+                    classLevel != 12 &&
+                    classLevel != 15 &&
+                    classLevel != 18) {
+
+                    activity.characterWarlockReplaceInvocation(classLevel);
                 }
                 activity.updateAllFragments();
             }
@@ -722,6 +720,7 @@ public final class CharacterLevelUpHandler {
                     .getLevelString(resources.getStringArray(R.array.class_names_array));
 
             i4 = 4;
+
             if (classCode == Sorcerer.CODE) {
                 i4++;
             }
@@ -742,29 +741,7 @@ public final class CharacterLevelUpHandler {
             }
             activity.setCasterLevel();
 
-            switch (classLevel) {
-                case 1  -> onLevel1(activity, classCode, levelUpNotes, resources);
-                case 2  -> onLevel2(activity, classCode);
-                case 3  -> onLevel3(activity, classCode);
-                case 4  -> onLevel4(activity);
-                case 5  -> onLevel5(activity, classCode, archetypeCode, levelUpNotes, resources);
-                case 6  -> onLevel6(activity, classCode, archetypeCode, levelUpNotes, resources);
-                case 7  -> onLevel7(activity, classCode, archetypeCode);
-                case 8  -> onLevel8(activity);
-                case 9  -> onLevel9(activity, classCode, archetypeCode);
-                case 10 -> onLevel10(activity, classCode, archetypeCode);
-                case 11 -> onLevel11(activity, classCode, archetypeCode);
-                case 12 -> onLevel12(activity, classCode);
-                case 13 -> onLevel13(activity, classCode, archetypeCode);
-                case 14 -> onLevel14(activity, classCode, archetypeCode);
-                case 15 -> onLevel15(activity, classCode, archetypeCode);
-                case 16 -> onLevel16(activity);
-                case 17 -> onLevel17(activity, classCode, archetypeCode);
-                case 18 -> onLevel18(activity, classCode);
-                case 19 -> onLevel19(activity);
-                case 20 -> onLevel20(activity, classCode);
-                default -> {}
-            }
+            dispatchLevelUp(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
 
             if (classCode == Rogue.CODE) {
                 int i18 = (classLevel + 1) / 2;
@@ -779,19 +756,20 @@ public final class CharacterLevelUpHandler {
                     activity.allData.noteList.setNote(0, note4.substring(0, iIndexOf7) + str5 + note4.substring(iIndexOf8 + 1));
                 }
             } else if (classCode == Barbarian.CODE) {
+                int rageCount;
                 if (classLevel >= 17) {
-                    i12 = 6;
+                    rageCount = 6;
                 } else if (classLevel >= 12) {
-                    i12 = 5;
+                    rageCount = 5;
                 } else if (classLevel >= 6) {
-                    i12 = 4;
+                    rageCount = 4;
                 } else if (classLevel >= 3) {
-                    i12 = 3;
+                    rageCount = 3;
                 } else {
-                    i12 = 2;
+                    rageCount = 2;
                 }
-                activity.allData.setOffenseResourceWithRemaining(2, 1, i12);
-                str4 = "Rage: " + i12;
+                activity.allData.setOffenseResourceWithRemaining(2, 1, rageCount);
+                str4 = "Rage: " + rageCount;
                 note3 = activity.allData.noteList.getNote(0);
                 iIndexOf5 = note3.indexOf("Rages: ");
                 if (iIndexOf5 > 0) {
@@ -851,18 +829,46 @@ public final class CharacterLevelUpHandler {
             if (activity.allData.raceCode == 4) {
                 activity.characterDragonbornUpdate();
             }
+
             activity.allData.maxHealth += i4 + activity.allData.abilityScores.getMod(2);
-            Character characterVar6 = activity.allData;
-            characterVar6.currentHealth = characterVar6.maxHealth;
+            activity.allData.currentHealth = activity.allData.maxHealth;
             activity.allData.noteList.appendNote(0, levelUpNotes.toString());
             activity.allData.noteList.setNote(7, characterLevelSummary);
             activity.allData.noteList.setNote(16, characterLevelSummary);
             activity.allData.saveToDB |= 66;
+
             if (classCode == Warlock.CODE) {
                 activity.characterWarlockReplaceInvocation(classLevel);
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static void dispatchLevelUp(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
+        switch (classLevel) {
+            case 1 -> onLevel1(activity, classCode, levelUpNotes, resources);
+            case 2 -> onLevel2(activity, classCode);
+            case 3 -> onLevel3(activity, classCode);
+            case 4 -> onLevel4(activity);
+            case 5 -> onLevel5(activity, classCode, archetypeCode, levelUpNotes, resources);
+            case 6 -> onLevel6(activity, classCode, archetypeCode, levelUpNotes, resources);
+            case 7 -> onLevel7(activity, classCode, archetypeCode);
+            case 8 -> onLevel8(activity);
+            case 9 -> onLevel9(activity, classCode, archetypeCode);
+            case 10 -> onLevel10(activity, classCode, archetypeCode);
+            case 11 -> onLevel11(activity, classCode, archetypeCode);
+            case 12 -> onLevel12(activity, classCode);
+            case 13 -> onLevel13(activity, classCode, archetypeCode);
+            case 14 -> onLevel14(activity, classCode, archetypeCode);
+            case 15 -> onLevel15(activity, classCode, archetypeCode);
+            case 16 -> onLevel16(activity);
+            case 17 -> onLevel17(activity, classCode, archetypeCode);
+            case 18 -> onLevel18(activity, classCode);
+            case 19 -> onLevel19(activity);
+            case 20 -> onLevel20(activity, classCode);
+            default -> {
+            }
+        }
     }
 
     private static void onLevel1(MainActivity activity, int classCode, StringBuilder levelUpNotes, Resources resources) {
