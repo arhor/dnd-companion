@@ -773,21 +773,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 17) {
                 onLevel17(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 18) {
-                if (classCode == Cleric.CODE) {
-                    activity.allData.setResourceValue(3, 3);
-                } else if (classCode != Fighter.CODE) {
-                    if (classCode == Monk.CODE) {
-                        activity.allData.speedMiscMod += 5;
-                        activity.allData.saveToDB |= 32;
-                    } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
-                    }
-                } else if (classCode == Monk.CODE) {
-                    activity.allData.speedMiscMod += 5;
-                    activity.allData.saveToDB |= 32;
-                } else if (classCode == Warlock.CODE) {
-                    activity.characterWarlockInvocation(classLevel);
-                }
+                onLevel18(activity, classCode, classLevel);
             } else if (classLevel == 20) {
                 if (classCode == Barbarian.CODE) {
                     activity.allData.abilityScores.setScore(0, activity.allData.abilityScores.getScore(0) + 4);
@@ -1347,6 +1333,21 @@ public final class CharacterLevelUpHandler {
 
             dialog.setLevel(classLevel);
             dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+        }
+    }
+
+    private static void onLevel18(MainActivity activity, int classCode, int classLevel) {
+        switch (classCode) {
+            case Cleric.CODE -> {
+                activity.allData.setResourceValue(3, 3);
+            }
+            case Monk.CODE -> {
+                activity.allData.speedMiscMod += 5;
+                activity.allData.saveToDB |= 32;
+            }
+            case Warlock.CODE -> {
+                activity.characterWarlockInvocation(classLevel);
+            }
         }
     }
 
