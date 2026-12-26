@@ -1102,41 +1102,44 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
-        int feature3;
-        if (classCode == Fighter.CODE) {
-            if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5) {
+        switch (classCode) {
+            case Fighter.CODE -> {
+                if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) >= 5) {
+                    return;
+                }
                 levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
             }
-        } else if (classCode == Barbarian.CODE) {
-            activity.allData.speedMiscMod += 10;
-            activity.allData.saveToDB |= 32;
-            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            case Barbarian.CODE -> {
+                activity.allData.speedMiscMod += 10;
+                activity.allData.saveToDB |= 32;
+
+                appendExtraAttackNote(activity, levelUpNotes, resources);
             }
-        } else if (classCode == Bard.CODE) {
-            activity.allData.setResourceExtra(2, 8);
-        } else if (classCode == Druid.CODE) {
-            feature3 = activity.allData.classTracker.getFeature(classCode, 0, 0);
-            if (feature3 >= 0) {
-                activity.addArchetypeSpellsToSpellbook(classCode, feature3, 3);
+            case Bard.CODE -> {
+                activity.allData.setResourceExtra(2, 8);
             }
-        } else if (classCode == Monk.CODE) {
-            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            case Druid.CODE -> {
+                int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
+                if (feature >= 0) {
+                    activity.addArchetypeSpellsToSpellbook(classCode, feature, 3);
+                }
             }
-        } else if (classCode == Paladin.CODE) {
-            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            case Monk.CODE -> {
+                appendExtraAttackNote(activity, levelUpNotes, resources);
             }
-            if (archetypeCode >= 0) {
-                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+            case Paladin.CODE -> {
+                appendExtraAttackNote(activity, levelUpNotes, resources);
+
+                if (archetypeCode >= 0) {
+                    activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+                }
             }
-        } else if (classCode == Ranger.CODE) {
-            if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            case Ranger.CODE -> {
+                appendExtraAttackNote(activity, levelUpNotes, resources);
             }
-        } else if (classCode == Warlock.CODE) {
-            activity.characterWarlockInvocation(classLevel);
+            case Warlock.CODE -> {
+                activity.characterWarlockInvocation(classLevel);
+            }
         }
     }
 
@@ -1366,6 +1369,13 @@ public final class CharacterLevelUpHandler {
                 activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
             }
         }
+    }
+
+    private static void appendExtraAttackNote(MainActivity activity, StringBuilder levelUpNotes, Resources resources) {
+        if (activity.allData.classTracker.getClassLevel(Fighter.CODE) >= 5) {
+            return;
+        }
+        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
     }
 
     private static int getSuperiorityDiceCountOnLevel7(MainActivity activity) {
