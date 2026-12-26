@@ -20,6 +20,11 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererM
 public final class CharacterLevelUpHandler {
     private static final String TAG = "CharacterLevelUpHandler";
 
+    private static final int FEAT_MARTIAL_ADEPT_CODE = 22;
+    private static final int RESOURCE_SUPERIORITY_DICE = 7;
+    private static final int LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_BASE = 5;
+    private static final int LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_WITH_MARTIAL_ADEPT = 6;
+
     private CharacterLevelUpHandler() {}
 
     public static void handleCharacterLevelUp(
@@ -418,12 +423,9 @@ public final class CharacterLevelUpHandler {
                                     activity.allData.skillInfo.setRoundUp(i8, true);
                                 }
                             } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                                if (activity.allData.featCode.contains(22)) {
-                                    i7 = 6;
-                                } else {
-                                    i7 = 5;
-                                }
-                                activity.allData.setResourceValue(7, i7);
+                                int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                                activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
                                 FragmentManager supportFragmentManager12 = activity.getSupportFragmentManager();
                                 CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
                                 creationWizardFighterManeuversDialog.setStartingVariables(classLevel, 0);
@@ -560,12 +562,9 @@ public final class CharacterLevelUpHandler {
                     } else if (classLevel == 15) {
                         if (classCode == Fighter.CODE) {
                             if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                                if (activity.allData.featCode.contains(22)) {
-                                    i5 = 7;
-                                } else {
-                                    i5 = 6;
-                                }
-                                activity.allData.setResourceValue(7, i5);
+                                int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                                activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
                                 FragmentManager supportFragmentManager21 = activity.getSupportFragmentManager();
                                 CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog3 = new CreationWizardFighterManeuversDialog();
                                 creationWizardFighterManeuversDialog3.setStartingVariables(classLevel, 0);
@@ -856,12 +855,9 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 15) {
                 if (classCode == Fighter.CODE) {
                     if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                        if (activity.allData.featCode.contains(22)) {
-                            i5 = 7;
-                        } else {
-                            i5 = 6;
-                        }
-                        activity.allData.setResourceValue(7, i5);
+                        int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                        activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
                         FragmentManager supportFragmentManager211 = activity.getSupportFragmentManager();
                         CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog7 = new CreationWizardFighterManeuversDialog();
                         creationWizardFighterManeuversDialog7.setStartingVariables(classLevel, 0);
@@ -1273,12 +1269,9 @@ public final class CharacterLevelUpHandler {
                     }
 
                     case Fighter.Archetype.BATTLE_MASTER -> {
-                        int i7 =
-                            activity.allData.featCode.contains(22)
-                                ? 6
-                                : 5;
+                        int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
 
-                        activity.allData.setResourceValue(7, i7);
+                        activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
 
                         CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
 
@@ -1318,6 +1311,12 @@ public final class CharacterLevelUpHandler {
                 activity.characterWarlockInvocation(classLevel);
             }
         }
+    }
+
+    private static int getSuperiorityDiceCountOnLevel7(MainActivity activity) {
+        return activity.allData.featCode.contains(FEAT_MARTIAL_ADEPT_CODE)
+            ? LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_WITH_MARTIAL_ADEPT
+            : LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_BASE;
     }
 
     private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
