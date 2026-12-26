@@ -771,27 +771,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 15) {
                 onLevel15(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 17) {
-                if (classCode == Fighter.CODE) {
-                    activity.allData.setResourceValue(5, 2);
-                    activity.allData.setResourceValue(6, 3);
-                }
-                if (classCode == Monk.CODE) {
-                    if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                        CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
-
-                        dialog.setLevel(classLevel);
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Paladin.CODE) {
-                    if (archetypeCode >= 0) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
-                    }
-                } else if (classCode == Sorcerer.CODE) {
-                    CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
-
-                    dialog.setLevel(classLevel);
-                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                }
+                onLevel17(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 18) {
                 if (classCode == Cleric.CODE) {
                     activity.allData.setResourceValue(3, 3);
@@ -1346,6 +1326,27 @@ public final class CharacterLevelUpHandler {
             case Warlock.CODE -> {
                 activity.characterWarlockInvocation(classLevel);
             }
+        }
+    }
+
+    private static void onLevel17(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        if (classCode == Fighter.CODE) {
+            activity.allData.setResourceValue(5, 2);
+            activity.allData.setResourceValue(6, 3);
+        } else if (classCode == Monk.CODE) {
+            if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
+
+                dialog.setLevel(classLevel);
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+        } else if (classCode == Paladin.CODE) {
+            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+        } else if (classCode == Sorcerer.CODE) {
+            CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
+
+            dialog.setLevel(classLevel);
+            dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
         }
     }
 
