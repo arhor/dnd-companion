@@ -531,7 +531,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classLevel == 13) {
                         if (classCode == Fighter.CODE) {
                             activity.allData.setResourceValue(6, 2);
-                        } else if (classCode == Paladin.CODE && archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
+                        } else if (classCode == Paladin.CODE && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
                             activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
                         }
                     } else if (classLevel == 14) {
