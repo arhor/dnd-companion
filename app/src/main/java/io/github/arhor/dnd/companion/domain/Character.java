@@ -576,24 +576,29 @@ public class Character {
         return resourceEntryWithDisplayCode != null && resourceEntryWithDisplayCode.typeCode == 0;
     }
 
-    public void setOffenseResourceWithRemaining(int i, int i2, int i3) {
-        if (i < 0 || i > 2) {
+    public void setOffenseResourceWithRemaining(int slotIdx, int resourceCode, int resourceAmount) {
+        if (slotIdx < 0 || slotIdx > 2) {
             return;
         }
-        String resourceNameByCode = getResourceNameByCode(i2);
-        if (resourceNameByCode.isEmpty()) {
+
+        String resourceName = getResourceNameByCode(resourceCode);
+
+        if (resourceName.isEmpty()) {
             return;
         }
-        if (!this.customData.hasResource(resourceNameByCode)) {
-            this.customData.addResource(resourceNameByCode);
+        if (!customData.hasResource(resourceName)) {
+            customData.addResource(resourceName);
         }
-        ResourceEntry resourceByName = this.customData.getResourceByName(getResourceNameByCode(i2));
-        if (resourceByName == null) {
+
+        ResourceEntry resource = customData.getResourceByName(resourceName);
+        if (resource == null) {
             return;
         }
-        resourceByName.max = i3;
-        resourceByName.current = i3;
-        this.customData.displayResourceWithCode(resourceNameByCode, i + 301);
+
+        resource.max = resourceAmount;
+        resource.current = resourceAmount;
+
+        customData.displayResourceWithCode(resourceName, slotIdx + 301);
     }
 
     public String getResourceNameByCode(int resourceCode) {
