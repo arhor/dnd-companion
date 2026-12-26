@@ -1049,69 +1049,11 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel3(MainActivity activity, int classCode, int classLevel) {
-        int i9;
-        if (classCode == Cleric.CODE) {
-            if (classCode >= Fighter.CODE) {
-                i9 = Druid.CODE;
-                if (classCode != i9) {
-                    if (classCode == Sorcerer.CODE) {
-                        FragmentManager supportFragmentManager30 = activity.getSupportFragmentManager();
-                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog4 = new CreationWizardSorcererMetamagicDialog();
-                        creationWizardSorcererMetamagicDialog4.setLevel(classLevel);
-                        creationWizardSorcererMetamagicDialog4.show(supportFragmentManager30, "fragment_edit_name");
-                    }
-                } else if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager31 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog5 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog5.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog5.show(supportFragmentManager31, "fragment_edit_name");
-                }
-            } else {
-                i9 = Druid.CODE;
-                if (classCode != i9) {
-                    if (classCode == Sorcerer.CODE) {
-                        FragmentManager supportFragmentManager32 = activity.getSupportFragmentManager();
-                        CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog6 = new CreationWizardSorcererMetamagicDialog();
-                        creationWizardSorcererMetamagicDialog6.setLevel(classLevel);
-                        creationWizardSorcererMetamagicDialog6.show(supportFragmentManager32, "fragment_edit_name");
-                    }
-                } else if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager33 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog7 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog7.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog7.show(supportFragmentManager33, "fragment_edit_name");
-                }
-            }
-        } else if (classCode >= Fighter.CODE) {
-            i9 = Druid.CODE;
-            if (classCode != i9) {
-                if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager34 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog8 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog8.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog8.show(supportFragmentManager34, "fragment_edit_name");
-                }
-            } else if (classCode == Sorcerer.CODE) {
-                FragmentManager supportFragmentManager35 = activity.getSupportFragmentManager();
-                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog9 = new CreationWizardSorcererMetamagicDialog();
-                creationWizardSorcererMetamagicDialog9.setLevel(classLevel);
-                creationWizardSorcererMetamagicDialog9.show(supportFragmentManager35, "fragment_edit_name");
-            }
-        } else {
-            i9 = Druid.CODE;
-            if (classCode != i9) {
-                if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager36 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog10 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog10.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog10.show(supportFragmentManager36, "fragment_edit_name");
-                }
-            } else if (classCode == Sorcerer.CODE) {
-                FragmentManager supportFragmentManager37 = activity.getSupportFragmentManager();
-                CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog11 = new CreationWizardSorcererMetamagicDialog();
-                creationWizardSorcererMetamagicDialog11.setLevel(classLevel);
-                creationWizardSorcererMetamagicDialog11.show(supportFragmentManager37, "fragment_edit_name");
-            }
+        if (classCode == Sorcerer.CODE) {
+            CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
+
+            dialog.setLevel(classLevel);
+            dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
         }
     }
 
