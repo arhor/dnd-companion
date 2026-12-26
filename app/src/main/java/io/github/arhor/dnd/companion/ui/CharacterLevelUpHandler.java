@@ -120,59 +120,7 @@ public final class CharacterLevelUpHandler {
                 activity.setCasterLevel();
 
                 if (classLevel == 1) {
-                    if (classCode == Cleric.CODE || classCode == Fighter.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-                        activity.characterWizardStartingFeatureSelections(classCode);
-                    } else if (classCode == Rogue.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-
-                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
-
-                        dialog.bonus = 1;
-                        dialog.exitCode = 5;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    } else if (classCode == Barbarian.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-
-                        if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
-                            levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_barbarian));
-                        }
-                    } else if (classCode == Bard.CODE) {
-                        int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
-
-                        activity.allData.setOffenseResourceWithRemaining(2, 2, chaMod);
-                        activity.allData.setResourceExtra(2, 6);
-                        activity.characterMulticlassProficiencies(classCode);
-
-                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
-
-                        dialog.bonus = 1;
-                        dialog.exitCode = 4;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    } else if (classCode == Druid.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-                    } else if (classCode == Monk.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-                        if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) > 0) {
-                            levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_monk));
-                        }
-                    } else if (classCode == Paladin.CODE) {
-                        activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
-                        activity.characterMulticlassProficiencies(classCode);
-                    } else if (classCode == Ranger.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-
-                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
-
-                        dialog.bonus = 1;
-                        dialog.exitCode = 6;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    } else if (classCode == Sorcerer.CODE) {
-                        activity.characterWizardStartingFeatureSelections(classCode);
-                    } else if (classCode == Warlock.CODE) {
-                        activity.characterMulticlassProficiencies(classCode);
-                        activity.characterWizardStartingFeatureSelections(classCode);
-                    }
+                    onLevel1__IN_ANALIZYS(activity, classCode, levelUpNote, resources);
                 } else if (classLevel == 2) {
                     if (classCode == Cleric.CODE) {
                         activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
@@ -818,6 +766,74 @@ public final class CharacterLevelUpHandler {
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static void onLevel1__IN_ANALIZYS(MainActivity activity, int classCode, StringBuilder levelUpNote, Resources resources) {
+        switch (classCode) {
+            case Cleric.CODE, Fighter.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+                activity.characterWizardStartingFeatureSelections(classCode);
+            }
+            case Rogue.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+
+                CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                dialog.bonus = 1;
+                dialog.exitCode = 5;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Barbarian.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+
+                if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
+                    levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_barbarian));
+                }
+            }
+            case Bard.CODE -> {
+                int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
+
+                activity.allData.setOffenseResourceWithRemaining(2, 2, chaMod);
+                activity.allData.setResourceExtra(2, 6);
+                activity.characterMulticlassProficiencies(classCode);
+
+                CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                dialog.bonus = 1;
+                dialog.exitCode = 4;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Druid.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+            }
+            case Monk.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+
+                if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) > 0) {
+                    levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_monk));
+                }
+            }
+            case Paladin.CODE -> {
+                activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
+                activity.characterMulticlassProficiencies(classCode);
+            }
+            case Ranger.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+
+                CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                dialog.bonus = 1;
+                dialog.exitCode = 6;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Sorcerer.CODE -> {
+                activity.characterWizardStartingFeatureSelections(classCode);
+            }
+            case Warlock.CODE -> {
+                activity.characterMulticlassProficiencies(classCode);
+                activity.characterWizardStartingFeatureSelections(classCode);
+            }
+        }
     }
 
     private static String getLevelString(MainActivity activity, Resources resources) {
