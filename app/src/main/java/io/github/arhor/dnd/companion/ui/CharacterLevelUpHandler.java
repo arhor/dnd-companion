@@ -56,7 +56,6 @@ public final class CharacterLevelUpHandler {
         int iIndexOf8;
         int i13;
 
-        String[] stringArray = new String[20];
         String[] archetypeFeatures = new String[20];
         Resources resources = activity.getResources();
         try {
@@ -83,6 +82,7 @@ public final class CharacterLevelUpHandler {
             } else if (classCode == Sorcerer.CODE) {
                 archetypeFeatures = getSorcererFeatures(archetypeCode, resources, archetypeFeatures);
             } else {
+                String[] stringArray = new String[20];
                 if (classCode == Warlock.CODE) {
                     stringArray = resources.getStringArray(R.array.warlock_features_array);
                     archetypeFeatures = getWarlockFeatures(archetypeCode, resources, archetypeFeatures);
