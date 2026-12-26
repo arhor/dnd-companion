@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentManager;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
+import io.github.arhor.dnd.companion.domain.CharacterStats;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArchetypeDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterManeuversDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterStyleDialog;
@@ -611,10 +612,7 @@ public final class CharacterLevelUpHandler {
                             activity.characterWarlockInvocation(classLevel);
                         }
                     } else if (classLevel == 20) {
-                        if (classCode == Barbarian.CODE) {
-                            activity.allData.abilityScores.setScore(0, activity.allData.abilityScores.getScore(0) + 4);
-                            activity.allData.abilityScores.setScore(2, activity.allData.abilityScores.getScore(2) + 4);
-                        }
+                        onLevel20(activity, classCode);
                     } else if (classLevel != 4) {
                         activity.characterStatIncrease();
                     }
@@ -775,10 +773,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 18) {
                 onLevel18(activity, classCode, classLevel);
             } else if (classLevel == 20) {
-                if (classCode == Barbarian.CODE) {
-                    activity.allData.abilityScores.setScore(0, activity.allData.abilityScores.getScore(0) + 4);
-                    activity.allData.abilityScores.setScore(2, activity.allData.abilityScores.getScore(2) + 4);
-                }
+                onLevel20(activity, classCode);
             } else if (classLevel != 4) {
                 activity.characterStatIncrease();
             } else {
@@ -1348,6 +1343,18 @@ public final class CharacterLevelUpHandler {
             case Warlock.CODE -> {
                 activity.characterWarlockInvocation(classLevel);
             }
+        }
+    }
+
+    private static void onLevel20(MainActivity activity, int classCode) {
+        if (classCode == Barbarian.CODE) {
+            CharacterStats currAbilityScores = activity.allData.abilityScores;
+
+            int currStr = currAbilityScores.getScore(Ability.STR);
+            int currCon = currAbilityScores.getScore(Ability.CON);
+
+            currAbilityScores.setScore(Ability.STR, currStr + 4);
+            currAbilityScores.setScore(Ability.CON, currCon + 4);
         }
     }
 
