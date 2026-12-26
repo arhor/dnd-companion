@@ -748,6 +748,8 @@ public final class CharacterLevelUpHandler {
                 onLevel2(activity, classCode);
             } else if (classLevel == 3) {
                 onLevel3(activity, classCode, classLevel);
+            } else if (classLevel == 4) {
+                onLevel4(activity);
             } else if (classLevel == 5) {
                 onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
             } else if (classLevel == 6) {
@@ -774,11 +776,10 @@ public final class CharacterLevelUpHandler {
                 onLevel18(activity, classCode, classLevel);
             } else if (classLevel == 20) {
                 onLevel20(activity, classCode);
-            } else if (classLevel != 4) {
-                activity.characterStatIncrease();
             } else {
                 activity.characterStatIncrease();
             }
+
             if (classCode == Rogue.CODE) {
                 int i18 = (classLevel + 1) / 2;
                 activity.allData.setOffenseResourceWithRemaining(2, 11, i18);
@@ -973,6 +974,10 @@ public final class CharacterLevelUpHandler {
             dialog.setLevel(classLevel);
             dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
         }
+    }
+
+    private static void onLevel4(MainActivity activity) {
+        activity.characterStatIncrease();
     }
 
     private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
