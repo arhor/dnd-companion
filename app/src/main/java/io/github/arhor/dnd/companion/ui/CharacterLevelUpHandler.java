@@ -1141,50 +1141,64 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel6(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
-        if (classCode == Cleric.CODE) {
-            activity.allData.setResourceValue(3, 2);
-        } else if (classCode == Fighter.CODE) {
-            activity.characterStatIncrease();
-        } else if (classCode == Rogue.CODE) {
-            FragmentManager supportFragmentManager38 = activity.getSupportFragmentManager();
-            CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog3 = new CreationWizardRogueExpertiseDialog();
-            creationWizardRogueExpertiseDialog3.classNum = 2;
-            creationWizardRogueExpertiseDialog3.continue_wizard = false;
-            creationWizardRogueExpertiseDialog3.show(supportFragmentManager38, "fragment_edit_name");
-        } else if (classCode == Wizard.CODE) {
-            if (archetypeCode == Wizard.Archetype.NECROMANCY) {
-                if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
-                    if (activity.allData.spellList.getSlotsUsed(3) > 24) {
-                        activity.allData.spellList.removeSpell(3, activity.allData.spellList.getSlotsUsed(3) - 1);
+        switch (classCode) {
+            case Cleric.CODE -> {
+                activity.allData.setResourceValue(3, 2);
+            }
+            case Fighter.CODE -> {
+                activity.characterStatIncrease();
+            }
+            case Rogue.CODE -> {
+                CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
+
+                dialog.classNum = 2;
+                dialog.continue_wizard = false;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Wizard.CODE -> {
+                switch (archetypeCode) {
+                    case Wizard.Archetype.NECROMANCY -> {
+                        if (!activity.allData.spellList.containsSpell(3, "Animate Dead")) {
+                            int slotsUsed = activity.allData.spellList.getSlotsUsed(3);
+                            if (slotsUsed > 24) {
+                                activity.allData.spellList.removeSpell(3, slotsUsed - 1);
+                            }
+                            activity.allData.spellList.addSpell(3, "Animate Dead");
+                        }
                     }
-                    activity.allData.spellList.addSpell(3, "Animate Dead");
+                    case Wizard.Archetype.BLADESINGER -> {
+                        levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+                    }
                 }
-            } else if (archetypeCode == Wizard.Archetype.BLADESINGER) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
             }
-        } else if (classCode == Barbarian.CODE) {
-            if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
-                FragmentManager supportFragmentManager110 = activity.getSupportFragmentManager();
-                CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog7 = new CreationWizardLevelingChoicesDialog();
-                creationWizardLevelingChoicesDialog7.class_code = classCode;
-                creationWizardLevelingChoicesDialog7.level_code = classLevel;
-                creationWizardLevelingChoicesDialog7.show(supportFragmentManager110, "fragment_edit_name");
+            case Barbarian.CODE -> {
+                if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
+                    CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                    dialog.class_code = classCode;
+                    dialog.level_code = classLevel;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
             }
-        } else if (classCode == Bard.CODE) {
-            if (archetypeCode == Bard.Archetype.VALOR) {
-                levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+            case Bard.CODE -> {
+                if (archetypeCode == Bard.Archetype.VALOR) {
+                    levelUpNotes.append(resources.getString(R.string.feature_extra_attack));
+                }
             }
-        } else if (classCode == Monk.CODE) {
-            activity.allData.speedMiscMod += 5;
-            activity.allData.saveToDB |= 32;
-            if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                FragmentManager supportFragmentManager111 = activity.getSupportFragmentManager();
-                CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog4 = new CreationWizardMonkDisciplinesDialog();
-                creationWizardMonkDisciplinesDialog4.setLevel(classLevel);
-                creationWizardMonkDisciplinesDialog4.show(supportFragmentManager111, "fragment_edit_name");
+            case Monk.CODE -> {
+                activity.allData.speedMiscMod += 5;
+                activity.allData.saveToDB |= 32;
+
+                if (archetypeCode == Monk.Archetype.ELEMENTS) {
+                    CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
+
+                    dialog.setLevel(classLevel);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
             }
-        } else if (classCode == Paladin.CODE) {
-            activity.allData.abilityScores.setAbilityToAllSaves(6);
+            case Paladin.CODE -> {
+                activity.allData.abilityScores.setAbilityToAllSaves(6);
+            }
         }
     }
 
