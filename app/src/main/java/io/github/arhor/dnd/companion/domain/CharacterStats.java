@@ -10,9 +10,9 @@ public class CharacterStats {
     int[] scores;
     char separator;
 
-    public CharacterStats(int i, int i2, int i3, int i4, int i5, int i6) {
+    public CharacterStats(int str, int dex, int con, int intel, int wis, int cha) {
         this.separator = (char) 8864;
-        this.scores = new int[]{i, i2, i3, i4, i5, i6};
+        this.scores = new int[]{str, dex, con, intel, wis, cha};
         this.saves = new boolean[]{false, false, false, false, false, false};
         this.save_bonus = new int[]{0, 0, 0, 0, 0, 0};
         this.abilityToAllSaves = 0;
@@ -27,11 +27,11 @@ public class CharacterStats {
                 this.saves = new boolean[6];
                 this.save_bonus = new int[6];
                 for (int i = 0; i < 6; i++) {
-                    this.scores[i] = safeParseInt((String) arrayList.get(i));
-                    this.saves[i] = fullParseBoolean((String) arrayList.get(i + 6));
-                    this.save_bonus[i] = safeParseInt((String) arrayList.get(i + 12));
+                    this.scores[i] = safeParseInt(arrayList.get(i));
+                    this.saves[i] = fullParseBoolean(arrayList.get(i + 6));
+                    this.save_bonus[i] = safeParseInt(arrayList.get(i + 12));
                 }
-                this.abilityToAllSaves = safeParseInt((String) arrayList.get(18));
+                this.abilityToAllSaves = safeParseInt(arrayList.get(18));
                 return;
             }
         }
@@ -62,43 +62,37 @@ public class CharacterStats {
         return this.scores[i];
     }
 
-    public boolean setScore(int i, int i2) {
+    public void setScore(int i, int i2) {
         if (i < 0 || i > 5) {
-            return false;
+            return;
         }
         this.scores[i] = i2;
-        return true;
     }
 
-    public boolean increaseScore(int i, int i2, int i3) {
-        if (i < 0 || i > 5) {
-            return false;
+    public void increaseScore(int abilityCode, int scoreIncrease, int scoreCap) {
+        if (abilityCode < 0 || abilityCode > 5) {
+            return;
         }
-        int[] iArr = this.scores;
-        int i4 = iArr[i];
-        if (i4 < i3) {
-            int i5 = i4 + i2;
-            iArr[i] = i5;
-            if (i5 > i3) {
-                iArr[i] = i3;
-            }
+        int[] currentScores = scores;
+        int currScore = currentScores[abilityCode];
+        if (currScore < scoreCap) {
+            int nextScore = currScore + scoreIncrease;
+            currentScores[abilityCode] = Math.min(nextScore, scoreCap);
         }
-        return true;
     }
 
-    public boolean setAllScores(int[] iArr) {
-        if (iArr.length != 6) {
-            return false;
+    public void setAllScores(int[] scores) {
+        if (scores.length != 6) {
+            return;
         }
-        this.scores = iArr;
-        return true;
+        this.scores = scores;
     }
 
-    public int getMod(int i) {
-        if (i < 0 || i > 5) {
+    public int getMod(final int abilityCode) {
+        if (abilityCode < 0 || abilityCode > 5) {
             return 0;
         }
-        return (this.scores[i] / 2) - 5;
+        return (scores[abilityCode] / 2) - 5;
     }
 
     public int[] getAllMods() {
