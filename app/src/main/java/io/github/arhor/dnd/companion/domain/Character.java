@@ -596,44 +596,22 @@ public class Character {
         this.customData.displayResourceWithCode(resourceNameByCode, i + 301);
     }
 
-    public String getResourceNameByCode(int i) {
-        if (i == 1) {
-            return "Rage";
-        }
-        if (i == 2) {
-            return "Inspiration";
-        }
-        if (i == 3) {
-            return "Channel Divinity";
-        }
-        if (i == 4) {
-            return "Wild Shape";
-        }
-        if (i == 5) {
-            return "Action Surge";
-        }
-        if (i == 6) {
-            return "Indomitable";
-        }
-        if (i == 7) {
-            return "Superiority Dice";
-        }
-        if (i == 8) {
-            return "Ki Points";
-        }
-        if (i == 9) {
-            return "Cleansing Touch";
-        }
-        if (i == 10) {
-            return "Lay on Hands";
-        }
-        if (i == 11) {
-            return "Sneak Attack";
-        }
-        if (i == 12) {
-            return "Sorcery Points";
-        }
-        return "";
+    public String getResourceNameByCode(int resourceCode) {
+        return switch (resourceCode) {
+            case 1 -> "Rage";
+            case 2 -> "Inspiration";
+            case 3 -> "Channel Divinity";
+            case 4 -> "Wild Shape";
+            case 5 -> "Action Surge";
+            case 6 -> "Indomitable";
+            case 7 -> "Superiority Dice";
+            case 8 -> "Ki Points";
+            case 9 -> "Cleansing Touch";
+            case 10 -> "Lay on Hands";
+            case 11 -> "Sneak Attack";
+            case 12 -> "Sorcery Points";
+            default -> "";
+        };
     }
 
     public List<String> getListOfResourcesToDisplay() {
