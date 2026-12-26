@@ -1,12 +1,21 @@
 package io.github.arhor.dnd.companion.ui
 
-object Ability {
+object Ability : Iterable<Int> {
     const val STR = 0
     const val DEX = 1
     const val CON = 2
     const val INT = 3
     const val WIS = 4
     const val CHA = 5
+
+    override fun iterator(): Iterator<Int> = iterator {
+        yield(STR)
+        yield(DEX)
+        yield(CON)
+        yield(INT)
+        yield(WIS)
+        yield(CHA)
+    }
 }
 
 object Cleric {

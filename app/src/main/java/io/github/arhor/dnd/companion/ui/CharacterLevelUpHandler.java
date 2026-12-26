@@ -767,25 +767,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 13) {
                 onLevel13(activity, classCode, archetypeCode);
             } else if (classLevel == 14) {
-                if (classCode == Fighter.CODE) {
-                    activity.characterStatIncrease();
-                } else if (classCode == Barbarian.CODE) {
-                    if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
-                        CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
-
-                        dialog.class_code = classCode;
-                        dialog.level_code = classLevel;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Monk.CODE) {
-                    activity.allData.speedMiscMod += 5;
-                    activity.allData.saveToDB |= 32;
-                    for (int save = 0; save < 6; save++)
-                        activity.allData.abilityScores.setSave(save, true);
-                } else if (classCode == Paladin.CODE) {
-                    io.github.arhor.dnd.companion.domain.Character characterVar5 = activity.allData;
-                    characterVar5.setOffenseResourceWithRemaining(2, 9, characterVar5.abilityScores.getMod(5));
-                }
+                onLevel14(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 15) {
                 if (classCode == Fighter.CODE) {
                     if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
@@ -982,9 +964,9 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Bard.CODE -> {
-                int abilityMod = activity.allData.abilityScores.getMod(Ability.CHA);
+                int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
 
-                activity.allData.setOffenseResourceWithRemaining(2, 2, abilityMod);
+                activity.allData.setOffenseResourceWithRemaining(2, 2, chaMod);
                 activity.allData.setResourceExtra(2, 6);
                 activity.characterMulticlassProficiencies(classCode);
 
@@ -1323,6 +1305,36 @@ public final class CharacterLevelUpHandler {
             }
             case Paladin.CODE -> {
                 activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
+            }
+        }
+    }
+
+    private static void onLevel14(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        switch (classCode) {
+            case Fighter.CODE -> {
+                activity.characterStatIncrease();
+            }
+            case Barbarian.CODE -> {
+                if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
+                    CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                    dialog.class_code = classCode;
+                    dialog.level_code = classLevel;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
+            }
+            case Monk.CODE -> {
+                activity.allData.speedMiscMod += 5;
+                activity.allData.saveToDB |= 32;
+
+                for (var ability : Ability.INSTANCE) {
+                    activity.allData.abilityScores.setSave(ability, true);
+                }
+            }
+            case Paladin.CODE -> {
+                int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
+
+                activity.allData.setOffenseResourceWithRemaining(2, 9, chaMod);
             }
         }
     }
