@@ -1046,47 +1046,48 @@ public class MainActivity extends AppCompatActivity {
         characterWizardStartingFeatureSelections(this.allData.classTracker.getClass(0));
     }
 
-    public void characterWizardStartingFeatureSelections(int i) {
-        boolean z = i == this.allData.classTracker.getClass(0);
-        if (i == 0) {
-            FragmentManager supportFragmentManager = getSupportFragmentManager();
-            CreationWizardClericDomainDialog creationWizardClericDomainDialog = new CreationWizardClericDomainDialog();
-            creationWizardClericDomainDialog.continue_wizard = z;
-            creationWizardClericDomainDialog.show(supportFragmentManager, "fragment_edit_name");
-            return;
-        }
-        if (i == 1) {
-            FragmentManager supportFragmentManager2 = getSupportFragmentManager();
-            CreationWizardFighterStyleDialog creationWizardFighterStyleDialog = new CreationWizardFighterStyleDialog();
-            creationWizardFighterStyleDialog.class_code = 1;
-            creationWizardFighterStyleDialog.continue_wizard = z;
-            creationWizardFighterStyleDialog.show(supportFragmentManager2, "fragment_edit_name");
-            return;
-        }
-        if (i == 2) {
-            FragmentManager supportFragmentManager3 = getSupportFragmentManager();
-            CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog = new CreationWizardRogueExpertiseDialog();
-            creationWizardRogueExpertiseDialog.classNum = 2;
-            creationWizardRogueExpertiseDialog.continue_wizard = z;
-            creationWizardRogueExpertiseDialog.show(supportFragmentManager3, "fragment_edit_name");
-            return;
-        }
-        if (i == 10) {
-            FragmentManager supportFragmentManager4 = getSupportFragmentManager();
-            CreationWizardSorcererOriginDialog creationWizardSorcererOriginDialog = new CreationWizardSorcererOriginDialog();
-            creationWizardSorcererOriginDialog.continue_wizard = z;
-            creationWizardSorcererOriginDialog.show(supportFragmentManager4, "fragment_edit_name");
-            return;
-        }
-        if (i != 11) {
-            if (z) {
-                characterWizardVariantHumanCheck();
+    public void characterWizardStartingFeatureSelections(final int classCode) {
+        int characterClass = allData.classTracker.getClass(0);
+        boolean isSelected = classCode == characterClass;
+
+        switch (classCode) {
+            case Cleric.CODE -> {
+                CreationWizardClericDomainDialog dialog = new CreationWizardClericDomainDialog();
+
+                dialog.continue_wizard = isSelected;
+                dialog.show(getSupportFragmentManager(), "fragment_edit_name");
             }
-        } else {
-            FragmentManager supportFragmentManager5 = getSupportFragmentManager();
-            CreationWizardWarlockPatronDialog creationWizardWarlockPatronDialog = new CreationWizardWarlockPatronDialog();
-            creationWizardWarlockPatronDialog.continue_wizard = z;
-            creationWizardWarlockPatronDialog.show(supportFragmentManager5, "fragment_edit_name");
+            case Fighter.CODE -> {
+                CreationWizardFighterStyleDialog dialog = new CreationWizardFighterStyleDialog();
+
+                dialog.class_code = 1;
+                dialog.continue_wizard = isSelected;
+                dialog.show(getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Rogue.CODE -> {
+                CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
+
+                dialog.classNum = 2;
+                dialog.continue_wizard = isSelected;
+                dialog.show(getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Sorcerer.CODE -> {
+                CreationWizardSorcererOriginDialog dialog = new CreationWizardSorcererOriginDialog();
+
+                dialog.continue_wizard = isSelected;
+                dialog.show(getSupportFragmentManager(), "fragment_edit_name");
+            }
+            case Warlock.CODE -> {
+                CreationWizardWarlockPatronDialog dialog = new CreationWizardWarlockPatronDialog();
+
+                dialog.continue_wizard = isSelected;
+                dialog.show(getSupportFragmentManager(), "fragment_edit_name");
+            }
+            default -> {
+                if (isSelected) {
+                    characterWizardVariantHumanCheck();
+                }
+            }
         }
     }
 
