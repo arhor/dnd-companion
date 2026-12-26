@@ -1202,7 +1202,6 @@ public final class CharacterLevelUpHandler {
                             activity.allData.skillInfo.setRoundUp(skill, true);
                         }
                     }
-
                     case Fighter.Archetype.BATTLE_MASTER -> {
                         int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
 
@@ -1213,7 +1212,6 @@ public final class CharacterLevelUpHandler {
                         dialog.setStartingVariables(classLevel, 0);
                         dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
-
                     case Fighter.Archetype.BANNERET -> {
                         if (activity.allData.skillInfo.getSkill(17)) {
                             activity.levelingChoiceSkillsDialog(1);
@@ -1224,14 +1222,12 @@ public final class CharacterLevelUpHandler {
                     }
                 }
             }
-
             case Druid.CODE -> {
                 int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                 if (feature >= 0) {
                     activity.addArchetypeSpellsToSpellbook(classCode, feature, 4);
                 }
             }
-
             case Ranger.CODE -> {
                 if (archetypeCode == Ranger.Archetype.HUNTER) {
                     CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
@@ -1241,7 +1237,6 @@ public final class CharacterLevelUpHandler {
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
-
             case Warlock.CODE -> {
                 activity.characterWarlockInvocation(classLevel);
             }
@@ -1288,11 +1283,9 @@ public final class CharacterLevelUpHandler {
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
-
             case Rogue.CODE -> {
                 activity.characterStatIncrease();
             }
-
             case Wizard.CODE -> {
                 if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
                     if (activity.allData.spellList.getSlotsUsed(4) > 24) {
@@ -1301,7 +1294,6 @@ public final class CharacterLevelUpHandler {
                     activity.allData.spellList.addSpell(4, "Polymorph");
                 }
             }
-
             case Bard.CODE -> {
                 activity.allData.setResourceExtra(2, 10);
                 CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
@@ -1310,12 +1302,10 @@ public final class CharacterLevelUpHandler {
                 dialog.continue_wizard = false;
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
-
             case Monk.CODE -> {
                 activity.allData.speedMiscMod += 5;
                 activity.allData.saveToDB |= 32;
             }
-
             case Sorcerer.CODE -> {
                 CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
@@ -1335,7 +1325,6 @@ public final class CharacterLevelUpHandler {
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
-
             case Ranger.CODE -> {
                 CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
