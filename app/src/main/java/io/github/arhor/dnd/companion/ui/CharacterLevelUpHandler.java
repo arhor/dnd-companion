@@ -90,17 +90,10 @@ public final class CharacterLevelUpHandler {
                 if (archetypeCode < 0) {
                     archetypeFeatures = null;
                 }
-                String levelString = activity.allData.classTracker.getLevelString(resources.getStringArray(R.array.class_names_array));
-                if (classCode != Wizard.CODE) {
-                    i4 = 4;
-                } else if (classCode == Fighter.CODE || classCode == Paladin.CODE || classCode == Ranger.CODE) {
-                    i4 = 6;
-                } else {
-                    i4 = classCode == Barbarian.CODE ? 7 : 5;
-                }
-                if (classCode == Sorcerer.CODE && archetypeCode == Sorcerer.Archetype.DRACONIC) {
-                    i4++;
-                }
+
+                String levelString = getLevelString(activity, resources);
+
+                i4 = 4;
                 if (activity.allData.raceCode == 0 && activity.allData.subraceCode == 0) {
                     i4++;
                 }
@@ -123,7 +116,9 @@ public final class CharacterLevelUpHandler {
                         str = str + archetypeFeatures[i13];
                     }
                 }
+
                 activity.setCasterLevel();
+
                 if (classLevel == 1) {
                     if (classCode == Cleric.CODE || classCode == Fighter.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
@@ -705,11 +700,7 @@ public final class CharacterLevelUpHandler {
         }
 
         if (levelUpSucceeded) {
-            String characterLevelSummary =
-                activity
-                    .allData
-                    .classTracker
-                    .getLevelString(resources.getStringArray(R.array.class_names_array));
+            String characterLevelSummary = getLevelString(activity, resources);
 
             i4 = 4;
 
@@ -722,7 +713,6 @@ public final class CharacterLevelUpHandler {
             if (activity.allData.featCode.contains(39)) {
                 i4 += 2;
             }
-
 
             StringBuilder levelUpNotes = new StringBuilder();
             if (archetypeFeatures != null) {
@@ -823,6 +813,13 @@ public final class CharacterLevelUpHandler {
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static String getLevelString(MainActivity activity, Resources resources) {
+        return activity
+            .allData
+            .classTracker
+            .getLevelString(resources.getStringArray(R.array.class_names_array));
     }
 
     private static int getRageCount(final int classLevel) {
