@@ -768,17 +768,18 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 10) {
                 if (classCode == Fighter.CODE) {
                     if (archetypeCode == Fighter.Archetype.CHAMPION) {
-                        FragmentManager supportFragmentManager116 = activity.getSupportFragmentManager();
-                        CreationWizardFighterStyleDialog creationWizardFighterStyleDialog3 = new CreationWizardFighterStyleDialog();
-                        creationWizardFighterStyleDialog3.class_code = Fighter.CODE;
-                        creationWizardFighterStyleDialog3.continue_wizard = false;
-                        creationWizardFighterStyleDialog3.show(supportFragmentManager116, "fragment_edit_name");
+                        CreationWizardFighterStyleDialog dialog = new CreationWizardFighterStyleDialog();
+
+                        dialog.class_code = Fighter.CODE;
+                        dialog.continue_wizard = false;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
                         activity.allData.setResourceExtra(7, 10);
-                        FragmentManager supportFragmentManager117 = activity.getSupportFragmentManager();
-                        CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog6 = new CreationWizardFighterManeuversDialog();
-                        creationWizardFighterManeuversDialog6.setStartingVariables(classLevel, 0);
-                        creationWizardFighterManeuversDialog6.show(supportFragmentManager117, "fragment_edit_name");
+
+                        CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
+
+                        dialog.setStartingVariables(classLevel, 0);
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Rogue.CODE) {
                     activity.characterStatIncrease();
@@ -791,34 +792,34 @@ public final class CharacterLevelUpHandler {
                     }
                 } else if (classCode == Bard.CODE) {
                     activity.allData.setResourceExtra(2, 10);
-                    FragmentManager supportFragmentManager118 = activity.getSupportFragmentManager();
-                    CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog4 = new CreationWizardRogueExpertiseDialog();
-                    creationWizardRogueExpertiseDialog4.classNum = 5;
-                    creationWizardRogueExpertiseDialog4.continue_wizard = false;
-                    creationWizardRogueExpertiseDialog4.show(supportFragmentManager118, "fragment_edit_name");
+                    CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
+
+                    dialog.classNum = 5;
+                    dialog.continue_wizard = false;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 } else if (classCode == Monk.CODE) {
                     activity.allData.speedMiscMod += 5;
                     activity.allData.saveToDB |= 32;
                 } else if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager119 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog12 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog12.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog12.show(supportFragmentManager119, "fragment_edit_name");
+                    CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
+
+                    dialog.setLevel(classLevel);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             } else if (classLevel == 11) {
                 if (classCode == Monk.CODE) {
                     if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                        FragmentManager supportFragmentManager120 = activity.getSupportFragmentManager();
-                        CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog5 = new CreationWizardMonkDisciplinesDialog();
-                        creationWizardMonkDisciplinesDialog5.setLevel(classLevel);
-                        creationWizardMonkDisciplinesDialog5.show(supportFragmentManager120, "fragment_edit_name");
+                        CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
+
+                        dialog.setLevel(classLevel);
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Ranger.CODE) {
-                    FragmentManager supportFragmentManager121 = activity.getSupportFragmentManager();
-                    CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog10 = new CreationWizardLevelingChoicesDialog();
-                    creationWizardLevelingChoicesDialog10.class_code = classCode;
-                    creationWizardLevelingChoicesDialog10.level_code = classLevel;
-                    creationWizardLevelingChoicesDialog10.show(supportFragmentManager121, "fragment_edit_name");
+                    CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                    dialog.class_code = classCode;
+                    dialog.level_code = classLevel;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             } else if (classLevel == 12) {
                 if (classCode == Warlock.CODE) {
@@ -837,11 +838,11 @@ public final class CharacterLevelUpHandler {
                     activity.characterStatIncrease();
                 } else if (classCode == Barbarian.CODE) {
                     if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
-                        FragmentManager supportFragmentManager210 = activity.getSupportFragmentManager();
-                        CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog11 = new CreationWizardLevelingChoicesDialog();
-                        creationWizardLevelingChoicesDialog11.class_code = classCode;
-                        creationWizardLevelingChoicesDialog11.level_code = classLevel;
-                        creationWizardLevelingChoicesDialog11.show(supportFragmentManager210, "fragment_edit_name");
+                        CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                        dialog.class_code = classCode;
+                        dialog.level_code = classLevel;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Monk.CODE) {
                     activity.allData.speedMiscMod += 5;
@@ -858,10 +859,11 @@ public final class CharacterLevelUpHandler {
                         int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
 
                         activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
-                        FragmentManager supportFragmentManager211 = activity.getSupportFragmentManager();
-                        CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog7 = new CreationWizardFighterManeuversDialog();
-                        creationWizardFighterManeuversDialog7.setStartingVariables(classLevel, 0);
-                        creationWizardFighterManeuversDialog7.show(supportFragmentManager211, "fragment_edit_name");
+
+                        CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
+
+                        dialog.setStartingVariables(classLevel, 0);
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Rogue.CODE) {
                     activity.allData.abilityScores.setSave(4, true);
@@ -869,11 +871,11 @@ public final class CharacterLevelUpHandler {
                     activity.allData.setResourceExtra(2, 12);
                 } else if (classCode == Ranger.CODE) {
                     if (archetypeCode == Ranger.Archetype.HUNTER) {
-                        FragmentManager supportFragmentManager212 = activity.getSupportFragmentManager();
-                        CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog12 = new CreationWizardLevelingChoicesDialog();
-                        creationWizardLevelingChoicesDialog12.class_code = classCode;
-                        creationWizardLevelingChoicesDialog12.level_code = classLevel;
-                        creationWizardLevelingChoicesDialog12.show(supportFragmentManager212, "fragment_edit_name");
+                        CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                        dialog.class_code = classCode;
+                        dialog.level_code = classLevel;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Warlock.CODE) {
                     activity.characterWarlockInvocation(classLevel);
@@ -885,20 +887,20 @@ public final class CharacterLevelUpHandler {
                 }
                 if (classCode == Monk.CODE) {
                     if (archetypeCode == Monk.Archetype.ELEMENTS) {
-                        FragmentManager supportFragmentManager213 = activity.getSupportFragmentManager();
-                        CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog6 = new CreationWizardMonkDisciplinesDialog();
-                        creationWizardMonkDisciplinesDialog6.setLevel(classLevel);
-                        creationWizardMonkDisciplinesDialog6.show(supportFragmentManager213, "fragment_edit_name");
+                        CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
+
+                        dialog.setLevel(classLevel);
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                 } else if (classCode == Paladin.CODE) {
                     if (archetypeCode >= 0) {
                         activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
                     }
                 } else if (classCode == Sorcerer.CODE) {
-                    FragmentManager supportFragmentManager214 = activity.getSupportFragmentManager();
-                    CreationWizardSorcererMetamagicDialog creationWizardSorcererMetamagicDialog13 = new CreationWizardSorcererMetamagicDialog();
-                    creationWizardSorcererMetamagicDialog13.setLevel(classLevel);
-                    creationWizardSorcererMetamagicDialog13.show(supportFragmentManager214, "fragment_edit_name");
+                    CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
+
+                    dialog.setLevel(classLevel);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             } else if (classLevel == 18) {
                 if (classCode == Cleric.CODE) {
