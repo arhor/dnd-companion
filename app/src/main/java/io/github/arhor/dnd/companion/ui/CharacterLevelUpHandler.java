@@ -823,17 +823,14 @@ public final class CharacterLevelUpHandler {
     }
 
     private static int getRageCount(final int classLevel) {
-        if (classLevel >= 17) {
-            return 6;
-        } else if (classLevel >= 12) {
-            return 5;
-        } else if (classLevel >= 6) {
-            return 4;
-        } else if (classLevel >= 3) {
-            return 3;
-        } else {
-            return 2;
-        }
+        return switch (classLevel) {
+            case 1, 2 -> 2;
+            case 3, 4, 5 -> 3;
+            case 6, 7, 8, 9, 10, 11 -> 4;
+            case 12, 13, 14, 15, 16 -> 5;
+            case 17, 18, 19, 20 -> 6;
+            default -> throw new IllegalArgumentException("Class level must be between 1 and 20, got: " + classLevel);
+        };
     }
 
     private static void dispatchLevelUp(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
