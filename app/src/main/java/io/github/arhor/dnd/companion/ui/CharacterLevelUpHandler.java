@@ -125,26 +125,30 @@ public final class CharacterLevelUpHandler {
                         activity.characterWizardStartingFeatureSelections(classCode);
                     } else if (classCode == Rogue.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
-                        FragmentManager supportFragmentManager = activity.getSupportFragmentManager();
-                        CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
-                        creationWizardSkillsDialog.bonus = 1;
-                        creationWizardSkillsDialog.exitCode = 5;
-                        creationWizardSkillsDialog.show(supportFragmentManager, "fragment_edit_name");
+
+                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                        dialog.bonus = 1;
+                        dialog.exitCode = 5;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     } else if (classCode == Barbarian.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
+
                         if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
                             str = str + resources.getString(R.string.feature_unarmored_defense_barbarian);
                         }
                     } else if (classCode == Bard.CODE) {
-                        Character characterVar = activity.allData;
-                        characterVar.setOffenseResourceWithRemaining(2, 2, characterVar.abilityScores.getMod(5));
+                        int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
+
+                        activity.allData.setOffenseResourceWithRemaining(2, 2, chaMod);
                         activity.allData.setResourceExtra(2, 6);
                         activity.characterMulticlassProficiencies(classCode);
-                        FragmentManager supportFragmentManager2 = activity.getSupportFragmentManager();
-                        CreationWizardSkillsDialog creationWizardSkillsDialog2 = new CreationWizardSkillsDialog();
-                        creationWizardSkillsDialog2.bonus = 1;
-                        creationWizardSkillsDialog2.exitCode = 4;
-                        creationWizardSkillsDialog2.show(supportFragmentManager2, "fragment_edit_name");
+
+                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                        dialog.bonus = 1;
+                        dialog.exitCode = 4;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     } else if (classCode == Druid.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
                     } else if (classCode == Monk.CODE) {
@@ -157,11 +161,12 @@ public final class CharacterLevelUpHandler {
                         activity.characterMulticlassProficiencies(classCode);
                     } else if (classCode == Ranger.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
-                        FragmentManager supportFragmentManager3 = activity.getSupportFragmentManager();
-                        CreationWizardSkillsDialog creationWizardSkillsDialog3 = new CreationWizardSkillsDialog();
-                        creationWizardSkillsDialog3.bonus = 1;
-                        creationWizardSkillsDialog3.exitCode = 6;
-                        creationWizardSkillsDialog3.show(supportFragmentManager3, "fragment_edit_name");
+
+                        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+
+                        dialog.bonus = 1;
+                        dialog.exitCode = 6;
+                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     } else if (classCode == Sorcerer.CODE) {
                         activity.characterWizardStartingFeatureSelections(classCode);
                     } else if (classCode == Warlock.CODE) {
