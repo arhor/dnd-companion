@@ -1028,26 +1028,23 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel2(MainActivity activity, int classCode) {
-        if (classCode == Cleric.CODE) {
-            activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
-        } else if (classCode == Fighter.CODE) {
-            activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
-        } else if (classCode != Wizard.CODE) {
-            if (classCode == Druid.CODE) {
-                activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+        switch (classCode) {
+            case Cleric.CODE -> {
+                activity.allData.setOffenseResourceWithRemaining(2, 3, 1);
             }
-            FragmentManager supportFragmentManager28 = activity.getSupportFragmentManager();
-            CreationWizardArchetypeDialog creationWizardArchetypeDialog3 = new CreationWizardArchetypeDialog();
-            creationWizardArchetypeDialog3.class_code = classCode;
-            creationWizardArchetypeDialog3.show(supportFragmentManager28, "fragment_edit_name");
-        } else {
-            if (classCode == Druid.CODE) {
-                activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+            case Fighter.CODE -> {
+                activity.allData.setOffenseResourceWithRemaining(2, 5, 1);
             }
-            FragmentManager supportFragmentManager29 = activity.getSupportFragmentManager();
-            CreationWizardArchetypeDialog creationWizardArchetypeDialog4 = new CreationWizardArchetypeDialog();
-            creationWizardArchetypeDialog4.class_code = classCode;
-            creationWizardArchetypeDialog4.show(supportFragmentManager29, "fragment_edit_name");
+            default -> {
+                if (classCode == Druid.CODE) {
+                    activity.allData.setOffenseResourceWithRemaining(2, 4, 2);
+                }
+
+                CreationWizardArchetypeDialog dialog = new CreationWizardArchetypeDialog();
+
+                dialog.class_code = classCode;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
         }
     }
 
