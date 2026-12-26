@@ -528,7 +528,7 @@ public final class CharacterLevelUpHandler {
                             creationWizardLevelingChoicesDialog4.show(supportFragmentManager19, "fragment_edit_name");
                         }
                     } else if (classLevel == 12) {
-                        onLevel12(activity, classCode, classLevel);
+                        onLevel12(activity, classCode);
                     } else if (classLevel == 13) {
                         onLevel13(activity, classCode, archetypeCode);
                     } else if (classLevel == 14) {
@@ -745,22 +745,22 @@ public final class CharacterLevelUpHandler {
             switch (classLevel) {
                 case 1  -> onLevel1(activity, classCode, levelUpNotes, resources);
                 case 2  -> onLevel2(activity, classCode);
-                case 3  -> onLevel3(activity, classCode, classLevel);
+                case 3  -> onLevel3(activity, classCode);
                 case 4  -> onLevel4(activity);
-                case 5  -> onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
-                case 6  -> onLevel6(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
-                case 7  -> onLevel7(activity, classCode, archetypeCode, classLevel);
+                case 5  -> onLevel5(activity, classCode, archetypeCode, levelUpNotes, resources);
+                case 6  -> onLevel6(activity, classCode, archetypeCode, levelUpNotes, resources);
+                case 7  -> onLevel7(activity, classCode, archetypeCode);
                 case 8  -> onLevel8(activity);
-                case 9  -> onLevel9(activity, classCode, archetypeCode, classLevel);
-                case 10 -> onLevel10(activity, classCode, archetypeCode, classLevel);
-                case 11 -> onLevel11(activity, classCode, archetypeCode, classLevel);
-                case 12 -> onLevel12(activity, classCode, classLevel);
+                case 9  -> onLevel9(activity, classCode, archetypeCode);
+                case 10 -> onLevel10(activity, classCode, archetypeCode);
+                case 11 -> onLevel11(activity, classCode, archetypeCode);
+                case 12 -> onLevel12(activity, classCode);
                 case 13 -> onLevel13(activity, classCode, archetypeCode);
-                case 14 -> onLevel14(activity, classCode, archetypeCode, classLevel);
-                case 15 -> onLevel15(activity, classCode, archetypeCode, classLevel);
+                case 14 -> onLevel14(activity, classCode, archetypeCode);
+                case 15 -> onLevel15(activity, classCode, archetypeCode);
                 case 16 -> onLevel16(activity);
-                case 17 -> onLevel17(activity, classCode, archetypeCode, classLevel);
-                case 18 -> onLevel18(activity, classCode, classLevel);
+                case 17 -> onLevel17(activity, classCode, archetypeCode);
+                case 18 -> onLevel18(activity, classCode);
                 case 19 -> onLevel19(activity);
                 case 20 -> onLevel20(activity, classCode);
                 default -> {}
@@ -953,11 +953,11 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void onLevel3(MainActivity activity, int classCode, int classLevel) {
+    private static void onLevel3(MainActivity activity, int classCode) {
         if (classCode == Sorcerer.CODE) {
             CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
-            dialog.setLevel(classLevel);
+            dialog.setLevel(3);
             dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
         }
     }
@@ -966,7 +966,7 @@ public final class CharacterLevelUpHandler {
         activity.characterStatIncrease();
     }
 
-    private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
+    private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, StringBuilder levelUpNotes, Resources resources) {
         switch (classCode) {
             case Fighter.CODE -> {
                 if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) >= 5) {
@@ -1003,12 +1003,12 @@ public final class CharacterLevelUpHandler {
                 appendExtraAttackNote(activity, levelUpNotes, resources);
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(classLevel);
+                activity.characterWarlockInvocation(5);
             }
         }
     }
 
-    private static void onLevel6(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
+    private static void onLevel6(MainActivity activity, int classCode, int archetypeCode, StringBuilder levelUpNotes, Resources resources) {
         switch (classCode) {
             case Cleric.CODE -> {
                 activity.allData.setResourceValue(3, 2);
@@ -1044,7 +1044,7 @@ public final class CharacterLevelUpHandler {
                     CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
                     dialog.class_code = classCode;
-                    dialog.level_code = classLevel;
+                    dialog.level_code = 6;
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1060,7 +1060,7 @@ public final class CharacterLevelUpHandler {
                 if (archetypeCode == Monk.Archetype.ELEMENTS) {
                     CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
 
-                    dialog.setLevel(classLevel);
+                    dialog.setLevel(6);
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1070,7 +1070,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void onLevel7(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel7(MainActivity activity, int classCode, int archetypeCode) {
         if (classCode == Cleric.CODE) {
             return;
         }
@@ -1091,7 +1091,7 @@ public final class CharacterLevelUpHandler {
 
                         CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
 
-                        dialog.setStartingVariables(classLevel, 0);
+                        dialog.setStartingVariables(7, 0);
                         dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                     }
                     case Fighter.Archetype.BANNERET -> {
@@ -1115,12 +1115,12 @@ public final class CharacterLevelUpHandler {
                     CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
                     dialog.class_code = classCode;
-                    dialog.level_code = classLevel;
+                    dialog.level_code = 7;
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(classLevel);
+                activity.characterWarlockInvocation(7);
             }
         }
     }
@@ -1129,7 +1129,7 @@ public final class CharacterLevelUpHandler {
         activity.characterStatIncrease();
     }
 
-    private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel9(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Fighter.CODE -> {
                 activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
@@ -1146,12 +1146,12 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(classLevel);
+                activity.characterWarlockInvocation(9);
             }
         }
     }
 
-    private static void onLevel10(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel10(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Fighter.CODE -> {
                 if (archetypeCode == Fighter.Archetype.CHAMPION) {
@@ -1165,7 +1165,7 @@ public final class CharacterLevelUpHandler {
 
                     CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
 
-                    dialog.setStartingVariables(classLevel, 0);
+                    dialog.setStartingVariables(10, 0);
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1195,19 +1195,19 @@ public final class CharacterLevelUpHandler {
             case Sorcerer.CODE -> {
                 CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
-                dialog.setLevel(classLevel);
+                dialog.setLevel(10);
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
         }
     }
 
-    private static void onLevel11(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel11(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Monk.CODE -> {
                 if (archetypeCode == Monk.Archetype.ELEMENTS) {
                     CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
 
-                    dialog.setLevel(classLevel);
+                    dialog.setLevel(11);
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1215,15 +1215,15 @@ public final class CharacterLevelUpHandler {
                 CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
                 dialog.class_code = classCode;
-                dialog.level_code = classLevel;
+                dialog.level_code = 11;
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
         }
     }
 
-    private static void onLevel12(MainActivity activity, int classCode, int classLevel) {
+    private static void onLevel12(MainActivity activity, int classCode) {
         if (classCode == Warlock.CODE) {
-            activity.characterWarlockInvocation(classLevel);
+            activity.characterWarlockInvocation(12);
         } else {
             activity.characterStatIncrease();
         }
@@ -1240,7 +1240,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void onLevel14(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel14(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Fighter.CODE -> {
                 activity.characterStatIncrease();
@@ -1250,7 +1250,7 @@ public final class CharacterLevelUpHandler {
                     CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
                     dialog.class_code = classCode;
-                    dialog.level_code = classLevel;
+                    dialog.level_code = 14;
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1270,7 +1270,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void onLevel15(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel15(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Fighter.CODE -> {
                 if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
@@ -1280,7 +1280,7 @@ public final class CharacterLevelUpHandler {
 
                     CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
 
-                    dialog.setStartingVariables(classLevel, 0);
+                    dialog.setStartingVariables(15, 0);
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
@@ -1295,12 +1295,12 @@ public final class CharacterLevelUpHandler {
                     CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
 
                     dialog.class_code = classCode;
-                    dialog.level_code = classLevel;
+                    dialog.level_code = 15;
                     dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(classLevel);
+                activity.characterWarlockInvocation(15);
             }
         }
     }
@@ -1309,7 +1309,7 @@ public final class CharacterLevelUpHandler {
         activity.characterStatIncrease();
     }
 
-    private static void onLevel17(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+    private static void onLevel17(MainActivity activity, int classCode, int archetypeCode) {
         if (classCode == Fighter.CODE) {
             activity.allData.setResourceValue(5, 2);
             activity.allData.setResourceValue(6, 3);
@@ -1317,7 +1317,7 @@ public final class CharacterLevelUpHandler {
             if (archetypeCode == Monk.Archetype.ELEMENTS) {
                 CreationWizardMonkDisciplinesDialog dialog = new CreationWizardMonkDisciplinesDialog();
 
-                dialog.setLevel(classLevel);
+                dialog.setLevel(17);
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
         } else if (classCode == Paladin.CODE) {
@@ -1325,12 +1325,12 @@ public final class CharacterLevelUpHandler {
         } else if (classCode == Sorcerer.CODE) {
             CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
-            dialog.setLevel(classLevel);
+            dialog.setLevel(17);
             dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
         }
     }
 
-    private static void onLevel18(MainActivity activity, int classCode, int classLevel) {
+    private static void onLevel18(MainActivity activity, int classCode) {
         switch (classCode) {
             case Cleric.CODE -> {
                 activity.allData.setResourceValue(3, 3);
@@ -1340,7 +1340,7 @@ public final class CharacterLevelUpHandler {
                 activity.allData.saveToDB |= 32;
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(classLevel);
+                activity.characterWarlockInvocation(18);
             }
         }
     }
