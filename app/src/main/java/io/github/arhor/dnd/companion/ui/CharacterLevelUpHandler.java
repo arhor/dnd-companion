@@ -46,7 +46,6 @@ public final class CharacterLevelUpHandler {
         String note2;
         int iIndexOf3;
         int iIndexOf4;
-        int i12;
         String str4;
         String note3;
         int iIndexOf5;
@@ -616,19 +615,9 @@ public final class CharacterLevelUpHandler {
                         activity.allData.noteList.setNote(0, note4.substring(0, iIndexOf7) + str5 + note4.substring(iIndexOf8 + 1));
                     }
                 } else if (classCode == Barbarian.CODE) {
-                    if (classLevel >= 17) {
-                        i12 = 6;
-                    } else if (classLevel >= 12) {
-                        i12 = 5;
-                    } else if (classLevel >= 6) {
-                        i12 = 4;
-                    } else if (classLevel >= 3) {
-                        i12 = 3;
-                    } else {
-                        i12 = 2;
-                    }
-                    activity.allData.setOffenseResourceWithRemaining(2, 1, i12);
-                    str4 = "Rage: " + i12;
+                    int rageCount = getRageCount(classLevel);
+                    activity.allData.setOffenseResourceWithRemaining(2, 1, rageCount);
+                    str4 = "Rage: " + rageCount;
                     note3 = activity.allData.noteList.getNote(0);
                     iIndexOf5 = note3.indexOf("Rages: ");
                     if (iIndexOf5 > 0 && (iIndexOf6 = note3.indexOf("/day", iIndexOf5)) > 0) {
@@ -756,18 +745,7 @@ public final class CharacterLevelUpHandler {
                     activity.allData.noteList.setNote(0, note4.substring(0, iIndexOf7) + str5 + note4.substring(iIndexOf8 + 1));
                 }
             } else if (classCode == Barbarian.CODE) {
-                int rageCount;
-                if (classLevel >= 17) {
-                    rageCount = 6;
-                } else if (classLevel >= 12) {
-                    rageCount = 5;
-                } else if (classLevel >= 6) {
-                    rageCount = 4;
-                } else if (classLevel >= 3) {
-                    rageCount = 3;
-                } else {
-                    rageCount = 2;
-                }
+                int rageCount = getRageCount(classLevel);
                 activity.allData.setOffenseResourceWithRemaining(2, 1, rageCount);
                 str4 = "Rage: " + rageCount;
                 note3 = activity.allData.noteList.getNote(0);
@@ -842,6 +820,20 @@ public final class CharacterLevelUpHandler {
             }
         }
         activity.updateAllFragments();
+    }
+
+    private static int getRageCount(final int classLevel) {
+        if (classLevel >= 17) {
+            return 6;
+        } else if (classLevel >= 12) {
+            return 5;
+        } else if (classLevel >= 6) {
+            return 4;
+        } else if (classLevel >= 3) {
+            return 3;
+        } else {
+            return 2;
+        }
     }
 
     private static void dispatchLevelUp(MainActivity activity, int classCode, int archetypeCode, int classLevel, StringBuilder levelUpNotes, Resources resources) {
