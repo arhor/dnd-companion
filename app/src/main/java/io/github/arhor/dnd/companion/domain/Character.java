@@ -563,12 +563,12 @@ public class Character {
         customData.getResourceByName(resourceNameByCode).max = max;
     }
 
-    public void setResourceExtra(int i, int i2) {
-        String resourceNameByCode = getResourceNameByCode(i);
+    public void setResourceExtra(int resourceCode, int dieSize) {
+        String resourceNameByCode = getResourceNameByCode(resourceCode);
         if (!customData.hasResource(resourceNameByCode)) {
             customData.addResource(resourceNameByCode);
         }
-        customData.getResourceByName(resourceNameByCode).dieSize = i2;
+        customData.getResourceByName(resourceNameByCode).dieSize = dieSize;
     }
 
     public boolean getResourceWithDisplayCodeIsSpendable(int i) {

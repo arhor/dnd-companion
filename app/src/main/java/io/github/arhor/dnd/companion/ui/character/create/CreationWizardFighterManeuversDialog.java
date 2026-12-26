@@ -94,17 +94,17 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
-    public void setStartingVariables(int i, int i2) {
+    public void setStartingVariables(int classLevel, int i2) {
         this.fromFeat = i2;
         if (i2 == 0) {
             this.total_maneuvers = 3;
-            if (i >= 7) {
+            if (classLevel >= 7) {
                 this.total_maneuvers = 3 + 2;
             }
-            if (i >= 10) {
+            if (classLevel >= 10) {
                 this.total_maneuvers += 2;
             }
-            if (i >= 15) {
+            if (classLevel >= 15) {
                 this.total_maneuvers += 2;
                 return;
             }

@@ -769,32 +769,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 14) {
                 onLevel14(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 15) {
-                if (classCode == Fighter.CODE) {
-                    if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                        int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
-
-                        activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
-
-                        CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
-
-                        dialog.setStartingVariables(classLevel, 0);
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Rogue.CODE) {
-                    activity.allData.abilityScores.setSave(4, true);
-                } else if (classCode == Bard.CODE) {
-                    activity.allData.setResourceExtra(2, 12);
-                } else if (classCode == Ranger.CODE) {
-                    if (archetypeCode == Ranger.Archetype.HUNTER) {
-                        CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
-
-                        dialog.class_code = classCode;
-                        dialog.level_code = classLevel;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Warlock.CODE) {
-                    activity.characterWarlockInvocation(classLevel);
-                }
+                onLevel15(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 17) {
                 if (classCode == Fighter.CODE) {
                     activity.allData.setResourceValue(5, 2);
@@ -1335,6 +1310,41 @@ public final class CharacterLevelUpHandler {
                 int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
 
                 activity.allData.setOffenseResourceWithRemaining(2, 9, chaMod);
+            }
+        }
+    }
+
+    private static void onLevel15(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        switch (classCode) {
+            case Fighter.CODE -> {
+                if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
+                    int superiorityDiceCount = getSuperiorityDiceCountOnLevel7(activity);
+
+                    activity.allData.setResourceValue(RESOURCE_SUPERIORITY_DICE, superiorityDiceCount);
+
+                    CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
+
+                    dialog.setStartingVariables(classLevel, 0);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
+            }
+            case Rogue.CODE -> {
+                activity.allData.abilityScores.setSave(4, true);
+            }
+            case Bard.CODE -> {
+                activity.allData.setResourceExtra(2, 12);
+            }
+            case Ranger.CODE -> {
+                if (archetypeCode == Ranger.Archetype.HUNTER) {
+                    CreationWizardLevelingChoicesDialog dialog = new CreationWizardLevelingChoicesDialog();
+
+                    dialog.class_code = classCode;
+                    dialog.level_code = classLevel;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
+            }
+            case Warlock.CODE -> {
+                activity.characterWarlockInvocation(classLevel);
             }
         }
     }
