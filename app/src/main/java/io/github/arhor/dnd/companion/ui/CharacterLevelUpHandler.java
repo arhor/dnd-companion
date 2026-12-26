@@ -1321,7 +1321,11 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static String[] getClericFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getClericFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Cleric.Domain.KNOWLEDGE -> resources.getStringArray(R.array.cleric_knowledge_features);
             case Cleric.Domain.LIFE -> resources.getStringArray(R.array.cleric_life_features);
@@ -1336,7 +1340,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getFighterFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getFighterFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Fighter.Archetype.CHAMPION -> resources.getStringArray(R.array.fighter_champion_features);
             case Fighter.Archetype.BATTLE_MASTER -> resources.getStringArray(R.array.fighter_master_features);
@@ -1346,7 +1354,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getRogueFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getRogueFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Rogue.Archetype.THIEF -> resources.getStringArray(R.array.rogue_thief_features);
             case Rogue.Archetype.ASSASSIN -> resources.getStringArray(R.array.rogue_assassin_features);
@@ -1357,7 +1369,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getWizardFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getWizardFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Wizard.Archetype.ABJURATION -> resources.getStringArray(R.array.wizard_abjuration_features);
             case Wizard.Archetype.CONJURATION -> resources.getStringArray(R.array.wizard_conjuration_features);
@@ -1372,7 +1388,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getBarbarianFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getBarbarianFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Barbarian.Archetype.BERSERKER -> resources.getStringArray(R.array.barbarian_berserker_features);
             case Barbarian.Archetype.TOTEM_WARRIOR -> resources.getStringArray(R.array.barbarian_totem_features);
@@ -1381,7 +1401,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getBardFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getBardFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Bard.Archetype.LORE -> resources.getStringArray(R.array.bard_lore_features);
             case Bard.Archetype.VALOR -> resources.getStringArray(R.array.bard_valor_features);
@@ -1389,7 +1413,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getDruidFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getDruidFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Druid.Archetype.LAND -> resources.getStringArray(R.array.druid_land_features);
             case Druid.Archetype.MOON -> resources.getStringArray(R.array.druid_moon_features);
@@ -1397,7 +1425,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getMonkFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getMonkFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Monk.Archetype.OPEN_HAND -> resources.getStringArray(R.array.monk_hand_features);
             case Monk.Archetype.SHADOW -> resources.getStringArray(R.array.monk_shadow_features);
@@ -1408,7 +1440,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getPaladinFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getPaladinFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Paladin.Archetype.DEVOTION -> resources.getStringArray(R.array.paladin_devotion_features);
             case Paladin.Archetype.ANCIENTS -> resources.getStringArray(R.array.paladin_ancients_features);
@@ -1419,7 +1455,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getRangerFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getRangerFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Ranger.Archetype.HUNTER -> resources.getStringArray(R.array.ranger_hunter_features);
             case Ranger.Archetype.BEAST_MASTER -> resources.getStringArray(R.array.ranger_beastmaster_features);
@@ -1427,7 +1467,11 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getSorcererFeatures(final int archetypeCode, final Resources resources, final String[] fallback) {
+    private static String[] getSorcererFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Sorcerer.Archetype.DRACONIC -> resources.getStringArray(R.array.sorcerer_draconic_features);
             case Sorcerer.Archetype.WILD_MAGIC -> resources.getStringArray(R.array.sorcerer_wild_features);
@@ -1436,13 +1480,17 @@ public final class CharacterLevelUpHandler {
         };
     }
 
-    private static String[] getWarlockFeatures(int archetypeCode, Resources resources, String[] archetypeFeatures) {
+    private static String[] getWarlockFeatures(
+        final int archetypeCode,
+        final Resources resources,
+        final String[] fallback
+    ) {
         return switch (archetypeCode) {
             case Warlock.Archetype.ARCHFEY -> resources.getStringArray(R.array.warlock_archfey_features);
             case Warlock.Archetype.FIEND -> resources.getStringArray(R.array.warlock_fiend_features);
             case Warlock.Archetype.GREAT_OLD_ONE -> resources.getStringArray(R.array.warlock_oldone_features);
             case Warlock.Archetype.UNDEAD -> resources.getStringArray(R.array.warlock_undead_features);
-            default -> archetypeFeatures;
+            default -> fallback;
         };
     }
 }
