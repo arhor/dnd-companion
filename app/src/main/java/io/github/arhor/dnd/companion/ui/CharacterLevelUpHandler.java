@@ -742,42 +742,28 @@ public final class CharacterLevelUpHandler {
             }
             activity.setCasterLevel();
 
-            if (classLevel == 1) {
-                onLevel1(activity, classCode, levelUpNotes, resources);
-            } else if (classLevel == 2) {
-                onLevel2(activity, classCode);
-            } else if (classLevel == 3) {
-                onLevel3(activity, classCode, classLevel);
-            } else if (classLevel == 4) {
-                onLevel4(activity);
-            } else if (classLevel == 5) {
-                onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
-            } else if (classLevel == 6) {
-                onLevel6(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
-            } else if (classLevel == 7) {
-                onLevel7(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 9) {
-                onLevel9(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 10) {
-                onLevel10(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 11) {
-                onLevel11(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 12) {
-                onLevel12(activity, classCode, classLevel);
-            } else if (classLevel == 13) {
-                onLevel13(activity, classCode, archetypeCode);
-            } else if (classLevel == 14) {
-                onLevel14(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 15) {
-                onLevel15(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 17) {
-                onLevel17(activity, classCode, archetypeCode, classLevel);
-            } else if (classLevel == 18) {
-                onLevel18(activity, classCode, classLevel);
-            } else if (classLevel == 20) {
-                onLevel20(activity, classCode);
-            } else {
-                activity.characterStatIncrease();
+            switch (classLevel) {
+                case 1  -> onLevel1(activity, classCode, levelUpNotes, resources);
+                case 2  -> onLevel2(activity, classCode);
+                case 3  -> onLevel3(activity, classCode, classLevel);
+                case 4  -> onLevel4(activity);
+                case 5  -> onLevel5(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
+                case 6  -> onLevel6(activity, classCode, archetypeCode, classLevel, levelUpNotes, resources);
+                case 7  -> onLevel7(activity, classCode, archetypeCode, classLevel);
+                case 8  -> onLevel8(activity);
+                case 9  -> onLevel9(activity, classCode, archetypeCode, classLevel);
+                case 10 -> onLevel10(activity, classCode, archetypeCode, classLevel);
+                case 11 -> onLevel11(activity, classCode, archetypeCode, classLevel);
+                case 12 -> onLevel12(activity, classCode, classLevel);
+                case 13 -> onLevel13(activity, classCode, archetypeCode);
+                case 14 -> onLevel14(activity, classCode, archetypeCode, classLevel);
+                case 15 -> onLevel15(activity, classCode, archetypeCode, classLevel);
+                case 16 -> onLevel16(activity);
+                case 17 -> onLevel17(activity, classCode, archetypeCode, classLevel);
+                case 18 -> onLevel18(activity, classCode, classLevel);
+                case 19 -> onLevel19(activity);
+                case 20 -> onLevel20(activity, classCode);
+                default -> {}
             }
 
             if (classCode == Rogue.CODE) {
@@ -1139,6 +1125,10 @@ public final class CharacterLevelUpHandler {
         }
     }
 
+    private static void onLevel8(MainActivity activity) {
+        activity.characterStatIncrease();
+    }
+
     private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
         switch (classCode) {
             case Fighter.CODE -> {
@@ -1315,6 +1305,10 @@ public final class CharacterLevelUpHandler {
         }
     }
 
+    private static void onLevel16(MainActivity activity) {
+        activity.characterStatIncrease();
+    }
+
     private static void onLevel17(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
         if (classCode == Fighter.CODE) {
             activity.allData.setResourceValue(5, 2);
@@ -1349,6 +1343,10 @@ public final class CharacterLevelUpHandler {
                 activity.characterWarlockInvocation(classLevel);
             }
         }
+    }
+
+    private static void onLevel19(MainActivity activity) {
+        activity.characterStatIncrease();
     }
 
     private static void onLevel20(MainActivity activity, int classCode) {
