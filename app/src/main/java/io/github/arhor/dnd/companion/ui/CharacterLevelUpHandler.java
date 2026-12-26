@@ -677,16 +677,19 @@ public final class CharacterLevelUpHandler {
                 activity.allData.noteList.setNote(16, levelString);
                 activity.allData.saveToDB |= 66;
 
-                if (classCode == Warlock.CODE &&
-                    classLevel != 1 &&
-                    classLevel != 2 &&
-                    classLevel != 3 &&
-                    classLevel != 5 &&
-                    classLevel != 7 &&
-                    classLevel != 9 &&
-                    classLevel != 12 &&
-                    classLevel != 15 &&
-                    classLevel != 18) {
+                if (classCode == Warlock.CODE && (
+                    classLevel == 4 ||
+                        classLevel == 6 ||
+                        classLevel == 8 ||
+                        classLevel == 10 ||
+                        classLevel == 11 ||
+                        classLevel == 13 ||
+                        classLevel == 14 ||
+                        classLevel == 16 ||
+                        classLevel == 17 ||
+                        classLevel == 19 ||
+                        classLevel == 20
+                )) {
 
                     activity.characterWarlockReplaceInvocation(classLevel);
                 }
