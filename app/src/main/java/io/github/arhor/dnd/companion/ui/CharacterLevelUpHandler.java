@@ -529,11 +529,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classLevel == 12) {
                         onLevel12(activity, classCode, classLevel);
                     } else if (classLevel == 13) {
-                        if (classCode == Fighter.CODE) {
-                            activity.allData.setResourceValue(6, 2);
-                        } else if (classCode == Paladin.CODE && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
-                        }
+                        onLevel13(activity, classCode, archetypeCode);
                     } else if (classLevel == 14) {
                         if (classCode == Fighter.CODE) {
                             activity.characterStatIncrease();
@@ -622,6 +618,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classLevel != 4) {
                         activity.characterStatIncrease();
                     }
+
                     if (classCode == Rogue.CODE) {
                         int i16 = (classLevel + 1) / 2;
                         activity.allData.setOffenseResourceWithRemaining(2, 11, i16);
@@ -768,11 +765,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 12) {
                 onLevel12(activity, classCode, classLevel);
             } else if (classLevel == 13) {
-                if (classCode == Fighter.CODE) {
-                    activity.allData.setResourceValue(6, 2);
-                } else if (classCode == Paladin.CODE) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
-                }
+                onLevel13(activity, classCode, archetypeCode);
             } else if (classLevel == 14) {
                 if (classCode == Fighter.CODE) {
                     activity.characterStatIncrease();
@@ -1358,6 +1351,17 @@ public final class CharacterLevelUpHandler {
             activity.characterWarlockInvocation(classLevel);
         } else {
             activity.characterStatIncrease();
+        }
+    }
+
+    private static void onLevel13(MainActivity activity, int classCode, int archetypeCode) {
+        switch (classCode) {
+            case Fighter.CODE -> {
+                activity.allData.setResourceValue(6, 2);
+            }
+            case Paladin.CODE -> {
+                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
+            }
         }
     }
 
