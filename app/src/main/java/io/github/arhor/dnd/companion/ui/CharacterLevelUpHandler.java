@@ -766,46 +766,7 @@ public final class CharacterLevelUpHandler {
             } else if (classLevel == 9) {
                 onLevel9(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 10) {
-                if (classCode == Fighter.CODE) {
-                    if (archetypeCode == Fighter.Archetype.CHAMPION) {
-                        CreationWizardFighterStyleDialog dialog = new CreationWizardFighterStyleDialog();
-
-                        dialog.class_code = Fighter.CODE;
-                        dialog.continue_wizard = false;
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
-                        activity.allData.setResourceExtra(7, 10);
-
-                        CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
-
-                        dialog.setStartingVariables(classLevel, 0);
-                        dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                    }
-                } else if (classCode == Rogue.CODE) {
-                    activity.characterStatIncrease();
-                } else if (classCode == Wizard.CODE) {
-                    if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
-                        if (activity.allData.spellList.getSlotsUsed(4) > 24) {
-                            activity.allData.spellList.removeSpell(4, activity.allData.spellList.getSlotsUsed(4) - 1);
-                        }
-                        activity.allData.spellList.addSpell(4, "Polymorph");
-                    }
-                } else if (classCode == Bard.CODE) {
-                    activity.allData.setResourceExtra(2, 10);
-                    CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
-
-                    dialog.classNum = 5;
-                    dialog.continue_wizard = false;
-                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                } else if (classCode == Monk.CODE) {
-                    activity.allData.speedMiscMod += 5;
-                    activity.allData.saveToDB |= 32;
-                } else if (classCode == Sorcerer.CODE) {
-                    CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
-
-                    dialog.setLevel(classLevel);
-                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
-                }
+                onLevel10(activity, classCode, archetypeCode, classLevel);
             } else if (classLevel == 11) {
                 if (classCode == Monk.CODE) {
                     if (archetypeCode == Monk.Archetype.ELEMENTS) {
@@ -1315,12 +1276,6 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static int getSuperiorityDiceCountOnLevel7(MainActivity activity) {
-        return activity.allData.featCode.contains(FEAT_MARTIAL_ADEPT_CODE)
-            ? LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_WITH_MARTIAL_ADEPT
-            : LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_BASE;
-    }
-
     private static void onLevel9(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
         switch (classCode) {
             case Fighter.CODE -> {
@@ -1341,6 +1296,67 @@ public final class CharacterLevelUpHandler {
                 activity.characterWarlockInvocation(classLevel);
             }
         }
+    }
+
+    private static void onLevel10(MainActivity activity, int classCode, int archetypeCode, int classLevel) {
+        switch (classCode) {
+            case Fighter.CODE -> {
+                if (archetypeCode == Fighter.Archetype.CHAMPION) {
+                    CreationWizardFighterStyleDialog dialog = new CreationWizardFighterStyleDialog();
+
+                    dialog.class_code = Fighter.CODE;
+                    dialog.continue_wizard = false;
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                } else if (archetypeCode == Fighter.Archetype.BATTLE_MASTER) {
+                    activity.allData.setResourceExtra(7, 10);
+
+                    CreationWizardFighterManeuversDialog dialog = new CreationWizardFighterManeuversDialog();
+
+                    dialog.setStartingVariables(classLevel, 0);
+                    dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+                }
+            }
+
+            case Rogue.CODE -> {
+                activity.characterStatIncrease();
+            }
+
+            case Wizard.CODE -> {
+                if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
+                    if (activity.allData.spellList.getSlotsUsed(4) > 24) {
+                        activity.allData.spellList.removeSpell(4, activity.allData.spellList.getSlotsUsed(4) - 1);
+                    }
+                    activity.allData.spellList.addSpell(4, "Polymorph");
+                }
+            }
+
+            case Bard.CODE -> {
+                activity.allData.setResourceExtra(2, 10);
+                CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
+
+                dialog.classNum = 5;
+                dialog.continue_wizard = false;
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+
+            case Monk.CODE -> {
+                activity.allData.speedMiscMod += 5;
+                activity.allData.saveToDB |= 32;
+            }
+
+            case Sorcerer.CODE -> {
+                CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
+
+                dialog.setLevel(classLevel);
+                dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
+            }
+        }
+    }
+
+    private static int getSuperiorityDiceCountOnLevel7(MainActivity activity) {
+        return activity.allData.featCode.contains(FEAT_MARTIAL_ADEPT_CODE)
+            ? LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_WITH_MARTIAL_ADEPT
+            : LEVEL_7_BATTLE_MASTER_SUPERIORITY_DICE_BASE;
     }
 
     private static String[] getClericFeatures(
