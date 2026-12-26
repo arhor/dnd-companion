@@ -36,7 +36,7 @@ public final class CharacterLevelUpHandler {
     ) {
         boolean levelUpSucceeded;
         int i4;
-        String str;
+        StringBuilder levelUpNote = new StringBuilder();
         int i10;
         String str2;
         String note;
@@ -101,19 +101,19 @@ public final class CharacterLevelUpHandler {
                     i4 += 2;
                 }
                 if (stringArray != null || stringArray.length < classLevel) {
-                    str = "";
+                    levelUpNote = new StringBuilder();
                 } else {
-                    int i14 = classLevel - 1;
-                    if (!stringArray[i14].isEmpty()) {
-                        str = stringArray[i14];
-                    } else {
-                        str = "";
-                    }
+                    int currLvlIdx = classLevel - 1;
+                    String lvlNote = stringArray[currLvlIdx];
+
+                    levelUpNote = lvlNote.isEmpty()
+                        ? new StringBuilder()
+                        : new StringBuilder(lvlNote);
                 }
                 if (archetypeFeatures != null && archetypeFeatures.length >= classLevel) {
                     i13 = classLevel - 1;
                     if (!archetypeFeatures[i13].isEmpty()) {
-                        str = str + archetypeFeatures[i13];
+                        levelUpNote.append(archetypeFeatures[i13]);
                     }
                 }
 
@@ -135,7 +135,7 @@ public final class CharacterLevelUpHandler {
                         activity.characterMulticlassProficiencies(classCode);
 
                         if (activity.allData.classTracker.getClassLevel(Monk.CODE) > 0) {
-                            str = str + resources.getString(R.string.feature_unarmored_defense_barbarian);
+                            levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_barbarian));
                         }
                     } else if (classCode == Bard.CODE) {
                         int chaMod = activity.allData.abilityScores.getMod(Ability.CHA);
@@ -154,7 +154,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classCode == Monk.CODE) {
                         activity.characterMulticlassProficiencies(classCode);
                         if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) > 0) {
-                            str = str + resources.getString(R.string.feature_unarmored_defense_monk);
+                            levelUpNote.append(resources.getString(R.string.feature_unarmored_defense_monk));
                         }
                     } else if (classCode == Paladin.CODE) {
                         activity.allData.setOffenseResourceWithRemaining(2, 9, 5);
@@ -246,7 +246,7 @@ public final class CharacterLevelUpHandler {
                                         activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Barbarian.CODE) {
                         activity.allData.speedMiscMod += 10;
@@ -264,7 +264,7 @@ public final class CharacterLevelUpHandler {
                                         activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Bard.CODE) {
                         activity.allData.setResourceExtra(2, 8);
@@ -287,7 +287,7 @@ public final class CharacterLevelUpHandler {
                                         activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Paladin.CODE) {
                         if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
@@ -303,7 +303,7 @@ public final class CharacterLevelUpHandler {
                                         activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                         if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
                             activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
@@ -322,7 +322,7 @@ public final class CharacterLevelUpHandler {
                                         activity.allData.classTracker.getArchetypeCode(Wizard.CODE) != Wizard.Archetype.BLADESINGER
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Warlock.CODE) {
                         activity.characterWarlockInvocation(classLevel);
@@ -361,7 +361,7 @@ public final class CharacterLevelUpHandler {
                                         !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Barbarian.CODE) {
                         if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
@@ -387,7 +387,7 @@ public final class CharacterLevelUpHandler {
                                         !activity.allData.classTracker.getFeatureList(Warlock.CODE, 1).contains(27)
                                 )
                             )) {
-                            str = str + resources.getString(R.string.feature_extra_attack);
+                            levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Monk.CODE) {
                         activity.allData.speedMiscMod += 5;
@@ -672,7 +672,7 @@ public final class CharacterLevelUpHandler {
 
                 activity.allData.maxHealth += i4 + activity.allData.abilityScores.getMod(2);
                 activity.allData.currentHealth = activity.allData.maxHealth;
-                activity.allData.noteList.appendNote(0, str);
+                activity.allData.noteList.appendNote(0, levelUpNote.toString());
                 activity.allData.noteList.setNote(7, levelString);
                 activity.allData.noteList.setNote(16, levelString);
                 activity.allData.saveToDB |= 66;
