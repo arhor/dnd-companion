@@ -1239,55 +1239,6 @@ public class MainActivity extends AppCompatActivity {
         creationWizardFeatsDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void addArchetypeSpellsToSpellbook(int classCode, int archetypeCode, int spellCode) {
-        int spellsResId = switch (classCode) {
-            case Cleric.CODE -> switch (spellCode) {
-                case 1 -> R.array.cleric_domain_spells_1st;
-                case 2 -> R.array.cleric_domain_spells_2nd;
-                case 3 -> R.array.cleric_domain_spells_3rd;
-                case 4 -> R.array.cleric_domain_spells_4th;
-                case 5 -> R.array.cleric_domain_spells_5th;
-                default -> 0;
-            };
-
-            case Druid.CODE -> switch (spellCode) {
-                case 2 -> R.array.druid_circle_spells_2nd;
-                case 3 -> R.array.druid_circle_spells_3rd;
-                case 4 -> R.array.druid_circle_spells_4th;
-                case 5 -> R.array.druid_circle_spells_5th;
-                default -> 0;
-            };
-
-            case Paladin.CODE -> switch (spellCode) {
-                case 1 -> R.array.paladin_oath_spells_1st;
-                case 2 -> R.array.paladin_oath_spells_2nd;
-                case 3 -> R.array.paladin_oath_spells_3rd;
-                case 4 -> R.array.paladin_oath_spells_4th;
-                case 5 -> R.array.paladin_oath_spells_5th;
-                default -> 0;
-            };
-
-            default -> 0;
-        };
-
-        if (spellsResId == 0) {
-            return;
-        }
-        if (allData.spellList.getSlotsUsed(spellCode) > 24) {
-            allData.spellList.removeSpell(spellCode, 24);
-        }
-        if (allData.spellList.getSlotsUsed(spellCode) > 23) {
-            allData.spellList.removeSpell(spellCode, 23);
-        }
-
-        // Each archetype contributes 2 spells per spell level, stored back to back in the array
-        int firstSpellIndex = archetypeCode * 2;
-        Resources resources = getResources();
-        String[] spellNames = resources.getStringArray(spellsResId);
-
-        allData.spellList.addSpell(spellCode, spellNames[firstSpellIndex]);
-        allData.spellList.addSpell(spellCode, spellNames[firstSpellIndex + 1]);
-    }
 
     public void setCasterLevel() {
         int i;
