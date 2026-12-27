@@ -1239,8 +1239,6 @@ public class MainActivity extends AppCompatActivity {
         creationWizardFeatsDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-
-
     public void addArchetypeSpellsToSpellbook(int classCode, int archetypeCode, int spellCode) {
         int spellsResId = switch (classCode) {
             case Cleric.CODE -> switch (spellCode) {
