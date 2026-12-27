@@ -175,11 +175,11 @@ public final class CharacterLevelUpHandler {
                             creationWizardSorcererMetamagicDialog.show(supportFragmentManager8, "fragment_edit_name");
                         }
                     } else {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+                        addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 2);
                     }
                 } else if (classLevel == 5) {
                     if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+                        addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 3);
                     } else if (classCode == Fighter.CODE) {
                         if (activity.allData.classTracker.getClassLevel(Barbarian.CODE) < 5 &&
                             activity.allData.classTracker.getClassLevel(Monk.CODE) < 5 &&
@@ -219,7 +219,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classCode == Druid.CODE) {
                         int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                         if (feature >= 0 && feature < 8) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 3);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 3);
                         }
                     } else if (classCode == Monk.CODE) {
                         if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
@@ -254,7 +254,7 @@ public final class CharacterLevelUpHandler {
                             levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                         if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 2);
                         }
                     } else if (classCode == Ranger.CODE) {
                         if (activity.allData.classTracker.getClassLevel(Fighter.CODE) < 5 &&
@@ -351,7 +351,7 @@ public final class CharacterLevelUpHandler {
                     }
                 } else if (classLevel == 7) {
                     if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
+                        addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 4);
                     } else if (classCode == Fighter.CODE) {
                         if (archetypeCode == Fighter.Archetype.CHAMPION) {
                             for (int i = 0; i < 4; i++) {
@@ -377,7 +377,7 @@ public final class CharacterLevelUpHandler {
                     } else if (classCode == Druid.CODE) {
                         int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                         if (feature >= 0 && feature < 8) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 4);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 4);
                         }
                     } else if (classCode == Ranger.CODE) {
                         if (archetypeCode == Ranger.Archetype.HUNTER) {
@@ -392,17 +392,17 @@ public final class CharacterLevelUpHandler {
                     }
                 } else if (classLevel == 9) {
                     if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
-                        activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+                        addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 5);
                     } else if (classCode == Fighter.CODE) {
                         activity.allData.setOffenseResourceWithRemaining(2, 6, 1);
                     } else if (classCode == Druid.CODE) {
                         int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                         if (feature >= 0 && feature < 8) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 5);
                         }
                     } else if (classCode == Paladin.CODE) {
                         if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 3);
                         }
                     } else if (classCode == Warlock.CODE) {
                         activity.characterWarlockInvocation(classLevel);
@@ -527,7 +527,7 @@ public final class CharacterLevelUpHandler {
                         }
                     } else if (classCode == Paladin.CODE) {
                         if (archetypeCode >= Paladin.Archetype.DEVOTION && archetypeCode <= Paladin.Archetype.OATHBREAKER) {
-                            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+                            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 5);
                         }
                     } else if (classCode == Sorcerer.CODE) {
                         FragmentManager supportFragmentManager24 = activity.getSupportFragmentManager();
@@ -1034,7 +1034,7 @@ public final class CharacterLevelUpHandler {
             case Druid.CODE -> {
                 int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                 if (feature >= 0) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, feature, 3);
+                    addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 3);
                 }
             }
             case Monk.CODE -> {
@@ -1044,7 +1044,7 @@ public final class CharacterLevelUpHandler {
                 appendExtraAttackNote(activity, levelUpNotes, resources);
 
                 if (archetypeCode >= 0) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 2);
+                    addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 2);
                 }
             }
             case Ranger.CODE -> {
@@ -1155,7 +1155,7 @@ public final class CharacterLevelUpHandler {
             case Druid.CODE -> {
                 int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                 if (feature >= 0) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, feature, 4);
+                    addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 4);
                 }
             }
             case Ranger.CODE -> {
@@ -1185,12 +1185,12 @@ public final class CharacterLevelUpHandler {
             case Druid.CODE -> {
                 int feature = activity.allData.classTracker.getFeature(classCode, 0, 0);
                 if (feature >= 0) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, feature, 5);
+                    addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, feature, 5);
                 }
             }
             case Paladin.CODE -> {
                 if (archetypeCode > -1) {
-                    activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 3);
+                    addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 3);
                 }
             }
             case Warlock.CODE -> {
@@ -1283,7 +1283,7 @@ public final class CharacterLevelUpHandler {
                 activity.allData.setResourceValue(6, 2);
             }
             case Paladin.CODE -> {
-                activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 4);
+                addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 4);
             }
         }
     }
@@ -1369,7 +1369,7 @@ public final class CharacterLevelUpHandler {
                 dialog.show(activity.getSupportFragmentManager(), "fragment_edit_name");
             }
         } else if (classCode == Paladin.CODE) {
-            activity.addArchetypeSpellsToSpellbook(classCode, archetypeCode, 5);
+            addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 5);
         } else if (classCode == Sorcerer.CODE) {
             CreationWizardSorcererMetamagicDialog dialog = new CreationWizardSorcererMetamagicDialog();
 
@@ -1436,6 +1436,61 @@ public final class CharacterLevelUpHandler {
                 character.noteList.setNote(0, note);
             }
         }
+    }
+
+    public static void addArchetypeSpellsToSpellbook(
+        final Character character,
+        final Resources resources,
+        final int classCode,
+        final int archetypeCode,
+        final int spellCode
+    ) {
+        int spellsResId = switch (classCode) {
+            case Cleric.CODE -> switch (spellCode) {
+                case 1 -> R.array.cleric_domain_spells_1st;
+                case 2 -> R.array.cleric_domain_spells_2nd;
+                case 3 -> R.array.cleric_domain_spells_3rd;
+                case 4 -> R.array.cleric_domain_spells_4th;
+                case 5 -> R.array.cleric_domain_spells_5th;
+                default -> 0;
+            };
+
+            case Druid.CODE -> switch (spellCode) {
+                case 2 -> R.array.druid_circle_spells_2nd;
+                case 3 -> R.array.druid_circle_spells_3rd;
+                case 4 -> R.array.druid_circle_spells_4th;
+                case 5 -> R.array.druid_circle_spells_5th;
+                default -> 0;
+            };
+
+            case Paladin.CODE -> switch (spellCode) {
+                case 1 -> R.array.paladin_oath_spells_1st;
+                case 2 -> R.array.paladin_oath_spells_2nd;
+                case 3 -> R.array.paladin_oath_spells_3rd;
+                case 4 -> R.array.paladin_oath_spells_4th;
+                case 5 -> R.array.paladin_oath_spells_5th;
+                default -> 0;
+            };
+
+            default -> 0;
+        };
+
+        if (spellsResId == 0) {
+            return;
+        }
+        if (character.spellList.getSlotsUsed(spellCode) > 24) {
+            character.spellList.removeSpell(spellCode, 24);
+        }
+        if (character.spellList.getSlotsUsed(spellCode) > 23) {
+            character.spellList.removeSpell(spellCode, 23);
+        }
+
+        // Each archetype contributes 2 spells per spell level, stored back to back in the array
+        int firstSpellIndex = archetypeCode * 2;
+        String[] spellNames = resources.getStringArray(spellsResId);
+
+        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex]);
+        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex + 1]);
     }
 
     private static void appendExtraAttackNote(MainActivity activity, StringBuilder levelUpNotes, Resources resources) {
