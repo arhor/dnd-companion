@@ -30,7 +30,7 @@ public final class CharacterLevelUpHandler {
 
     private CharacterLevelUpHandler() {}
 
-    private static void showLevelingChoiceSkillsDialog(
+    public static void showLevelingChoiceSkillsDialog(
         final FragmentManager fragmentManager,
         final int choice
     ) {
