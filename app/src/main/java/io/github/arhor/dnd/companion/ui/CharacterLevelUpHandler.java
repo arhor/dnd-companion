@@ -798,7 +798,7 @@ public final class CharacterLevelUpHandler {
         } else if (classCode == 5) {
             character.noteList.appendNote(3, "Any musical instrument\n");
         }
-        }
+    }
 
     private static void onLevel1__IN_ANALIZYS(MainActivity activity, int classCode, StringBuilder levelUpNote, Resources resources) {
         switch (classCode) {
