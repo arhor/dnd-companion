@@ -1521,7 +1521,7 @@ public class MainActivity extends AppCompatActivity {
             characterVar.currentHealth = characterVar.maxHealth;
             this.allData.saveToDB |= 2;
             if (this.allData.raceCode == 4) {
-                characterDragonbornUpdate();
+                CharacterLevelUpHandler.updateDragonbornBreathWeaponNote(this.allData);
             }
         }
         if (zArr[1]) {
