@@ -1411,7 +1411,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void showAbilityScoreIncreaseDialog(final FragmentManager fragmentManager) {
+    public static void showAbilityScoreIncreaseDialog(final FragmentManager fragmentManager) {
         new IncreaseAbilityScoresDialog().show(fragmentManager, "fragment_edit_name");
     }
 
