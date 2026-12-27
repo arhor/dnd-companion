@@ -30,6 +30,21 @@ public final class CharacterLevelUpHandler {
 
     private CharacterLevelUpHandler() {}
 
+    private static void showLevelingChoiceSkillsDialog(
+        final FragmentManager fragmentManager,
+        final int choice
+    ) {
+        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+        if (choice == 1) {
+            dialog.bonus = 1;
+            dialog.exitCode = 7;
+        } else if (choice == 4) {
+            dialog.bonus = 2;
+            dialog.exitCode = 8;
+        }
+        dialog.show(fragmentManager, "fragment_edit_name");
+    }
+
     public static void handleCharacterLevelUp(
         final MainActivity activity,
         final int classCode,
@@ -372,7 +387,7 @@ public final class CharacterLevelUpHandler {
                             if (!activity.allData.skillInfo.getSkill(17)) {
                                 activity.allData.skillInfo.setSkill(17, true);
                             } else {
-                                activity.levelingChoiceSkillsDialog(1);
+                                showLevelingChoiceSkillsDialog(activity.getSupportFragmentManager(), 1);
                             }
                             activity.allData.skillInfo.setDouble(17, true);
                         }
@@ -1146,7 +1161,7 @@ public final class CharacterLevelUpHandler {
                     }
                     case Fighter.Archetype.BANNERET -> {
                         if (activity.allData.skillInfo.getSkill(17)) {
-                            activity.levelingChoiceSkillsDialog(1);
+                            showLevelingChoiceSkillsDialog(activity.getSupportFragmentManager(), 1);
                         } else {
                             activity.allData.skillInfo.setSkill(17, true);
                         }
