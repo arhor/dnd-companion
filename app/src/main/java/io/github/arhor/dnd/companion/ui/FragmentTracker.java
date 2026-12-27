@@ -7,8 +7,8 @@ public class FragmentTracker {
     public int fragment_number;
 
     FragmentTracker(MainActivity mainActivity, int i) {
-    this.mainActivity = mainActivity;
-    this.fragment_number = i;
+        this.mainActivity = mainActivity;
+        this.fragment_number = i;
     }
 
     public Fragment getFragment() {
@@ -64,5 +64,4 @@ public class FragmentTracker {
         notesFragment.wrap_mirror = true;
         notesFragment.wrap_position = i;
         return notesFragment;
-    }
     }
