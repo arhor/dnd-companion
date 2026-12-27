@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.ui.CharacterLevelUpHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment {
@@ -36,6 +37,6 @@ public class CreationWizardWarlockReplaceInvocationDialog extends DialogFragment
     }
 
     public void replaceInvocation() {
-        ((MainActivity) getActivity()).characterWarlockInvocation(this.warlockLevel);
+        CharacterLevelUpHandler.showWarlockInvocationDialog(getParentFragmentManager(), this.warlockLevel);
     }
 }
