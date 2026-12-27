@@ -1239,37 +1239,7 @@ public class MainActivity extends AppCompatActivity {
         creationWizardFeatsDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void characterMulticlassProficiencies(int i) {
-        boolean z = i != 3 && i != 4 && i != 7 && i != 10;
-        boolean z2 = i == 0 || i == 1 || i == 6 || i == 8 || i == 9;
-        boolean z3 = i == 1 || i == 4 || i == 6 || i == 8 || i == 9;
-        boolean z4 = i == 1 || i == 4 || i == 7 || i == 8 || i == 9 || i == 11;
-        boolean z5 = i == 1 || i == 4 || i == 8 || i == 9;
-        boolean z6 = i == 7;
-        if (z && this.allData.noteList.noteDoesNotContain(1, "Light Armor")) {
-            this.allData.noteList.appendNote(1, "Light Armor\n");
-        }
-        if (z2 && this.allData.noteList.noteDoesNotContain(1, "Medium Armor")) {
-            this.allData.noteList.appendNote(1, "Medium Armor\n");
-        }
-        if (z3 && this.allData.noteList.noteDoesNotContain(1, "Shields")) {
-            this.allData.noteList.appendNote(1, "Shields\n");
-        }
-        if (z4 && this.allData.noteList.noteDoesNotContain(2, "Simple Weapons")) {
-            this.allData.noteList.appendNote(2, "Simple Weapons\n");
-        }
-        if (z5 && this.allData.noteList.noteDoesNotContain(2, "Martial Weapons")) {
-            this.allData.noteList.appendNote(2, "Martial Weapons\n");
-        }
-        if (z6 && this.allData.noteList.noteDoesNotContain(2, "Martial Weapons") && this.allData.noteList.noteDoesNotContain(2, "Shortswords")) {
-            this.allData.noteList.appendNote(2, "Shortswords\n");
-        }
-        if (i == 2 && this.allData.noteList.noteDoesNotContain(3, "Thieves'")) {
-            this.allData.noteList.appendNote(3, "Thieves' Tools\n");
-        } else if (i == 5) {
-            this.allData.noteList.appendNote(3, "Any musical instrument\n");
-        }
-    }
+
 
     public void addArchetypeSpellsToSpellbook(int classCode, int archetypeCode, int spellCode) {
         int spellsResId = switch (classCode) {
