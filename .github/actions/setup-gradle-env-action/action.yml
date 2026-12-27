@@ -32,7 +32,7 @@ runs:
 
     - name: Set up Android SDK
       if: ${{ inputs.setup-android-sdk == 'true' }}
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4.0.4
 
     - name: Set up Gradle
       uses: gradle/actions/setup-gradle@v5
