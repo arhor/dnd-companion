@@ -16,6 +16,7 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardMonkDisci
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardRogueExpertiseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererMetamagicDialog;
+import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockInvocationsDialog;
 
 @SuppressWarnings("RedundantLabeledSwitchRuleCodeBlock")
 public final class CharacterLevelUpHandler {
@@ -148,7 +149,7 @@ public final class CharacterLevelUpHandler {
                         creationWizardFighterStyleDialog.continue_wizard = false;
                         creationWizardFighterStyleDialog.show(supportFragmentManager5, "fragment_edit_name");
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 3) {
                     if (classCode == Cleric.CODE || archetypeCode < 0 || archetypeCode > 7) {
@@ -273,7 +274,7 @@ public final class CharacterLevelUpHandler {
                             levelUpNote.append(resources.getString(R.string.feature_extra_attack));
                         }
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 6) {
                     if (classCode == Cleric.CODE) {
@@ -388,7 +389,7 @@ public final class CharacterLevelUpHandler {
                             creationWizardLevelingChoicesDialog3.show(supportFragmentManager13, "fragment_edit_name");
                         }
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 9) {
                     if (classCode != Cleric.CODE && archetypeCode >= 0 && archetypeCode <= 7) {
@@ -405,7 +406,7 @@ public final class CharacterLevelUpHandler {
                             addArchetypeSpellsToSpellbook(activity.allData, activity.getResources(), classCode, archetypeCode, 3);
                         }
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 10) {
                     if (classCode == Fighter.CODE) {
@@ -511,7 +512,7 @@ public final class CharacterLevelUpHandler {
                             creationWizardLevelingChoicesDialog6.show(supportFragmentManager22, "fragment_edit_name");
                         }
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 17) {
                     if (classCode == Fighter.CODE) {
@@ -544,7 +545,7 @@ public final class CharacterLevelUpHandler {
                         activity.allData.speedMiscMod += 5;
                         activity.allData.saveToDB |= 32;
                     } else if (classCode == Warlock.CODE) {
-                        activity.characterWarlockInvocation(classLevel);
+                        showWarlockInvocationDialog(activity.getSupportFragmentManager(), classLevel);
                     }
                 } else if (classLevel == 20) {
                     onLevel20(activity, classCode);
@@ -1051,7 +1052,7 @@ public final class CharacterLevelUpHandler {
                 appendExtraAttackNote(activity, levelUpNotes, resources);
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(5);
+                showWarlockInvocationDialog(activity.getSupportFragmentManager(), 5);
             }
         }
     }
@@ -1168,7 +1169,7 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(7);
+                showWarlockInvocationDialog(activity.getSupportFragmentManager(), 7);
             }
         }
     }
@@ -1194,7 +1195,7 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(9);
+                showWarlockInvocationDialog(activity.getSupportFragmentManager(), 9);
             }
         }
     }
@@ -1271,7 +1272,7 @@ public final class CharacterLevelUpHandler {
 
     private static void onLevel12(MainActivity activity, int classCode) {
         if (classCode == Warlock.CODE) {
-            activity.characterWarlockInvocation(12);
+            showWarlockInvocationDialog(activity.getSupportFragmentManager(), 12);
         } else {
             activity.characterStatIncrease();
         }
@@ -1348,7 +1349,7 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(15);
+                showWarlockInvocationDialog(activity.getSupportFragmentManager(), 15);
             }
         }
     }
@@ -1388,7 +1389,7 @@ public final class CharacterLevelUpHandler {
                 activity.allData.saveToDB |= 32;
             }
             case Warlock.CODE -> {
-                activity.characterWarlockInvocation(18);
+                showWarlockInvocationDialog(activity.getSupportFragmentManager(), 18);
             }
         }
     }
@@ -1407,6 +1408,13 @@ public final class CharacterLevelUpHandler {
             currAbilityScores.setScore(Ability.STR, currStr + 4);
             currAbilityScores.setScore(Ability.CON, currCon + 4);
         }
+    }
+
+    public static void showWarlockInvocationDialog(final FragmentManager fragmentManager, final int level) {
+        final var dialog = new CreationWizardWarlockInvocationsDialog();
+
+        dialog.setLevel(level);
+        dialog.show(fragmentManager, "fragment_edit_name");
     }
 
     static void updateDragonbornBreathWeaponNote(final Character character) {
