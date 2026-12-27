@@ -1410,7 +1410,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void showWarlockInvocationDialog(final FragmentManager fragmentManager, final int level) {
+    public static void showWarlockInvocationDialog(final FragmentManager fragmentManager, final int level) {
         final var dialog = new CreationWizardWarlockInvocationsDialog();
 
         dialog.setLevel(level);
