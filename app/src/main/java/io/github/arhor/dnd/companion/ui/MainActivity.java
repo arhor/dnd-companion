@@ -1178,19 +1178,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void levelingChoiceSkillsDialog(int i) {
-        FragmentManager supportFragmentManager = getSupportFragmentManager();
-        CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
-        if (i == 1) {
-            creationWizardSkillsDialog.bonus = 1;
-            creationWizardSkillsDialog.exitCode = 7;
-        } else if (i == 4) {
-            creationWizardSkillsDialog.bonus = 2;
-            creationWizardSkillsDialog.exitCode = 8;
-        }
-        creationWizardSkillsDialog.show(supportFragmentManager, "fragment_edit_name");
-    }
-
     public void characterBardExpertise() {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog = new CreationWizardRogueExpertiseDialog();
