@@ -1409,7 +1409,7 @@ public final class CharacterLevelUpHandler {
         }
     }
 
-    private static void updateDragonbornBreathWeaponNote(final Character character) {
+    static void updateDragonbornBreathWeaponNote(final Character character) {
         boolean z;
         int iIndexOf;
         int iIndexOf2;
