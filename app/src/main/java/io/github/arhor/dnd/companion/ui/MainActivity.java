@@ -24,7 +24,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import org.json.JSONException;
@@ -174,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
         setPages();
         setSpellsPerLevel();
         this.mPager = findViewById(R.id.fragment_container);
-        ScreenSlidePagerAdapter screenSlidePagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager());
+        ScreenSlidePagerAdapter screenSlidePagerAdapter = new ScreenSlidePagerAdapter(this, getSupportFragmentManager());
         this.mPagerAdapter = screenSlidePagerAdapter;
         this.mPager.setAdapter(screenSlidePagerAdapter);
         this.mPager.setOffscreenPageLimit(6);
@@ -1801,37 +1800,5 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
-        public ScreenSlidePagerAdapter(FragmentManager fragmentManager) {
-            super(fragmentManager);
-        }
 
-        @Override
-        public int getItemPosition(Object obj) {
-            return -2;
-        }
-
-        @Override
-        public Fragment getItem(int i) {
-            try {
-                if (i == 0) {
-                    MainActivity.this.wrap_fragments[0] = MainActivity.this.fragmentLayout.get(MainActivity.this.fragmentLayout.size() - 1).getDuplicate(0);
-                    return MainActivity.this.wrap_fragments[0];
-                }
-                if (i == MainActivity.this.fragmentLayout.size() + 1) {
-                    MainActivity.this.wrap_fragments[1] = MainActivity.this.fragmentLayout.get(0).getDuplicate(1);
-                    return MainActivity.this.wrap_fragments[1];
-                }
-                return MainActivity.this.fragmentLayout.get(i - 1).getFragment();
-            } catch (IndexOutOfBoundsException unused) {
-                MainActivity.this.updatePages();
-                return getItem(i);
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return MainActivity.this.fragmentLayout.size() + 2;
-        }
-    }
 }
