@@ -73,7 +73,6 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardVariantRa
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockPatronDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockReplaceInvocationDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
-import io.github.arhor.dnd.companion.ui.character.update.IncreaseAbilityScoresDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHealthDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHitDiceDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyResourceDialog;
@@ -1362,9 +1361,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void characterStatIncrease() {
-        new IncreaseAbilityScoresDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-    }
 
     public void characterAddWeapon(int i, String str, int i2) {
         String str2;
