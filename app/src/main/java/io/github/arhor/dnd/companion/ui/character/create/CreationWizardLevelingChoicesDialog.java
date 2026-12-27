@@ -192,7 +192,7 @@ public class CreationWizardLevelingChoicesDialog extends DialogFragment {
             str = str2 + this.archetype_info_textView.getText() + "\n";
             mainActivity.allData.classTracker.addFeature(this.class_code, 0, (this.level_code * 100) + this.chosen_archetype);
             if (this.level_code == 6 && this.chosen_archetype == 4) {
-                mainActivity.levelingChoiceSkillsDialog(4);
+                CharacterLevelUpHandler.showLevelingChoiceSkillsDialog(mainActivity.getSupportFragmentManager(), 4);
             }
         } else if (i == 6) {
             str = str2 + "Gain bonus known spells\n";
