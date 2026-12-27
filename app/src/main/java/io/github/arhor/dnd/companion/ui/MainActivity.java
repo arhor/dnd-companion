@@ -1571,7 +1571,7 @@ public class MainActivity extends AppCompatActivity {
         for (int i2 = 0; i2 < 5; i2++) {
             for (int i3 = 0; i3 < 5; i3++) {
                 if (this.allData.pagePosition[i3] == i2 + 1) {
-                    arrayList.add(new FragmentTracker(i3));
+                    arrayList.add(new FragmentTracker(this, i3));
                 }
             }
         }
@@ -1738,67 +1738,5 @@ public class MainActivity extends AppCompatActivity {
     }
     // <<<
 
-    public class FragmentTracker {
-        public int fragment_number;
-
-        FragmentTracker(int i) {
-            this.fragment_number = i;
-        }
-
-        public Fragment getFragment() {
-            int i = this.fragment_number;
-            if (i == 0) {
-                return MainActivity.this.defense_fragment;
-            }
-            if (i == 1) {
-                return MainActivity.this.skills_fragment;
-            }
-            if (i == 2) {
-                return MainActivity.this.offense_fragment;
-            }
-            if (i == 3) {
-                return MainActivity.this.spells_fragment;
-            }
-            if (i == 4) {
-                return MainActivity.this.notes_fragment;
-            }
-            return null;
-        }
-
-        public Fragment getDuplicate(int i) {
-            int i2 = this.fragment_number;
-            if (i2 == 0) {
-                DefenseFragment defenseFragment = new DefenseFragment();
-                defenseFragment.wrap_mirror = true;
-                defenseFragment.wrap_position = i;
-                return defenseFragment;
-            }
-            if (i2 == 1) {
-                SkillsFragment skillsFragment = new SkillsFragment();
-                skillsFragment.wrap_mirror = true;
-                skillsFragment.wrap_position = i;
-                return skillsFragment;
-            }
-            if (i2 == 2) {
-                OffenseFragment offenseFragment = new OffenseFragment();
-                offenseFragment.wrap_mirror = true;
-                offenseFragment.wrap_position = i;
-                return offenseFragment;
-            }
-            if (i2 == 3) {
-                SpellsFragment spellsFragment = new SpellsFragment();
-                spellsFragment.wrap_mirror = true;
-                spellsFragment.wrap_position = i;
-                return spellsFragment;
-            }
-            if (i2 != 4) {
-                return null;
-            }
-            NotesFragment notesFragment = new NotesFragment();
-            notesFragment.wrap_mirror = true;
-            notesFragment.wrap_position = i;
-            return notesFragment;
-        }
-    }
 
 }
