@@ -1537,8 +1537,6 @@ public class MainActivity extends AppCompatActivity {
         updateAllFragments();
     }
 
-
-
     public List<String> getCharacterNames() {
         String str;
         List<String> characterNames = this.dbTools.getCharacterNames();
