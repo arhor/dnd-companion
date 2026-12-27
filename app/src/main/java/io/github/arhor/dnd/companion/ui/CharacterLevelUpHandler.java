@@ -9,6 +9,7 @@ import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.CharacterStats;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArchetypeDialog;
+import io.github.arhor.dnd.companion.ui.character.update.IncreaseAbilityScoresDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterManeuversDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterStyleDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardLevelingChoicesDialog;
@@ -280,7 +281,7 @@ public final class CharacterLevelUpHandler {
                     if (classCode == Cleric.CODE) {
                         activity.allData.setResourceValue(3, 2);
                     } else if (classCode == Fighter.CODE) {
-                        activity.characterStatIncrease();
+                        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
                     } else if (classCode == Rogue.CODE) {
                         FragmentManager supportFragmentManager9 = activity.getSupportFragmentManager();
                         CreationWizardRogueExpertiseDialog creationWizardRogueExpertiseDialog = new CreationWizardRogueExpertiseDialog();
@@ -424,7 +425,7 @@ public final class CharacterLevelUpHandler {
                             creationWizardFighterManeuversDialog2.show(supportFragmentManager15, "fragment_edit_name");
                         }
                     } else if (classCode == Rogue.CODE) {
-                        activity.characterStatIncrease();
+                        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
                     } else if (classCode == Wizard.CODE) {
                         if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
                             if (activity.allData.spellList.getSlotsUsed(4) > 24) {
@@ -469,7 +470,7 @@ public final class CharacterLevelUpHandler {
                     onLevel13(activity, classCode, archetypeCode);
                 } else if (classLevel == 14) {
                     if (classCode == Fighter.CODE) {
-                        activity.characterStatIncrease();
+                        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
                     } else if (classCode == Barbarian.CODE) {
                         if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
                             FragmentManager supportFragmentManager20 = activity.getSupportFragmentManager();
@@ -550,7 +551,7 @@ public final class CharacterLevelUpHandler {
                 } else if (classLevel == 20) {
                     onLevel20(activity, classCode);
                 } else if (classLevel != 4) {
-                    activity.characterStatIncrease();
+                    showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
                 }
 
                 if (classCode == Rogue.CODE) {
@@ -1012,7 +1013,7 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel4(MainActivity activity) {
-        activity.characterStatIncrease();
+        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
     }
 
     private static void onLevel5(MainActivity activity, int classCode, int archetypeCode, StringBuilder levelUpNotes, Resources resources) {
@@ -1063,7 +1064,7 @@ public final class CharacterLevelUpHandler {
                 activity.allData.setResourceValue(3, 2);
             }
             case Fighter.CODE -> {
-                activity.characterStatIncrease();
+                showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
             }
             case Rogue.CODE -> {
                 CreationWizardRogueExpertiseDialog dialog = new CreationWizardRogueExpertiseDialog();
@@ -1175,7 +1176,7 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel8(MainActivity activity) {
-        activity.characterStatIncrease();
+        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
     }
 
     private static void onLevel9(MainActivity activity, int classCode, int archetypeCode) {
@@ -1219,7 +1220,7 @@ public final class CharacterLevelUpHandler {
                 }
             }
             case Rogue.CODE -> {
-                activity.characterStatIncrease();
+                showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
             }
             case Wizard.CODE -> {
                 if (archetypeCode == Wizard.Archetype.TRANSMUTATION) {
@@ -1274,7 +1275,7 @@ public final class CharacterLevelUpHandler {
         if (classCode == Warlock.CODE) {
             showWarlockInvocationDialog(activity.getSupportFragmentManager(), 12);
         } else {
-            activity.characterStatIncrease();
+            showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
         }
     }
 
@@ -1292,7 +1293,7 @@ public final class CharacterLevelUpHandler {
     private static void onLevel14(MainActivity activity, int classCode, int archetypeCode) {
         switch (classCode) {
             case Fighter.CODE -> {
-                activity.characterStatIncrease();
+                showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
             }
             case Barbarian.CODE -> {
                 if (archetypeCode == Barbarian.Archetype.TOTEM_WARRIOR) {
@@ -1355,7 +1356,7 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel16(MainActivity activity) {
-        activity.characterStatIncrease();
+        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
     }
 
     private static void onLevel17(MainActivity activity, int classCode, int archetypeCode) {
@@ -1395,7 +1396,7 @@ public final class CharacterLevelUpHandler {
     }
 
     private static void onLevel19(MainActivity activity) {
-        activity.characterStatIncrease();
+        showAbilityScoreIncreaseDialog(activity.getSupportFragmentManager());
     }
 
     private static void onLevel20(MainActivity activity, int classCode) {
@@ -1408,6 +1409,10 @@ public final class CharacterLevelUpHandler {
             currAbilityScores.setScore(Ability.STR, currStr + 4);
             currAbilityScores.setScore(Ability.CON, currCon + 4);
         }
+    }
+
+    public static void showAbilityScoreIncreaseDialog(final FragmentManager fragmentManager) {
+        new IncreaseAbilityScoresDialog().show(fragmentManager, "fragment_edit_name");
     }
 
     public static void showWarlockInvocationDialog(final FragmentManager fragmentManager, final int level) {

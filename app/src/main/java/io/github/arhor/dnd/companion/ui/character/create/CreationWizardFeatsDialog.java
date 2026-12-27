@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.ui.CharacterLevelUpHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CreationWizardFeatsDialog extends DialogFragment {
@@ -350,6 +351,8 @@ public class CreationWizardFeatsDialog extends DialogFragment {
     }
 
     public void increaseStats() {
-        ((MainActivity) getActivity()).characterStatIncrease();
+        CharacterLevelUpHandler.showAbilityScoreIncreaseDialog(
+            ((MainActivity) getActivity()).getSupportFragmentManager()
+        );
     }
 }
