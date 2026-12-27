@@ -194,7 +194,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
                 mainActivity.allData.setResourceExtra(7, 8);
                 mainActivity.allData.noteList.appendNote(3, "One type of artisan's tools\n");
             } else if (i2 == 2) {
-                mainActivity.setCasterLevel();
+                CharacterLevelUpHandler.setCasterLevel(mainActivity.allData, mainActivity.spellsPerLevel);
             }
         } else if (i == 2) {
             str = str2 + resources.getStringArray(R.array.rogue_archetype_starting_features)[this.chosen_archetype];
@@ -202,7 +202,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
             if (i3 == 1) {
                 mainActivity.allData.noteList.appendNote(3, "Disguise kit\nPoisoner's kit\n");
             } else if (i3 == 2) {
-                mainActivity.setCasterLevel();
+                CharacterLevelUpHandler.setCasterLevel(mainActivity.allData, mainActivity.spellsPerLevel);
             } else if (i3 == 3) {
                 mainActivity.allData.noteList.appendNote(3, "Disguise kit\nForgery kit\nOne gaming set\n");
             } else if (i3 == 4) {
