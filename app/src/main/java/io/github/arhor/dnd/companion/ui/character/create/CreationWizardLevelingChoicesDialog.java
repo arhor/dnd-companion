@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.ui.CharacterLevelUpHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CreationWizardLevelingChoicesDialog extends DialogFragment {
@@ -196,7 +197,7 @@ public class CreationWizardLevelingChoicesDialog extends DialogFragment {
         } else if (i == 6) {
             str = str2 + "Gain bonus known spells\n";
             mainActivity.allData.classTracker.addFeature(this.class_code, 0, this.chosen_archetype);
-            mainActivity.addArchetypeSpellsToSpellbook(this.class_code, this.chosen_archetype, 2);
+            CharacterLevelUpHandler.addArchetypeSpellsToSpellbook(mainActivity.allData, resources, this.class_code, this.chosen_archetype, 2);
         } else if (i == 9) {
             str = str2 + this.archetype_info_textView.getText() + "\n";
             mainActivity.allData.classTracker.addFeature(this.class_code, 1, (this.level_code * 100) + this.chosen_archetype);
