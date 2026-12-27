@@ -70,7 +70,6 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererO
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardStatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardVariantRaceDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockInvocationsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockPatronDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockReplaceInvocationDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
@@ -1206,14 +1205,6 @@ public class MainActivity extends AppCompatActivity {
         CreationWizardWarlockReplaceInvocationDialog creationWizardWarlockReplaceInvocationDialog = new CreationWizardWarlockReplaceInvocationDialog();
         creationWizardWarlockReplaceInvocationDialog.warlockLevel = i;
         creationWizardWarlockReplaceInvocationDialog.show(supportFragmentManager, "fragment_edit_name");
-    }
-
-    public void characterWarlockInvocation(final int level) {
-        final var fragmentManager = getSupportFragmentManager();
-        final var dialog = new CreationWizardWarlockInvocationsDialog();
-
-        dialog.setLevel(level);
-        dialog.show(fragmentManager, "fragment_edit_name");
     }
 
     public void characterFeatManeuver() {
