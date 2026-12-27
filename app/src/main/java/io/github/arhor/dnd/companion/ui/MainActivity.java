@@ -1537,34 +1537,7 @@ public class MainActivity extends AppCompatActivity {
         updateAllFragments();
     }
 
-    public void characterDragonbornUpdate() {
-        boolean z;
-        int iIndexOf;
-        int iIndexOf2;
-        boolean z2 = true;
-        String str = "(once between rests), dealing " + (((this.allData.classTracker.totalLevel - 1) / 5) + 2);
-        String str2 = "save for half damage (DC " + (this.allData.proficiencyBonus + 8 + this.allData.abilityScores.getMod(2));
-        String note = this.allData.noteList.getNote(0);
-        int iIndexOf3 = note.indexOf("You can breathe a ");
-        if (iIndexOf3 > 0) {
-            int iIndexOf4 = note.indexOf("(once between rests), dealing ", iIndexOf3);
-            if (iIndexOf4 <= 0 || (iIndexOf2 = note.indexOf("d6 ", iIndexOf4)) <= 0) {
-                z = false;
-            } else {
-                note = note.substring(0, iIndexOf4) + str + note.substring(iIndexOf2);
-                z = true;
-            }
-            int iIndexOf5 = note.indexOf("save for half damage (DC ", iIndexOf4);
-            if (iIndexOf5 <= 0 || (iIndexOf = note.indexOf("). DC = 8 + Con mod + prof", iIndexOf5)) <= 0) {
-                z2 = z;
-            } else {
-                note = note.substring(0, iIndexOf5) + str2 + note.substring(iIndexOf);
-            }
-            if (z2) {
-                this.allData.noteList.setNote(0, note);
-            }
-        }
-    }
+
 
     public List<String> getCharacterNames() {
         String str;
