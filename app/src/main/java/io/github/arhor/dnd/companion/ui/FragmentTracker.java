@@ -65,3 +65,4 @@ public class FragmentTracker {
         notesFragment.wrap_position = i;
         return notesFragment;
     }
+}
