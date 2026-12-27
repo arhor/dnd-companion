@@ -1,10 +1,7 @@
-name: 'Build Android client'
-description: 'Lints, tests, and assembles the Android client included build'
+name: 'Build Android app'
+description: 'Lint, test, and assemble the root Android application'
 
 inputs:
-  application-name:
-    description: 'Name of the included Android build'
-    required: true
   cache-read-only:
     description: 'Whether Gradle may only read shared cache entries'
     required: false
@@ -29,7 +26,7 @@ runs:
       shell: bash
       run: >-
         ./gradlew
-        :${{ inputs.application-name }}:app:lintDebug
-        :${{ inputs.application-name }}:app:test
-        :${{ inputs.application-name }}:app:assembleRelease
+        :app:lintDebug
+        :app:test
+        :app:assembleRelease
         --stacktrace

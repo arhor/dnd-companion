@@ -15,7 +15,7 @@ on:
       - 'gradlew'
       - 'gradlew.bat'
       - 'gradle/**'
-      - 'dnd-companion-client-android/**'
+      - 'app/**'
     types:
       - opened
       - reopened
@@ -34,7 +34,7 @@ on:
       - 'gradlew'
       - 'gradlew.bat'
       - 'gradle/**'
-      - 'dnd-companion-client-android/**'
+      - 'app/**'
   workflow_dispatch:
 
 permissions:
@@ -50,7 +50,5 @@ jobs:
   build-and-test:
     name: Build and Test
     uses: ./.github/workflows/build-and-test-android-client.yml
-    with:
-      application-name: dnd-companion-client-android
     secrets:
       GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
