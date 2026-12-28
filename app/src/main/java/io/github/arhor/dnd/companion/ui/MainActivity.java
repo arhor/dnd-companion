@@ -1605,10 +1605,15 @@ public class MainActivity extends AppCompatActivity {
 
     public int getVersion() {
         try {
-            if (Build.VERSION.SDK_INT >= 33) {
-                return (int) getPackageManager().getPackageInfo(getPackageName(), PackageManager.PackageInfoFlags.of(0L)).getLongVersionCode();
-            }
-            return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            PackageManager.PackageInfoFlags flags = PackageManager.PackageInfoFlags.of(0L);
+            String packageName = getPackageName();
+
+            long versionCode =
+                getPackageManager()
+                    .getPackageInfo(packageName, flags)
+                    .getLongVersionCode();
+
+            return (int) versionCode;
         } catch (PackageManager.NameNotFoundException unused) {
             return 0;
         }
@@ -1623,7 +1628,6 @@ public class MainActivity extends AppCompatActivity {
         this.dbTools.deleteBackup(characterNumber);
     }
 
-    // >>>
     public void initializeManagerData() {
         final var json = new StringBuilder();
         final var resources = getResources();
@@ -1656,7 +1660,6 @@ public class MainActivity extends AppCompatActivity {
             Log.e("External Error", "Invalid built-in custom data", e);
         }
     }
-    // <<<
 
     public void setCasterLevel() {
         final Character character = this.allData;
