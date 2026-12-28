@@ -73,6 +73,7 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardVariantRa
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockPatronDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockReplaceInvocationDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
+import io.github.arhor.dnd.companion.ui.character.update.IncreaseAbilityScoresDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHealthDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHitDiceDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyResourceDialog;
@@ -1115,23 +1116,6 @@ public class MainActivity extends AppCompatActivity {
         onButtonPress(10);
     }
 
-    public void characterLevelUp(int classCode, int classLevel) {
-        if (this.allData.classTracker.totalLevel <= 0 || this.allData.classTracker.totalLevel > 19 || classLevel <= 0 || classLevel > 20) {
-            return;
-        }
-        createCharacterBackup();
-        if (classLevel > 1) {
-            this.allData.classTracker.levelUpClass(classCode);
-        } else {
-            this.allData.classTracker.newClass(classCode);
-        }
-        this.allData.hitDiceList.addNumberByValue(getResources().getIntArray(R.array.class_hit_die)[classCode]);
-        Character characterVar = this.allData;
-        characterVar.proficiencyBonus = ((characterVar.classTracker.totalLevel - 1) / 4) + 2;
-        this.allData.saveToDB |= 320;
-        CharacterLevelUpHandler.handleCharacterLevelUp(this, classCode, this.allData.classTracker.getArchetypeCode(classCode), classLevel);
-    }
-
     public void characterArchetypeCheck(int classCode) {
         updateAllFragments();
         int archetypeCode = this.allData.classTracker.getArchetypeCode(classCode);
@@ -1310,6 +1294,36 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    void updateDragonbornBreathWeaponNote() {
+        final Character character = allData;
+        boolean z;
+        int iIndexOf;
+        int iIndexOf2;
+        boolean z2 = true;
+        String str = "(once between rests), dealing " + (((character.classTracker.totalLevel - 1) / 5) + 2);
+        String str2 = "save for half damage (DC " + (character.proficiencyBonus + 8 + character.abilityScores.getMod(2));
+        String note = character.noteList.getNote(0);
+        int iIndexOf3 = note.indexOf("You can breathe a ");
+        if (iIndexOf3 > 0) {
+            int iIndexOf4 = note.indexOf("(once between rests), dealing ", iIndexOf3);
+            if (iIndexOf4 <= 0 || (iIndexOf2 = note.indexOf("d6 ", iIndexOf4)) <= 0) {
+                z = false;
+            } else {
+                note = note.substring(0, iIndexOf4) + str + note.substring(iIndexOf2);
+                z = true;
+            }
+            int iIndexOf5 = note.indexOf("save for half damage (DC ", iIndexOf4);
+            if (iIndexOf5 <= 0 || (iIndexOf = note.indexOf("). DC = 8 + Con mod + prof", iIndexOf5)) <= 0) {
+                z2 = z;
+            } else {
+                note = note.substring(0, iIndexOf5) + str2 + note.substring(iIndexOf);
+            }
+            if (z2) {
+                character.noteList.setNote(0, note);
+            }
+        }
+    }
+
     public void updateStatBoostHealth(boolean[] zArr) {
         if (zArr[0]) {
             this.allData.maxHealth += this.allData.classTracker.totalLevel;
@@ -1317,7 +1331,7 @@ public class MainActivity extends AppCompatActivity {
             characterVar.currentHealth = characterVar.maxHealth;
             this.allData.saveToDB |= 2;
             if (this.allData.raceCode == 4) {
-                CharacterLevelUpHandler.updateDragonbornBreathWeaponNote(this.allData);
+                updateDragonbornBreathWeaponNote();
             }
         }
         if (zArr[1]) {
@@ -1738,5 +1752,215 @@ public class MainActivity extends AppCompatActivity {
     }
     // <<<
 
+    public void setCasterLevel() {
+        final Character character = this.allData;
+        final int[][] spellsPerLevel = this.spellsPerLevel;
 
+        int i;
+        char c;
+        int i2;
+        int[] iArr = new int[9];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        int i3 = 6;
+        iArr[6] = 0;
+        iArr[7] = 0;
+        int i4 = 8;
+        iArr[8] = 0;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        int i8 = 0;
+        int i9 = 0;
+        while (i6 < character.classTracker.totalClasses) {
+            int i10 = character.classTracker.getClass(i6);
+            int classLevel = character.classTracker.getClassLevel(i10);
+            if (classLevel > 0) {
+                int archetype = character.classTracker.getArchetypeCode(i10);
+                if (i10 == 0 || i10 == 3 || i10 == 5 || i10 == i3 || i10 == 10) {
+                    i6 = i6;
+                    c = 2;
+                    i7++;
+                    i5 += classLevel;
+                    i8 += classLevel;
+                    i9 = 0;
+                } else if (i10 == i4 || i10 == 9) {
+                    i6 = i6;
+                    c = 2;
+                    i7++;
+                    i5 += classLevel;
+                    i8 += classLevel / 2;
+                    i9 = 1;
+                } else {
+                    if (i10 == 1) {
+                        i2 = 2;
+                        if (archetype != 2) {
+                        }
+                        i7++;
+                        i5 += classLevel;
+                        i8 += classLevel / 3;
+                        i9 = 2;
+                        c = 2;
+                    } else {
+                        i2 = 2;
+                    }
+                    if (i10 == i2 && archetype == i2) {
+                        i7++;
+                        i5 += classLevel;
+                        i8 += classLevel / 3;
+                        i9 = 2;
+                        c = 2;
+                    } else if (i10 == 11) {
+                        i7++;
+                        i5 += classLevel;
+                        c = 2;
+                        i6 = i6;
+                        int iFloor = (int) Math.floor((classLevel + 1) / 2);
+                        if (iFloor > 5) {
+                            for (int i11 = 6; i11 < 10; i11++) {
+                                if (iFloor >= i11) {
+                                    iArr[i11 - 1] = -1;
+                                }
+                            }
+                            iFloor = 5;
+                        }
+                        int i12 = 1;
+                        if (classLevel != 1) {
+                            i12 = (classLevel <= 1 || classLevel >= 11) ? (classLevel < 11 || classLevel >= 17) ? 4 : 3 : 2;
+                        }
+                        for (int i13 = 1; i13 < 5; i13++) {
+                            if (iFloor > i13) {
+                                iArr[i13 - 1] = -1;
+                            }
+                        }
+                        iArr[iFloor - 1] = i12;
+                        i9 = 3;
+                        z = true;
+                    } else {
+                        c = 2;
+                    }
+                }
+            } else {
+                c = 2;
+            }
+            i6++;
+            i3 = 6;
+            i4 = 8;
+        }
+        if (i7 == 0) {
+            i = 1;
+        } else {
+            i = 1;
+            if (i7 == 1) {
+                if (character.spellList.getCasterLevel() <= 0) {
+                    character.spellList.setSpellProgression(i9);
+                }
+                character.spellList.setCasterLevel(i5);
+                if (z) {
+                    character.spellList.setAllCustomSlots(iArr);
+                }
+            } else if (!z) {
+                character.spellList.setCasterLevel(i8);
+                character.spellList.setSpellProgression(0);
+            } else {
+                character.spellList.setSpellProgression(3);
+                for (int i14 = 0; i14 < 9; i14++) {
+                    int i15 = i8 > 0 ? spellsPerLevel[i14 + 1][i8 - 1] : 0;
+                    int i16 = iArr[i14];
+                    if (i16 < 0 && i15 == 0) {
+                        i15 = i16;
+                    } else if (i16 > 0) {
+                        i15 += i16;
+                    }
+                    character.spellList.setCustomSlots(i14, i15);
+                }
+            }
+        }
+        for (int i17 = i; i17 < 10; i17++) {
+            character.spellList.resetRemainingSlots(i17);
+        }
+    }
+
+    public void addArchetypeSpellsToSpellbook(
+        final int classCode,
+        final int archetypeCode,
+        final int spellCode
+    ) {
+        int spellsResId = switch (classCode) {
+            case Cleric.CODE -> switch (spellCode) {
+                case 1 -> R.array.cleric_domain_spells_1st;
+                case 2 -> R.array.cleric_domain_spells_2nd;
+                case 3 -> R.array.cleric_domain_spells_3rd;
+                case 4 -> R.array.cleric_domain_spells_4th;
+                case 5 -> R.array.cleric_domain_spells_5th;
+                default -> 0;
+            };
+            case Druid.CODE -> switch (spellCode) {
+                case 2 -> R.array.druid_circle_spells_2nd;
+                case 3 -> R.array.druid_circle_spells_3rd;
+                case 4 -> R.array.druid_circle_spells_4th;
+                case 5 -> R.array.druid_circle_spells_5th;
+                default -> 0;
+            };
+            case Paladin.CODE -> switch (spellCode) {
+                case 1 -> R.array.paladin_oath_spells_1st;
+                case 2 -> R.array.paladin_oath_spells_2nd;
+                case 3 -> R.array.paladin_oath_spells_3rd;
+                case 4 -> R.array.paladin_oath_spells_4th;
+                case 5 -> R.array.paladin_oath_spells_5th;
+                default -> 0;
+            };
+            default -> 0;
+        };
+
+        if (spellsResId == 0) {
+            return;
+        }
+
+        final Character character = this.allData;
+        final Resources resources = this.getResources();
+
+        if (character.spellList.getSlotsUsed(spellCode) > 24) {
+            character.spellList.removeSpell(spellCode, 24);
+        }
+        if (character.spellList.getSlotsUsed(spellCode) > 23) {
+            character.spellList.removeSpell(spellCode, 23);
+        }
+
+        // Each archetype contributes 2 spells per spell level, stored back to back in the array
+        int firstSpellIndex = archetypeCode * 2;
+        String[] spellNames = resources.getStringArray(spellsResId);
+
+        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex]);
+        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex + 1]);
+    }
+
+    public void showAbilityScoreIncreaseDialog() {
+        IncreaseAbilityScoresDialog dialog = new IncreaseAbilityScoresDialog();
+        FragmentManager fragmentManager = getSupportFragmentManager();
+
+        dialog.show(fragmentManager, "fragment_edit_name");
+    }
+
+    public void showLevelingChoiceSkillsDialog(
+        final int choice
+    ) {
+        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
+        FragmentManager fragmentManager = getSupportFragmentManager();
+
+        if (choice == 1) {
+            dialog.bonus = 1;
+            dialog.exitCode = 7;
+        } else if (choice == 4) {
+            dialog.bonus = 2;
+            dialog.exitCode = 8;
+        }
+
+        dialog.show(fragmentManager, "fragment_edit_name");
+    }
 }

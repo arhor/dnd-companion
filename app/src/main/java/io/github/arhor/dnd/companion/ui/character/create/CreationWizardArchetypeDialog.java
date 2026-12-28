@@ -12,7 +12,6 @@ import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.ui.CharacterLevelUpHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CreationWizardArchetypeDialog extends DialogFragment {
@@ -194,7 +193,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
                 mainActivity.allData.setResourceExtra(7, 8);
                 mainActivity.allData.noteList.appendNote(3, "One type of artisan's tools\n");
             } else if (i2 == 2) {
-                CharacterLevelUpHandler.setCasterLevel(mainActivity.allData, mainActivity.spellsPerLevel);
+                mainActivity.setCasterLevel();
             }
         } else if (i == 2) {
             str = str2 + resources.getStringArray(R.array.rogue_archetype_starting_features)[this.chosen_archetype];
@@ -202,7 +201,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
             if (i3 == 1) {
                 mainActivity.allData.noteList.appendNote(3, "Disguise kit\nPoisoner's kit\n");
             } else if (i3 == 2) {
-                CharacterLevelUpHandler.setCasterLevel(mainActivity.allData, mainActivity.spellsPerLevel);
+                mainActivity.setCasterLevel();
             } else if (i3 == 3) {
                 mainActivity.allData.noteList.appendNote(3, "Disguise kit\nForgery kit\nOne gaming set\n");
             } else if (i3 == 4) {
@@ -230,7 +229,7 @@ public class CreationWizardArchetypeDialog extends DialogFragment {
         } else if (i == 7) {
             str = str2 + resources.getStringArray(R.array.monk_archetype_starting_features)[this.chosen_archetype];
         } else if (i == 8) {
-            CharacterLevelUpHandler.addArchetypeSpellsToSpellbook(mainActivity.allData, resources, i, this.chosen_archetype, 1);
+            mainActivity.addArchetypeSpellsToSpellbook(i, this.chosen_archetype, 1);
             str = str2 + resources.getStringArray(R.array.paladin_archetype_starting_features)[this.chosen_archetype];
         } else {
             str = str2 + resources.getStringArray(R.array.ranger_archetype_starting_features)[this.chosen_archetype];

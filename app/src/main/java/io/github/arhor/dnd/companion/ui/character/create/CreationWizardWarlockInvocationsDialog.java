@@ -14,7 +14,6 @@ import androidx.fragment.app.DialogFragment;
 import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.ui.CharacterLevelUpHandler;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
 public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
@@ -194,7 +193,7 @@ public class CreationWizardWarlockInvocationsDialog extends DialogFragment {
         }
         mainActivity.allData.noteList.appendNote(0, str);
         if (this.current_level == 12) {
-            CharacterLevelUpHandler.showAbilityScoreIncreaseDialog(mainActivity.getSupportFragmentManager());
+            mainActivity.showAbilityScoreIncreaseDialog();
         }
         mainActivity.updateAllFragments();
     }
