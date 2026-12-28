@@ -79,22 +79,22 @@ public class CreationWizardFighterStyleDialog extends DialogFragment {
         int i2 = this.class_code;
         if (i2 == 8) {
             if (this.archery_button.isEnabled()) {
-                this.archery_button.setVisibility(8);
+                this.archery_button.setVisibility(View.GONE);
             }
             if (this.two_button.isEnabled()) {
-                this.two_button.setVisibility(8);
+                this.two_button.setVisibility(View.GONE);
             }
         } else if (i2 == 9) {
             if (this.protection_button.isEnabled()) {
-                this.protection_button.setVisibility(8);
+                this.protection_button.setVisibility(View.GONE);
             }
             if (this.great_button.isEnabled()) {
-                this.great_button.setVisibility(8);
+                this.great_button.setVisibility(View.GONE);
             }
         }
         int i3 = 0;
         while (i3 < 6) {
-            if (this.style_button[i3].isEnabled() && this.style_button[i3].getVisibility() == 0) {
+            if (this.style_button[i3].isEnabled() && this.style_button[i3].getVisibility() == View.VISIBLE) {
                 this.style_radioGroup.check(this.style_button[i3].getId());
                 i3 = 6;
             }

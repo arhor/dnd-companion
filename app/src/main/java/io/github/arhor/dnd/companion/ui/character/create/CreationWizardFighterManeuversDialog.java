@@ -29,7 +29,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
                 CreationWizardFighterManeuversDialog.this.chosen_maneuvers++;
                 if (CreationWizardFighterManeuversDialog.this.chosen_maneuvers == CreationWizardFighterManeuversDialog.this.total_maneuvers) {
                     for (int i2 = 0; i2 < 16; i2++) {
-                        if (CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].getVisibility() == 0 && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].isChecked() && CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].isEnabled()) {
+                        if (CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].getVisibility() == View.VISIBLE && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].isChecked() && CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].isEnabled()) {
                             CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i2].setEnabled(false);
                         }
                     }
@@ -37,7 +37,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
             } else {
                 if (CreationWizardFighterManeuversDialog.this.chosen_maneuvers == CreationWizardFighterManeuversDialog.this.total_maneuvers) {
                     for (int i3 = 0; i3 < 16; i3++) {
-                        if (CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].getVisibility() == 0 && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].isChecked() && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].isEnabled()) {
+                        if (CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].getVisibility() == View.VISIBLE && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].isChecked() && !CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].isEnabled()) {
                             CreationWizardFighterManeuversDialog.this.maneuvers_checkBox[i3].setEnabled(true);
                         }
                     }
@@ -72,7 +72,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         while (i < 16) {
             int i2 = i + 1;
             this.maneuvers_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("maneuver" + i2 + "_checkBox", "id", getActivity().getPackageName()));
-            this.maneuvers_checkBox[i].setVisibility(8);
+            this.maneuvers_checkBox[i].setVisibility(View.GONE);
             mainActivity.setTextStyle(this.maneuvers_checkBox[i], 0);
             i = i2;
         }
@@ -117,7 +117,7 @@ public class CreationWizardFighterManeuversDialog extends DialogFragment {
         String[] stringArray = getResources().getStringArray(R.array.fighter_maneuver_options);
         for (int i = 0; i < 16; i++) {
             this.maneuvers_checkBox[i].setText(stringArray[i]);
-            this.maneuvers_checkBox[i].setVisibility(0);
+            this.maneuvers_checkBox[i].setVisibility(View.GONE);
         }
         this.maneuvers_title_textView.setText("Choose " + this.total_maneuvers + " Maneuvers");
         this.maneuvers_info_textView.setText("Maneuver Details");

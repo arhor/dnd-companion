@@ -35,50 +35,50 @@ public class CreationWizardFeatsDialog extends DialogFragment {
             int i2 = i - CreationWizardFeatsDialog.this.baseID;
             CreationWizardFeatsDialog.this.feat_info_textView.setText(CreationWizardFeatsDialog.this.feat_descriptions[i2]);
             if (i2 == 1 || i2 == 17 || i2 == 25 || i2 == 41) {
-                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(8);
+                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(View.GONE);
                 CreationWizardFeatsDialog.this.stats_radioGroup.check(CreationWizardFeatsDialog.this.stats_button[0].getId());
                 return;
             }
             if (i2 == 27) {
-                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(8);
+                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(View.GONE);
                 CreationWizardFeatsDialog.this.stats_radioGroup.check(CreationWizardFeatsDialog.this.stats_button[3].getId());
                 return;
             }
             if (i2 == 29) {
-                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(0);
+                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(View.VISIBLE);
                 CreationWizardFeatsDialog.this.stats_radioGroup.check(CreationWizardFeatsDialog.this.stats_button[0].getId());
                 return;
             }
             if (i2 == 38) {
-                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(0);
-                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(8);
-                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(8);
+                CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[0].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[1].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[2].setVisibility(View.VISIBLE);
+                CreationWizardFeatsDialog.this.stats_button[3].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[4].setVisibility(View.GONE);
+                CreationWizardFeatsDialog.this.stats_button[5].setVisibility(View.GONE);
                 CreationWizardFeatsDialog.this.stats_radioGroup.check(CreationWizardFeatsDialog.this.stats_button[0].getId());
                 return;
             }
-            CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(8);
+        CreationWizardFeatsDialog.this.stats_radioGroup.setVisibility(View.GONE);
         };
 
     @Override
@@ -103,7 +103,7 @@ public class CreationWizardFeatsDialog extends DialogFragment {
         this.stats_button[5] = viewInflate.findViewById(R.id.feat_cha_radio);
         this.isCaster = true;
         this.maxArmor = mainActivity.allData.getMaxArmor();
-        int iApplyDimension = (int) TypedValue.applyDimension(1, 26.0f, getResources().getDisplayMetrics());
+        int iApplyDimension = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 26.0f, getResources().getDisplayMetrics());
         for (int i = 0; i < this.feat_count; i++) {
             RadioButton radioButton = new RadioButton(viewInflate.getContext());
             radioButton.setId(this.baseID + i);

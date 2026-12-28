@@ -24,7 +24,6 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
     public int total_skills;
     public CheckBox[] skills_checkBox = new CheckBox[19];
     public int[] skillCodes = new int[19];
-    public boolean[] old_expertise = new boolean[19];
     public CompoundButton.OnCheckedChangeListener skillsCheckedChangeListener = (compoundButton, z) -> {
             if (z) {
                 CreationWizardRogueExpertiseDialog.this.chosen_skills++;
@@ -89,7 +88,7 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
                 int[] iArr = this.skillCodes;
                 int i2 = this.num_skill_boxes;
                 iArr[i2] = i;
-                this.skills_checkBox[i2].setVisibility(0);
+                this.skills_checkBox[i2].setVisibility(View.VISIBLE);
                 this.skills_checkBox[this.num_skill_boxes].setText(skillCodeToString(i));
                 if (featureList.contains(Integer.valueOf(i))) {
                     this.skills_checkBox[this.num_skill_boxes].setChecked(true);
@@ -99,7 +98,7 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
             }
         }
         if (this.classNum == 2) {
-            this.skills_checkBox[this.num_skill_boxes].setVisibility(0);
+            this.skills_checkBox[this.num_skill_boxes].setVisibility(View.VISIBLE);
             this.skills_checkBox[this.num_skill_boxes].setText("Thieves' Tools");
             this.skillCodes[this.num_skill_boxes] = 50;
             if (featureList.contains(18)) {
@@ -107,10 +106,10 @@ public class CreationWizardRogueExpertiseDialog extends DialogFragment {
                 this.skills_checkBox[this.num_skill_boxes].setEnabled(false);
             }
         } else {
-            this.skills_checkBox[this.num_skill_boxes].setVisibility(8);
+            this.skills_checkBox[this.num_skill_boxes].setVisibility(View.GONE);
         }
         for (int i3 = this.num_skill_boxes + 1; i3 < 19; i3++) {
-            this.skills_checkBox[i3].setVisibility(8);
+            this.skills_checkBox[i3].setVisibility(View.GONE);
             this.skillCodes[i3] = -1;
         }
     }

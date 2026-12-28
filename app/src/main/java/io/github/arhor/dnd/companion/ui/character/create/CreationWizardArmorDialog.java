@@ -55,15 +55,15 @@ public class CreationWizardArmorDialog extends DialogFragment {
         if (i2 == 0) {
             int i3 = this.archetypeCode;
             if (i3 == 1 || i3 == 3 || i3 == 4 || i3 == 6) {
-                this.chainRadio.setVisibility(0);
+                this.chainRadio.setVisibility(View.VISIBLE);
             } else {
-                this.chainRadio.setVisibility(8);
+                this.chainRadio.setVisibility(View.GONE);
             }
         } else if (i2 == 9) {
-            this.scaleRadio.setVisibility(0);
-            this.chainRadio.setVisibility(8);
+            this.scaleRadio.setVisibility(View.VISIBLE);
+            this.chainRadio.setVisibility(View.GONE);
         } else {
-            this.scaleRadio.setVisibility(8);
+            this.scaleRadio.setVisibility(View.GONE);
         }
         this.armorRadioGroup.setOnCheckedChangeListener(this.armorRadioChangeListener);
         builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i4) -> {

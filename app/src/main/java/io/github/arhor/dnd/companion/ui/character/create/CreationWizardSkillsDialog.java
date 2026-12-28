@@ -41,7 +41,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
                 CreationWizardSkillsDialog.this.chosen_skills++;
                 if (CreationWizardSkillsDialog.this.chosen_skills == CreationWizardSkillsDialog.this.total_skills) {
                     for (int i = 0; i < 18; i++) {
-                        if (CreationWizardSkillsDialog.this.skills_checkBox[i].getVisibility() == 0 && !CreationWizardSkillsDialog.this.skills_checkBox[i].isChecked() && CreationWizardSkillsDialog.this.skills_checkBox[i].isEnabled()) {
+                        if (CreationWizardSkillsDialog.this.skills_checkBox[i].getVisibility() == View.VISIBLE && !CreationWizardSkillsDialog.this.skills_checkBox[i].isChecked() && CreationWizardSkillsDialog.this.skills_checkBox[i].isEnabled()) {
                             CreationWizardSkillsDialog.this.skills_checkBox[i].setEnabled(false);
                         }
                     }
@@ -51,7 +51,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
             }
             if (CreationWizardSkillsDialog.this.chosen_skills == CreationWizardSkillsDialog.this.total_skills) {
                 for (int i2 = 0; i2 < 18; i2++) {
-                    if (CreationWizardSkillsDialog.this.skills_checkBox[i2].getVisibility() == 0 && !CreationWizardSkillsDialog.this.skills_checkBox[i2].isChecked() && !CreationWizardSkillsDialog.this.skills_checkBox[i2].isEnabled()) {
+                    if (CreationWizardSkillsDialog.this.skills_checkBox[i2].getVisibility() == View.VISIBLE && !CreationWizardSkillsDialog.this.skills_checkBox[i2].isChecked() && !CreationWizardSkillsDialog.this.skills_checkBox[i2].isEnabled()) {
                         CreationWizardSkillsDialog.this.skills_checkBox[i2].setEnabled(true);
                     }
                 }
@@ -72,7 +72,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         while (i < 18) {
             int i2 = i + 1;
             this.skills_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("skill" + i2 + "_checkBox", "id", getActivity().getPackageName()));
-            this.skills_checkBox[i].setVisibility(8);
+            this.skills_checkBox[i].setVisibility(View.GONE);
             mainActivity.setTextStyle(this.skills_checkBox[i], 0);
             i = i2;
         }
@@ -148,7 +148,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
             if (i4 >= iArr.length) {
                 return;
             }
-            this.skills_checkBox[iArr[i4]].setVisibility(0);
+            this.skills_checkBox[iArr[i4]].setVisibility(View.VISIBLE);
             if (mainActivity.allData.skillInfo.getSkill(this.displayCode[this.skillCodes[i4]])) {
                 this.skills_checkBox[this.skillCodes[i4]].setChecked(true);
                 this.skills_checkBox[this.skillCodes[i4]].setEnabled(false);
@@ -158,61 +158,6 @@ public class CreationWizardSkillsDialog extends DialogFragment {
             }
             i4++;
         }
-    }
-
-    private String skillCodeToString(int i) {
-        if (i == 0) {
-            return "Athletics";
-        }
-        if (i == 1) {
-            return "Acrobatics";
-        }
-        if (i == 2) {
-            return "Sleight of Hand";
-        }
-        if (i == 3) {
-            return "Stealth";
-        }
-        if (i == 4) {
-            return "Arcana";
-        }
-        if (i == 5) {
-            return "History";
-        }
-        if (i == 6) {
-            return "Investigation";
-        }
-        if (i == 7) {
-            return "Nature";
-        }
-        if (i == 8) {
-            return "Religion";
-        }
-        if (i == 9) {
-            return "Animal Handling";
-        }
-        if (i == 10) {
-            return "Insight";
-        }
-        if (i == 11) {
-            return "Medicine";
-        }
-        if (i == 12) {
-            return "Perception";
-        }
-        if (i == 13) {
-            return "Survival";
-        }
-        if (i == 14) {
-            return "Deception";
-        }
-        if (i == 15) {
-            return "Intimidation";
-        }
-        if (i == 16) {
-            return "Performance";
-        }
-        return "Persuasion";
     }
 
     public void setSkills() {
