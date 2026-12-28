@@ -15,12 +15,18 @@ public class CustomConditionValue extends CustomCondition {
     }
 
     public CustomConditionValue(String str) {
+        if (str == null) {
+            return;
+        }
+        this.name = str;
         try {
             this.value = Integer.parseInt(str);
             this.name = VALUE;
-        } catch (Exception e) {
-            Log.w(getClass().getSimpleName(), e);
-            this.name = str;
+        } catch (NumberFormatException e) {
+            // Not a literal number: the string is a condition value reference such as
+            // "strength" or "proficiencybonus". getIntValue() resolves those by name,
+            // so a non-numeric string must not be treated as a parse failure.
+            Log.d(getClass().getSimpleName(), "Condition value reference: " + str);
         }
     }
 
