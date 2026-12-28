@@ -62,14 +62,11 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardDragonbor
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFeatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterManeuversDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterStyleDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardLevelingChoicesDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardMonkDisciplinesDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardRogueExpertiseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererOriginDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardStatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardVariantRaceDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockPatronDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockReplaceInvocationDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
@@ -933,10 +930,6 @@ public class MainActivity extends AppCompatActivity {
         this.customManager.startCreationProcess();
     }
 
-    public void characterWizardRacialVariant() {
-        new CreationWizardVariantRaceDialog().show(getSupportFragmentManager(), "variant_racial_dialog");
-    }
-
     public void characterWizardSetStats() {
         FragmentManager supportFragmentManager = getSupportFragmentManager();
         CreationWizardStatsDialog creationWizardStatsDialog = new CreationWizardStatsDialog();
@@ -1114,52 +1107,6 @@ public class MainActivity extends AppCompatActivity {
         updateAllFragments();
         this.allData.noteList.setNote(15, "");
         onButtonPress(10);
-    }
-
-    public void characterArchetypeCheck(int classCode) {
-        updateAllFragments();
-        int archetypeCode = this.allData.classTracker.getArchetypeCode(classCode);
-        if (classCode == 1 && archetypeCode == 1) {
-            FragmentManager supportFragmentManager = getSupportFragmentManager();
-            CreationWizardFighterManeuversDialog creationWizardFighterManeuversDialog = new CreationWizardFighterManeuversDialog();
-            creationWizardFighterManeuversDialog.setStartingVariables(3, 0);
-            creationWizardFighterManeuversDialog.show(supportFragmentManager, "fragment_edit_name");
-            return;
-        }
-        if (classCode == 4 && archetypeCode == 1) {
-            FragmentManager supportFragmentManager2 = getSupportFragmentManager();
-            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog = new CreationWizardLevelingChoicesDialog();
-            creationWizardLevelingChoicesDialog.class_code = classCode;
-            creationWizardLevelingChoicesDialog.level_code = 3;
-            creationWizardLevelingChoicesDialog.show(supportFragmentManager2, "fragment_edit_name");
-            return;
-        }
-        if (classCode == 5) {
-            if (archetypeCode == 0) {
-                FragmentManager supportFragmentManager3 = getSupportFragmentManager();
-                CreationWizardSkillsDialog creationWizardSkillsDialog = new CreationWizardSkillsDialog();
-                creationWizardSkillsDialog.bonus = 3;
-                creationWizardSkillsDialog.exitCode = 2;
-                creationWizardSkillsDialog.show(supportFragmentManager3, "fragment_edit_name");
-                return;
-            }
-            characterBardExpertise();
-            return;
-        }
-        if (classCode == 7 && archetypeCode == 2) {
-            FragmentManager supportFragmentManager4 = getSupportFragmentManager();
-            CreationWizardMonkDisciplinesDialog creationWizardMonkDisciplinesDialog = new CreationWizardMonkDisciplinesDialog();
-            creationWizardMonkDisciplinesDialog.setLevel(3);
-            creationWizardMonkDisciplinesDialog.show(supportFragmentManager4, "fragment_edit_name");
-            return;
-        }
-        if (classCode == 9 && archetypeCode == 0) {
-            FragmentManager supportFragmentManager5 = getSupportFragmentManager();
-            CreationWizardLevelingChoicesDialog creationWizardLevelingChoicesDialog2 = new CreationWizardLevelingChoicesDialog();
-            creationWizardLevelingChoicesDialog2.class_code = classCode;
-            creationWizardLevelingChoicesDialog2.level_code = 3;
-            creationWizardLevelingChoicesDialog2.show(supportFragmentManager5, "fragment_edit_name");
-        }
     }
 
     public void characterBardExpertise() {
@@ -1658,140 +1605,6 @@ public class MainActivity extends AppCompatActivity {
             customManager.initialized = true;
         } catch (JSONException e) {
             Log.e("External Error", "Invalid built-in custom data", e);
-        }
-    }
-
-    public void setCasterLevel() {
-        final Character character = this.allData;
-        final int[][] spellsPerLevel = this.spellsPerLevel;
-
-        int i;
-        char c;
-        int i2;
-        int[] iArr = new int[9];
-        iArr[0] = 0;
-        iArr[1] = 0;
-        iArr[2] = 0;
-        iArr[3] = 0;
-        iArr[4] = 0;
-        iArr[5] = 0;
-        int i3 = 6;
-        iArr[6] = 0;
-        iArr[7] = 0;
-        int i4 = 8;
-        iArr[8] = 0;
-        int i5 = 0;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        int i8 = 0;
-        int i9 = 0;
-        while (i6 < character.classTracker.totalClasses) {
-            int i10 = character.classTracker.getClass(i6);
-            int classLevel = character.classTracker.getClassLevel(i10);
-            if (classLevel > 0) {
-                int archetype = character.classTracker.getArchetypeCode(i10);
-                if (i10 == 0 || i10 == 3 || i10 == 5 || i10 == i3 || i10 == 10) {
-                    i6 = i6;
-                    c = 2;
-                    i7++;
-                    i5 += classLevel;
-                    i8 += classLevel;
-                    i9 = 0;
-                } else if (i10 == i4 || i10 == 9) {
-                    i6 = i6;
-                    c = 2;
-                    i7++;
-                    i5 += classLevel;
-                    i8 += classLevel / 2;
-                    i9 = 1;
-                } else {
-                    if (i10 == 1) {
-                        i2 = 2;
-                        if (archetype != 2) {
-                        }
-                        i7++;
-                        i5 += classLevel;
-                        i8 += classLevel / 3;
-                        i9 = 2;
-                        c = 2;
-                    } else {
-                        i2 = 2;
-                    }
-                    if (i10 == i2 && archetype == i2) {
-                        i7++;
-                        i5 += classLevel;
-                        i8 += classLevel / 3;
-                        i9 = 2;
-                        c = 2;
-                    } else if (i10 == 11) {
-                        i7++;
-                        i5 += classLevel;
-                        c = 2;
-                        i6 = i6;
-                        int iFloor = (int) Math.floor((classLevel + 1) / 2);
-                        if (iFloor > 5) {
-                            for (int i11 = 6; i11 < 10; i11++) {
-                                if (iFloor >= i11) {
-                                    iArr[i11 - 1] = -1;
-                                }
-                            }
-                            iFloor = 5;
-                        }
-                        int i12 = 1;
-                        if (classLevel != 1) {
-                            i12 = (classLevel <= 1 || classLevel >= 11) ? (classLevel < 11 || classLevel >= 17) ? 4 : 3 : 2;
-                        }
-                        for (int i13 = 1; i13 < 5; i13++) {
-                            if (iFloor > i13) {
-                                iArr[i13 - 1] = -1;
-                            }
-                        }
-                        iArr[iFloor - 1] = i12;
-                        i9 = 3;
-                        z = true;
-                    } else {
-                        c = 2;
-                    }
-                }
-            } else {
-                c = 2;
-            }
-            i6++;
-            i3 = 6;
-            i4 = 8;
-        }
-        if (i7 == 0) {
-            i = 1;
-        } else {
-            i = 1;
-            if (i7 == 1) {
-                if (character.spellList.getCasterLevel() <= 0) {
-                    character.spellList.setSpellProgression(i9);
-                }
-                character.spellList.setCasterLevel(i5);
-                if (z) {
-                    character.spellList.setAllCustomSlots(iArr);
-                }
-            } else if (!z) {
-                character.spellList.setCasterLevel(i8);
-                character.spellList.setSpellProgression(0);
-            } else {
-                character.spellList.setSpellProgression(3);
-                for (int i14 = 0; i14 < 9; i14++) {
-                    int i15 = i8 > 0 ? spellsPerLevel[i14 + 1][i8 - 1] : 0;
-                    int i16 = iArr[i14];
-                    if (i16 < 0 && i15 == 0) {
-                        i15 = i16;
-                    } else if (i16 > 0) {
-                        i15 += i16;
-                    }
-                    character.spellList.setCustomSlots(i14, i15);
-                }
-            }
-        }
-        for (int i17 = i; i17 < 10; i17++) {
-            character.spellList.resetRemainingSlots(i17);
         }
     }
 
