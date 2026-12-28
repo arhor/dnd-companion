@@ -8,7 +8,6 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
@@ -65,10 +64,8 @@ import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterSt
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardRogueExpertiseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSkillsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardSorcererOriginDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardStatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockPatronDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardWarlockReplaceInvocationDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
 import io.github.arhor.dnd.companion.ui.character.update.IncreaseAbilityScoresDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHealthDialog;
@@ -125,7 +122,6 @@ public class MainActivity extends AppCompatActivity {
     public float scaling = 1.0f;
     public int pageWidth = 0;
     public int pageHeight = 0;
-    public int MAX_SPELL_TYPES = 25;
     public int[][] spellsPerLevel = new int[10][20];
     public boolean waitForInput = false;
     public long MAX_BACKUP_ENTRIES = 20;
@@ -930,14 +926,6 @@ public class MainActivity extends AppCompatActivity {
         this.customManager.startCreationProcess();
     }
 
-    public void characterWizardSetStats() {
-        FragmentManager supportFragmentManager = getSupportFragmentManager();
-        CreationWizardStatsDialog creationWizardStatsDialog = new CreationWizardStatsDialog();
-        creationWizardStatsDialog.raceCode = this.allData.raceCode;
-        creationWizardStatsDialog.subraceCode = this.allData.subraceCode;
-        creationWizardStatsDialog.show(supportFragmentManager, "fragment_edit_name");
-    }
-
     public void characterWizardSetRacialFeatures() {
         if (this.allData.raceCode == 4) {
             new CreationWizardDragonbornAncestryDialog().show(getSupportFragmentManager(), "fragment_edit_name");
@@ -1115,13 +1103,6 @@ public class MainActivity extends AppCompatActivity {
         creationWizardRogueExpertiseDialog.classNum = 5;
         creationWizardRogueExpertiseDialog.continue_wizard = false;
         creationWizardRogueExpertiseDialog.show(supportFragmentManager, "fragment_edit_name");
-    }
-
-    public void characterWarlockReplaceInvocation(int i) {
-        FragmentManager supportFragmentManager = getSupportFragmentManager();
-        CreationWizardWarlockReplaceInvocationDialog creationWizardWarlockReplaceInvocationDialog = new CreationWizardWarlockReplaceInvocationDialog();
-        creationWizardWarlockReplaceInvocationDialog.warlockLevel = i;
-        creationWizardWarlockReplaceInvocationDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
     public void characterFeatManeuver() {
@@ -1608,80 +1589,9 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void addArchetypeSpellsToSpellbook(
-        final int classCode,
-        final int archetypeCode,
-        final int spellCode
-    ) {
-        int spellsResId = switch (classCode) {
-            case Cleric.CODE -> switch (spellCode) {
-                case 1 -> R.array.cleric_domain_spells_1st;
-                case 2 -> R.array.cleric_domain_spells_2nd;
-                case 3 -> R.array.cleric_domain_spells_3rd;
-                case 4 -> R.array.cleric_domain_spells_4th;
-                case 5 -> R.array.cleric_domain_spells_5th;
-                default -> 0;
-            };
-            case Druid.CODE -> switch (spellCode) {
-                case 2 -> R.array.druid_circle_spells_2nd;
-                case 3 -> R.array.druid_circle_spells_3rd;
-                case 4 -> R.array.druid_circle_spells_4th;
-                case 5 -> R.array.druid_circle_spells_5th;
-                default -> 0;
-            };
-            case Paladin.CODE -> switch (spellCode) {
-                case 1 -> R.array.paladin_oath_spells_1st;
-                case 2 -> R.array.paladin_oath_spells_2nd;
-                case 3 -> R.array.paladin_oath_spells_3rd;
-                case 4 -> R.array.paladin_oath_spells_4th;
-                case 5 -> R.array.paladin_oath_spells_5th;
-                default -> 0;
-            };
-            default -> 0;
-        };
-
-        if (spellsResId == 0) {
-            return;
-        }
-
-        final Character character = this.allData;
-        final Resources resources = this.getResources();
-
-        if (character.spellList.getSlotsUsed(spellCode) > 24) {
-            character.spellList.removeSpell(spellCode, 24);
-        }
-        if (character.spellList.getSlotsUsed(spellCode) > 23) {
-            character.spellList.removeSpell(spellCode, 23);
-        }
-
-        // Each archetype contributes 2 spells per spell level, stored back to back in the array
-        int firstSpellIndex = archetypeCode * 2;
-        String[] spellNames = resources.getStringArray(spellsResId);
-
-        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex]);
-        character.spellList.addSpell(spellCode, spellNames[firstSpellIndex + 1]);
-    }
-
     public void showAbilityScoreIncreaseDialog() {
         IncreaseAbilityScoresDialog dialog = new IncreaseAbilityScoresDialog();
         FragmentManager fragmentManager = getSupportFragmentManager();
-
-        dialog.show(fragmentManager, "fragment_edit_name");
-    }
-
-    public void showLevelingChoiceSkillsDialog(
-        final int choice
-    ) {
-        CreationWizardSkillsDialog dialog = new CreationWizardSkillsDialog();
-        FragmentManager fragmentManager = getSupportFragmentManager();
-
-        if (choice == 1) {
-            dialog.bonus = 1;
-            dialog.exitCode = 7;
-        } else if (choice == 4) {
-            dialog.bonus = 2;
-            dialog.exitCode = 8;
-        }
 
         dialog.show(fragmentManager, "fragment_edit_name");
     }
