@@ -83,8 +83,17 @@ public class AttackPane {
         this.saveData = true;
     }
 
-    public void addWeapon(String str, String str2, int i, int i2, int i3, int i4) {
-        addWeapon(new Weapon(str, str2, i, i2, i3, i4));
+    public void addWeapon(String name, String range, int type, int abilityCode, int dieNumber, int dieSize) {
+        addWeapon(
+            new Weapon(
+                name,
+                range,
+                type,
+                abilityCode,
+                dieNumber,
+                dieSize
+            )
+        );
     }
 
     public void addWeapon(String str, String str2, int i, int i2, int i3, int i4, int i5, int i6) {
