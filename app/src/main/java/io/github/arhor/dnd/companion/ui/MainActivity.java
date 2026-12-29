@@ -37,6 +37,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.data.CharacterDataMapper;
@@ -57,7 +58,6 @@ import io.github.arhor.dnd.companion.domain.ResourceEntry;
 import io.github.arhor.dnd.companion.domain.Weapon;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardArmorDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardClericDomainDialog;
-import io.github.arhor.dnd.companion.ui.character.create.CreationWizardDragonbornAncestryDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFeatsDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterManeuversDialog;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardFighterStyleDialog;
@@ -128,13 +128,14 @@ public class MainActivity extends AppCompatActivity {
     public ViewPager mPager;
     public FragmentStatePagerAdapter mPagerAdapter;
 
+    @SuppressLint("SourceLockedOrientationActivity")
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (Build.MODEL.contains("G710")) {
             setTheme(R.style.ThinQTheme);
         }
-        getSupportActionBar().setTitle("");
+        Objects.requireNonNull(getSupportActionBar()).setTitle("");
         setContentView(R.layout.activity_main);
         SharedPreferences sharedPreferences = getSharedPreferences("FifthEditionCharacterSheetPreferences", 0);
         this.MAX_BACKUP_ENTRIES = sharedPreferences.getInt("maxBackupEntries", 20);
@@ -741,7 +742,7 @@ public class MainActivity extends AppCompatActivity {
         }
         this.defense_fragment.setHealth(this.allData.currentHealth, this.allData.maxHealth, this.allData.currentTempHP);
         this.defense_fragment.setName(this.allData.noteList.getNote(15));
-        getSupportActionBar().setTitle(this.allData.noteList.getNote(15));
+        Objects.requireNonNull(getSupportActionBar()).setTitle(this.allData.noteList.getNote(15));
         this.defense_fragment.setLevel(this.allData.noteList.getNote(16));
         int mod = this.allData.abilityScores.getMod(1) + this.allData.initMiscMod;
         if (this.allData.skillInfo.getSkill(18)) {
@@ -924,14 +925,6 @@ public class MainActivity extends AppCompatActivity {
             initializeManagerData();
         }
         this.customManager.startCreationProcess();
-    }
-
-    public void characterWizardSetRacialFeatures() {
-        if (this.allData.raceCode == 4) {
-            new CreationWizardDragonbornAncestryDialog().show(getSupportFragmentManager(), "fragment_edit_name");
-        } else {
-            characterWizardSetCustomBackground();
-        }
     }
 
     public void characterWizardSetCustomBackground() {
