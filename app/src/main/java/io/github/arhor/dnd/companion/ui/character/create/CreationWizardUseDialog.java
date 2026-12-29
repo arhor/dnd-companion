@@ -12,6 +12,7 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
+// Looks like this is the only dialog accessible from the UI in this package 🤔
 public class CreationWizardUseDialog extends DialogFragment {
     public TextView use_wizard_textView;
 
