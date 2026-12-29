@@ -7,7 +7,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -15,12 +14,12 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-@SuppressWarnings("deprecation")
 public class SetWeaponDamageDialog extends DialogFragment {
     int abilityMod;
     int abilityModCode;
@@ -62,31 +61,20 @@ public class SetWeaponDamageDialog extends DialogFragment {
 
         @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-            int i4;
-            int i5 = 0;
-            try {
-                i4 = Integer.parseInt(charSequence.toString());
-            } catch (NumberFormatException unused) {
-                i4 = 0;
-            }
+            int value = parseDamageValue(charSequence);
             if (charSequence.hashCode() == SetWeaponDamageDialog.this.weapon_ability_mod_editText.getText().hashCode()) {
-                SetWeaponDamageDialog.this.abilityMod = i4;
+                SetWeaponDamageDialog.this.abilityMod = value;
             } else if (charSequence.hashCode() == SetWeaponDamageDialog.this.weapon_magic_bonus_editText.getText().hashCode()) {
-                SetWeaponDamageDialog.this.magicDamageBonus = i4;
+                SetWeaponDamageDialog.this.magicDamageBonus = value;
             } else if (charSequence.hashCode() == SetWeaponDamageDialog.this.weapon_misc_bonus_editText.getText().hashCode()) {
-                SetWeaponDamageDialog.this.miscDamageBonus = i4;
+                SetWeaponDamageDialog.this.miscDamageBonus = value;
             } else {
-                while (i5 < 4) {
-                    if (charSequence.hashCode() == SetWeaponDamageDialog.this.damage_die_number_editText[i5].getText().hashCode()) {
-                        SetWeaponDamageDialog.this.damageDieNumber[i5] = i4;
-                    } else {
-                        if (charSequence.hashCode() == SetWeaponDamageDialog.this.damage_die_size_editText[i5].getText().hashCode()) {
-                            SetWeaponDamageDialog.this.damageDieSize[i5] = i4;
-                        }
-                        i5++;
+                for (int dieIndex = 0; dieIndex < 4; dieIndex++) {
+                    if (charSequence.hashCode() == SetWeaponDamageDialog.this.damage_die_number_editText[dieIndex].getText().hashCode()) {
+                        SetWeaponDamageDialog.this.damageDieNumber[dieIndex] = value;
+                    } else if (charSequence.hashCode() == SetWeaponDamageDialog.this.damage_die_size_editText[dieIndex].getText().hashCode()) {
+                        SetWeaponDamageDialog.this.damageDieSize[dieIndex] = value;
                     }
-                    i5 = 4;
-                    i5++;
                 }
             }
             SetWeaponDamageDialog.this.updateDamageTextViews();
@@ -108,45 +96,53 @@ public class SetWeaponDamageDialog extends DialogFragment {
             SetWeaponDamageDialog.this.updateExtraDiceLayouts();
         };
 
+    private static int parseDamageValue(CharSequence value) {
+        try {
+            return Integer.parseInt(value.toString());
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
+    }
+
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_damage_dialog, (ViewGroup) null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.set_weapon_damage_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
-        this.weapon_damage_total_textView = (TextView) viewInflate.findViewById(R.id.offense_damage_total_textView);
-        this.weapon_ability_mod_editText = (EditText) viewInflate.findViewById(R.id.offense_ability_mod_editText);
-        this.weapon_magic_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_damage_magic_bonus_editText);
-        this.weapon_misc_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_damage_misc_bonus_editText);
-        this.weapon_category_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_damage_category_bonus_editText);
-        this.category_button = (Button) viewInflate.findViewById(R.id.edit_category_button);
-        this.weapon_ability_checkBox = (CheckBox) viewInflate.findViewById(R.id.ability_mod_to_damage_checkBox);
-        this.ability_textView = (TextView) viewInflate.findViewById(R.id.damage_ability_name_textView);
-        this.extra_dice_layout[0] = (LinearLayout) viewInflate.findViewById(R.id.extra_die2_layout);
-        this.extra_dice_layout[1] = (LinearLayout) viewInflate.findViewById(R.id.extra_die3_layout);
+        this.weapon_damage_total_textView = viewInflate.findViewById(R.id.offense_damage_total_textView);
+        this.weapon_ability_mod_editText = viewInflate.findViewById(R.id.offense_ability_mod_editText);
+        this.weapon_magic_bonus_editText = viewInflate.findViewById(R.id.offense_damage_magic_bonus_editText);
+        this.weapon_misc_bonus_editText = viewInflate.findViewById(R.id.offense_damage_misc_bonus_editText);
+        this.weapon_category_bonus_editText = viewInflate.findViewById(R.id.offense_damage_category_bonus_editText);
+        this.category_button = viewInflate.findViewById(R.id.edit_category_button);
+        this.weapon_ability_checkBox = viewInflate.findViewById(R.id.ability_mod_to_damage_checkBox);
+        this.ability_textView = viewInflate.findViewById(R.id.damage_ability_name_textView);
+        this.extra_dice_layout[0] = viewInflate.findViewById(R.id.extra_die2_layout);
+        this.extra_dice_layout[1] = viewInflate.findViewById(R.id.extra_die3_layout);
         int i = 0;
         while (i < 4) {
-            int i2 = i + 1;
-            this.damage_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_amount_editText", "id", getActivity().getPackageName()));
+            this.damage_die_number_editText[i] = viewInflate.findViewById(new int[]{R.id.weapon_die1_amount_editText, R.id.weapon_die2_amount_editText, R.id.weapon_die3_amount_editText, R.id.weapon_die4_amount_editText}[i]);
             this.damage_die_number_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
             mainActivity.setTextStyle(this.damage_die_number_editText[i], 0);
-            this.damage_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_size_editText", "id", getActivity().getPackageName()));
+            this.damage_die_size_editText[i] = viewInflate.findViewById(new int[]{R.id.weapon_die1_size_editText, R.id.weapon_die2_size_editText, R.id.weapon_die3_size_editText, R.id.weapon_die4_size_editText}[i]);
             this.damage_die_size_editText[i].addTextChangedListener(this.weaponDamageChangeListener);
             mainActivity.setTextStyle(this.damage_die_size_editText[i], 0);
-            this.damage_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + i2 + "_d_textView", "id", getActivity().getPackageName()));
+            this.damage_die_d_textView[i] = viewInflate.findViewById(new int[]{R.id.weapon_die1_d_textView, R.id.weapon_die2_d_textView, R.id.weapon_die3_d_textView, R.id.weapon_die4_d_textView}[i]);
             mainActivity.setTextStyle(this.damage_die_d_textView[i], 0);
             if (i < 3) {
-                this.damage_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("weapon_die" + (i + 2) + "_checkBox", "id", getActivity().getPackageName()));
+                this.damage_die_checkBox[i] = viewInflate.findViewById(new int[]{R.id.weapon_die2_checkBox, R.id.weapon_die3_checkBox, R.id.weapon_die4_checkBox}[i]);
                 this.damage_die_checkBox[i].setOnCheckedChangeListener(this.extraDamageDieChangeListener);
                 mainActivity.setTextStyle(this.damage_die_checkBox[i], 0);
             }
-            i = i2;
+            i++;
         }
-        this.damage_label_textView = (TextView) viewInflate.findViewById(R.id.damage_label_textView);
-        this.magic_textView = (TextView) viewInflate.findViewById(R.id.magic_textView);
-        this.misc_textView = (TextView) viewInflate.findViewById(R.id.misc_textView);
-        this.category_textView = (TextView) viewInflate.findViewById(R.id.category_textView);
-        this.weapon_damage_textView = (TextView) viewInflate.findViewById(R.id.weapon_damage_textView);
+        this.damage_label_textView = viewInflate.findViewById(R.id.damage_label_textView);
+        this.magic_textView = viewInflate.findViewById(R.id.magic_textView);
+        this.misc_textView = viewInflate.findViewById(R.id.misc_textView);
+        this.category_textView = viewInflate.findViewById(R.id.category_textView);
+        this.weapon_damage_textView = viewInflate.findViewById(R.id.weapon_damage_textView);
         mainActivity.setTextStyle(this.damage_label_textView, 1);
         mainActivity.setTextStyle(this.magic_textView, 0);
         mainActivity.setTextStyle(this.misc_textView, 0);
@@ -200,17 +196,17 @@ public class SetWeaponDamageDialog extends DialogFragment {
                 this.damageDieSize[i4] = 6;
             }
         }
-        this.weapon_ability_mod_editText.setText(Integer.toString(this.abilityMod));
-        this.weapon_magic_bonus_editText.setText(Integer.toString(this.magicDamageBonus));
-        this.weapon_misc_bonus_editText.setText(Integer.toString(this.miscDamageBonus));
+        this.weapon_ability_mod_editText.setText(String.valueOf(this.abilityMod));
+        this.weapon_magic_bonus_editText.setText(String.valueOf(this.magicDamageBonus));
+        this.weapon_misc_bonus_editText.setText(String.valueOf(this.miscDamageBonus));
         if (this.abilityModCode >= 0) {
             this.weapon_ability_checkBox.setChecked(this.add_ability_to_damage);
         } else {
             this.weapon_ability_checkBox.setEnabled(false);
         }
         for (int i5 = 0; i5 < 4; i5++) {
-            this.damage_die_number_editText[i5].setText(Integer.toString(this.damageDieNumber[i5]));
-            this.damage_die_size_editText[i5].setText(Integer.toString(this.damageDieSize[i5]));
+            this.damage_die_number_editText[i5].setText(String.valueOf(this.damageDieNumber[i5]));
+            this.damage_die_size_editText[i5].setText(String.valueOf(this.damageDieSize[i5]));
         }
         enableAbilityBox(this.add_ability_to_damage);
         updateExtraDiceLayouts();
@@ -224,17 +220,13 @@ public class SetWeaponDamageDialog extends DialogFragment {
                 setWeaponCategoryBonusesDialog.rangeCode = rangeType;
                 setWeaponCategoryBonusesDialog.handedCode = handedType;
                 setWeaponCategoryBonusesDialog.dismissListener = dialogInterface ->  {
-                        MainActivity mainActivity2 = (MainActivity) SetWeaponDamageDialog.this.getActivity();
-                        if (mainActivity2 != null) {
-                            SetWeaponDamageDialog.this.categoryDamageBonus = mainActivity2.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
-                        }
+                    MainActivity mainActivity2 = (MainActivity) SetWeaponDamageDialog.this.requireActivity();
+                    SetWeaponDamageDialog.this.categoryDamageBonus = mainActivity2.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
                         SetWeaponDamageDialog.this.updateDamageTextViews();
                     };
-                setWeaponCategoryBonusesDialog.show(SetWeaponDamageDialog.this.getFragmentManager(), "category_dialog");
+            setWeaponCategoryBonusesDialog.show(SetWeaponDamageDialog.this.getParentFragmentManager(), "category_dialog");
             });
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> {
-                SetWeaponDamageDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> SetWeaponDamageDialog.this.setName());
         return builder.create();
     }
 
@@ -251,7 +243,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
     }
 
     private int getAbilityMod() {
-        int mod = ((MainActivity) getActivity()).allData.abilityScores.getMod(this.abilityModCode);
+        int mod = ((MainActivity) requireActivity()).allData.abilityScores.getMod(this.abilityModCode);
         int i = this.abilityModCode;
         String str = "Str";
         if (i != 0) {
@@ -275,18 +267,19 @@ public class SetWeaponDamageDialog extends DialogFragment {
         int i = this.magicDamageBonus + this.miscDamageBonus;
         int i2 = this.categoryDamageBonus;
         int i3 = i + i2;
-        this.weapon_category_bonus_editText.setText(Integer.toString(i2));
+        this.weapon_category_bonus_editText.setText(String.valueOf(i2));
         if (this.add_ability_to_damage) {
             i3 += this.abilityMod;
         }
-        String strSubstring = "";
-        for (int i4 = 0; i4 < this.totalDamageDice; i4++) {
-            strSubstring = strSubstring + this.damageDieNumber[i4] + "d" + this.damageDieSize[i4] + "+";
+        StringBuilder damageText = new StringBuilder();
+        for (int dieIndex = 0; dieIndex < this.totalDamageDice; dieIndex++) {
+            damageText.append(this.damageDieNumber[dieIndex]).append('d').append(this.damageDieSize[dieIndex]).append('+');
         }
-        if (i3 < 0) {
-            strSubstring = strSubstring.substring(0, strSubstring.length() - 1);
+        if (i3 < 0 && !damageText.isEmpty()) {
+            damageText.setLength(damageText.length() - 1);
         }
-        this.weapon_damage_total_textView.setText(strSubstring + i3);
+        damageText.append(i3);
+        this.weapon_damage_total_textView.setText(damageText.toString());
     }
 
     public void updateExtraDiceLayouts() {
@@ -295,21 +288,21 @@ public class SetWeaponDamageDialog extends DialogFragment {
             zArr[1] = false;
             zArr[2] = false;
             this.totalDamageDice = 1;
-            this.extra_dice_layout[0].setVisibility(8);
-            this.extra_dice_layout[1].setVisibility(8);
+            this.extra_dice_layout[0].setVisibility(View.GONE);
+            this.extra_dice_layout[1].setVisibility(View.GONE);
         } else if (!zArr[1]) {
             zArr[2] = false;
             this.totalDamageDice = 2;
-            this.extra_dice_layout[0].setVisibility(0);
-            this.extra_dice_layout[1].setVisibility(8);
+            this.extra_dice_layout[0].setVisibility(View.VISIBLE);
+            this.extra_dice_layout[1].setVisibility(View.GONE);
         } else if (!zArr[2]) {
             this.totalDamageDice = 3;
-            this.extra_dice_layout[0].setVisibility(0);
-            this.extra_dice_layout[1].setVisibility(0);
+            this.extra_dice_layout[0].setVisibility(View.VISIBLE);
+            this.extra_dice_layout[1].setVisibility(View.VISIBLE);
         } else {
             this.totalDamageDice = 4;
-            this.extra_dice_layout[0].setVisibility(0);
-            this.extra_dice_layout[1].setVisibility(0);
+            this.extra_dice_layout[0].setVisibility(View.VISIBLE);
+            this.extra_dice_layout[1].setVisibility(View.VISIBLE);
         }
         for (int i = 0; i < 3; i++) {
             enableExtraDieBox(this.dieChecked[i], i);
@@ -323,7 +316,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
     }
 
     public void setName() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         mainActivity.allData.weaponList.setWeaponDamageBonus(this.weaponNumber, 0, this.magicDamageBonus);
         mainActivity.allData.weaponList.setWeaponDamageBonus(this.weaponNumber, 1, this.miscDamageBonus);
         mainActivity.allData.weaponList.setWeaponAbilityToDamage(this.weaponNumber, this.add_ability_to_damage);
