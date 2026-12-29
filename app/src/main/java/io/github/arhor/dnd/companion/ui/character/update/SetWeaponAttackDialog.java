@@ -7,14 +7,16 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+
+import java.util.Locale;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
@@ -79,25 +81,27 @@ public class SetWeaponAttackDialog extends DialogFragment {
         };
 
     @Override
+    @NonNull
+    @SuppressWarnings({"ConstantConditions", "ImplicitlyDefaultLocale"})
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_attack_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_attack_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.weapon_attack_total_textView = (TextView) viewInflate.findViewById(R.id.offense_attack_total_textView);
-        this.ability_textView = (TextView) viewInflate.findViewById(R.id.weapon_ability_name_textView);
-        this.proficiency_bonus_editText = (EditText) viewInflate.findViewById(R.id.proficiency_bonus_editText);
-        this.weapon_ability_mod_editText = (EditText) viewInflate.findViewById(R.id.offense_ability_mod_editText);
-        this.weapon_magic_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_attack_magic_bonus_editText);
-        this.weapon_misc_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_attack_misc_bonus_editText);
-        this.weapon_category_bonus_editText = (EditText) viewInflate.findViewById(R.id.offense_attack_category_bonus_editText);
-        this.weapon_proficiency_checkBox = (CheckBox) viewInflate.findViewById(R.id.weapon_proficiency_checkBox);
-        this.proficiency_textView = (TextView) viewInflate.findViewById(R.id.offense_proficiency_textView);
-        this.category_button = (Button) viewInflate.findViewById(R.id.edit_category_button);
-        this.attack_label_textView = (TextView) viewInflate.findViewById(R.id.attack_label_textView);
-        this.magic_bonus_textView = (TextView) viewInflate.findViewById(R.id.magic_bonus_textView);
-        this.misc_bonus_textView = (TextView) viewInflate.findViewById(R.id.misc_bonus_textView);
-        this.category_bonus_textView = (TextView) viewInflate.findViewById(R.id.category_bonus_textView);
+        this.weapon_attack_total_textView = viewInflate.findViewById(R.id.offense_attack_total_textView);
+        this.ability_textView = viewInflate.findViewById(R.id.weapon_ability_name_textView);
+        this.proficiency_bonus_editText = viewInflate.findViewById(R.id.proficiency_bonus_editText);
+        this.weapon_ability_mod_editText = viewInflate.findViewById(R.id.offense_ability_mod_editText);
+        this.weapon_magic_bonus_editText = viewInflate.findViewById(R.id.offense_attack_magic_bonus_editText);
+        this.weapon_misc_bonus_editText = viewInflate.findViewById(R.id.offense_attack_misc_bonus_editText);
+        this.weapon_category_bonus_editText = viewInflate.findViewById(R.id.offense_attack_category_bonus_editText);
+        this.weapon_proficiency_checkBox = viewInflate.findViewById(R.id.weapon_proficiency_checkBox);
+        this.proficiency_textView = viewInflate.findViewById(R.id.offense_proficiency_textView);
+        this.category_button = viewInflate.findViewById(R.id.edit_category_button);
+        this.attack_label_textView = viewInflate.findViewById(R.id.attack_label_textView);
+        this.magic_bonus_textView = viewInflate.findViewById(R.id.magic_bonus_textView);
+        this.misc_bonus_textView = viewInflate.findViewById(R.id.misc_bonus_textView);
+        this.category_bonus_textView = viewInflate.findViewById(R.id.category_bonus_textView);
         mainActivity.setTextStyle(this.attack_label_textView, 1);
         mainActivity.setTextStyle(this.magic_bonus_textView, 0);
         mainActivity.setTextStyle(this.misc_bonus_textView, 0);
@@ -121,10 +125,10 @@ public class SetWeaponAttackDialog extends DialogFragment {
         this.abilityModCode = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).abilityCode;
         this.abilityMod = getAbilityMod();
         this.proficient_with_weapon = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).proficient;
-        this.proficiency_bonus_editText.setText(Integer.toString(this.proficiencyBonus));
-        this.weapon_ability_mod_editText.setText(Integer.toString(this.abilityMod));
-        this.weapon_magic_bonus_editText.setText(Integer.toString(this.magicAttackBonus));
-        this.weapon_misc_bonus_editText.setText(Integer.toString(this.miscAttackBonus));
+        this.proficiency_bonus_editText.setText(String.format(Locale.ROOT, "%d", this.proficiencyBonus));
+        this.weapon_ability_mod_editText.setText(String.format(Locale.ROOT, "%d", this.abilityMod));
+        this.weapon_magic_bonus_editText.setText(String.format(Locale.ROOT, "%d", this.magicAttackBonus));
+        this.weapon_misc_bonus_editText.setText(String.format(Locale.ROOT, "%d", this.miscAttackBonus));
         this.weapon_proficiency_checkBox.setChecked(this.proficient_with_weapon);
         enableProficiencyBox(this.proficient_with_weapon);
         updateAttackTextViews();
@@ -147,9 +151,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
                     };
                 setWeaponCategoryBonusesDialog.show(SetWeaponAttackDialog.this.getFragmentManager(), "category_dialog");
             });
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                SetWeaponAttackDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetWeaponAttackDialog.this.setName());
         return builder.create();
     }
 
@@ -158,6 +160,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
         this.proficiency_textView.setEnabled(z);
     }
 
+    @SuppressWarnings("ConstantConditions")
     private int getAbilityMod() {
         int mod = ((MainActivity) getActivity()).allData.abilityScores.getMod(this.abilityModCode);
         int i = this.abilityModCode;
@@ -179,11 +182,12 @@ public class SetWeaponAttackDialog extends DialogFragment {
         return mod;
     }
 
+    @SuppressWarnings("ImplicitlyDefaultLocale")
     public void updateAttackTextViews() {
         int i = this.abilityMod + this.magicAttackBonus + this.miscAttackBonus;
         int i2 = this.categoryAttackBonus;
         int i3 = i + i2;
-        this.weapon_category_bonus_editText.setText(Integer.toString(i2));
+        this.weapon_category_bonus_editText.setText(String.format(Locale.ROOT, "%d", i2));
         if (this.proficient_with_weapon) {
             i3 += this.proficiencyBonus;
         }
@@ -194,6 +198,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
         this.weapon_attack_total_textView.setText(string);
     }
 
+    @SuppressWarnings("ConstantConditions")
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         mainActivity.allData.weaponList.setWeaponAttackBonus(this.weaponNumber, 0, this.magicAttackBonus);
