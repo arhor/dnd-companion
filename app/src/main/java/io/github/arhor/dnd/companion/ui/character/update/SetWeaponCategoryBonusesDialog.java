@@ -16,12 +16,11 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
-
-import java.util.List;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
@@ -55,7 +54,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
             int i4;
             try {
                 i4 = Integer.parseInt(charSequence.toString());
-            } catch (Exception unused) {
+            } catch (NumberFormatException unused) {
                 i4 = 0;
             }
             SetWeaponCategoryBonusesDialog.this.globalBonus[SetWeaponCategoryBonusesDialog.this.attackDamageCode][SetWeaponCategoryBonusesDialog.this.handedCode][SetWeaponCategoryBonusesDialog.this.rangeCode] = i4;
@@ -74,34 +73,35 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
             setWeaponCategoryBonusesDialog2.handedCode = setWeaponCategoryBonusesDialog2.handed_spinner.getSelectedItemPosition();
             SetWeaponCategoryBonusesDialog setWeaponCategoryBonusesDialog3 = SetWeaponCategoryBonusesDialog.this;
             setWeaponCategoryBonusesDialog3.rangeCode = setWeaponCategoryBonusesDialog3.range_type_spinner.getSelectedItemPosition();
-            SetWeaponCategoryBonusesDialog.this.bonus_editText.setText(Integer.toString(SetWeaponCategoryBonusesDialog.this.globalBonus[SetWeaponCategoryBonusesDialog.this.attackDamageCode][SetWeaponCategoryBonusesDialog.this.handedCode][SetWeaponCategoryBonusesDialog.this.rangeCode]));
+            SetWeaponCategoryBonusesDialog.this.bonus_editText.setText(String.valueOf(SetWeaponCategoryBonusesDialog.this.globalBonus[SetWeaponCategoryBonusesDialog.this.attackDamageCode][SetWeaponCategoryBonusesDialog.this.handedCode][SetWeaponCategoryBonusesDialog.this.rangeCode]));
             SetWeaponCategoryBonusesDialog.this.setBonusText();
         }
     };
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_weapon_category_bonuses_dialog, (ViewGroup) null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.set_weapon_category_bonuses_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
-        this.attack_or_damage_spinner = (Spinner) viewInflate.findViewById(R.id.attack_or_damage_spinner);
-        CustomAdapter customAdapter = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, new String[]{"Attack Bonus", "Damage Bonus"});
+        this.attack_or_damage_spinner = viewInflate.findViewById(R.id.attack_or_damage_spinner);
+        CustomAdapter customAdapter = new CustomAdapter(mainActivity, R.layout.simpler_spinner_item, new String[]{"Attack Bonus", "Damage Bonus"});
         customAdapter.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.attack_or_damage_spinner.setAdapter((SpinnerAdapter) customAdapter);
-        this.range_type_spinner = (Spinner) viewInflate.findViewById(R.id.range_type_spinner);
-        CustomAdapter customAdapter2 = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, new String[]{"Any", "Melee", "Ranged"});
+        this.attack_or_damage_spinner.setAdapter(customAdapter);
+        this.range_type_spinner = viewInflate.findViewById(R.id.range_type_spinner);
+        CustomAdapter customAdapter2 = new CustomAdapter(mainActivity, R.layout.simpler_spinner_item, new String[]{"Any", "Melee", "Ranged"});
         customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.range_type_spinner.setAdapter((SpinnerAdapter) customAdapter2);
-        this.handed_spinner = (Spinner) viewInflate.findViewById(R.id.handed_spinner);
-        CustomAdapter customAdapter3 = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, new String[]{"Any", "One Handed", "Two Handed"});
+        this.range_type_spinner.setAdapter(customAdapter2);
+        this.handed_spinner = viewInflate.findViewById(R.id.handed_spinner);
+        CustomAdapter customAdapter3 = new CustomAdapter(mainActivity, R.layout.simpler_spinner_item, new String[]{"Any", "One Handed", "Two Handed"});
         customAdapter3.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.handed_spinner.setAdapter((SpinnerAdapter) customAdapter3);
-        this.bonus_editText = (EditText) viewInflate.findViewById(R.id.bonus_editText);
-        this.title_textView = (TextView) viewInflate.findViewById(R.id.title_textView);
-        this.range_type_label_textView = (TextView) viewInflate.findViewById(R.id.range_type_label_textView);
-        this.handed_label_textView = (TextView) viewInflate.findViewById(R.id.handed_label_textView);
-        this.bonus_textView = (TextView) viewInflate.findViewById(R.id.bonus_textView);
+        this.handed_spinner.setAdapter(customAdapter3);
+        this.bonus_editText = viewInflate.findViewById(R.id.bonus_editText);
+        this.title_textView = viewInflate.findViewById(R.id.title_textView);
+        this.range_type_label_textView = viewInflate.findViewById(R.id.range_type_label_textView);
+        this.handed_label_textView = viewInflate.findViewById(R.id.handed_label_textView);
+        this.bonus_textView = viewInflate.findViewById(R.id.bonus_textView);
         mainActivity.setTextStyle(this.title_textView, 0);
         mainActivity.setTextStyle(this.range_type_label_textView, 0);
         mainActivity.setTextStyle(this.handed_label_textView, 0);
@@ -130,14 +130,12 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         }
         this.handed_spinner.setSelection(this.handedCode);
         setBonusText();
-        this.bonus_editText.setText(Integer.toString(this.globalBonus[this.attackDamageCode][this.handedCode][this.rangeCode]));
+        this.bonus_editText.setText(String.valueOf(this.globalBonus[this.attackDamageCode][this.handedCode][this.rangeCode]));
         this.bonus_editText.addTextChangedListener(this.bonusChangeListener);
         this.attack_or_damage_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.range_type_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
         this.handed_spinner.setOnItemSelectedListener(this.spinnerItemSelectedListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> {
-                SetWeaponCategoryBonusesDialog.this.setCategoryBonuses();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i6) -> SetWeaponCategoryBonusesDialog.this.setCategoryBonuses());
         return builder.create();
     }
 
@@ -145,23 +143,16 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         this.bonus_textView.setText((this.attackDamageCode == 0 ? "Attack" : "Damage").concat(" Bonus"));
     }
 
-    private class CustomAdapter extends ArrayAdapter<String> {
-        public CustomAdapter(Context context, int i, int i2) {
-            super(context, i, i2);
-        }
-
-        public CustomAdapter(Context context, int i, List<String> list) {
-            super(context, i, list);
-        }
-
+    private static class CustomAdapter extends ArrayAdapter<String> {
         public CustomAdapter(Context context, int i, String[] strArr) {
             super(context, i, strArr);
         }
 
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        @NonNull
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }
@@ -181,15 +172,16 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
     }
 
     @Override
-    public void onDismiss(DialogInterface dialogInterface) {
+    public void onDismiss(@NonNull DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         DialogInterface.OnDismissListener onDismissListener = this.dismissListener;
         if (onDismissListener != null && this.saveChanges) {
             onDismissListener.onDismiss(dialogInterface);
         }
-        View currentFocus = getActivity().getCurrentFocus();
+        MainActivity activity = (MainActivity) getActivity();
+        View currentFocus = activity != null ? activity.getCurrentFocus() : null;
         if (currentFocus != null) {
-            ((InputMethodManager) getActivity().getSystemService("input_method")).hideSoftInputFromWindow(currentFocus.getWindowToken(), 0);
+            ((InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(currentFocus.getWindowToken(), 0);
         }
     }
 }
