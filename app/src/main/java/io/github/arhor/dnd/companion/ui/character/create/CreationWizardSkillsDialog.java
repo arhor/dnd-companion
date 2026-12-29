@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.create;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
@@ -62,16 +63,16 @@ public class CreationWizardSkillsDialog extends DialogFragment {
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.creation_wizard_skills_dialog, null);
+        View viewInflate = requireActivity().getLayoutInflater().inflate(R.layout.creation_wizard_skills_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         TextView textView = viewInflate.findViewById(R.id.wizard_skills_title_textView);
         this.skills_title_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         int i = 0;
         while (i < 18) {
             int i2 = i + 1;
-            this.skills_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("skill" + i2 + "_checkBox", "id", getActivity().getPackageName()));
+            this.skills_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("skill" + i2 + "_checkBox", "id", requireActivity().getPackageName()));
             this.skills_checkBox[i].setVisibility(View.GONE);
             mainActivity.setTextStyle(this.skills_checkBox[i], 0);
             i = i2;
@@ -91,8 +92,9 @@ public class CreationWizardSkillsDialog extends DialogFragment {
         return alertDialogCreate;
     }
 
+    @SuppressLint("SetTextI18n")
     private void setSkillsTitle() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         int i = mainActivity.allData.classTracker.getClass(0);
         int i2 = this.bonus;
         if (i2 != 0) {
@@ -161,7 +163,7 @@ public class CreationWizardSkillsDialog extends DialogFragment {
     }
 
     public void setSkills() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         for (int i = 0; i < 18; i++) {
             if (this.skills_checkBox[i].isChecked() && this.skills_checkBox[i].isEnabled()) {
                 mainActivity.allData.skillInfo.setSkill(this.displayCode[i], true);
