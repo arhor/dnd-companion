@@ -1,6 +1,5 @@
 package io.github.arhor.dnd.companion.ui.character.update
 
-import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.os.Bundle
@@ -37,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -117,7 +117,6 @@ class SetWeaponNameDialog : DialogFragment() {
     }
 }
 
-@SuppressLint("SetTextI18n")
 @Composable
 fun SetWeaponNameDialogContent(
     weaponName: MutableState<String>,
@@ -129,6 +128,13 @@ fun SetWeaponNameDialogContent(
     abilities: List<String>,
     damageTypes: List<String>,
 ) {
+    val weaponNameLabel = stringResource(R.string.weapon_name)
+    val rangeLabel = stringResource(R.string.range)
+    val damageTypeLabel = stringResource(R.string.damage_type_label)
+    val attackAbilityLabel = stringResource(R.string.attack_ability_label)
+    val rangedTypeLabel = stringResource(R.string.ranged_type_label)
+    val handedTypeLabel = stringResource(R.string.handed_type_label)
+
     Column(
         modifier = Modifier
             .wrapContentWidth(Alignment.CenterHorizontally),
@@ -138,23 +144,31 @@ fun SetWeaponNameDialogContent(
             LabeledWeaponInput(
                 value = weaponName.value,
                 onValueChange = { weaponName.value = it },
-                label = "Weapon Name",
+                label = weaponNameLabel,
                 width = 160.dp,
                 capitalization = KeyboardCapitalization.Words,
             )
             LabeledWeaponInput(
                 value = weaponRange.value,
                 onValueChange = { weaponRange.value = it },
-                label = "Range",
+                label = rangeLabel,
                 width = 80.dp,
                 capitalization = KeyboardCapitalization.None,
             )
         }
 
-        WeaponOptionRow("Damage Type:", damageTypes, damageType, selectionOffset = -1)
-        WeaponOptionRow("Attack Ability:", abilities, abilityCode, selectionOffset = -1)
-        WeaponOptionRow("Ranged Type:", listOf("", "Melee", "Ranged"), rangeType)
-        WeaponOptionRow("Handed Type:", listOf("", "One Handed", "Two Handed"), handedType)
+        WeaponOptionRow(damageTypeLabel, damageTypes, damageType, selectionOffset = -1)
+        WeaponOptionRow(attackAbilityLabel, abilities, abilityCode, selectionOffset = -1)
+        WeaponOptionRow(
+            rangedTypeLabel,
+            listOf("", stringResource(R.string.melee), stringResource(R.string.ranged)),
+            rangeType,
+        )
+        WeaponOptionRow(
+            handedTypeLabel,
+            listOf("", stringResource(R.string.one_handed), stringResource(R.string.two_handed)),
+            handedType,
+        )
     }
 }
 
@@ -223,7 +237,9 @@ private fun WeaponOptionRow(
                 color = Color.Black,
                 fontSize = 14.sp,
             ),
-            modifier = Modifier.width(94.dp).padding(top = 10.dp),
+            modifier = Modifier
+                .width(94.dp)
+                .padding(top = 10.dp),
         )
         WeaponDropdown(
             options = options,

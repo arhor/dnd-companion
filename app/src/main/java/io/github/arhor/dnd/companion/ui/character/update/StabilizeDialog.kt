@@ -1,6 +1,5 @@
 package io.github.arhor.dnd.companion.ui.character.update
 
-import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.os.Bundle
@@ -13,6 +12,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -23,7 +23,6 @@ import androidx.fragment.app.DialogFragment
 import io.github.arhor.dnd.companion.R
 import io.github.arhor.dnd.companion.ui.MainActivity
 
-@SuppressLint("SetTextI18n")
 class StabilizeDialog : DialogFragment() {
     override fun onCreateDialog(bundle: Bundle?): Dialog {
         val activity = getActivity()
@@ -66,8 +65,8 @@ class StabilizeDialog : DialogFragment() {
 
 @Composable
 fun StabilizeDialogContent(maxHealth: Int) {
-    val healthText = "0 / $maxHealth HP"
-    val titleText = "Stabilize Character?"
+    val healthText = stringResource(R.string.health_current_of_max, 0, maxHealth)
+    val titleText = stringResource(R.string.stabilize_character_question)
     val style = TextStyle(
         color = Color.Black,
         fontSize = 14.sp,

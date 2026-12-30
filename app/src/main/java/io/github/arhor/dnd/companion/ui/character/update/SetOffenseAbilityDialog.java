@@ -226,7 +226,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         if (mainActivity != null) {
             List<String> listOfResourcesToDisplay = mainActivity.allData.getListOfResourcesToDisplay();
             this.resourceNames = listOfResourcesToDisplay;
-            listOfResourcesToDisplay.add(0, "None");
+            listOfResourcesToDisplay.add(0, getString(R.string.none));
             this.entryList = mainActivity.allData.customData.getResourceList();
         }
         this.ability_spinner = viewInflate.findViewById(R.id.ability_spinner);
@@ -319,7 +319,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.add_resource_button.setOnClickListener(view -> {
                 mainActivity.allData.customData.addNewCustomResource();
                 SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
-                SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
+            SetOffenseAbilityDialog.this.resourceNames.add(0, SetOffenseAbilityDialog.this.getString(R.string.none));
             CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                 customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                 SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
@@ -329,10 +329,10 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                 final int selectedItemPosition = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItemPosition();
                 if (selectedItemPosition > 0) {
                     final String string = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItem().toString();
-                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle("Remove " + string + "?").setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i2) ->  {
+                    new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle(SetOffenseAbilityDialog.this.getString(R.string.remove_resource_confirmation, string)).setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i2) -> {
                             mainActivity.allData.customData.removeCustomResourceWithName(string);
                             SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
-                            SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
+                        SetOffenseAbilityDialog.this.resourceNames.add(0, SetOffenseAbilityDialog.this.getString(R.string.none));
                         CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                             customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                             SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);

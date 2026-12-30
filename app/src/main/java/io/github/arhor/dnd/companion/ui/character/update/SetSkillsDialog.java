@@ -1,6 +1,5 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
-import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
@@ -109,7 +108,6 @@ public class SetSkillsDialog extends DialogFragment {
     };
 
     @NonNull
-    @SuppressLint("SetTextI18n")
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -149,9 +147,9 @@ public class SetSkillsDialog extends DialogFragment {
         this.round_up = mainActivity.allData.skillInfo.getRoundUp(this.skillNumber);
         getAbilityModValue();
         this.skill_name_textView.setText(this.skillName);
-        this.skill_proficiency_text.setText(Integer.toString(this.proficiency_bonus));
-        this.ability_mod_text.setText(Integer.toString(this.ability_mod));
-        this.misc_bonus_text.setText(Integer.toString(this.misc_bonus));
+        this.skill_proficiency_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.proficiency_bonus));
+        this.ability_mod_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ability_mod));
+        this.misc_bonus_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.misc_bonus));
         this.class_skill_checkBox.setChecked(this.proficient_with_skill);
         this.double_skill_checkBox.setChecked(this.double_bonus);
         this.half_skill_checkBox.setChecked(this.half_bonus);
@@ -182,7 +180,6 @@ public class SetSkillsDialog extends DialogFragment {
         return builder.create();
     }
 
-    @SuppressLint("SetTextI18n")
     private void getAbilityModValue() {
         final FragmentActivity activity = getActivity();
         if (!(activity instanceof MainActivity mainActivity)) {
@@ -192,19 +189,19 @@ public class SetSkillsDialog extends DialogFragment {
 
         if (currSkillNum == 0) {
             ability_mod = mainActivity.allData.abilityScores.getMod(0);
-            ability_name_textView.setText("Str");
+            ability_name_textView.setText(R.string.ability_str_short);
         } else if (currSkillNum < 4) {
             ability_mod = mainActivity.allData.abilityScores.getMod(1);
-            ability_name_textView.setText("Dex");
+            ability_name_textView.setText(R.string.ability_dex_short);
         } else if (currSkillNum < 9) {
             ability_mod = mainActivity.allData.abilityScores.getMod(3);
-            ability_name_textView.setText("Int");
+            ability_name_textView.setText(R.string.ability_int_short);
         } else if (currSkillNum < 14) {
             ability_mod = mainActivity.allData.abilityScores.getMod(4);
-            ability_name_textView.setText("Wis");
+            ability_name_textView.setText(R.string.ability_wis_short);
         } else {
             ability_mod = mainActivity.allData.abilityScores.getMod(5);
-            ability_name_textView.setText("Cha");
+            ability_name_textView.setText(R.string.ability_cha_short);
         }
     }
 

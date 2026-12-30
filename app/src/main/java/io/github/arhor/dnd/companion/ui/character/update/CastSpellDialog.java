@@ -18,7 +18,7 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-@SuppressLint({"RestrictedApi", "SetTextI18n"})
+@SuppressLint("RestrictedApi")
 public class CastSpellDialog extends DialogFragment {
     private int maxSpellSlots;
     private int spellLevel;
@@ -51,7 +51,7 @@ public class CastSpellDialog extends DialogFragment {
             resetSpellsRadioButton = dialogView.findViewById(R.id.reset_spells_per_day_radioButton);
             regainSpellRadioButton = dialogView.findViewById(R.id.regain_spell_radioButton);
             resetAllSpellLevelsCheckBox = dialogView.findViewById(R.id.reset_all_spell_levels_checkBox);
-            castSpellRadioButton.setText("Cast Level " + spellLevel + " Spell");
+            castSpellRadioButton.setText(getString(R.string.cast_spell_level, spellLevel));
 
             final var radioGroup = dialogView.<RadioGroup>findViewById(R.id.cast_spell_radioGroup);
             radioGroup.setOnCheckedChangeListener(spellCastCheckedChangeListener);

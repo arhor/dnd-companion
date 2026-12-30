@@ -1,6 +1,5 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
-import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Color;
@@ -21,7 +20,6 @@ import androidx.fragment.app.DialogFragment;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
-@SuppressLint("SetTextI18n")
 public class ModifyHealthDialog extends DialogFragment {
     int healthChange;
     int healthSelection;
@@ -60,7 +58,7 @@ public class ModifyHealthDialog extends DialogFragment {
             } else if (!ModifyHealthDialog.this.hpMinus.isEnabled()) {
                 ModifyHealthDialog.this.hpMinus.setEnabled(true);
             }
-            ModifyHealthDialog.this.hp_change_text.setText(Integer.toString(ModifyHealthDialog.this.healthChange));
+        ModifyHealthDialog.this.hp_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", ModifyHealthDialog.this.healthChange));
             ModifyHealthDialog.this.hp_change_text.setSelection(ModifyHealthDialog.this.hp_change_text.getText().length());
         };
     private final RadioGroup.OnCheckedChangeListener radioChangeListener = (radioGroup, i) -> {
@@ -109,10 +107,10 @@ public class ModifyHealthDialog extends DialogFragment {
     private void updateCurrentHealthButton() {
         MainActivity mainActivity = (MainActivity) requireActivity();
         if (mainActivity.allData.currentTempHP > 0) {
-            this.hpButton.setText(Integer.toString(mainActivity.allData.currentHealth + mainActivity.allData.currentTempHP));
+            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.allData.currentHealth + mainActivity.allData.currentTempHP));
             this.hpButton.setTextColor(Color.parseColor("#086BFF"));
         } else {
-            this.hpButton.setText(Integer.toString(mainActivity.allData.currentHealth));
+            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.allData.currentHealth));
             this.hpButton.setTextColor(Color.parseColor("#000000"));
         }
     }

@@ -85,7 +85,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
         this.current = mainActivity.allData.hitDiceList.getAllRemaining();
         for (int i2 = 0; i2 < 4; i2++) {
             if (i2 < mainActivity.allData.hitDiceList.count()) {
-                this.die_size_radioButton[i2].setText(this.current[i2] + "d" + this.size[i2]);
+                this.die_size_radioButton[i2].setText(getString(R.string.dice_count_size, this.current[i2], this.size[i2]));
             } else {
                 this.die_size_radioButton[i2].setVisibility(View.GONE);
             }
@@ -99,7 +99,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
     }
 
     public void updateHitDieRadio(int i) {
-        this.die_size_radioButton[i].setText(this.current[i] + "d" + this.size[i]);
+        this.die_size_radioButton[i].setText(getString(R.string.dice_count_size, this.current[i], this.size[i]));
     }
 
     public void modifyHitDice() {

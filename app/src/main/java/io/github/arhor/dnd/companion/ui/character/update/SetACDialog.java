@@ -116,7 +116,7 @@ public class SetACDialog extends DialogFragment {
         boolean z = SetACDialog.this.additional_ability_layout.getVisibility() == View.VISIBLE;
         SetACDialog.this.additional_ability_layout.setVisibility(z ? View.GONE : View.VISIBLE);
         SetACDialog.this.select_armor_layout.setVisibility(z ? View.VISIBLE : View.GONE);
-            SetACDialog.this.armor_button.setText(z ? "Apply" : "Select Weapon");
+        SetACDialog.this.armor_button.setText(z ? R.string.alert_dialog_apply : R.string.select_weapon);
             int selectedItemPosition = SetACDialog.this.armor_type_spinner.getSelectedItemPosition();
             if (z) {
                 int i = selectedItemPosition - 2;
@@ -241,11 +241,11 @@ public class SetACDialog extends DialogFragment {
         this.mediumArmor = mainActivity.customManager.getListOfCustomArmorByType(1);
         this.heavyArmor = mainActivity.customManager.getListOfCustomArmorByType(2);
         setArmorNames();
-        this.armor_change_text.setText(Integer.toString(this.ac_from_armor));
-        this.shield_change_text.setText(Integer.toString(this.ac_from_shield));
-        this.dex_mod_change_text.setText(Integer.toString(this.dex_mod));
-        this.max_dex_change_text.setText(Integer.toString(this.max_dex));
-        this.misc_change_text.setText(Integer.toString(this.ac_from_misc));
+        this.armor_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_armor));
+        this.shield_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_shield));
+        this.dex_mod_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.dex_mod));
+        this.max_dex_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.max_dex));
+        this.misc_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_misc));
         this.unarmored_defense_spinner.setSelection(this.unarmored_type);
         int i2 = mainActivity.allData.customData.armorType;
         this.armor_type = i2;
@@ -284,7 +284,7 @@ public class SetACDialog extends DialogFragment {
                 i = this.unarmored_ability_mods[selectedItemPosition];
             }
         }
-        this.ac_textView.setText(Integer.toString(this.ac_from_armor + this.ac_from_shield + maxDex + this.ac_from_misc + i));
+        this.ac_textView.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_armor + this.ac_from_shield + maxDex + this.ac_from_misc + i));
     }
 
     private int getMaxDex() {
@@ -307,7 +307,7 @@ public class SetACDialog extends DialogFragment {
         }
         this.armor_type = i;
         this.max_dex_change_text.setEnabled(i == -1);
-        this.max_dex_change_text.setText(Integer.toString(getMaxDex()));
+        this.max_dex_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", getMaxDex()));
     }
 
     private void setArmorNames() {
@@ -350,7 +350,7 @@ public class SetACDialog extends DialogFragment {
         } else {
             i = (selectedItemPosition != 2 || selectedItemPosition2 >= this.heavyArmor.size()) ? 10 : this.heavyArmor.get(selectedItemPosition2).armorClass;
         }
-        this.armor_change_text.setText(Integer.toString(i));
+        this.armor_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", i));
     }
 
     public void changeArmor() {

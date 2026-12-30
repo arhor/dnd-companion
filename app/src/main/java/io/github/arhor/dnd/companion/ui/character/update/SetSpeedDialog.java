@@ -89,7 +89,7 @@ public class SetSpeedDialog extends DialogFragment {
                 } else {
                     SetSpeedDialog.this.movement_mode = "Speed";
                 }
-                SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.movement_mode);
+                SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.getMovementModeLabel());
             }
         };
     private final RadioGroup.OnCheckedChangeListener speedSecondRadioChangeListener = (radioGroup, i) -> {
@@ -102,7 +102,7 @@ public class SetSpeedDialog extends DialogFragment {
                 } else {
                     SetSpeedDialog.this.movement_mode = "Burrow";
                 }
-                SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.movement_mode);
+                SetSpeedDialog.this.speedText.setText(SetSpeedDialog.this.getMovementModeLabel());
             }
         };
 
@@ -142,7 +142,7 @@ public class SetSpeedDialog extends DialogFragment {
         this.movement_mode = mainActivity.allData.movementMode;
         this.base_speed_change_text.setText(String.format(Locale.ROOT, "%d", this.base_speed));
         this.speed_misc_change_text.setText(String.format(Locale.ROOT, "%d", this.speed_misc_mod));
-        this.speedText.setText(this.movement_mode);
+        this.speedText.setText(getMovementModeLabel());
         switch (this.movement_mode) {
             case "Climb":
                 this.movement_radio = this.climbRadio.getId();
@@ -174,6 +174,17 @@ public class SetSpeedDialog extends DialogFragment {
         this.speedSecondRadioGroup.setOnCheckedChangeListener(this.speedSecondRadioChangeListener);
         builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetSpeedDialog.this.changeSpeed());
         return builder.create();
+    }
+
+    private String getMovementModeLabel() {
+        int stringRes = switch (this.movement_mode) {
+            case "Climb" -> R.string.movement_climb;
+            case "Burrow" -> R.string.movement_burrow;
+            case "Swim" -> R.string.movement_swim;
+            case "Fly" -> R.string.movement_fly;
+            default -> R.string.movement_speed;
+        };
+        return getString(stringRes);
     }
 
     public void updateSpeedButton() {

@@ -121,7 +121,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
                 str = "Cha";
             }
             SetSpellSettingsDialog.this.abilityModCode = i;
-            SetSpellSettingsDialog.this.spell_ability_name_textView.setText(str.concat("\nMod"));
+            SetSpellSettingsDialog.this.spell_ability_name_textView.setText(getString(R.string.ability_modifier, str));
             SetSpellSettingsDialog.this.ability_mod_editText.setText(String.format(java.util.Locale.ROOT, "%d", SetSpellSettingsDialog.this.getSpellAbilityMod()));
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }

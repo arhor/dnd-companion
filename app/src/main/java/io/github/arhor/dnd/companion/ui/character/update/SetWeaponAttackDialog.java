@@ -178,7 +178,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
                 str = "Cha";
             }
         }
-        this.ability_textView.setText(str.concat("\nMod"));
+        this.ability_textView.setText(getString(R.string.ability_modifier, str));
         return mod;
     }
 

@@ -140,7 +140,7 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
     }
 
     public void setBonusText() {
-        this.bonus_textView.setText((this.attackDamageCode == 0 ? "Attack" : "Damage").concat(" Bonus"));
+        this.bonus_textView.setText(this.attackDamageCode == 0 ? R.string.attack_bonus : R.string.damage_bonus);
     }
 
     private static class CustomAdapter extends ArrayAdapter<String> {
