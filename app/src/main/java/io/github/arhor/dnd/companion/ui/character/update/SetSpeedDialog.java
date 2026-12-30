@@ -7,14 +7,16 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+
+import java.util.Locale;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
@@ -105,24 +107,25 @@ public class SetSpeedDialog extends DialogFragment {
         };
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_speed_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_speed_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.base_speed_change_text = (EditText) viewInflate.findViewById(R.id.basespeed_editText);
-        this.speed_misc_change_text = (EditText) viewInflate.findViewById(R.id.miscspeed_editText);
-        this.speedButton = (Button) viewInflate.findViewById(R.id.speed_btn);
-        this.speedFirstRadioGroup = (RadioGroup) viewInflate.findViewById(R.id.speed_first_radio_group);
-        this.speedSecondRadioGroup = (RadioGroup) viewInflate.findViewById(R.id.speed_second_radio_group);
-        this.walkRadio = (RadioButton) viewInflate.findViewById(R.id.walkspeed_radio);
-        this.flyRadio = (RadioButton) viewInflate.findViewById(R.id.flyspeed_radio);
-        this.swimRadio = (RadioButton) viewInflate.findViewById(R.id.swimspeed_radio);
-        this.burrowRadio = (RadioButton) viewInflate.findViewById(R.id.burrowspeed_radio);
-        this.climbRadio = (RadioButton) viewInflate.findViewById(R.id.climbspeed_radio);
-        this.speedText = (TextView) viewInflate.findViewById(R.id.speed_text);
-        this.speed_label_textView = (TextView) viewInflate.findViewById(R.id.speed_label_textView);
-        this.misc_label_textView = (TextView) viewInflate.findViewById(R.id.misc_label_textView);
+        this.base_speed_change_text = viewInflate.findViewById(R.id.basespeed_editText);
+        this.speed_misc_change_text = viewInflate.findViewById(R.id.miscspeed_editText);
+        this.speedButton = viewInflate.findViewById(R.id.speed_btn);
+        this.speedFirstRadioGroup = viewInflate.findViewById(R.id.speed_first_radio_group);
+        this.speedSecondRadioGroup = viewInflate.findViewById(R.id.speed_second_radio_group);
+        this.walkRadio = viewInflate.findViewById(R.id.walkspeed_radio);
+        this.flyRadio = viewInflate.findViewById(R.id.flyspeed_radio);
+        this.swimRadio = viewInflate.findViewById(R.id.swimspeed_radio);
+        this.burrowRadio = viewInflate.findViewById(R.id.burrowspeed_radio);
+        this.climbRadio = viewInflate.findViewById(R.id.climbspeed_radio);
+        this.speedText = viewInflate.findViewById(R.id.speed_text);
+        this.speed_label_textView = viewInflate.findViewById(R.id.speed_label_textView);
+        this.misc_label_textView = viewInflate.findViewById(R.id.misc_label_textView);
         mainActivity.setTextStyle(this.speed_label_textView, 0);
         mainActivity.setTextStyle(this.misc_label_textView, 0);
         mainActivity.setTextStyle(this.base_speed_change_text, 0);
@@ -137,19 +140,25 @@ public class SetSpeedDialog extends DialogFragment {
         this.base_speed = mainActivity.allData.baseSpeed;
         this.speed_misc_mod = mainActivity.allData.speedMiscMod;
         this.movement_mode = mainActivity.allData.movementMode;
-        this.base_speed_change_text.setText(Integer.toString(this.base_speed));
-        this.speed_misc_change_text.setText(Integer.toString(this.speed_misc_mod));
+        this.base_speed_change_text.setText(String.format(Locale.ROOT, "%d", this.base_speed));
+        this.speed_misc_change_text.setText(String.format(Locale.ROOT, "%d", this.speed_misc_mod));
         this.speedText.setText(this.movement_mode);
-        if (this.movement_mode.equals("Climb")) {
-            this.movement_radio = this.climbRadio.getId();
-        } else if (this.movement_mode.equals("Burrow")) {
-            this.movement_radio = this.burrowRadio.getId();
-        } else if (this.movement_mode.equals("Swim")) {
-            this.movement_radio = this.swimRadio.getId();
-        } else if (this.movement_mode.equals("Fly")) {
-            this.movement_radio = this.flyRadio.getId();
-        } else {
-            this.movement_radio = this.walkRadio.getId();
+        switch (this.movement_mode) {
+            case "Climb":
+                this.movement_radio = this.climbRadio.getId();
+                break;
+            case "Burrow":
+                this.movement_radio = this.burrowRadio.getId();
+                break;
+            case "Swim":
+                this.movement_radio = this.swimRadio.getId();
+                break;
+            case "Fly":
+                this.movement_radio = this.flyRadio.getId();
+                break;
+            default:
+                this.movement_radio = this.walkRadio.getId();
+                break;
         }
         if (this.movement_mode.equals("Climb") || this.movement_mode.equals("Burrow")) {
             this.speedFirstRadioGroup.check(-1);
@@ -163,14 +172,12 @@ public class SetSpeedDialog extends DialogFragment {
         this.speed_misc_change_text.addTextChangedListener(this.miscModChangeListener);
         this.speedFirstRadioGroup.setOnCheckedChangeListener(this.speedFirstRadioChangeListener);
         this.speedSecondRadioGroup.setOnCheckedChangeListener(this.speedSecondRadioChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                SetSpeedDialog.this.changeSpeed();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetSpeedDialog.this.changeSpeed());
         return builder.create();
     }
 
     public void updateSpeedButton() {
-        this.speedButton.setText(Integer.toString(this.base_speed + this.speed_misc_mod));
+        this.speedButton.setText(String.format(Locale.ROOT, "%d", this.base_speed + this.speed_misc_mod));
     }
 
     public void changeSpeed() {

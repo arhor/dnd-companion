@@ -15,9 +15,10 @@ import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
-import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -121,7 +122,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
             }
             SetSpellSettingsDialog.this.abilityModCode = i;
             SetSpellSettingsDialog.this.spell_ability_name_textView.setText(str.concat("\nMod"));
-            SetSpellSettingsDialog.this.ability_mod_editText.setText(Integer.toString(SetSpellSettingsDialog.this.getSpellAbilityMod()));
+            SetSpellSettingsDialog.this.ability_mod_editText.setText(String.format(java.util.Locale.ROOT, "%d", SetSpellSettingsDialog.this.getSpellAbilityMod()));
             SetSpellSettingsDialog.this.updateSpellTextViews();
         }
     };
@@ -136,59 +137,60 @@ public class SetSpellSettingsDialog extends DialogFragment {
             if (i < 3) {
                 if (SetSpellSettingsDialog.this.showCustom) {
                     SetSpellSettingsDialog.this.showCustom = false;
-                    SetSpellSettingsDialog.this.custom_layout.setVisibility(8);
+                    SetSpellSettingsDialog.this.custom_layout.setVisibility(View.GONE);
                     return;
                 }
                 return;
             }
             SetSpellSettingsDialog.this.showCustom = true;
-            SetSpellSettingsDialog.this.custom_layout.setVisibility(0);
+            SetSpellSettingsDialog.this.custom_layout.setVisibility(View.VISIBLE);
         }
     };
 
     @Override
-    public Dialog onCreateDialog(Bundle bundle) {
+    @NonNull
+    public Dialog onCreateDialog(@Nullable Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_settings_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_settings_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.ability_spinner = (Spinner) viewInflate.findViewById(R.id.ability_spinner);
+        this.ability_spinner = viewInflate.findViewById(R.id.ability_spinner);
         ArrayAdapter<CharSequence> arrayAdapterCreateFromResource = CustomAdapter.createFromResource(getActivity(), R.array.ability_array, R.layout.simpler_spinner_item);
         arrayAdapterCreateFromResource.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.ability_spinner.setAdapter((SpinnerAdapter) arrayAdapterCreateFromResource);
-        this.spell_slots_spinner = (Spinner) viewInflate.findViewById(R.id.caster_slots_spinner);
+        this.ability_spinner.setAdapter(arrayAdapterCreateFromResource);
+        this.spell_slots_spinner = viewInflate.findViewById(R.id.caster_slots_spinner);
         ArrayAdapter<CharSequence> arrayAdapterCreateFromResource2 = CustomAdapter.createFromResource(getActivity(), R.array.caster_slots_array, R.layout.simpler_spinner_item);
         arrayAdapterCreateFromResource2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.spell_slots_spinner.setAdapter((SpinnerAdapter) arrayAdapterCreateFromResource2);
+        this.spell_slots_spinner.setAdapter(arrayAdapterCreateFromResource2);
         int i = 0;
         while (i < 9) {
             int i2 = i + 1;
-            this.spell_slots_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_editText", "id", getActivity().getPackageName()));
-            this.spell_slots_editText[i].setText(Integer.toString(mainActivity.allData.spellList.getCustomSlots(i)));
+            this.spell_slots_editText[i] = viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_editText", "id", getActivity().getPackageName()));
+            this.spell_slots_editText[i].setText(String.format(java.util.Locale.ROOT, "%d", mainActivity.allData.spellList.getCustomSlots(i)));
             this.spell_slots_editText[i].addTextChangedListener(this.spellSettingsChangeListener);
             mainActivity.setTextStyle(this.spell_slots_editText[i], 0);
-            this.spell_slots_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_textView", "id", getActivity().getPackageName()));
+            this.spell_slots_textView[i] = viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.spell_slots_textView[i], 0);
             i = i2;
         }
-        this.proficiency_editText = (EditText) viewInflate.findViewById(R.id.proficiency_bonus_editText);
-        this.ability_mod_editText = (EditText) viewInflate.findViewById(R.id.spell_ability_mod_editText);
-        this.misc_attack_bonus_editText = (EditText) viewInflate.findViewById(R.id.spell_attack_misc_bonus_editText);
-        this.misc_dc_bonus_editText = (EditText) viewInflate.findViewById(R.id.spell_dc_misc_bonus_editText);
-        this.level_editText = (EditText) viewInflate.findViewById(R.id.level_editText);
-        this.spell_attack_total_textView = (TextView) viewInflate.findViewById(R.id.spell_attack_total_textView);
-        this.spell_dc_total_textView = (TextView) viewInflate.findViewById(R.id.spell_dc_total_textView);
-        this.spell_ability_name_textView = (TextView) viewInflate.findViewById(R.id.spell_ability_name_textView);
-        this.custom_layout = (LinearLayout) viewInflate.findViewById(R.id.custom_slots_layout);
-        this.attack_label_textView = (TextView) viewInflate.findViewById(R.id.attack_label_textView);
-        this.dc_label_textView = (TextView) viewInflate.findViewById(R.id.dc_label_textView);
-        this.prof_bonus_textView = (TextView) viewInflate.findViewById(R.id.proficiency_bonus_textView);
-        this.misc_attack_textView = (TextView) viewInflate.findViewById(R.id.misc_attack_textView);
-        this.misc_dc_textView = (TextView) viewInflate.findViewById(R.id.misc_dc_textView);
-        this.level_textView = (TextView) viewInflate.findViewById(R.id.level_textView);
-        this.spellcasting_textView = (TextView) viewInflate.findViewById(R.id.spellcasting_textView);
-        this.spell_progression_textView = (TextView) viewInflate.findViewById(R.id.spell_progression_textView);
-        this.custom_slots_label_textView = (TextView) viewInflate.findViewById(R.id.spell_slots_label_textView);
+        this.proficiency_editText = viewInflate.findViewById(R.id.proficiency_bonus_editText);
+        this.ability_mod_editText = viewInflate.findViewById(R.id.spell_ability_mod_editText);
+        this.misc_attack_bonus_editText = viewInflate.findViewById(R.id.spell_attack_misc_bonus_editText);
+        this.misc_dc_bonus_editText = viewInflate.findViewById(R.id.spell_dc_misc_bonus_editText);
+        this.level_editText = viewInflate.findViewById(R.id.level_editText);
+        this.spell_attack_total_textView = viewInflate.findViewById(R.id.spell_attack_total_textView);
+        this.spell_dc_total_textView = viewInflate.findViewById(R.id.spell_dc_total_textView);
+        this.spell_ability_name_textView = viewInflate.findViewById(R.id.spell_ability_name_textView);
+        this.custom_layout = viewInflate.findViewById(R.id.custom_slots_layout);
+        this.attack_label_textView = viewInflate.findViewById(R.id.attack_label_textView);
+        this.dc_label_textView = viewInflate.findViewById(R.id.dc_label_textView);
+        this.prof_bonus_textView = viewInflate.findViewById(R.id.proficiency_bonus_textView);
+        this.misc_attack_textView = viewInflate.findViewById(R.id.misc_attack_textView);
+        this.misc_dc_textView = viewInflate.findViewById(R.id.misc_dc_textView);
+        this.level_textView = viewInflate.findViewById(R.id.level_textView);
+        this.spellcasting_textView = viewInflate.findViewById(R.id.spellcasting_textView);
+        this.spell_progression_textView = viewInflate.findViewById(R.id.spell_progression_textView);
+        this.custom_slots_label_textView = viewInflate.findViewById(R.id.spell_slots_label_textView);
         mainActivity.setTextStyle(this.attack_label_textView, 1);
         mainActivity.setTextStyle(this.dc_label_textView, 1);
         mainActivity.setTextStyle(this.prof_bonus_textView, 0);
@@ -217,15 +219,15 @@ public class SetSpellSettingsDialog extends DialogFragment {
         this.showCustom = spellProgression == 3;
         this.customSlots = mainActivity.allData.spellList.getAllCustomSlots();
         if (this.showCustom) {
-            this.custom_layout.setVisibility(0);
+            this.custom_layout.setVisibility(View.VISIBLE);
         } else {
-            this.custom_layout.setVisibility(8);
+            this.custom_layout.setVisibility(View.GONE);
         }
-        this.proficiency_editText.setText(Integer.toString(this.proficiencyBonus));
-        this.ability_mod_editText.setText(Integer.toString(this.abilityMod));
-        this.misc_attack_bonus_editText.setText(Integer.toString(this.miscAttackBonus));
-        this.misc_dc_bonus_editText.setText(Integer.toString(this.miscDCBonus));
-        this.level_editText.setText(Integer.toString(this.casterLevel));
+        this.proficiency_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.proficiencyBonus));
+        this.ability_mod_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.abilityMod));
+        this.misc_attack_bonus_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.miscAttackBonus));
+        this.misc_dc_bonus_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.miscDCBonus));
+        this.level_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.casterLevel));
         updateSpellTextViews();
         this.proficiency_editText.addTextChangedListener(this.spellSettingsChangeListener);
         this.ability_mod_editText.addTextChangedListener(this.spellSettingsChangeListener);
@@ -236,21 +238,20 @@ public class SetSpellSettingsDialog extends DialogFragment {
         this.spell_slots_spinner.setOnItemSelectedListener(this.spellSlotsItemSelectedListener);
         this.ability_spinner.setSelection(this.abilityModCode);
         this.spell_slots_spinner.setSelection(this.spellSlotsProgression);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
-                SetSpellSettingsDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> SetSpellSettingsDialog.this.setName());
         return builder.create();
     }
 
-    private class CustomAdapter extends ArrayAdapter<CharSequence> {
+    private static class CustomAdapter extends ArrayAdapter<CharSequence> {
         public CustomAdapter(Context context, int i, int i2) {
             super(context, i, i2);
         }
 
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        @NonNull
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }
@@ -269,7 +270,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
             string = "+" + string;
         }
         this.spell_attack_total_textView.setText(string);
-        this.spell_dc_total_textView.setText(Integer.toString(i4));
+        this.spell_dc_total_textView.setText(String.format(java.util.Locale.ROOT, "%d", i4));
     }
 
     public void setName() {

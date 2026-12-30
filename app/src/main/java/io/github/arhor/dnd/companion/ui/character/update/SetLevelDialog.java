@@ -7,10 +7,10 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -39,14 +39,15 @@ public class SetLevelDialog extends DialogFragment {
     };
     EditText level_change_text;
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_level_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_level_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.level_change_text = (EditText) viewInflate.findViewById(R.id.level_edittext);
-        TextView textView = (TextView) viewInflate.findViewById(R.id.level_label_textView);
+        this.level_change_text = viewInflate.findViewById(R.id.level_edittext);
+        TextView textView = viewInflate.findViewById(R.id.level_label_textView);
         this.label_textView = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.level_change_text, 0);
@@ -57,9 +58,7 @@ public class SetLevelDialog extends DialogFragment {
         }
         this.level_change_text.setText(this.levelChange);
         this.level_change_text.addTextChangedListener(this.levelChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                SetLevelDialog.this.setLevel();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetLevelDialog.this.setLevel());
         return builder.create();
     }
 

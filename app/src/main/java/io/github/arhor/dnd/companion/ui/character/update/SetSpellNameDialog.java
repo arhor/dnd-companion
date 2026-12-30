@@ -7,11 +7,11 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -41,7 +41,7 @@ public class SetSpellNameDialog extends DialogFragment {
             } catch (NumberFormatException unused) {
                 SetSpellNameDialog.this.nameChange = "";
             }
-            if (!SetSpellNameDialog.this.remove_spell_checkBox.isChecked() || SetSpellNameDialog.this.nameChange.equals("")) {
+            if (!SetSpellNameDialog.this.remove_spell_checkBox.isChecked() || SetSpellNameDialog.this.nameChange.isEmpty()) {
                 return;
             }
             SetSpellNameDialog.this.remove_spell_checkBox.setChecked(false);
@@ -54,14 +54,15 @@ public class SetSpellNameDialog extends DialogFragment {
             }
         };
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_name_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_spell_name_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.name_change_text = (EditText) viewInflate.findViewById(R.id.name_edittext);
-        this.remove_spell_checkBox = (CheckBox) viewInflate.findViewById(R.id.remove_spell_checkBox);
+        this.name_change_text = viewInflate.findViewById(R.id.name_edittext);
+        this.remove_spell_checkBox = viewInflate.findViewById(R.id.remove_spell_checkBox);
         mainActivity.setTextStyle(this.name_change_text, 0);
         mainActivity.setTextStyle(this.remove_spell_checkBox, 0);
         String spellName = mainActivity.allData.spellList.getSpellName(this.spellLevel, this.spellSlot);
@@ -69,9 +70,7 @@ public class SetSpellNameDialog extends DialogFragment {
         this.name_change_text.setText(spellName);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
         this.remove_spell_checkBox.setOnCheckedChangeListener(this.removeSpellCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                SetSpellNameDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetSpellNameDialog.this.setName());
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.getWindow().setSoftInputMode(4);
         return alertDialogCreate;
@@ -91,10 +90,10 @@ public class SetSpellNameDialog extends DialogFragment {
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (this.newSlot) {
-            if (!this.nameChange.equals("")) {
+            if (!this.nameChange.isEmpty()) {
                 mainActivity.allData.spellList.addSpell(this.spellLevel, this.nameChange);
             }
-        } else if (!this.nameChange.equals("")) {
+        } else if (!this.nameChange.isEmpty()) {
             mainActivity.allData.spellList.setSpellName(this.spellLevel, this.spellSlot, this.nameChange);
         } else {
             mainActivity.allData.spellList.removeSpell(this.spellLevel, this.spellSlot);

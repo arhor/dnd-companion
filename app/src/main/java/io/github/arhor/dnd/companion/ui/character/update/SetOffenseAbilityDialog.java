@@ -22,6 +22,8 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import java.util.ArrayList;
@@ -215,6 +217,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
     List<ResourceEntry> entryList = new ArrayList<>();
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_offense_ability_dialog, null);
@@ -301,7 +304,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             this.spendableCode = resourceEntryWithDisplayCode.typeCode;
             int iIndexOf = this.entryList.indexOf(resourceEntryWithDisplayCode) + 1;
             this.resourceCode = iIndexOf;
-            if (iIndexOf < 0 || iIndexOf >= this.resourceNames.size()) {
+            if (iIndexOf >= this.resourceNames.size()) {
                 this.resourceCode = 0;
             }
         }
@@ -317,7 +320,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                 mainActivity.allData.customData.addNewCustomResource();
                 SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
                 SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
-                CustomAdapter customAdapter2 = SetOffenseAbilityDialog.this.new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
+            CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                 customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                 SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
                 SetOffenseAbilityDialog.this.resource_spinner.setSelection(SetOffenseAbilityDialog.this.resource_spinner.getCount() - 1);
@@ -330,7 +333,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                             mainActivity.allData.customData.removeCustomResourceWithName(string);
                             SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
                             SetOffenseAbilityDialog.this.resourceNames.add(0, "None");
-                            CustomAdapter customAdapter2 = SetOffenseAbilityDialog.this.new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
+                        CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                             customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
                             SetOffenseAbilityDialog.this.resource_spinner.setAdapter(customAdapter2);
                             SetOffenseAbilityDialog.this.resource_spinner.setSelection(selectedItemPosition - 1);
@@ -353,9 +356,7 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         } else {
             this.spend_radioGroup.check(this.static_button.getId());
         }
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
-                SetOffenseAbilityDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> SetOffenseAbilityDialog.this.setName());
         return builder.create();
     }
 
@@ -418,19 +419,16 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         mainActivity.updateOffenseFragment(true);
     }
 
-    private class CustomAdapter extends ArrayAdapter<String> {
+    private static class CustomAdapter extends ArrayAdapter<String> {
         public CustomAdapter(Context context, int i, List<String> list) {
             super(context, i, list);
         }
 
-        public CustomAdapter(Context context, int i, int i2) {
-            super(context, i, i2);
-        }
-
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        @NonNull
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }

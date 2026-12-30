@@ -7,11 +7,13 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+
+import java.util.Locale;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
@@ -40,23 +42,22 @@ public class SetProficiencyDialog extends DialogFragment {
     EditText proficiency_editText;
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_proficiency_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_proficiency_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.proficiency_editText = (EditText) viewInflate.findViewById(R.id.proficiency_bonus_editText);
-        TextView textView = (TextView) viewInflate.findViewById(R.id.proficiency_label_textView);
+        this.proficiency_editText = viewInflate.findViewById(R.id.proficiency_bonus_editText);
+        TextView textView = viewInflate.findViewById(R.id.proficiency_label_textView);
         this.label_textView = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.proficiency_editText, 0);
         int i = mainActivity.allData.proficiencyBonus;
         this.proficiencyBonus = i;
-        this.proficiency_editText.setText(Integer.toString(i));
+        this.proficiency_editText.setText(String.format(Locale.ROOT, "%d", i));
         this.proficiency_editText.addTextChangedListener(this.proficiencyChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i2) -> {
-                SetProficiencyDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i2) -> SetProficiencyDialog.this.setName());
         return builder.create();
     }
 

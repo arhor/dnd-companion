@@ -17,6 +17,8 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import java.lang.reflect.Array;
@@ -38,7 +40,7 @@ public class NewWeaponDialog extends DialogFragment {
             int selectedItemPosition = NewWeaponDialog.this.weapon_type_spinner.getSelectedItemPosition();
             int selectedItemPosition2 = NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition();
             NewWeaponDialog newWeaponDialog = NewWeaponDialog.this;
-            CustomAdapter customAdapter = newWeaponDialog.new CustomAdapter(newWeaponDialog.getActivity(), R.layout.simpler_spinner_item, NewWeaponDialog.this.getResources().getTextArray(NewWeaponDialog.this.weapon_lists[selectedItemPosition][selectedItemPosition2]));
+            CustomAdapter customAdapter = new CustomAdapter(newWeaponDialog.getActivity(), R.layout.simpler_spinner_item, NewWeaponDialog.this.getResources().getTextArray(NewWeaponDialog.this.weapon_lists[selectedItemPosition][selectedItemPosition2]));
             customAdapter.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
             NewWeaponDialog.this.weapon_name_spinner.setAdapter(customAdapter);
         }
@@ -55,22 +57,22 @@ public class NewWeaponDialog extends DialogFragment {
         }
     };
     private final RadioGroup.OnCheckedChangeListener customWeaponChangeListener = (radioGroup, i) -> {
-            if (i == NewWeaponDialog.this.custom_radio.getId()) {
-                NewWeaponDialog.this.weapon_type_spinner.setEnabled(false);
-                NewWeaponDialog.this.weapon_range_spinner.setEnabled(false);
-                NewWeaponDialog.this.weapon_name_spinner.setEnabled(false);
-                NewWeaponDialog.this.weapon_damage_info_textView.setText("");
-                NewWeaponDialog.this.weapon_range_info_textView.setText("");
-                NewWeaponDialog.this.weapon_properties_info_textView.setText("");
-                return;
-            }
-            NewWeaponDialog.this.weapon_type_spinner.setEnabled(true);
-            NewWeaponDialog.this.weapon_range_spinner.setEnabled(true);
-            NewWeaponDialog.this.weapon_name_spinner.setEnabled(true);
-            NewWeaponDialog.this.weapon_name_spinner.setSelection(0);
-            NewWeaponDialog newWeaponDialog = NewWeaponDialog.this;
-            newWeaponDialog.setInfo(newWeaponDialog.weapon_type_spinner.getSelectedItemPosition(), NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition(), 0);
-        };
+        if (i == NewWeaponDialog.this.custom_radio.getId()) {
+            NewWeaponDialog.this.weapon_type_spinner.setEnabled(false);
+            NewWeaponDialog.this.weapon_range_spinner.setEnabled(false);
+            NewWeaponDialog.this.weapon_name_spinner.setEnabled(false);
+            NewWeaponDialog.this.weapon_damage_info_textView.setText("");
+            NewWeaponDialog.this.weapon_range_info_textView.setText("");
+            NewWeaponDialog.this.weapon_properties_info_textView.setText("");
+            return;
+        }
+        NewWeaponDialog.this.weapon_type_spinner.setEnabled(true);
+        NewWeaponDialog.this.weapon_range_spinner.setEnabled(true);
+        NewWeaponDialog.this.weapon_name_spinner.setEnabled(true);
+        NewWeaponDialog.this.weapon_name_spinner.setSelection(0);
+        NewWeaponDialog newWeaponDialog = NewWeaponDialog.this;
+        newWeaponDialog.setInfo(newWeaponDialog.weapon_type_spinner.getSelectedItemPosition(), NewWeaponDialog.this.weapon_range_spinner.getSelectedItemPosition(), 0);
+    };
     int abilityModCode;
     RadioButton custom_radio;
     TextView damage_title_textView;
@@ -101,19 +103,20 @@ public class NewWeaponDialog extends DialogFragment {
     Spinner weapon_type_spinner;
     int[][] weapon_lists = (int[][]) Array.newInstance(Integer.TYPE, 2, 2);
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.new_weapon_dialog, null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.new_weapon_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
         Resources resources = getResources();
         this.weapon_type_spinner = viewInflate.findViewById(R.id.weapon_type_spinner);
-        CustomAdapter customAdapter = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, resources.getTextArray(R.array.weapon_groups));
+        CustomAdapter customAdapter = new CustomAdapter(mainActivity, R.layout.simpler_spinner_item, resources.getTextArray(R.array.weapon_groups));
         customAdapter.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
         this.weapon_type_spinner.setAdapter(customAdapter);
         this.weapon_range_spinner = viewInflate.findViewById(R.id.weapon_range_spinner);
-        CustomAdapter customAdapter2 = new CustomAdapter(getActivity(), R.layout.simpler_spinner_item, resources.getTextArray(R.array.weapon_ranges));
+        CustomAdapter customAdapter2 = new CustomAdapter(mainActivity, R.layout.simpler_spinner_item, resources.getTextArray(R.array.weapon_ranges));
         customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
         this.weapon_range_spinner.setAdapter(customAdapter2);
         this.weapon_name_spinner = viewInflate.findViewById(R.id.weapon_name_spinner);
@@ -192,9 +195,7 @@ public class NewWeaponDialog extends DialogFragment {
         this.weapon_radioGroup.setOnCheckedChangeListener(this.customWeaponChangeListener);
         this.finesse_radioGroup.check(this.strength_finesse_radio.getId());
         this.weapon_radioGroup.check(this.custom_radio.getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                NewWeaponDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> NewWeaponDialog.this.setName());
         return builder.create();
     }
 
@@ -259,9 +260,9 @@ public class NewWeaponDialog extends DialogFragment {
             str = str + " " + getResources().getStringArray(R.array.damage_type_array)[this.weapon_damage_type];
         }
         if (this.finesse_weapons.contains(this.weapon_name) || this.monk_weapons.contains(this.weapon_name)) {
-            this.finesse_layout.setVisibility(0);
+            this.finesse_layout.setVisibility(View.VISIBLE);
         } else {
-            this.finesse_layout.setVisibility(8);
+            this.finesse_layout.setVisibility(View.GONE);
         }
         if (this.weapon_radioGroup.getCheckedRadioButtonId() == this.select_radio.getId()) {
             this.weapon_damage_info_textView.setText(str);
@@ -273,11 +274,11 @@ public class NewWeaponDialog extends DialogFragment {
     public void setName() {
         int i;
         int range;
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         if (this.weapon_radioGroup.getCheckedRadioButtonId() == this.custom_radio.getId()) {
             mainActivity.allData.weaponList.addWeapon();
         } else {
-            if (this.finesse_layout.getVisibility() == 0) {
+            if (this.finesse_layout.getVisibility() == View.VISIBLE) {
                 if (this.finesse_radioGroup.getCheckedRadioButtonId() == this.strength_finesse_radio.getId()) {
                     this.abilityModCode = 0;
                 } else {
@@ -300,15 +301,16 @@ public class NewWeaponDialog extends DialogFragment {
         mainActivity.updateOffenseFragment(true);
     }
 
-    private class CustomAdapter extends ArrayAdapter<CharSequence> {
+    private static class CustomAdapter extends ArrayAdapter<CharSequence> {
         public CustomAdapter(Context context, int i, CharSequence[] charSequenceArr) {
             super(context, i, charSequenceArr);
         }
 
+        @NonNull
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }

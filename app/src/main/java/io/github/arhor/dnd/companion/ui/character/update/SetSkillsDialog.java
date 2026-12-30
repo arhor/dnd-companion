@@ -17,6 +17,8 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
+import java.util.Locale;
+
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
@@ -183,10 +185,9 @@ public class SetSkillsDialog extends DialogFragment {
     @SuppressLint("SetTextI18n")
     private void getAbilityModValue() {
         final FragmentActivity activity = getActivity();
-        if (!(activity instanceof MainActivity)) {
+        if (!(activity instanceof MainActivity mainActivity)) {
             return;
         }
-        final MainActivity mainActivity = (MainActivity) activity;
         final int currSkillNum = skillNumber;
 
         if (currSkillNum == 0) {
@@ -223,7 +224,7 @@ public class SetSkillsDialog extends DialogFragment {
             }
             i += iFloor;
         }
-        this.skill_total_textView.setText(Integer.toString(i));
+        this.skill_total_textView.setText(String.format(Locale.ROOT, "%d", i));
     }
 
     public void changeSkills() {

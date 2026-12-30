@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -83,6 +84,7 @@ public class ModifyResourceDialog extends DialogFragment {
     TextView resource_title_textView;
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
         View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_resource_dialog, null);
@@ -127,9 +129,7 @@ public class ModifyResourceDialog extends DialogFragment {
         this.resourceMax.setOnClickListener(this.resourceClickListener);
         this.resourceUse.setOnClickListener(this.resourceClickListener);
         this.resourceRegain.setOnClickListener(this.resourceClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                ModifyResourceDialog.this.changeResource();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> ModifyResourceDialog.this.changeResource());
         return builder.create();
     }
 

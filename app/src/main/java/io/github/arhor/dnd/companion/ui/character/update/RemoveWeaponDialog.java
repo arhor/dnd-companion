@@ -5,9 +5,9 @@ import android.app.Dialog;
 import android.os.Bundle;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -18,24 +18,23 @@ public class RemoveWeaponDialog extends DialogFragment {
     public String weaponName;
     public int weaponNumber;
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.remove_weapon_dialog, (ViewGroup) null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.remove_weapon_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
-        TextView textView = (TextView) viewInflate.findViewById(R.id.removed_weapon_name_textView);
+        TextView textView = viewInflate.findViewById(R.id.removed_weapon_name_textView);
         this.removed_textView = textView;
-        textView.setText("Remove " + this.weaponName + "?");
+        textView.setText(getString(R.string.remove_weapon_confirmation, this.weaponName));
         mainActivity.setTextStyle(this.removed_textView, 1);
-        builder.setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i) -> {
-                RemoveWeaponDialog.this.removeWeapon();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i) -> RemoveWeaponDialog.this.removeWeapon());
         builder.setNegativeButton(R.string.alert_dialog_cancel, (dialogInterface, i) -> {});
         return builder.create();
     }
 
     public void removeWeapon() {
-        ((MainActivity) getActivity()).removeWeapon(this.weaponNumber);
+        ((MainActivity) requireActivity()).removeWeapon(this.weaponNumber);
     }
 }

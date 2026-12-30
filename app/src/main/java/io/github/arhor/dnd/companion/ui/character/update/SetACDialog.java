@@ -1,7 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
 
-import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
@@ -20,6 +19,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import java.util.ArrayList;
@@ -55,7 +55,7 @@ public class SetACDialog extends DialogFragment {
             } else if (charSequence.hashCode() == SetACDialog.this.dex_mod_change_text.getText().hashCode()) {
                 SetACDialog.this.dex_mod = i4;
             } else if (charSequence.hashCode() == SetACDialog.this.max_dex_change_text.getText().hashCode()) {
-                if (SetACDialog.this.armor_type_spinner.getSelectedItemPosition() == 0 && SetACDialog.this.additional_ability_layout.getVisibility() == 0) {
+                if (SetACDialog.this.armor_type_spinner.getSelectedItemPosition() == 0 && SetACDialog.this.additional_ability_layout.getVisibility() == View.VISIBLE) {
                     SetACDialog.this.max_dex = i4;
                 }
             } else if (charSequence.hashCode() == SetACDialog.this.misc_change_text.getText().hashCode()) {
@@ -81,7 +81,7 @@ public class SetACDialog extends DialogFragment {
 
         @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
-            if (SetACDialog.this.additional_ability_layout.getVisibility() == 0) {
+            if (SetACDialog.this.additional_ability_layout.getVisibility() == View.VISIBLE) {
                 SetACDialog.this.setArmorType(i - 1);
                 SetACDialog.this.updateArmorButtons();
             } else {
@@ -97,7 +97,7 @@ public class SetACDialog extends DialogFragment {
         @Override
         public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
             String armorInfoAsDisplayString;
-            if (SetACDialog.this.additional_ability_layout.getVisibility() == 8) {
+            if (SetACDialog.this.additional_ability_layout.getVisibility() == View.GONE) {
                 int selectedItemPosition = SetACDialog.this.armor_type_spinner.getSelectedItemPosition();
                 if (selectedItemPosition == 0 && i < SetACDialog.this.lightArmor.size()) {
                     armorInfoAsDisplayString = SetACDialog.this.lightArmor.get(i).getArmorInfoAsDisplayString();
@@ -113,14 +113,14 @@ public class SetACDialog extends DialogFragment {
         }
     };
     private final View.OnClickListener armorButtonClickListener = view -> {
-            boolean z = SetACDialog.this.additional_ability_layout.getVisibility() == 0;
-            SetACDialog.this.additional_ability_layout.setVisibility(z ? 8 : 0);
-            SetACDialog.this.select_armor_layout.setVisibility(z ? 0 : 8);
+        boolean z = SetACDialog.this.additional_ability_layout.getVisibility() == View.VISIBLE;
+        SetACDialog.this.additional_ability_layout.setVisibility(z ? View.GONE : View.VISIBLE);
+        SetACDialog.this.select_armor_layout.setVisibility(z ? View.VISIBLE : View.GONE);
             SetACDialog.this.armor_button.setText(z ? "Apply" : "Select Weapon");
             int selectedItemPosition = SetACDialog.this.armor_type_spinner.getSelectedItemPosition();
             if (z) {
                 int i = selectedItemPosition - 2;
-                int i2 = i >= 0 ? i : 0;
+                int i2 = Math.max(i, 0);
                 SetACDialog.this.armor_type_spinner.setAdapter(SetACDialog.this.selectArmorAdapter);
                 SetACDialog.this.armor_type_spinner.setSelection(i2);
                 return;
@@ -162,7 +162,7 @@ public class SetACDialog extends DialogFragment {
     TextView[] label_textView = new TextView[8];
     int[] unarmored_ability_mods = new int[5];
 
-    @SuppressLint("SetTextI18n")
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
@@ -263,18 +263,14 @@ public class SetACDialog extends DialogFragment {
         this.unarmored_defense_spinner.setOnItemSelectedListener(this.abilitySpinnerListener);
         this.select_armor_spinner.setOnItemSelectedListener(this.selectSpinnerListener);
         this.armor_button.setOnClickListener(this.armorButtonClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
-                SetACDialog.this.changeArmor();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> SetACDialog.this.changeArmor());
         return builder.create();
     }
 
     public void updateArmorButtons() {
         int maxDex = getMaxDex();
         int i = 0;
-        if (maxDex == 0) {
-            maxDex = 0;
-        } else {
+        if (maxDex != 0) {
             int i2 = this.dex_mod;
             if (i2 <= maxDex) {
                 maxDex = i2;
@@ -374,19 +370,16 @@ public class SetACDialog extends DialogFragment {
         mainActivity.updateDefenseFragment(true);
     }
 
-    private class CustomAdapter extends ArrayAdapter<CharSequence> {
+    private static class CustomAdapter extends ArrayAdapter<CharSequence> {
         public CustomAdapter(Context context, int i, List<CharSequence> list) {
             super(context, i, list);
         }
 
-        public CustomAdapter(Context context, int i, int i2) {
-            super(context, i, i2);
-        }
-
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        @NonNull
+        public View getView(int i, View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }

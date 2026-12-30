@@ -5,12 +5,13 @@ import android.app.Dialog;
 import android.os.Bundle;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -26,7 +27,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
     int[] current = {0, 0, 0, 0};
     int[] max = {0, 0, 0, 0};
     View.OnClickListener changeDiceListener = view -> {
-            int iIntValue = ((Integer) view.getTag()).intValue();
+        int iIntValue = (Integer) view.getTag();
             int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(ModifyHitDiceDialog.this.hit_dice_radioGroup.getCheckedRadioButtonId()));
             int i = ModifyHitDiceDialog.this.current[iIndexOfChild] + iIntValue;
             if (i <= 0) {
@@ -53,19 +54,20 @@ public class ModifyHitDiceDialog extends DialogFragment {
         };
 
     @Override
-    public Dialog onCreateDialog(Bundle bundle) {
+    @NonNull
+    public Dialog onCreateDialog(@Nullable Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_hit_dice_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_hit_dice_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.hit_dice_radioGroup = (RadioGroup) viewInflate.findViewById(R.id.select_hit_die_size_radioGroup);
-        this.use_button = (Button) viewInflate.findViewById(R.id.use_hit_die_button);
-        this.regain_button = (Button) viewInflate.findViewById(R.id.regain_hit_die_button);
-        this.die_size_radioButton[0] = (RadioButton) viewInflate.findViewById(R.id.hit_die_size1_radio);
-        this.die_size_radioButton[1] = (RadioButton) viewInflate.findViewById(R.id.hit_die_size2_radio);
-        this.die_size_radioButton[2] = (RadioButton) viewInflate.findViewById(R.id.hit_die_size3_radio);
-        this.die_size_radioButton[3] = (RadioButton) viewInflate.findViewById(R.id.hit_die_size4_radio);
-        TextView textView = (TextView) viewInflate.findViewById(R.id.modify_hit_dice_title_textView);
+        this.hit_dice_radioGroup = viewInflate.findViewById(R.id.select_hit_die_size_radioGroup);
+        this.use_button = viewInflate.findViewById(R.id.use_hit_die_button);
+        this.regain_button = viewInflate.findViewById(R.id.regain_hit_die_button);
+        this.die_size_radioButton[0] = viewInflate.findViewById(R.id.hit_die_size1_radio);
+        this.die_size_radioButton[1] = viewInflate.findViewById(R.id.hit_die_size2_radio);
+        this.die_size_radioButton[2] = viewInflate.findViewById(R.id.hit_die_size3_radio);
+        this.die_size_radioButton[3] = viewInflate.findViewById(R.id.hit_die_size4_radio);
+        TextView textView = viewInflate.findViewById(R.id.modify_hit_dice_title_textView);
         this.hit_dice_title_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.use_button, 0);
@@ -85,13 +87,11 @@ public class ModifyHitDiceDialog extends DialogFragment {
             if (i2 < mainActivity.allData.hitDiceList.count()) {
                 this.die_size_radioButton[i2].setText(this.current[i2] + "d" + this.size[i2]);
             } else {
-                this.die_size_radioButton[i2].setVisibility(8);
+                this.die_size_radioButton[i2].setVisibility(View.GONE);
             }
         }
         this.hit_dice_radioGroup.check(this.die_size_radioButton[0].getId());
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> {
-                ModifyHitDiceDialog.this.modifyHitDice();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i3) -> ModifyHitDiceDialog.this.modifyHitDice());
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setCancelable(false);
         alertDialogCreate.setCanceledOnTouchOutside(false);

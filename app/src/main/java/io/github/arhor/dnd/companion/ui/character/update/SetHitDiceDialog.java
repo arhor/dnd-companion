@@ -7,14 +7,16 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+
+import java.util.Locale;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.CharacterHitDice;
@@ -58,7 +60,6 @@ public class SetHitDiceDialog extends DialogFragment {
                     if (charSequence.hashCode() == SetHitDiceDialog.this.hit_die_size_editText[i5].getText().hashCode()) {
                         SetHitDiceDialog.this.hitDieSize[i5] = i4;
                     }
-                    i5++;
                 }
                 i5 = 4;
                 i5++;
@@ -81,34 +82,35 @@ public class SetHitDiceDialog extends DialogFragment {
         };
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_hit_dice_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_hit_dice_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.additional_hit_dice_checkBox = (CheckBox) viewInflate.findViewById(R.id.additional_hit_dice_checkBox);
-        this.extra_dice_layout[0] = (LinearLayout) viewInflate.findViewById(R.id.extra_die1_layout);
-        this.extra_dice_layout[1] = (LinearLayout) viewInflate.findViewById(R.id.extra_die2_layout);
-        this.extra_dice_layout[2] = (LinearLayout) viewInflate.findViewById(R.id.extra_die3_layout);
+        this.additional_hit_dice_checkBox = viewInflate.findViewById(R.id.additional_hit_dice_checkBox);
+        this.extra_dice_layout[0] = viewInflate.findViewById(R.id.extra_die1_layout);
+        this.extra_dice_layout[1] = viewInflate.findViewById(R.id.extra_die2_layout);
+        this.extra_dice_layout[2] = viewInflate.findViewById(R.id.extra_die3_layout);
         int i = 0;
         while (i < 4) {
             int i2 = i + 1;
-            this.hit_die_number_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_amount_editText", "id", getActivity().getPackageName()));
+            this.hit_die_number_editText[i] = viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_amount_editText", "id", getActivity().getPackageName()));
             this.hit_die_number_editText[i].addTextChangedListener(this.hitDiceChangeListener);
             mainActivity.setTextStyle(this.hit_die_number_editText[i], 0);
-            this.hit_die_size_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_size_editText", "id", getActivity().getPackageName()));
+            this.hit_die_size_editText[i] = viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_size_editText", "id", getActivity().getPackageName()));
             this.hit_die_size_editText[i].addTextChangedListener(this.hitDiceChangeListener);
             mainActivity.setTextStyle(this.hit_die_size_editText[i], 0);
-            this.hit_die_d_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_d_textView", "id", getActivity().getPackageName()));
+            this.hit_die_d_textView[i] = viewInflate.findViewById(getResources().getIdentifier("hit_die" + i2 + "_d_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.hit_die_d_textView[i], 0);
             if (i < 3) {
-                this.hit_die_checkBox[i] = (CheckBox) viewInflate.findViewById(getResources().getIdentifier("hit_die" + (i + 2) + "_checkBox", "id", getActivity().getPackageName()));
+                this.hit_die_checkBox[i] = viewInflate.findViewById(getResources().getIdentifier("hit_die" + (i + 2) + "_checkBox", "id", getActivity().getPackageName()));
                 this.hit_die_checkBox[i].setOnCheckedChangeListener(this.extraHitDieChangeListener);
                 mainActivity.setTextStyle(this.hit_die_checkBox[i], 0);
             }
             i = i2;
         }
-        TextView textView = (TextView) viewInflate.findViewById(R.id.hit_dice_title_textView);
+        TextView textView = viewInflate.findViewById(R.id.hit_dice_title_textView);
         this.hit_dice_title_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.additional_hit_dice_checkBox, 0);
@@ -127,14 +129,12 @@ public class SetHitDiceDialog extends DialogFragment {
         }
         this.additional_hit_dice_checkBox.setChecked(this.totalHitDiceTypes > 1);
         for (int i4 = 0; i4 < 4; i4++) {
-            this.hit_die_number_editText[i4].setText(Integer.toString(this.hitDieNumber[i4]));
-            this.hit_die_size_editText[i4].setText(Integer.toString(this.hitDieSize[i4]));
+            this.hit_die_number_editText[i4].setText(String.format(Locale.ROOT, "%d", this.hitDieNumber[i4]));
+            this.hit_die_size_editText[i4].setText(String.format(Locale.ROOT, "%d", this.hitDieSize[i4]));
         }
         updateExtraDiceLayouts();
         this.additional_hit_dice_checkBox.setOnCheckedChangeListener(this.additionalHitDiceChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> {
-                SetHitDiceDialog.this.setName();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> SetHitDiceDialog.this.setName());
         return builder.create();
     }
 
@@ -147,32 +147,32 @@ public class SetHitDiceDialog extends DialogFragment {
 
     public void updateExtraDiceLayouts() {
         if (this.additionalHitDieSizes) {
-            this.extra_dice_layout[0].setVisibility(0);
+            this.extra_dice_layout[0].setVisibility(View.VISIBLE);
             boolean[] zArr = this.dieChecked;
             if (!zArr[0]) {
                 zArr[1] = false;
                 zArr[2] = false;
                 this.totalHitDiceTypes = 1;
-                this.extra_dice_layout[1].setVisibility(8);
-                this.extra_dice_layout[2].setVisibility(8);
+                this.extra_dice_layout[1].setVisibility(View.GONE);
+                this.extra_dice_layout[2].setVisibility(View.GONE);
             } else if (!zArr[1]) {
                 zArr[2] = false;
                 this.totalHitDiceTypes = 2;
-                this.extra_dice_layout[1].setVisibility(0);
-                this.extra_dice_layout[2].setVisibility(8);
+                this.extra_dice_layout[1].setVisibility(View.VISIBLE);
+                this.extra_dice_layout[2].setVisibility(View.GONE);
             } else if (!zArr[2]) {
                 this.totalHitDiceTypes = 3;
-                this.extra_dice_layout[1].setVisibility(0);
-                this.extra_dice_layout[2].setVisibility(0);
+                this.extra_dice_layout[1].setVisibility(View.VISIBLE);
+                this.extra_dice_layout[2].setVisibility(View.VISIBLE);
             } else {
                 this.totalHitDiceTypes = 4;
-                this.extra_dice_layout[1].setVisibility(0);
-                this.extra_dice_layout[2].setVisibility(0);
+                this.extra_dice_layout[1].setVisibility(View.VISIBLE);
+                this.extra_dice_layout[2].setVisibility(View.VISIBLE);
             }
         } else {
-            this.extra_dice_layout[0].setVisibility(8);
-            this.extra_dice_layout[1].setVisibility(8);
-            this.extra_dice_layout[2].setVisibility(8);
+            this.extra_dice_layout[0].setVisibility(View.GONE);
+            this.extra_dice_layout[1].setVisibility(View.GONE);
+            this.extra_dice_layout[2].setVisibility(View.GONE);
             boolean[] zArr2 = this.dieChecked;
             zArr2[0] = false;
             zArr2[1] = false;

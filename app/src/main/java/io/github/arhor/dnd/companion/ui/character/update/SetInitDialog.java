@@ -17,9 +17,10 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -85,46 +86,47 @@ public class SetInitDialog extends DialogFragment {
     private final CompoundButton.OnCheckedChangeListener improvedCheckedChangeListener = (compoundButton, z) -> {
             if (compoundButton.getId() == SetInitDialog.this.add_proficiency_checkBox.getId()) {
                 if (z) {
-                    SetInitDialog.this.double_proficiency_checkBox.setVisibility(0);
-                    SetInitDialog.this.half_proficiency_checkBox.setVisibility(8);
+                    SetInitDialog.this.double_proficiency_checkBox.setVisibility(View.VISIBLE);
+                    SetInitDialog.this.half_proficiency_checkBox.setVisibility(View.GONE);
                 } else {
-                    SetInitDialog.this.double_proficiency_checkBox.setVisibility(8);
-                    SetInitDialog.this.half_proficiency_checkBox.setVisibility(0);
+                    SetInitDialog.this.double_proficiency_checkBox.setVisibility(View.GONE);
+                    SetInitDialog.this.half_proficiency_checkBox.setVisibility(View.VISIBLE);
                 }
             } else if (compoundButton.getId() != SetInitDialog.this.double_proficiency_checkBox.getId()) {
                 if (compoundButton.getId() != SetInitDialog.this.half_proficiency_checkBox.getId()) {
                     compoundButton.getId();
                     SetInitDialog.this.round_up_checkBox.getId();
                 } else if (z) {
-                    SetInitDialog.this.round_up_checkBox.setVisibility(0);
+                    SetInitDialog.this.round_up_checkBox.setVisibility(View.VISIBLE);
                 } else {
-                    SetInitDialog.this.round_up_checkBox.setVisibility(8);
+                    SetInitDialog.this.round_up_checkBox.setVisibility(View.GONE);
                 }
             }
             SetInitDialog.this.updateInitButton();
         };
 
     @Override
+    @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_init_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_init_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.dex_mod_change_text = (EditText) viewInflate.findViewById(R.id.init_dex_mod_editText);
-        this.init_misc_change_text = (EditText) viewInflate.findViewById(R.id.init_misc_mod_editText);
-        this.initButton = (Button) viewInflate.findViewById(R.id.init_btn);
-        this.add_proficiency_checkBox = (CheckBox) viewInflate.findViewById(R.id.add_proficiency_checkBox);
-        this.double_proficiency_checkBox = (CheckBox) viewInflate.findViewById(R.id.double_proficiency_checkBox);
-        this.half_proficiency_checkBox = (CheckBox) viewInflate.findViewById(R.id.half_proficiency_checkBox);
-        this.round_up_checkBox = (CheckBox) viewInflate.findViewById(R.id.round_up_proficiency_checkBox);
-        this.extra_ability_spinner = (Spinner) viewInflate.findViewById(R.id.ability_to_init_spinner);
+        this.dex_mod_change_text = viewInflate.findViewById(R.id.init_dex_mod_editText);
+        this.init_misc_change_text = viewInflate.findViewById(R.id.init_misc_mod_editText);
+        this.initButton = viewInflate.findViewById(R.id.init_btn);
+        this.add_proficiency_checkBox = viewInflate.findViewById(R.id.add_proficiency_checkBox);
+        this.double_proficiency_checkBox = viewInflate.findViewById(R.id.double_proficiency_checkBox);
+        this.half_proficiency_checkBox = viewInflate.findViewById(R.id.half_proficiency_checkBox);
+        this.round_up_checkBox = viewInflate.findViewById(R.id.round_up_proficiency_checkBox);
+        this.extra_ability_spinner = viewInflate.findViewById(R.id.ability_to_init_spinner);
         ArrayAdapter<CharSequence> arrayAdapterCreateFromResource = CustomAdapter.createFromResource(getActivity(), R.array.extra_ability_array, R.layout.simpler_spinner_item);
         arrayAdapterCreateFromResource.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        this.extra_ability_spinner.setAdapter((SpinnerAdapter) arrayAdapterCreateFromResource);
-        this.init_title_textView = (TextView) viewInflate.findViewById(R.id.init_text);
-        this.dex_mod_textView = (TextView) viewInflate.findViewById(R.id.dex_mod_textView);
-        this.misc_mod_textView = (TextView) viewInflate.findViewById(R.id.misc_mod_textView);
-        this.extra_ability_textView = (TextView) viewInflate.findViewById(R.id.ability_to_init_textView);
+        this.extra_ability_spinner.setAdapter(arrayAdapterCreateFromResource);
+        this.init_title_textView = viewInflate.findViewById(R.id.init_text);
+        this.dex_mod_textView = viewInflate.findViewById(R.id.dex_mod_textView);
+        this.misc_mod_textView = viewInflate.findViewById(R.id.misc_mod_textView);
+        this.extra_ability_textView = viewInflate.findViewById(R.id.ability_to_init_textView);
         mainActivity.setTextStyle(this.init_title_textView, 0);
         mainActivity.setTextStyle(this.dex_mod_textView, 0);
         mainActivity.setTextStyle(this.misc_mod_textView, 0);
@@ -139,18 +141,18 @@ public class SetInitDialog extends DialogFragment {
         mainActivity.setTextStyle(this.round_up_checkBox, 0);
         this.dex_mod = mainActivity.allData.abilityScores.getMod(1);
         this.init_misc_mod = mainActivity.allData.initMiscMod + mainActivity.allData.improvedInitiative;
-        this.dex_mod_change_text.setText(Integer.toString(this.dex_mod));
-        this.init_misc_change_text.setText(Integer.toString(this.init_misc_mod));
+        this.dex_mod_change_text.setText(String.format(java.util.Locale.ROOT, "%d", this.dex_mod));
+        this.init_misc_change_text.setText(String.format(java.util.Locale.ROOT, "%d", this.init_misc_mod));
         this.add_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getSkill(18));
         this.double_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getDouble(18) && mainActivity.allData.skillInfo.getSkill(18));
         this.half_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getHalf(18) && !mainActivity.allData.skillInfo.getSkill(18));
         this.round_up_checkBox.setChecked(mainActivity.allData.skillInfo.getHalf(18) && mainActivity.allData.skillInfo.getRoundUp(18) && !mainActivity.allData.skillInfo.getSkill(18));
         if (this.add_proficiency_checkBox.isChecked()) {
-            this.double_proficiency_checkBox.setVisibility(0);
-            this.half_proficiency_checkBox.setVisibility(8);
+            this.double_proficiency_checkBox.setVisibility(View.VISIBLE);
+            this.half_proficiency_checkBox.setVisibility(View.GONE);
         }
         if (this.half_proficiency_checkBox.isChecked()) {
-            this.round_up_checkBox.setVisibility(0);
+            this.round_up_checkBox.setVisibility(View.VISIBLE);
         }
         this.proficiencyBonus = mainActivity.allData.proficiencyBonus;
         this.extra_ability_spinner.setSelection(mainActivity.allData.customData.getExtraAbilityModifierToInitiative());
@@ -171,21 +173,20 @@ public class SetInitDialog extends DialogFragment {
         this.double_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.half_proficiency_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
         this.round_up_checkBox.setOnCheckedChangeListener(this.improvedCheckedChangeListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                SetInitDialog.this.changeInit();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetInitDialog.this.changeInit());
         return builder.create();
     }
 
-    private class CustomAdapter extends ArrayAdapter<CharSequence> {
+    private static class CustomAdapter extends ArrayAdapter<CharSequence> {
         public CustomAdapter(Context context, int i, int i2) {
             super(context, i, i2);
         }
 
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        @NonNull
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
-            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;
         }
     }
@@ -213,7 +214,7 @@ public class SetInitDialog extends DialogFragment {
         if (selectedItemPosition >= 0 && selectedItemPosition < 6) {
             mod += ((MainActivity) getActivity()).allData.abilityScores.getMod(selectedItemPosition);
         }
-        this.initButton.setText(Integer.toString(mod));
+        this.initButton.setText(String.format(java.util.Locale.ROOT, "%d", mod));
     }
 
     public void changeInit() {

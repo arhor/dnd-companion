@@ -14,9 +14,10 @@ import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
@@ -98,39 +99,40 @@ public class SetStatsDialog extends DialogFragment {
         }
     };
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_stats_dialog, (ViewGroup) null);
+        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.set_stats_dialog, null);
         builder.setView(viewInflate);
         MainActivity mainActivity = (MainActivity) getActivity();
-        this.str_score_editText = (EditText) viewInflate.findViewById(R.id.str_score_editText);
-        this.dex_score_editText = (EditText) viewInflate.findViewById(R.id.dex_score_editText);
-        this.con_score_editText = (EditText) viewInflate.findViewById(R.id.con_score_editText);
-        this.int_score_editText = (EditText) viewInflate.findViewById(R.id.int_score_editText);
-        this.wis_score_editText = (EditText) viewInflate.findViewById(R.id.wis_score_editText);
-        this.cha_score_editText = (EditText) viewInflate.findViewById(R.id.cha_score_editText);
-        this.str_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.str_save_checkBox);
-        this.dex_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.dex_save_checkBox);
-        this.con_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.con_save_checkBox);
-        this.int_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.int_save_checkBox);
-        this.wis_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.wis_save_checkBox);
-        this.cha_save_checkBox = (CheckBox) viewInflate.findViewById(R.id.cha_save_checkBox);
+        this.str_score_editText = viewInflate.findViewById(R.id.str_score_editText);
+        this.dex_score_editText = viewInflate.findViewById(R.id.dex_score_editText);
+        this.con_score_editText = viewInflate.findViewById(R.id.con_score_editText);
+        this.int_score_editText = viewInflate.findViewById(R.id.int_score_editText);
+        this.wis_score_editText = viewInflate.findViewById(R.id.wis_score_editText);
+        this.cha_score_editText = viewInflate.findViewById(R.id.cha_score_editText);
+        this.str_save_checkBox = viewInflate.findViewById(R.id.str_save_checkBox);
+        this.dex_save_checkBox = viewInflate.findViewById(R.id.dex_save_checkBox);
+        this.con_save_checkBox = viewInflate.findViewById(R.id.con_save_checkBox);
+        this.int_save_checkBox = viewInflate.findViewById(R.id.int_save_checkBox);
+        this.wis_save_checkBox = viewInflate.findViewById(R.id.wis_save_checkBox);
+        this.cha_save_checkBox = viewInflate.findViewById(R.id.cha_save_checkBox);
         ArrayAdapter<CharSequence> arrayAdapterCreateFromResource = CustomAdapter.createFromResource(getActivity(), R.array.extra_ability_array, R.layout.simpler_spinner_item);
         arrayAdapterCreateFromResource.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
-        Spinner spinner = (Spinner) viewInflate.findViewById(R.id.protection_aura_spinner);
+        Spinner spinner = viewInflate.findViewById(R.id.protection_aura_spinner);
         this.protection_aura_spinner = spinner;
-        spinner.setAdapter((SpinnerAdapter) arrayAdapterCreateFromResource);
-        this.save_label_textView = (TextView) viewInflate.findViewById(R.id.save_label_textView);
-        this.save_bonus_label_textView = (TextView) viewInflate.findViewById(R.id.save_bonus_label_textView);
+        spinner.setAdapter(arrayAdapterCreateFromResource);
+        this.save_label_textView = viewInflate.findViewById(R.id.save_label_textView);
+        this.save_bonus_label_textView = viewInflate.findViewById(R.id.save_bonus_label_textView);
         int i = 0;
         while (i < 6) {
             int i2 = i + 1;
-            this.score_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("score" + i2 + "_textView", "id", getActivity().getPackageName()));
+            this.score_textView[i] = viewInflate.findViewById(getResources().getIdentifier("score" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.score_textView[i], 0);
-            this.bonus_textView[i] = (TextView) viewInflate.findViewById(getResources().getIdentifier("bonus" + i2 + "_textView", "id", getActivity().getPackageName()));
+            this.bonus_textView[i] = viewInflate.findViewById(getResources().getIdentifier("bonus" + i2 + "_textView", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.bonus_textView[i], 0);
-            this.save_bonus_editText[i] = (EditText) viewInflate.findViewById(getResources().getIdentifier("save_bonus" + i2 + "_editText", "id", getActivity().getPackageName()));
+            this.save_bonus_editText[i] = viewInflate.findViewById(getResources().getIdentifier("save_bonus" + i2 + "_editText", "id", getActivity().getPackageName()));
             mainActivity.setTextStyle(this.save_bonus_editText[i], 0);
             i = i2;
         }
@@ -156,17 +158,17 @@ public class SetStatsDialog extends DialogFragment {
         this.cha_score = mainActivity.allData.abilityScores.getScore(5);
         this.save_bonus = mainActivity.allData.abilityScores.getAllBonus();
         for (int i3 = 0; i3 < 6; i3++) {
-            this.save_bonus_editText[i3].setText(Integer.toString(this.save_bonus[i3]));
+            this.save_bonus_editText[i3].setText(String.format(java.util.Locale.ROOT, "%d", this.save_bonus[i3]));
         }
         int abilityToAllSaves = mainActivity.allData.abilityScores.getAbilityToAllSaves();
         this.protection_ability = abilityToAllSaves;
         this.protection_aura_spinner.setSelection(abilityToAllSaves);
-        this.str_score_editText.setText(Integer.toString(this.str_score));
-        this.dex_score_editText.setText(Integer.toString(this.dex_score));
-        this.con_score_editText.setText(Integer.toString(this.con_score));
-        this.int_score_editText.setText(Integer.toString(this.int_score));
-        this.wis_score_editText.setText(Integer.toString(this.wis_score));
-        this.cha_score_editText.setText(Integer.toString(this.cha_score));
+        this.str_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.str_score));
+        this.dex_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.dex_score));
+        this.con_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.con_score));
+        this.int_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.int_score));
+        this.wis_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.wis_score));
+        this.cha_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.cha_score));
         this.str_score_editText.addTextChangedListener(this.allStatsChangeListener);
         this.dex_score_editText.addTextChangedListener(this.allStatsChangeListener);
         this.con_score_editText.addTextChangedListener(this.allStatsChangeListener);
@@ -182,19 +184,18 @@ public class SetStatsDialog extends DialogFragment {
         this.int_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(3));
         this.wis_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(4));
         this.cha_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(5));
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> {
-                SetStatsDialog.this.changeStats();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> SetStatsDialog.this.changeStats());
         return builder.create();
     }
 
-    private class CustomAdapter extends ArrayAdapter<CharSequence> {
+    private static class CustomAdapter extends ArrayAdapter<CharSequence> {
         public CustomAdapter(Context context, int i, int i2) {
             super(context, i, i2);
         }
 
+        @NonNull
         @Override
-        public View getView(int i, View view, ViewGroup viewGroup) {
+        public View getView(int i, @Nullable View view, @NonNull ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             ((TextView) view2).setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
             return view2;

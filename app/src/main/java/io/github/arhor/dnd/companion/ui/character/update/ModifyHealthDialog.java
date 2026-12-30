@@ -1,5 +1,6 @@
 package io.github.arhor.dnd.companion.ui.character.update;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Color;
@@ -8,18 +9,19 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.ui.MainActivity;
 
+@SuppressLint("SetTextI18n")
 public class ModifyHealthDialog extends DialogFragment {
     int healthChange;
     int healthSelection;
@@ -66,21 +68,22 @@ public class ModifyHealthDialog extends DialogFragment {
             modifyHealthDialog.healthSelection = modifyHealthDialog.radioGroupHealth.getCheckedRadioButtonId();
         };
 
+    @NonNull
     @Override
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_health_dialog, (ViewGroup) null);
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(requireActivity(), R.style.CharacterDialog));
+        View viewInflate = requireActivity().getLayoutInflater().inflate(R.layout.modify_health_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
-        this.hp_change_text = (EditText) viewInflate.findViewById(R.id.health_edit_box);
-        this.radioGroupHealth = (RadioGroup) viewInflate.findViewById(R.id.health_radio_group);
-        this.radioDamage = (RadioButton) viewInflate.findViewById(R.id.damage_radio);
-        this.radioHeal = (RadioButton) viewInflate.findViewById(R.id.heal_radio);
-        this.radioTemp = (RadioButton) viewInflate.findViewById(R.id.temphp_radio);
-        this.hpButton = (Button) viewInflate.findViewById(R.id.hp_btn);
-        this.hpPlus = (Button) viewInflate.findViewById(R.id.health_plus_button);
-        this.hpMinus = (Button) viewInflate.findViewById(R.id.health_minus_button);
-        TextView textView = (TextView) viewInflate.findViewById(R.id.hp_text);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        this.hp_change_text = viewInflate.findViewById(R.id.health_edit_box);
+        this.radioGroupHealth = viewInflate.findViewById(R.id.health_radio_group);
+        this.radioDamage = viewInflate.findViewById(R.id.damage_radio);
+        this.radioHeal = viewInflate.findViewById(R.id.heal_radio);
+        this.radioTemp = viewInflate.findViewById(R.id.temphp_radio);
+        this.hpButton = viewInflate.findViewById(R.id.hp_btn);
+        this.hpPlus = viewInflate.findViewById(R.id.health_plus_button);
+        this.hpMinus = viewInflate.findViewById(R.id.health_minus_button);
+        TextView textView = viewInflate.findViewById(R.id.hp_text);
         this.hp_text = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.hpButton, 0);
@@ -99,14 +102,12 @@ public class ModifyHealthDialog extends DialogFragment {
         this.radioGroupHealth.setOnCheckedChangeListener(this.radioChangeListener);
         this.hpPlus.setOnClickListener(this.healthClickListener);
         this.hpMinus.setOnClickListener(this.healthClickListener);
-        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> {
-                ModifyHealthDialog.this.changeHealth();
-            });
+        builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> ModifyHealthDialog.this.changeHealth());
         return builder.create();
     }
 
     private void updateCurrentHealthButton() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         if (mainActivity.allData.currentTempHP > 0) {
             this.hpButton.setText(Integer.toString(mainActivity.allData.currentHealth + mainActivity.allData.currentTempHP));
             this.hpButton.setTextColor(Color.parseColor("#086BFF"));
@@ -117,7 +118,7 @@ public class ModifyHealthDialog extends DialogFragment {
     }
 
     public void changeHealth() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         if (this.healthSelection == this.radioTemp.getId()) {
             if (mainActivity.allData.currentTempHP != this.healthChange) {
                 mainActivity.allData.currentTempHP = this.healthChange;
