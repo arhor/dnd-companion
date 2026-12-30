@@ -28,38 +28,38 @@ public class ModifyHitDiceDialog extends DialogFragment {
     int[] max = {0, 0, 0, 0};
     View.OnClickListener changeDiceListener = view -> {
         int iIntValue = (Integer) view.getTag();
-            int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(ModifyHitDiceDialog.this.hit_dice_radioGroup.getCheckedRadioButtonId()));
-            int i = ModifyHitDiceDialog.this.current[iIndexOfChild] + iIntValue;
-            if (i <= 0) {
-                ModifyHitDiceDialog.this.use_button.setEnabled(false);
-                i = 0;
-            } else if (i >= ModifyHitDiceDialog.this.max[iIndexOfChild]) {
-                i = ModifyHitDiceDialog.this.max[iIndexOfChild];
-                ModifyHitDiceDialog.this.regain_button.setEnabled(false);
+        int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(ModifyHitDiceDialog.this.hit_dice_radioGroup.getCheckedRadioButtonId()));
+        int i = ModifyHitDiceDialog.this.current[iIndexOfChild] + iIntValue;
+        if (i <= 0) {
+            ModifyHitDiceDialog.this.use_button.setEnabled(false);
+            i = 0;
+        } else if (i >= ModifyHitDiceDialog.this.max[iIndexOfChild]) {
+            i = ModifyHitDiceDialog.this.max[iIndexOfChild];
+            ModifyHitDiceDialog.this.regain_button.setEnabled(false);
+        }
+        if (iIntValue < 0) {
+            if (!ModifyHitDiceDialog.this.regain_button.isEnabled()) {
+                ModifyHitDiceDialog.this.regain_button.setEnabled(true);
             }
-            if (iIntValue < 0) {
-                if (!ModifyHitDiceDialog.this.regain_button.isEnabled()) {
-                    ModifyHitDiceDialog.this.regain_button.setEnabled(true);
-                }
-            } else if (!ModifyHitDiceDialog.this.use_button.isEnabled()) {
-                ModifyHitDiceDialog.this.use_button.setEnabled(true);
-            }
-            ModifyHitDiceDialog.this.current[iIndexOfChild] = i;
-            ModifyHitDiceDialog.this.updateHitDieRadio(iIndexOfChild);
-        };
+        } else if (!ModifyHitDiceDialog.this.use_button.isEnabled()) {
+            ModifyHitDiceDialog.this.use_button.setEnabled(true);
+        }
+        ModifyHitDiceDialog.this.current[iIndexOfChild] = i;
+        ModifyHitDiceDialog.this.updateHitDieRadio(iIndexOfChild);
+    };
     private final RadioGroup.OnCheckedChangeListener selectDieSizeListener = (radioGroup, i) -> {
-            int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(i));
-            ModifyHitDiceDialog.this.use_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] > 0);
-            ModifyHitDiceDialog.this.regain_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] < ModifyHitDiceDialog.this.max[iIndexOfChild]);
-        };
+        int iIndexOfChild = ModifyHitDiceDialog.this.hit_dice_radioGroup.indexOfChild(ModifyHitDiceDialog.this.hit_dice_radioGroup.findViewById(i));
+        ModifyHitDiceDialog.this.use_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] > 0);
+        ModifyHitDiceDialog.this.regain_button.setEnabled(ModifyHitDiceDialog.this.current[iIndexOfChild] < ModifyHitDiceDialog.this.max[iIndexOfChild]);
+    };
 
     @Override
     @NonNull
     public Dialog onCreateDialog(@Nullable Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_hit_dice_dialog, null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.modify_hit_dice_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
         this.hit_dice_radioGroup = viewInflate.findViewById(R.id.select_hit_die_size_radioGroup);
         this.use_button = viewInflate.findViewById(R.id.use_hit_die_button);
         this.regain_button = viewInflate.findViewById(R.id.regain_hit_die_button);
@@ -103,7 +103,7 @@ public class ModifyHitDiceDialog extends DialogFragment {
     }
 
     public void modifyHitDice() {
-        MainActivity mainActivity = (MainActivity) getActivity();
+        MainActivity mainActivity = (MainActivity) requireActivity();
         for (int i = 0; i < mainActivity.allData.hitDiceList.count(); i++) {
             if (mainActivity.allData.hitDiceList.getRemaining(i) != this.current[i]) {
                 mainActivity.allData.hitDiceList.setRemaining(i, this.current[i]);

@@ -106,20 +106,8 @@ public class CastSpellDialog extends DialogFragment {
         }
     }
 
-    public RadioGroup.OnCheckedChangeListener getSpellCastCheckedChangeListener() {
-        return spellCastCheckedChangeListener;
-    }
-
-    public int getMaxSpellSlots() {
-        return maxSpellSlots;
-    }
-
     public void setMaxSpellSlots(int maxSpellSlots) {
         this.maxSpellSlots = maxSpellSlots;
-    }
-
-    public int getSpellLevel() {
-        return spellLevel;
     }
 
     public void setSpellLevel(int spellLevel) {
@@ -130,39 +118,12 @@ public class CastSpellDialog extends DialogFragment {
         return selectedActionId;
     }
 
-    public void setSelectedActionId(int selectedActionId) {
-        this.selectedActionId = selectedActionId;
-    }
-
-    public RadioButton getCastSpellRadioButton() {
-        return castSpellRadioButton;
-    }
-
-    public void setCastSpellRadioButton(RadioButton castSpellRadioButton) {
-        this.castSpellRadioButton = castSpellRadioButton;
-    }
-
-    public RadioButton getRegainSpellRadioButton() {
-        return regainSpellRadioButton;
-    }
-
-    public void setRegainSpellRadioButton(RadioButton regainSpellRadioButton) {
-        this.regainSpellRadioButton = regainSpellRadioButton;
-    }
-
     public CheckBox getResetAllSpellLevelsCheckBox() {
         return resetAllSpellLevelsCheckBox;
-    }
-
-    public void setResetAllSpellLevelsCheckBox(CheckBox resetAllSpellLevelsCheckBox) {
-        this.resetAllSpellLevelsCheckBox = resetAllSpellLevelsCheckBox;
     }
 
     public RadioButton getResetSpellsRadioButton() {
         return resetSpellsRadioButton;
     }
 
-    public void setResetSpellsRadioButton(RadioButton resetSpellsRadioButton) {
-        this.resetSpellsRadioButton = resetSpellsRadioButton;
-    }
 }
