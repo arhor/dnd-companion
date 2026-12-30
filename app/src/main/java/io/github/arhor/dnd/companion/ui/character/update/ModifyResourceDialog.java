@@ -39,42 +39,41 @@ public class ModifyResourceDialog extends DialogFragment {
         }
     };
     private final View.OnClickListener plusMinusClickListener = view -> {
-            int i = view.getId() == ModifyResourceDialog.this.resourcePlus.getId() ? 1 : -1;
-            ModifyResourceDialog.this.resourceChange += i;
-            if (ModifyResourceDialog.this.resourceChange <= 0) {
-                ModifyResourceDialog.this.resourceMinus.setEnabled(false);
-            } else if (!ModifyResourceDialog.this.resourceMinus.isEnabled()) {
-                ModifyResourceDialog.this.resourceMinus.setEnabled(true);
-            }
-            ModifyResourceDialog.this.resource_change_editText.setText(Integer.toString(ModifyResourceDialog.this.resourceChange));
-            ModifyResourceDialog.this.resource_change_editText.setSelection(ModifyResourceDialog.this.resource_change_editText.getText().length());
-        };
+        int i = view.getId() == ModifyResourceDialog.this.resourcePlus.getId() ? 1 : -1;
+        ModifyResourceDialog.this.resourceChange += i;
+        if (ModifyResourceDialog.this.resourceChange <= 0) {
+            ModifyResourceDialog.this.resourceMinus.setEnabled(false);
+        } else if (!ModifyResourceDialog.this.resourceMinus.isEnabled()) {
+            ModifyResourceDialog.this.resourceMinus.setEnabled(true);
+        }
+        ModifyResourceDialog.this.resource_change_editText.setText(String.valueOf(ModifyResourceDialog.this.resourceChange));
+        ModifyResourceDialog.this.resource_change_editText.setSelection(ModifyResourceDialog.this.resource_change_editText.getText().length());
+    };
     private final View.OnClickListener resourceClickListener = view -> {
-            if (ModifyResourceDialog.this.maxValue > 0) {
-                if (view.getId() == ModifyResourceDialog.this.resourceMax.getId()) {
-                    ModifyResourceDialog modifyResourceDialog = ModifyResourceDialog.this;
-                    modifyResourceDialog.currentValue = modifyResourceDialog.maxValue;
-                } else if (view.getId() == ModifyResourceDialog.this.resourceUse.getId()) {
-                    ModifyResourceDialog.this.currentValue -= ModifyResourceDialog.this.resourceChange;
-                    if (ModifyResourceDialog.this.currentValue < 0) {
-                        ModifyResourceDialog.this.currentValue = 0;
-                    }
-                } else if (view.getId() == ModifyResourceDialog.this.resourceRegain.getId()) {
-                    ModifyResourceDialog.this.currentValue += ModifyResourceDialog.this.resourceChange;
-                    if (ModifyResourceDialog.this.currentValue > ModifyResourceDialog.this.maxValue) {
-                        ModifyResourceDialog modifyResourceDialog2 = ModifyResourceDialog.this;
-                        modifyResourceDialog2.currentValue = modifyResourceDialog2.maxValue;
-                    }
+        if (ModifyResourceDialog.this.maxValue > 0) {
+            if (view.getId() == ModifyResourceDialog.this.resourceMax.getId()) {
+                ModifyResourceDialog modifyResourceDialog = ModifyResourceDialog.this;
+                modifyResourceDialog.currentValue = modifyResourceDialog.maxValue;
+            } else if (view.getId() == ModifyResourceDialog.this.resourceUse.getId()) {
+                ModifyResourceDialog.this.currentValue -= ModifyResourceDialog.this.resourceChange;
+                if (ModifyResourceDialog.this.currentValue < 0) {
+                    ModifyResourceDialog.this.currentValue = 0;
                 }
-                ModifyResourceDialog.this.updateCurrentResourceButton();
+            } else if (view.getId() == ModifyResourceDialog.this.resourceRegain.getId()) {
+                ModifyResourceDialog.this.currentValue += ModifyResourceDialog.this.resourceChange;
+                if (ModifyResourceDialog.this.currentValue > ModifyResourceDialog.this.maxValue) {
+                    ModifyResourceDialog modifyResourceDialog2 = ModifyResourceDialog.this;
+                    modifyResourceDialog2.currentValue = modifyResourceDialog2.maxValue;
+                }
             }
-        };
+            ModifyResourceDialog.this.updateCurrentResourceButton();
+        }
+    };
     int currentValue;
     TextView current_value_textView;
     int maxValue;
     int resourceChange;
     ResourceEntry resourceEntry;
-    int resourceId;
     Button resourceMax;
     Button resourceMinus;
     Button resourcePlus;
@@ -86,10 +85,10 @@ public class ModifyResourceDialog extends DialogFragment {
     @Override
     @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(getActivity(), R.style.CharacterDialog));
-        View viewInflate = getActivity().getLayoutInflater().inflate(R.layout.modify_resource_dialog, null);
+        MainActivity mainActivity = (MainActivity) requireActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(mainActivity, R.style.CharacterDialog));
+        View viewInflate = mainActivity.getLayoutInflater().inflate(R.layout.modify_resource_dialog, null);
         builder.setView(viewInflate);
-        MainActivity mainActivity = (MainActivity) getActivity();
         this.resource_change_editText = viewInflate.findViewById(R.id.resource_change_editText);
         this.current_value_textView = viewInflate.findViewById(R.id.resource_value_textView);
         this.resourcePlus = viewInflate.findViewById(R.id.resource_plus_button);
@@ -116,7 +115,7 @@ public class ModifyResourceDialog extends DialogFragment {
         }
         updateCurrentResourceButton();
         if (this.maxValue > 0) {
-            this.resource_change_editText.setText(Integer.toString(this.resourceChange));
+            this.resource_change_editText.setText(String.valueOf(this.resourceChange));
             EditText editText = this.resource_change_editText;
             editText.setSelection(editText.getText().length());
             this.resource_change_editText.addTextChangedListener(this.healthChangeListener);
@@ -135,18 +134,17 @@ public class ModifyResourceDialog extends DialogFragment {
 
     public void updateCurrentResourceButton() {
         if (this.maxValue > 0) {
-            this.current_value_textView.setText(Integer.toString(this.currentValue));
+            this.current_value_textView.setText(String.valueOf(this.currentValue));
         } else {
             this.current_value_textView.setText("");
         }
     }
 
     public void changeResource() {
-        MainActivity mainActivity = (MainActivity) getActivity();
-        ResourceEntry resourceEntry = this.resourceEntry;
         if (resourceEntry != null) {
-            resourceEntry.current = this.currentValue;
+            resourceEntry.current = currentValue;
         }
+        MainActivity mainActivity = (MainActivity) requireActivity();
         mainActivity.updateOffenseFragment(true);
     }
 }
