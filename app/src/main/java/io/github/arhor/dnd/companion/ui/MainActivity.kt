@@ -58,6 +58,7 @@ import io.github.arhor.dnd.companion.ui.character.update.StabilizeDialog
 import io.github.arhor.dnd.companion.ui.custom.CustomWeaponSelectDialog
 
 @Suppress("DEPRECATION")
+@SuppressLint("SetTextI18n")
 class MainActivity : AppCompatActivity() {
     private val mainPageChangeListener = object : ViewPager.SimpleOnPageChangeListener() {
         override fun onPageScrollStateChanged(state: Int) {
@@ -80,7 +81,7 @@ class MainActivity : AppCompatActivity() {
      * Compatibility view of the session's live character used by legacy dialogs and fragments.
      */
     @JvmField
-    var allData: Character = Character()
+    var allData: Character? = null
 
     @JvmField
     var customManager: CustomManager? = null
@@ -151,7 +152,7 @@ class MainActivity : AppCompatActivity() {
         initializeManagerData()
         val openResult = characterSession.open()
         if (openResult.restoredExistingCharacter()) {
-            supportActionBar?.title = allData.noteList.getNote(15)
+            supportActionBar?.title = allData!!.noteList.getNote(15)
             launchCount++
         } else {
             characterWizardAsk()
@@ -232,7 +233,7 @@ class MainActivity : AppCompatActivity() {
         viewPager.post { m227x10c87990() }
     }
 
-    fun m227x10c87990() {
+    internal fun m227x10c87990() {
         val pager = mPager ?: return
         val height = pager.height
         if (height <= 0) {
@@ -310,7 +311,7 @@ class MainActivity : AppCompatActivity() {
         val spellLevel = str.substring(11, 12).toInt()
         val spellSlot = str.substring(17, indexOfButton).toInt() - 1
         SetSpellNameDialog().apply {
-            setStartingVariables(spellLevel, spellSlot, allData.spellList.getSlotsUsed(spellLevel))
+            setStartingVariables(spellLevel, spellSlot, allData!!.spellList.getSlotsUsed(spellLevel))
         }.show(supportFragmentManager, "fragment_edit_name")
     }
 
@@ -323,7 +324,7 @@ class MainActivity : AppCompatActivity() {
 
     fun onOffenseAbilityButtonPress() {
         SetOffenseAbilityDialog().apply {
-            allData = this@MainActivity.allData
+            allData = this@MainActivity.allData!!
         }.show(supportFragmentManager, "fragment_edit_name")
     }
 
@@ -436,11 +437,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun calculateTotalArmor(): Int {
-        return CharacterRules.calculateTotalArmor(allData)
+        return CharacterRules.calculateTotalArmor(allData!!)
     }
 
     fun setCurrentCharacter(i: Int) {
-        if (allData.characterNumber != i) {
+        if (allData!!.characterNumber != i) {
             waitForInput = true
             characterSession.selectCharacter(i)
             updateAllFragments()
@@ -551,8 +552,8 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.action_delete -> {
                 DeleteCharacterDialog().apply {
-                    characterNumber = allData.characterNumber
-                    characterName = allData.noteList.getNote(15) + ", " + allData.noteList.getNote(16)
+                    characterNumber = allData!!.characterNumber
+                    characterName = allData!!.noteList.getNote(15) + ", " + allData!!.noteList.getNote(16)
                 }.show(supportFragmentManager, "fragment_edit_name")
                 return true
             }
@@ -596,17 +597,16 @@ class MainActivity : AppCompatActivity() {
         val pages = ArrayList<FragmentTracker>(5)
         for (position in 0 until 5) {
             for (index in 0 until 5) {
-                if (allData.pagePosition[index] == position + 1) {
+                if (allData!!.pagePosition[index] == position + 1) {
                     pages.add(FragmentTracker(this, index))
                 }
             }
         }
         if (pages.isEmpty()) {
             for (index in 0 until 5) {
-                allData.pagePosition[index] = index + 1
+                allData!!.pagePosition[index] = index + 1
             }
             setPages()
-            return
         }
         fragmentLayout = pages
     }
