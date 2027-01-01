@@ -56,7 +56,7 @@ public final class CharacterRules {
                 bonus += character.proficiencyBonus;
             }
         } else if (character.skillInfo.getHalf(skillIndex)) {
-            int proficiencyPart = character.proficiencyBonus / 2;
+            int proficiencyPart = (int) Math.floor(character.proficiencyBonus / 2.0d);
             if (character.skillInfo.getRoundUp(skillIndex)) {
                 proficiencyPart = (int) Math.ceil(character.proficiencyBonus / 2.0d);
             }
