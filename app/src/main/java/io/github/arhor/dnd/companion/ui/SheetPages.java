@@ -3,6 +3,7 @@ package io.github.arhor.dnd.companion.ui;
 import android.util.Log;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
@@ -29,6 +30,8 @@ final class SheetPages {
     private final NotesFragment notesFragment = new NotesFragment();
 
     private final Fragment[] wrapFragments = new Fragment[2];
+    private final EnumMap<SheetPage, Fragment> registeredFragments =
+        new EnumMap<>(SheetPage.class);
     private ArrayList<FragmentTracker> fragmentLayout = new ArrayList<>(5);
     private FragmentStatePagerAdapter pagerAdapter;
     private ViewPager pager;
@@ -55,7 +58,7 @@ final class SheetPages {
         return pager;
     }
 
-    androidx.fragment.app.FragmentManager fragmentManager() {
+    FragmentManager fragmentManager() {
         return activity.getSupportFragmentManager();
     }
 
@@ -63,19 +66,16 @@ final class SheetPages {
         return fragmentLayout.size();
     }
 
-    private final EnumMap<SheetPage, Fragment> restoredFragments =
-        new EnumMap<>(SheetPage.class);
-
     /**
      * Records the fragment instance that currently backs a primary page. Android may
      * restore a new instance after recreation, so the newest registration must win.
      */
     void register(final SheetPage page, final Fragment fragment) {
-        restoredFragments.put(page, fragment);
+        registeredFragments.put(page, fragment);
     }
 
     Fragment primary(final SheetPage page) {
-        final Fragment restored = restoredFragments.get(page);
+        final Fragment restored = registeredFragments.get(page);
         if (restored != null) {
             return restored;
         }
@@ -95,17 +95,6 @@ final class SheetPages {
             return notesFragment;
         }
         return null;
-    }
-
-    Fragment primary(final int pageNumber) {
-        if (pageNumber < 0 || pageNumber >= SheetPage.values().length) {
-            return null;
-        }
-        return primary(SheetPage.values()[pageNumber]);
-    }
-
-    Fragment wrapFragment(final int index) {
-        return wrapFragments[index];
     }
 
     void setWrapFragment(final int index, final Fragment fragment) {
@@ -146,7 +135,7 @@ final class SheetPages {
         return null;
     }
 
-    void setPages() {
+    private void setPages() {
         final Character character = characterSession.currentCharacter();
         final ArrayList<FragmentTracker> pages = new ArrayList<>(5);
         for (int position = 0; position < 5; position++) {
@@ -185,9 +174,5 @@ final class SheetPages {
 
     void setWaitingForInput(final boolean waitingForInput) {
         this.waitForInput = waitingForInput;
-    }
-
-    FragmentTracker trackerAt(final int index) {
-        return fragmentLayout.get(index);
     }
 }

@@ -6,8 +6,6 @@ import android.widget.TextView;
 
 import java.util.Objects;
 
-import androidx.fragment.app.Fragment;
-
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.character.CharacterSession;
 import io.github.arhor.dnd.companion.domain.Character;
@@ -75,26 +73,28 @@ final class SheetPresenter {
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
+        final CharacterSpells characterSpells = characterSession.currentCharacter().spellList;
         for (int i = 0; i < 10; i++) {
             spellsFragment.updateSpellNames(
                 i,
-                characterSession.currentCharacter().spellList.getSlotsUsed(i),
-                characterSession.currentCharacter().spellList.getLevelSpellNames(i),
-                characterSession.currentCharacter().spellList.getLevelSpellsPrepared(i)
+                characterSpells.getSlotsUsed(i),
+                characterSpells.getLevelSpellNames(i),
+                characterSpells.getLevelSpellsPrepared(i)
             );
         }
-        spellsFragment.setAllSpellLevelButtons(characterSession.currentCharacter().spellList.getAllSpellLevelsShown());
+        spellsFragment.setAllSpellLevelButtons(characterSpells.getAllSpellLevelsShown());
         updateSpellFragmentAttackTotal();
     }
 
     void updateSpellMirror() {
-        final Fragment first = pages.visibleMirrorFor(3, 0);
+        final SpellsFragment primary = (SpellsFragment) pages.primary(SheetPage.SPELLS);
+        final SpellsFragment first = (SpellsFragment) pages.visibleMirrorFor(3, 0);
         if (first != null) {
-            ((SpellsFragment) first).updateEntireFragment((SpellsFragment) pages.primary(SheetPage.SPELLS));
+            first.updateEntireFragment(primary);
         }
-        final Fragment second = pages.visibleMirrorFor(3, 1);
+        final SpellsFragment second = (SpellsFragment) pages.visibleMirrorFor(3, 1);
         if (second != null) {
-        ((SpellsFragment) second).updateEntireFragment((SpellsFragment) pages.primary(SheetPage.SPELLS));
+            second.updateEntireFragment(primary);
         }
     }
 
@@ -165,47 +165,43 @@ final class SheetPresenter {
         offenseFragment.updateThirdOffenseButton(resourceType, resourceValue, resourceDie, resourceName);
         offenseFragment.updateWeaponLayouts(character.weaponList.weaponCount);
 
-        final Fragment first = pages.visibleMirrorFor(2, 0);
+        final OffenseFragment first = (OffenseFragment) pages.visibleMirrorFor(2, 0);
         if (first != null && updateMirrors) {
-            ((OffenseFragment) first).updateEntireFragment(offenseFragment);
+            first.updateEntireFragment(offenseFragment);
         }
-        final Fragment second = pages.visibleMirrorFor(2, 1);
+        final OffenseFragment second = (OffenseFragment) pages.visibleMirrorFor(2, 1);
         if (second != null && updateMirrors) {
-        ((OffenseFragment) second).updateEntireFragment(offenseFragment);
+            second.updateEntireFragment(offenseFragment);
         }
     }
 
     void updateNotesEntry(final int index, final String text) {
-        final Fragment first = pages.visibleMirrorFor(4, 0);
+        final NotesFragment first = (NotesFragment) pages.visibleMirrorFor(4, 0);
         if (first != null) {
-            ((NotesFragment) first).notes_editText[index].setText(text);
+            first.notes_editText[index].setText(text);
         }
-        final Fragment second = pages.visibleMirrorFor(4, 1);
+        final NotesFragment second = (NotesFragment) pages.visibleMirrorFor(4, 1);
         if (second != null) {
-        ((NotesFragment) second).notes_editText[index].setText(text);
+            second.notes_editText[index].setText(text);
         }
     }
 
     void updateNotesCurrency(final int index, final int value) {
-        final Fragment first = pages.visibleMirrorFor(4, 0);
+        final NotesFragment first = (NotesFragment) pages.visibleMirrorFor(4, 0);
         if (first != null) {
             if (index < 5) {
-                ((NotesFragment) first).currency_editText[index]
-                    .setText(Integer.toString(value));
+                first.currency_editText[index].setText(Integer.toString(value));
             } else {
-                ((NotesFragment) first).experience_editText
-                    .setText(Integer.toString(value));
+                first.experience_editText.setText(Integer.toString(value));
             }
         }
-        final Fragment second = pages.visibleMirrorFor(4, 1);
+        final NotesFragment second = (NotesFragment) pages.visibleMirrorFor(4, 1);
         if (second != null) {
-        if (index < 5) {
-            ((NotesFragment) second).currency_editText[index]
-                .setText(Integer.toString(value));
-        } else {
-            ((NotesFragment) second).experience_editText
-                .setText(Integer.toString(value));
-        }
+            if (index < 5) {
+                second.currency_editText[index].setText(Integer.toString(value));
+            } else {
+                second.experience_editText.setText(Integer.toString(value));
+            }
         }
     }
 
@@ -263,13 +259,13 @@ final class SheetPresenter {
         defenseFragment.toggleDeathSavesButton(character.currentHealth, character.showDeathSaves);
         defenseFragment.updateDeathSaves(character.deathSaveSuccesses, character.deathSaveFailures);
 
-        final Fragment first = pages.visibleMirrorFor(0, 0);
+        final DefenseFragment first = (DefenseFragment) pages.visibleMirrorFor(0, 0);
         if (first != null && updateMirrors) {
-            ((DefenseFragment) first).updateEntireFragment(defenseFragment);
+            first.updateEntireFragment(defenseFragment);
         }
-        final Fragment second = pages.visibleMirrorFor(0, 1);
+        final DefenseFragment second = (DefenseFragment) pages.visibleMirrorFor(0, 1);
         if (second != null && updateMirrors) {
-        ((DefenseFragment) second).updateEntireFragment(defenseFragment);
+            second.updateEntireFragment(defenseFragment);
         }
     }
 
@@ -288,13 +284,13 @@ final class SheetPresenter {
         }
         skillsFragment.updateAbilityMods(character.abilityScores.getAllMods());
 
-        final Fragment first = pages.visibleMirrorFor(1, 0);
+        final SkillsFragment first = (SkillsFragment) pages.visibleMirrorFor(1, 0);
         if (first != null && updateMirrors) {
-            ((SkillsFragment) first).updateEntireFragment(skillsFragment);
+            first.updateEntireFragment(skillsFragment);
         }
-        final Fragment second = pages.visibleMirrorFor(1, 1);
+        final SkillsFragment second = (SkillsFragment) pages.visibleMirrorFor(1, 1);
         if (second != null && updateMirrors) {
-        ((SkillsFragment) second).updateEntireFragment(skillsFragment);
+            second.updateEntireFragment(skillsFragment);
         }
     }
 
@@ -325,35 +321,37 @@ final class SheetPresenter {
     }
 
     void updateWrapPagesScroll(final int page, final int scrollY) {
-        final Fragment first = pages.visibleMirrorFor(page, 0);
-        final Fragment second = pages.visibleMirrorFor(page, 1);
         if (page == 3) {
+            final SpellsFragment first = (SpellsFragment) pages.visibleMirrorFor(page, 0);
+            final SpellsFragment second = (SpellsFragment) pages.visibleMirrorFor(page, 1);
             if (first != null) {
-                ((SpellsFragment) first).spells_scrollView.scrollTo(0, scrollY);
+                first.spells_scrollView.scrollTo(0, scrollY);
             }
             if (second != null) {
-                ((SpellsFragment) second).spells_scrollView.scrollTo(0, scrollY);
+                second.spells_scrollView.scrollTo(0, scrollY);
             }
             return;
         }
         if (page == 4) {
+            final NotesFragment first = (NotesFragment) pages.visibleMirrorFor(page, 0);
+            final NotesFragment second = (NotesFragment) pages.visibleMirrorFor(page, 1);
             if (first != null) {
-                ((NotesFragment) first).notes_scrollView.scrollTo(0, scrollY);
+                first.notes_scrollView.scrollTo(0, scrollY);
             }
             if (second != null) {
-                ((NotesFragment) second).notes_scrollView.scrollTo(0, scrollY);
+                second.notes_scrollView.scrollTo(0, scrollY);
             }
         }
     }
 
     void updateWrapSpellButtons(final int spellLevel, final int visibility) {
-        final Fragment first = pages.visibleMirrorFor(3, 0);
+        final SpellsFragment first = (SpellsFragment) pages.visibleMirrorFor(3, 0);
         if (first != null) {
-            ((SpellsFragment) first).toggleLevelButtons(spellLevel, visibility);
+            first.toggleLevelButtons(spellLevel, visibility);
         }
-        final Fragment second = pages.visibleMirrorFor(3, 1);
+        final SpellsFragment second = (SpellsFragment) pages.visibleMirrorFor(3, 1);
         if (second != null) {
-        ((SpellsFragment) second).toggleLevelButtons(spellLevel, visibility);
+            second.toggleLevelButtons(spellLevel, visibility);
         }
     }
 
