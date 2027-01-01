@@ -51,7 +51,7 @@ public class SetNameDialog extends DialogFragment {
         this.label_textView = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.name_change_text, 0);
-        String note = mainActivity.allData.noteList.getNote(15);
+        String note = mainActivity.currentCharacter().noteList.getNote(15);
         this.nameChange = note;
         if (note.equals("Name")) {
             this.nameChange = "";
@@ -67,8 +67,8 @@ public class SetNameDialog extends DialogFragment {
 
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        if (!mainActivity.allData.noteList.getNote(15).equals(this.nameChange)) {
-            mainActivity.allData.noteList.setNote(15, this.nameChange);
+        if (!mainActivity.currentCharacter().noteList.getNote(15).equals(this.nameChange)) {
+            mainActivity.currentCharacter().noteList.setNote(15, this.nameChange);
         }
         mainActivity.updateDefenseFragment(true);
     }

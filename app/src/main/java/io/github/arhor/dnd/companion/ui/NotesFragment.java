@@ -155,7 +155,7 @@ public class NotesFragment extends Fragment {
         }
     };
     private final View.OnClickListener notesClickListener = view -> {
-            NotesFragment.this.main.waitForInput = false;
+            NotesFragment.this.main.finishNoteInput();
         };
     private final ViewTreeObserver.OnScrollChangedListener notesScrollListener = () -> {
             if (NotesFragment.this.selfReference.isVisible()) {
@@ -218,14 +218,14 @@ public class NotesFragment extends Fragment {
             this.experience_editText.setKeyListener(null);
         }
         this.inputManager = (InputMethodManager) getActivity().getSystemService("input_method");
-        updateNotes(this.main.allData.noteList.getAllNotes());
-        updateCurrency(this.main.allData.noteList.getAllResources());
-        updateExperience(this.main.allData.noteList.getResource(5));
+        updateNotes(this.main.currentCharacter().noteList.getAllNotes());
+        updateCurrency(this.main.currentCharacter().noteList.getAllResources());
+        updateExperience(this.main.currentCharacter().noteList.getResource(5));
         if (bundle != null) {
             boolean z = bundle.getBoolean("wrap_mirror");
             this.wrap_mirror = z;
             if (!z) {
-                this.main.notes_fragment = this;
+                this.main.registerPage(SheetPage.NOTES, this);
             }
         }
         return viewInflate;

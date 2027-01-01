@@ -106,11 +106,11 @@ public class ModifyHealthDialog extends DialogFragment {
 
     private void updateCurrentHealthButton() {
         MainActivity mainActivity = (MainActivity) requireActivity();
-        if (mainActivity.allData.currentTempHP > 0) {
-            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.allData.currentHealth + mainActivity.allData.currentTempHP));
+        if (mainActivity.currentCharacter().currentTempHP > 0) {
+            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.currentCharacter().currentHealth + mainActivity.currentCharacter().currentTempHP));
             this.hpButton.setTextColor(Color.parseColor("#086BFF"));
         } else {
-            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.allData.currentHealth));
+            this.hpButton.setText(String.format(java.util.Locale.getDefault(), "%d", mainActivity.currentCharacter().currentHealth));
             this.hpButton.setTextColor(Color.parseColor("#000000"));
         }
     }
@@ -118,25 +118,25 @@ public class ModifyHealthDialog extends DialogFragment {
     public void changeHealth() {
         MainActivity mainActivity = (MainActivity) requireActivity();
         if (this.healthSelection == this.radioTemp.getId()) {
-            if (mainActivity.allData.currentTempHP != this.healthChange) {
-                mainActivity.allData.currentTempHP = this.healthChange;
-                mainActivity.allData.saveToDB |= 2;
+            if (mainActivity.currentCharacter().currentTempHP != this.healthChange) {
+                mainActivity.currentCharacter().currentTempHP = this.healthChange;
+                mainActivity.currentCharacter().saveToDB |= 2;
             }
         } else if (this.healthChange != 0) {
-            mainActivity.allData.saveToDB |= 2;
+            mainActivity.currentCharacter().saveToDB |= 2;
             if (this.healthSelection == this.radioDamage.getId()) {
-                if (mainActivity.allData.currentTempHP == 0) {
-                    mainActivity.allData.currentHealth -= this.healthChange;
-                } else if (mainActivity.allData.currentTempHP >= this.healthChange) {
-                    mainActivity.allData.currentTempHP -= this.healthChange;
+                if (mainActivity.currentCharacter().currentTempHP == 0) {
+                    mainActivity.currentCharacter().currentHealth -= this.healthChange;
+                } else if (mainActivity.currentCharacter().currentTempHP >= this.healthChange) {
+                    mainActivity.currentCharacter().currentTempHP -= this.healthChange;
                 } else {
-                    mainActivity.allData.currentHealth -= this.healthChange - mainActivity.allData.currentTempHP;
-                    mainActivity.allData.currentTempHP = 0;
+                    mainActivity.currentCharacter().currentHealth -= this.healthChange - mainActivity.currentCharacter().currentTempHP;
+                    mainActivity.currentCharacter().currentTempHP = 0;
                 }
             } else {
-                mainActivity.allData.currentHealth += this.healthChange;
-                if (mainActivity.allData.currentHealth > mainActivity.allData.maxHealth) {
-                    mainActivity.allData.currentHealth = mainActivity.allData.maxHealth;
+                mainActivity.currentCharacter().currentHealth += this.healthChange;
+                if (mainActivity.currentCharacter().currentHealth > mainActivity.currentCharacter().maxHealth) {
+                    mainActivity.currentCharacter().currentHealth = mainActivity.currentCharacter().maxHealth;
                 }
             }
         }

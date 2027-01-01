@@ -114,15 +114,15 @@ public class SetHitDiceDialog extends DialogFragment {
         this.hit_dice_title_textView = textView;
         mainActivity.setTextStyle(textView, 1);
         mainActivity.setTextStyle(this.additional_hit_dice_checkBox, 0);
-        int iCount = mainActivity.allData.hitDiceList.count();
+        int iCount = mainActivity.currentCharacter().hitDiceList.count();
         this.totalHitDiceTypes = iCount;
         this.additionalHitDieSizes = iCount > 1;
         boolean[] zArr = this.dieChecked;
         zArr[0] = iCount > 1;
         zArr[1] = iCount > 2;
         zArr[2] = iCount > 3;
-        this.hitDieNumber = mainActivity.allData.hitDiceList.getAllNumbers();
-        this.hitDieSize = mainActivity.allData.hitDiceList.getAllSizes();
+        this.hitDieNumber = mainActivity.currentCharacter().hitDiceList.getAllNumbers();
+        this.hitDieSize = mainActivity.currentCharacter().hitDiceList.getAllSizes();
         for (int i3 = this.totalHitDiceTypes; i3 < 4; i3++) {
             this.hitDieNumber[i3] = 1;
             this.hitDieSize[i3] = 6;
@@ -191,18 +191,18 @@ public class SetHitDiceDialog extends DialogFragment {
 
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        int iCount = mainActivity.allData.hitDiceList.count();
+        int iCount = mainActivity.currentCharacter().hitDiceList.count();
         for (int i = 0; i < 4; i++) {
             if (i < this.totalHitDiceTypes) {
-                if (i >= mainActivity.allData.hitDiceList.count()) {
-                    mainActivity.allData.hitDiceList.addDie(this.hitDieNumber[i], this.hitDieSize[i]);
-                } else if (mainActivity.allData.hitDiceList.getNumber(i) != this.hitDieNumber[i] || mainActivity.allData.hitDiceList.getSize(i) != this.hitDieSize[i]) {
-                    CharacterHitDice characterhitdice = mainActivity.allData.hitDiceList;
+                if (i >= mainActivity.currentCharacter().hitDiceList.count()) {
+                    mainActivity.currentCharacter().hitDiceList.addDie(this.hitDieNumber[i], this.hitDieSize[i]);
+                } else if (mainActivity.currentCharacter().hitDiceList.getNumber(i) != this.hitDieNumber[i] || mainActivity.currentCharacter().hitDiceList.getSize(i) != this.hitDieSize[i]) {
+                    CharacterHitDice characterhitdice = mainActivity.currentCharacter().hitDiceList;
                     int i2 = this.hitDieNumber[i];
                     characterhitdice.setDie(i, i2, this.hitDieSize[i], i2);
                 }
             } else if (i < iCount) {
-                mainActivity.allData.hitDiceList.removeDie(mainActivity.allData.hitDiceList.count() - 1);
+                mainActivity.currentCharacter().hitDiceList.removeDie(mainActivity.currentCharacter().hitDiceList.count() - 1);
             }
         }
         mainActivity.updateDefenseFragment(true);

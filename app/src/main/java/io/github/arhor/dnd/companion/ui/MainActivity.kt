@@ -5,7 +5,6 @@ import android.content.DialogInterface
 import android.content.SharedPreferences
 import android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -17,9 +16,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
 import io.github.arhor.dnd.companion.R
 import io.github.arhor.dnd.companion.character.CharacterSession
@@ -29,7 +26,6 @@ import io.github.arhor.dnd.companion.domain.BackupStub
 import io.github.arhor.dnd.companion.domain.Character
 import io.github.arhor.dnd.companion.domain.CharacterRules
 import io.github.arhor.dnd.companion.domain.CustomManager
-import io.github.arhor.dnd.companion.domain.SpellSlotProgression
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHealthDialog
@@ -63,10 +59,10 @@ class MainActivity : AppCompatActivity() {
     private val mainPageChangeListener = object : ViewPager.SimpleOnPageChangeListener() {
         override fun onPageScrollStateChanged(state: Int) {
             if (state == 0) {
-                val pager = mPager ?: return
+                val pager = pages.pager() ?: return
                 if (pager.currentItem == 0) {
-                    pager.setCurrentItem(fragmentLayout.size, false)
-                } else if (pager.currentItem == fragmentLayout.size + 1) {
+                    pager.setCurrentItem(pages.layoutSize(), false)
+                } else if (pager.currentItem == pages.layoutSize() + 1) {
                     pager.setCurrentItem(1, false)
                 }
                 val inputMethodManager = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
@@ -76,58 +72,7 @@ class MainActivity : AppCompatActivity() {
     }
     private lateinit var characterSession: CharacterSession
     private lateinit var presenter: SheetPresenter
-
-    /**
-     * Compatibility view of the session's live character used by legacy dialogs and fragments.
-     */
-    @JvmField
-    var allData: Character? = null
-
-    @JvmField
-    var customManager: CustomManager? = null
-
-    @JvmField
-    var defense_fragment = DefenseFragment()
-
-    @JvmField
-    var skills_fragment = SkillsFragment()
-
-    @JvmField
-    var offense_fragment = OffenseFragment()
-
-    @JvmField
-    var spells_fragment = SpellsFragment()
-
-    @JvmField
-    var notes_fragment = NotesFragment()
-
-    @JvmField
-    var wrap_fragments = arrayOfNulls<Fragment>(2)
-
-    @JvmField
-    var fragmentLayout: ArrayList<FragmentTracker> = ArrayList(5)
-
-    @JvmField
-    var scaling = 1.0f
-
-    @JvmField
-    var pageWidth = 0
-
-    @JvmField
-    var pageHeight = 0
-
-    @JvmField
-    var spellsPerLevel: Array<IntArray> = Array(10) { IntArray(20) }
-
-    @JvmField
-    var waitForInput = false
-
-    @JvmField
-    var mPager: ViewPager? = null
-
-    @JvmField
-    var mPagerAdapter: FragmentStatePagerAdapter? = null
-
+    private lateinit var pages: SheetPages
     private var legacyContentView: View? = null
 
     @SuppressLint("SourceLockedOrientationActivity")
@@ -139,9 +84,8 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.title = ""
 
         characterSession = CharacterSession(this, CharacterRepository(this))
-        allData = characterSession.currentCharacter()
-        customManager = characterSession.customManager()
-        presenter = SheetPresenter(this)
+        pages = SheetPages(this, characterSession)
+        presenter = SheetPresenter(this, pages, characterSession)
 
         val sharedPreferences = getSharedPreferences("FifthEditionCharacterSheetPreferences", 0)
         characterSession.setMaxBackupEntries(sharedPreferences.getInt("maxBackupEntries", 20).toLong())
@@ -152,7 +96,7 @@ class MainActivity : AppCompatActivity() {
         initializeManagerData()
         val openResult = characterSession.open()
         if (openResult.restoredExistingCharacter()) {
-            supportActionBar?.title = allData!!.noteList.getNote(15)
+            supportActionBar?.title = characterSession.currentCharacter().noteList.getNote(15)
             launchCount++
         } else {
             characterWizardAsk()
@@ -161,17 +105,14 @@ class MainActivity : AppCompatActivity() {
         editorEdit.putInt("launchCount", launchCount)
         editorEdit.putInt("versionCode", getVersion())
         editorEdit.apply()
-        waitForInput = false
-        setPages()
-        spellsPerLevel = SpellSlotProgression.createTable()
-        val pagerAdapter = ScreenSlidePagerAdapter(this, supportFragmentManager)
-        mPagerAdapter = pagerAdapter
+        pages.initialize()
+        pages.setWaitingForInput(false)
 
         // Inflate the legacy ViewPager layout in onCreate so FragmentManager can restore
         // fragments into R.id.fragment_container before the activity starts. Compose takes
         // ownership of the same view through AndroidView once the window is attached.
         val legacyView = layoutInflater.inflate(R.layout.activity_main, null)
-        bindLegacyContent(legacyView, pagerAdapter)
+        bindLegacyContent(legacyView)
         legacyContentView = legacyView
 
         setContent {
@@ -186,25 +127,27 @@ class MainActivity : AppCompatActivity() {
             ),
         )
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, windowInsetsCompat ->
-            m220x44f46fe5()
-            windowInsetsCompat
-        }
-        m220x44f46fe5()
         if (resources.getBoolean(R.bool.portrait_only)) {
             requestedOrientation = SCREEN_ORIENTATION_PORTRAIT
         }
     }
 
-    private fun bindLegacyContent(root: View, pagerAdapter: FragmentStatePagerAdapter) {
+    private fun bindLegacyContent(root: View) {
         val pager = root.findViewById<ViewPager>(R.id.fragment_container)
-        mPager = pager
-        pager.adapter = pagerAdapter
-        pager.offscreenPageLimit = 6
-        pager.currentItem = 1
+        pages.bindPager(pager)
         pager.setOnPageChangeListener(mainPageChangeListener)
-        pager.viewTreeObserver.addOnGlobalLayoutListener { m220x44f46fe5() }
-        m220x44f46fe5()
+    }
+
+    fun currentCharacter(): Character = characterSession.currentCharacter()
+
+    fun customManager(): CustomManager = characterSession.customManager()
+
+    fun registerPage(page: SheetPage, fragment: Fragment) {
+        pages.register(page, fragment)
+    }
+
+    fun finishNoteInput() {
+        pages.setWaitingForInput(false)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
@@ -223,27 +166,6 @@ class MainActivity : AppCompatActivity() {
         return legacyView
     }
 
-    override fun onConfigurationChanged(configuration: Configuration) {
-        super.onConfigurationChanged(configuration)
-        m220x44f46fe5()
-    }
-
-    fun m220x44f46fe5() {
-        val viewPager = mPager ?: return
-        viewPager.post { m227x10c87990() }
-    }
-
-    internal fun m227x10c87990() {
-        val pager = mPager ?: return
-        val height = pager.height
-        if (height <= 0) {
-            return
-        }
-        scaling = (height / resources.displayMetrics.density) / 420.0f
-        pageHeight = height
-        pageWidth = pager.width
-    }
-
     override fun onPause() {
         super.onPause()
         characterSession.persistOnPause()
@@ -251,7 +173,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        mPager?.offscreenPageLimit = 6
+        pages.pager()?.offscreenPageLimit = 6
     }
 
     fun onButtonPress(i: Int) {
@@ -285,7 +207,7 @@ class MainActivity : AppCompatActivity() {
 
     fun onSpellLevelButtonPress(str: String) {
         val spellLevel = str.substring(11, 12).toInt()
-        val spellsFragment = spells_fragment
+        val spellsFragment = pages.primary(SheetPage.SPELLS) as SpellsFragment
         if (!spellsFragment.isVisible) {
             return
         }
@@ -311,7 +233,7 @@ class MainActivity : AppCompatActivity() {
         val spellLevel = str.substring(11, 12).toInt()
         val spellSlot = str.substring(17, indexOfButton).toInt() - 1
         SetSpellNameDialog().apply {
-            setStartingVariables(spellLevel, spellSlot, allData!!.spellList.getSlotsUsed(spellLevel))
+            setStartingVariables(spellLevel, spellSlot, currentCharacter().spellList.getSlotsUsed(spellLevel))
         }.show(supportFragmentManager, "fragment_edit_name")
     }
 
@@ -323,9 +245,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun onOffenseAbilityButtonPress() {
-        SetOffenseAbilityDialog().apply {
-            allData = this@MainActivity.allData!!
-        }.show(supportFragmentManager, "fragment_edit_name")
+        SetOffenseAbilityDialog().show(supportFragmentManager, "fragment_edit_name")
     }
 
     fun onOffenseProficiencyButtonPress() {
@@ -365,7 +285,7 @@ class MainActivity : AppCompatActivity() {
 
     fun onOffenseNewWeaponButtonPress() {
         CustomWeaponSelectDialog().apply {
-            customManager = this@MainActivity.customManager
+            customManager = this@MainActivity.customManager()
             creation = false
         }.show(supportFragmentManager, "fragment_edit_name")
     }
@@ -404,7 +324,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun updateNotesEntry(i: Int, str: String) {
-        if (i < 0 || i > 15 || waitForInput) {
+        if (i < 0 || i > 15 || pages.isWaitingForInput()) {
             return
         }
         characterSession.updateNote(i, str)
@@ -412,7 +332,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun updateNotesCurrency(i: Int, i2: Int) {
-        if (i < 0 || i > 5 || waitForInput) {
+        if (i < 0 || i > 5 || pages.isWaitingForInput()) {
             return
         }
         characterSession.updateCurrency(i, i2)
@@ -437,12 +357,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun calculateTotalArmor(): Int {
-        return CharacterRules.calculateTotalArmor(allData!!)
+        return CharacterRules.calculateTotalArmor(currentCharacter())
     }
 
     fun setCurrentCharacter(i: Int) {
-        if (allData!!.characterNumber != i) {
-            waitForInput = true
+        if (currentCharacter().characterNumber != i) {
+            pages.setWaitingForInput(true)
             characterSession.selectCharacter(i)
             updateAllFragments()
             updatePages()
@@ -451,7 +371,7 @@ class MainActivity : AppCompatActivity() {
 
     fun createNewCharacter(z: Boolean) {
         characterSession.beginNewCharacter()
-        waitForInput = true
+        pages.setWaitingForInput(true)
         updateAllFragments()
         characterSession.persistNewCharacter()
         updatePages()
@@ -466,7 +386,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun characterWizardStart() {
-        val manager = checkNotNull(customManager)
+        val manager = checkNotNull(customManager())
         if (!manager.initialized) {
             initializeManagerData()
         }
@@ -493,7 +413,7 @@ class MainActivity : AppCompatActivity() {
 
     fun deleteCharacterEntry(characterNumber: Int) {
         val wizardRequired = characterSession.deleteCharacter(characterNumber)
-        waitForInput = true
+        pages.setWaitingForInput(true)
         if (wizardRequired) {
             characterWizardAsk()
         }
@@ -552,13 +472,13 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.action_delete -> {
                 DeleteCharacterDialog().apply {
-                    characterNumber = allData!!.characterNumber
-                    characterName = allData!!.noteList.getNote(15) + ", " + allData!!.noteList.getNote(16)
+                    characterNumber = currentCharacter().characterNumber
+                    characterName = currentCharacter().noteList.getNote(15) + ", " + currentCharacter().noteList.getNote(16)
                 }.show(supportFragmentManager, "fragment_edit_name")
                 return true
             }
             R.id.action_level -> {
-                val manager = checkNotNull(customManager)
+                val manager = checkNotNull(customManager())
                 if (!manager.initialized) {
                     initializeManagerData()
                 }
@@ -574,7 +494,7 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
             R.id.action_custom -> {
-                customManager?.showCustomControlDialog()
+                customManager()?.showCustomControlDialog()
                 return true
             }
         }
@@ -593,33 +513,8 @@ class MainActivity : AppCompatActivity() {
         presenter.updateWrapSpellButtons(i, i2)
     }
 
-    fun setPages() {
-        val pages = ArrayList<FragmentTracker>(5)
-        for (position in 0 until 5) {
-            for (index in 0 until 5) {
-                if (allData!!.pagePosition[index] == position + 1) {
-                    pages.add(FragmentTracker(this, index))
-                }
-            }
-        }
-        if (pages.isEmpty()) {
-            for (index in 0 until 5) {
-                allData!!.pagePosition[index] = index + 1
-            }
-            setPages()
-        }
-        fragmentLayout = pages
-    }
-
     fun updatePages() {
-        setPages()
-        try {
-            mPagerAdapter?.notifyDataSetChanged()
-        } catch (e: Exception) {
-            Log.w("", e)
-        }
-        waitForInput = false
-        updateAllFragments()
+        pages.updatePages()
     }
 
     fun getMaxBackupEntries(): Long {
@@ -666,6 +561,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun initializeManagerData() {
-        BuiltInContentLoader.load(resources, checkNotNull(customManager))
+        BuiltInContentLoader.load(resources, checkNotNull(customManager()))
     }
 }

@@ -166,7 +166,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
         while (i < 9) {
             int i2 = i + 1;
             this.spell_slots_editText[i] = viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_editText", "id", getActivity().getPackageName()));
-            this.spell_slots_editText[i].setText(String.format(java.util.Locale.ROOT, "%d", mainActivity.allData.spellList.getCustomSlots(i)));
+            this.spell_slots_editText[i].setText(String.format(java.util.Locale.ROOT, "%d", mainActivity.currentCharacter().spellList.getCustomSlots(i)));
             this.spell_slots_editText[i].addTextChangedListener(this.spellSettingsChangeListener);
             mainActivity.setTextStyle(this.spell_slots_editText[i], 0);
             this.spell_slots_textView[i] = viewInflate.findViewById(getResources().getIdentifier("spell_slots" + i2 + "_textView", "id", getActivity().getPackageName()));
@@ -208,16 +208,16 @@ public class SetSpellSettingsDialog extends DialogFragment {
         mainActivity.setTextStyle(this.spell_attack_total_textView, 0);
         mainActivity.setTextStyle(this.spell_dc_total_textView, 0);
         mainActivity.setTextStyle(this.spell_ability_name_textView, 0);
-        this.proficiencyBonus = mainActivity.allData.proficiencyBonus;
-        this.miscAttackBonus = mainActivity.allData.miscSpellAttackBonus;
-        this.miscDCBonus = mainActivity.allData.miscSpellDCBonus;
-        this.casterLevel = mainActivity.allData.spellList.getCasterLevel();
-        this.abilityModCode = mainActivity.allData.castingStatCode;
+        this.proficiencyBonus = mainActivity.currentCharacter().proficiencyBonus;
+        this.miscAttackBonus = mainActivity.currentCharacter().miscSpellAttackBonus;
+        this.miscDCBonus = mainActivity.currentCharacter().miscSpellDCBonus;
+        this.casterLevel = mainActivity.currentCharacter().spellList.getCasterLevel();
+        this.abilityModCode = mainActivity.currentCharacter().castingStatCode;
         this.abilityMod = getSpellAbilityMod();
-        int spellProgression = mainActivity.allData.spellList.getSpellProgression();
+        int spellProgression = mainActivity.currentCharacter().spellList.getSpellProgression();
         this.spellSlotsProgression = spellProgression;
         this.showCustom = spellProgression == 3;
-        this.customSlots = mainActivity.allData.spellList.getAllCustomSlots();
+        this.customSlots = mainActivity.currentCharacter().spellList.getAllCustomSlots();
         if (this.showCustom) {
             this.custom_layout.setVisibility(View.VISIBLE);
         } else {
@@ -257,7 +257,7 @@ public class SetSpellSettingsDialog extends DialogFragment {
     }
 
     public int getSpellAbilityMod() {
-        return ((MainActivity) getActivity()).allData.abilityScores.getMod(this.abilityModCode);
+        return ((MainActivity) getActivity()).currentCharacter().abilityScores.getMod(this.abilityModCode);
     }
 
     public void updateSpellTextViews() {
@@ -275,14 +275,14 @@ public class SetSpellSettingsDialog extends DialogFragment {
 
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.miscSpellAttackBonus = this.miscAttackBonus;
-        mainActivity.allData.miscSpellDCBonus = this.miscDCBonus;
-        mainActivity.allData.spellList.setCasterLevel(this.casterLevel);
-        mainActivity.allData.castingStatCode = this.abilityModCode;
-        mainActivity.allData.spellList.setAllCustomSlots(this.customSlots);
-        mainActivity.allData.saveToDB |= 8;
-        if (mainActivity.allData.spellList.getSpellProgression() != this.spellSlotsProgression) {
-            mainActivity.allData.spellList.setSpellProgression(this.spellSlotsProgression);
+        mainActivity.currentCharacter().miscSpellAttackBonus = this.miscAttackBonus;
+        mainActivity.currentCharacter().miscSpellDCBonus = this.miscDCBonus;
+        mainActivity.currentCharacter().spellList.setCasterLevel(this.casterLevel);
+        mainActivity.currentCharacter().castingStatCode = this.abilityModCode;
+        mainActivity.currentCharacter().spellList.setAllCustomSlots(this.customSlots);
+        mainActivity.currentCharacter().saveToDB |= 8;
+        if (mainActivity.currentCharacter().spellList.getSpellProgression() != this.spellSlotsProgression) {
+            mainActivity.currentCharacter().spellList.setSpellProgression(this.spellSlotsProgression);
             for (int i = 1; i < 10; i++) {
                 mainActivity.resetRemainingSlots(i);
             }

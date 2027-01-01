@@ -22,7 +22,7 @@ import io.github.arhor.dnd.companion.domain.Weapon;
 public class OffenseFragment extends Fragment {
     private final View.OnClickListener newWeaponClickListener = view -> {
             MainActivity mainActivity = (MainActivity) OffenseFragment.this.getActivity();
-            if (mainActivity.allData.weaponList.weaponCount < OffenseFragment.this.TOTAL_WEAPONS) {
+            if (mainActivity.currentCharacter().weaponList.weaponCount < OffenseFragment.this.TOTAL_WEAPONS) {
                 mainActivity.onOffenseNewWeaponButtonPress();
             }
         };
@@ -144,8 +144,8 @@ public class OffenseFragment extends Fragment {
         this.weaponAttackWidth1 = (int) getResources().getDimension(R.dimen.weapon_attack_width1);
         this.weaponAttackWidth2 = (int) getResources().getDimension(R.dimen.weapon_attack_width2);
         initializeOffenseButtons();
-        updateOffenseButtons(mainActivity.allData.proficiencyBonus, mainActivity.allData.offenseAbilityDisplay, mainActivity.allData.abilityScores.getMod(mainActivity.allData.offenseAbilityDisplay));
-        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        updateOffenseButtons(mainActivity.currentCharacter().proficiencyBonus, mainActivity.currentCharacter().offenseAbilityDisplay, mainActivity.currentCharacter().abilityScores.getMod(mainActivity.currentCharacter().offenseAbilityDisplay));
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.currentCharacter().customData.getResourceEntryWithDisplayCode(303);
         if (resourceEntryWithDisplayCode == null) {
             displayName = "";
             i = 0;
@@ -163,12 +163,12 @@ public class OffenseFragment extends Fragment {
             i2 = i9;
         }
         updateThirdOffenseButton(i4, i, i2, displayName);
-        updateWeaponLayouts(mainActivity.allData.weaponList.weaponCount);
+        updateWeaponLayouts(mainActivity.currentCharacter().weaponList.weaponCount);
         if (bundle != null) {
             boolean z = bundle.getBoolean("wrap_mirror");
             this.wrap_mirror = z;
             if (!z) {
-                mainActivity.offense_fragment = this;
+                mainActivity.registerPage(SheetPage.OFFENSE, this);
             }
         }
         return viewInflate;
@@ -317,22 +317,22 @@ public class OffenseFragment extends Fragment {
     public void initializeOffenseButtons() {
         String strSubstring;
         MainActivity mainActivity = (MainActivity) getActivity();
-        int i = mainActivity.allData.weaponList.weaponCount;
+        int i = mainActivity.currentCharacter().weaponList.weaponCount;
         for (int i2 = 0; i2 < i; i2++) {
-            Weapon weapon = mainActivity.allData.weaponList.getWeapon(i2);
+            Weapon weapon = mainActivity.currentCharacter().weaponList.getWeapon(i2);
             if (weapon == null) {
                 return;
             }
-            int mod = mainActivity.allData.abilityScores.getMod(weapon.abilityCode);
-            int totalGlobalAttackBonusForWeaponTypes = weapon.attackMagicBonus + mod + weapon.attackMiscBonus + mainActivity.allData.customData.getTotalGlobalAttackBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
+            int mod = mainActivity.currentCharacter().abilityScores.getMod(weapon.abilityCode);
+            int totalGlobalAttackBonusForWeaponTypes = weapon.attackMagicBonus + mod + weapon.attackMiscBonus + mainActivity.currentCharacter().customData.getTotalGlobalAttackBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
             if (weapon.proficient) {
-                totalGlobalAttackBonusForWeaponTypes += mainActivity.allData.proficiencyBonus;
+                totalGlobalAttackBonusForWeaponTypes += mainActivity.currentCharacter().proficiencyBonus;
             }
             String string = Integer.toString(totalGlobalAttackBonusForWeaponTypes);
             if (totalGlobalAttackBonusForWeaponTypes > 0) {
                 string = "+" + string;
             }
-            int totalGlobalDamageBonusForWeaponTypes = weapon.damageMagicBonus + weapon.damageMiscBonus + mainActivity.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
+            int totalGlobalDamageBonusForWeaponTypes = weapon.damageMagicBonus + weapon.damageMiscBonus + mainActivity.currentCharacter().customData.getTotalGlobalDamageBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
             if (weapon.damageAddAbility) {
                 totalGlobalDamageBonusForWeaponTypes += mod;
             }

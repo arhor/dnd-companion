@@ -110,8 +110,8 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         this.globalBonus = new int[][][]{new int[][]{new int[]{0, 0, 0}, new int[]{0, 0, 0}, new int[]{0, 0, 0}}, new int[][]{new int[]{0, 0, 0}, new int[]{0, 0, 0}, new int[]{0, 0, 0}}};
         for (int i = 0; i < 3; i++) {
             for (int i2 = 0; i2 < 3; i2++) {
-                this.globalBonus[0][i][i2] = mainActivity.allData.customData.globalAttackBonus[i][i2];
-                this.globalBonus[1][i][i2] = mainActivity.allData.customData.globalDamageBonus[i][i2];
+                this.globalBonus[0][i][i2] = mainActivity.currentCharacter().customData.globalAttackBonus[i][i2];
+                this.globalBonus[1][i][i2] = mainActivity.currentCharacter().customData.globalDamageBonus[i][i2];
             }
         }
         int i3 = this.attackDamageCode;
@@ -162,8 +162,8 @@ public class SetWeaponCategoryBonusesDialog extends DialogFragment {
         if (mainActivity != null) {
             for (int i = 0; i < 3; i++) {
                 for (int i2 = 0; i2 < 3; i2++) {
-                    mainActivity.allData.customData.setOrModifyGlobalAttackBonus(true, i, i2, this.globalBonus[0][i][i2]);
-                    mainActivity.allData.customData.setOrModifyGlobalDamageBonus(true, i, i2, this.globalBonus[1][i][i2]);
+                    mainActivity.currentCharacter().customData.setOrModifyGlobalAttackBonus(true, i, i2, this.globalBonus[0][i][i2]);
+                    mainActivity.currentCharacter().customData.setOrModifyGlobalDamageBonus(true, i, i2, this.globalBonus[1][i][i2]);
                 }
             }
             this.saveChanges = true;

@@ -3,30 +3,30 @@ package io.github.arhor.dnd.companion.ui;
 import androidx.fragment.app.Fragment;
 
 public class FragmentTracker {
-    private final MainActivity mainActivity;
+    private final SheetPages pages;
     public int fragment_number;
 
-    FragmentTracker(MainActivity mainActivity, int i) {
-        this.mainActivity = mainActivity;
+    FragmentTracker(SheetPages pages, int i) {
+        this.pages = pages;
         this.fragment_number = i;
     }
 
     public Fragment getFragment() {
         int i = this.fragment_number;
         if (i == 0) {
-            return mainActivity.defense_fragment;
+            return pages.primary(SheetPage.DEFENSE);
         }
         if (i == 1) {
-            return mainActivity.skills_fragment;
+            return pages.primary(SheetPage.SKILLS);
         }
         if (i == 2) {
-            return mainActivity.offense_fragment;
+            return pages.primary(SheetPage.OFFENSE);
         }
         if (i == 3) {
-            return mainActivity.spells_fragment;
+            return pages.primary(SheetPage.SPELLS);
         }
         if (i == 4) {
-            return mainActivity.notes_fragment;
+            return pages.primary(SheetPage.NOTES);
         }
         return null;
     }

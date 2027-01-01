@@ -22,6 +22,7 @@ import java.util.Objects;
 import io.github.arhor.dnd.companion.R;
 import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
+import io.github.arhor.dnd.companion.domain.SpellSlotProgression;
 
 @SuppressLint({"DiscouragedApi", "SetTextI18n"})
 public class SpellsFragment extends Fragment {
@@ -63,7 +64,7 @@ public class SpellsFragment extends Fragment {
             final int spellLevel = spellLevelFromResourceName(resEntryName);
 
             if (spellLevel >= 0) {
-                activity.onSpellLevelPerDayButtonPress(spellLevel, activity.allData.spellList.max_spell_slots[spellLevel]);
+                activity.onSpellLevelPerDayButtonPress(spellLevel, activity.currentCharacter().spellList.max_spell_slots[spellLevel]);
             }
         }
     };
@@ -119,7 +120,7 @@ public class SpellsFragment extends Fragment {
         if (getActivity() instanceof MainActivity activity) {
             final Resources resources = getResources();
             final String pkgName = activity.getPackageName();
-            final CharacterSpells charSpells = activity.allData.spellList;
+            final CharacterSpells charSpells = activity.currentCharacter().spellList;
 
             for (int spellLvl = 0; spellLvl < SPELL_LEVEL_COUNT; spellLvl++) {
                 spellLevelButtons[spellLvl] = viewInflate.findViewById(resources.getIdentifier("spell_level" + spellLvl + "_button", "id", pkgName));
@@ -151,7 +152,7 @@ public class SpellsFragment extends Fragment {
                 );
             }
 
-            updateSpellsPerLevel(activity.allData, activity.spellsPerLevel);
+            updateSpellsPerLevel(activity.currentCharacter(), SpellSlotProgression.createTable());
             setAllSpellLevelButtons(charSpells.getAllSpellLevelsShown());
 
             spell_attack_textView = viewInflate.findViewById(R.id.spell_attack_textView);
@@ -188,7 +189,7 @@ public class SpellsFragment extends Fragment {
                     activity.setTextStyle(spellButtons[spellLvl][i5], Typeface.NORMAL);
                 }
             }
-            updateSpellStats(activity.allData);
+            updateSpellStats(activity.currentCharacter());
             ScrollView scrollView = viewInflate.findViewById(R.id.spells_scrollView);
             this.spells_scrollView = scrollView;
             scrollView.getViewTreeObserver().addOnScrollChangedListener(this.spellsScrollListener);
@@ -196,7 +197,7 @@ public class SpellsFragment extends Fragment {
                 boolean z = savedInstanceState.getBoolean("wrap_mirror");
                 this.wrap_mirror = z;
                 if (!z) {
-                    activity.spells_fragment = this;
+                    activity.registerPage(SheetPage.SPELLS, this);
                 }
             }
         }

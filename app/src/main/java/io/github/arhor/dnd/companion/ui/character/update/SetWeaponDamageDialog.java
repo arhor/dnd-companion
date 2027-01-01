@@ -154,15 +154,15 @@ public class SetWeaponDamageDialog extends DialogFragment {
         activity.setTextStyle(categoryButton, 0);
         activity.setTextStyle(weaponAbilityCheckBox, 0);
         activity.setTextStyle(abilityTextView, 0);
-        final int rangeType = activity.allData.weaponList.getWeapon(weaponNumber).getRangeType();
-        final int handedType = activity.allData.weaponList.getWeapon(weaponNumber).getHandedType();
-        magicDamageBonus = activity.allData.weaponList.getWeapon(weaponNumber).damageMagicBonus;
-        miscDamageBonus = activity.allData.weaponList.getWeapon(weaponNumber).damageMiscBonus;
-        categoryDamageBonus = activity.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
-        abilityModCode = activity.allData.weaponList.getWeapon(weaponNumber).abilityCode;
+        final int rangeType = activity.currentCharacter().weaponList.getWeapon(weaponNumber).getRangeType();
+        final int handedType = activity.currentCharacter().weaponList.getWeapon(weaponNumber).getHandedType();
+        magicDamageBonus = activity.currentCharacter().weaponList.getWeapon(weaponNumber).damageMagicBonus;
+        miscDamageBonus = activity.currentCharacter().weaponList.getWeapon(weaponNumber).damageMiscBonus;
+        categoryDamageBonus = activity.currentCharacter().customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
+        abilityModCode = activity.currentCharacter().weaponList.getWeapon(weaponNumber).abilityCode;
         abilityMod = getAbilityMod();
-        addAbilityToDamage = activity.allData.weaponList.getWeapon(weaponNumber).damageAddAbility;
-        int savedDamageDieCount = activity.allData.weaponList.getWeapon(weaponNumber).totalDamageDice;
+        addAbilityToDamage = activity.currentCharacter().weaponList.getWeapon(weaponNumber).damageAddAbility;
+        int savedDamageDieCount = activity.currentCharacter().weaponList.getWeapon(weaponNumber).totalDamageDice;
         totalDamageDice = savedDamageDieCount;
         if (savedDamageDieCount == 4) {
             dieChecked[0] = true;
@@ -183,8 +183,8 @@ public class SetWeaponDamageDialog extends DialogFragment {
         }
         for (int dieIndex = 0; dieIndex < 4; dieIndex++) {
             if (dieIndex < totalDamageDice) {
-                damageDieNumber[dieIndex] = activity.allData.weaponList.getWeapon(weaponNumber).getDieNumber(dieIndex);
-                damageDieSize[dieIndex] = activity.allData.weaponList.getWeapon(weaponNumber).getDieSize(dieIndex);
+                damageDieNumber[dieIndex] = activity.currentCharacter().weaponList.getWeapon(weaponNumber).getDieNumber(dieIndex);
+                damageDieSize[dieIndex] = activity.currentCharacter().weaponList.getWeapon(weaponNumber).getDieSize(dieIndex);
             } else {
                 damageDieNumber[dieIndex] = 1;
                 damageDieSize[dieIndex] = 6;
@@ -215,7 +215,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
             setWeaponCategoryBonusesDialog.handedCode = handedType;
             setWeaponCategoryBonusesDialog.dismissListener = dialogInterface -> {
                 MainActivity mainActivity2 = (MainActivity) requireActivity();
-                categoryDamageBonus = mainActivity2.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
+                categoryDamageBonus = mainActivity2.currentCharacter().customData.getTotalGlobalDamageBonusForWeaponTypes(handedType, rangeType);
                 updateDamageTextViews();
             };
             setWeaponCategoryBonusesDialog.show(getParentFragmentManager(), "category_dialog");
@@ -237,7 +237,7 @@ public class SetWeaponDamageDialog extends DialogFragment {
     }
 
     private int getAbilityMod() {
-        int mod = ((MainActivity) requireActivity()).allData.abilityScores.getMod(abilityModCode);
+        int mod = ((MainActivity) requireActivity()).currentCharacter().abilityScores.getMod(abilityModCode);
         int i = abilityModCode;
         String str = "Str";
         if (i != 0) {
@@ -311,12 +311,12 @@ public class SetWeaponDamageDialog extends DialogFragment {
 
     public void setName() {
         MainActivity mainActivity = (MainActivity) requireActivity();
-        mainActivity.allData.weaponList.setWeaponDamageBonus(weaponNumber, 0, magicDamageBonus);
-        mainActivity.allData.weaponList.setWeaponDamageBonus(weaponNumber, 1, miscDamageBonus);
-        mainActivity.allData.weaponList.setWeaponAbilityToDamage(weaponNumber, addAbilityToDamage);
-        mainActivity.allData.weaponList.resetWeaponDice(weaponNumber);
+        mainActivity.currentCharacter().weaponList.setWeaponDamageBonus(weaponNumber, 0, magicDamageBonus);
+        mainActivity.currentCharacter().weaponList.setWeaponDamageBonus(weaponNumber, 1, miscDamageBonus);
+        mainActivity.currentCharacter().weaponList.setWeaponAbilityToDamage(weaponNumber, addAbilityToDamage);
+        mainActivity.currentCharacter().weaponList.resetWeaponDice(weaponNumber);
         for (int i = 0; i < totalDamageDice; i++) {
-            mainActivity.allData.weaponList.getWeapon(weaponNumber).addDie(damageDieNumber[i], damageDieSize[i]);
+            mainActivity.currentCharacter().weaponList.getWeapon(weaponNumber).addDie(damageDieNumber[i], damageDieSize[i]);
         }
         mainActivity.updateOffenseFragment(true);
     }

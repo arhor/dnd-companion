@@ -51,7 +51,7 @@ public class SetLevelDialog extends DialogFragment {
         this.label_textView = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.level_change_text, 0);
-        String note = mainActivity.allData.noteList.getNote(16);
+        String note = mainActivity.currentCharacter().noteList.getNote(16);
         this.levelChange = note;
         if (note.equals("Level")) {
             this.levelChange = "";
@@ -64,8 +64,8 @@ public class SetLevelDialog extends DialogFragment {
 
     public void setLevel() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        if (!mainActivity.allData.noteList.getNote(16).equals(this.levelChange)) {
-            mainActivity.allData.noteList.setNote(16, this.levelChange);
+        if (!mainActivity.currentCharacter().noteList.getNote(16).equals(this.levelChange)) {
+            mainActivity.currentCharacter().noteList.setNote(16, this.levelChange);
         }
         mainActivity.updateDefenseFragment(true);
     }

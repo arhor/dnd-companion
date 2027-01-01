@@ -139,12 +139,12 @@ public class SetSkillsDialog extends DialogFragment {
         mainActivity.setTextStyle(this.double_skill_checkBox, 0);
         mainActivity.setTextStyle(this.half_skill_checkBox, 0);
         mainActivity.setTextStyle(this.round_up_checkBox, 0);
-        this.proficiency_bonus = mainActivity.allData.proficiencyBonus;
-        this.misc_bonus = mainActivity.allData.skillInfo.getBonus(this.skillNumber);
-        this.proficient_with_skill = mainActivity.allData.skillInfo.getSkill(this.skillNumber);
-        this.double_bonus = mainActivity.allData.skillInfo.getDouble(this.skillNumber);
-        this.half_bonus = mainActivity.allData.skillInfo.getHalf(this.skillNumber);
-        this.round_up = mainActivity.allData.skillInfo.getRoundUp(this.skillNumber);
+        this.proficiency_bonus = mainActivity.currentCharacter().proficiencyBonus;
+        this.misc_bonus = mainActivity.currentCharacter().skillInfo.getBonus(this.skillNumber);
+        this.proficient_with_skill = mainActivity.currentCharacter().skillInfo.getSkill(this.skillNumber);
+        this.double_bonus = mainActivity.currentCharacter().skillInfo.getDouble(this.skillNumber);
+        this.half_bonus = mainActivity.currentCharacter().skillInfo.getHalf(this.skillNumber);
+        this.round_up = mainActivity.currentCharacter().skillInfo.getRoundUp(this.skillNumber);
         getAbilityModValue();
         this.skill_name_textView.setText(this.skillName);
         this.skill_proficiency_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.proficiency_bonus));
@@ -188,19 +188,19 @@ public class SetSkillsDialog extends DialogFragment {
         final int currSkillNum = skillNumber;
 
         if (currSkillNum == 0) {
-            ability_mod = mainActivity.allData.abilityScores.getMod(0);
+            ability_mod = mainActivity.currentCharacter().abilityScores.getMod(0);
             ability_name_textView.setText(R.string.ability_str_short);
         } else if (currSkillNum < 4) {
-            ability_mod = mainActivity.allData.abilityScores.getMod(1);
+            ability_mod = mainActivity.currentCharacter().abilityScores.getMod(1);
             ability_name_textView.setText(R.string.ability_dex_short);
         } else if (currSkillNum < 9) {
-            ability_mod = mainActivity.allData.abilityScores.getMod(3);
+            ability_mod = mainActivity.currentCharacter().abilityScores.getMod(3);
             ability_name_textView.setText(R.string.ability_int_short);
         } else if (currSkillNum < 14) {
-            ability_mod = mainActivity.allData.abilityScores.getMod(4);
+            ability_mod = mainActivity.currentCharacter().abilityScores.getMod(4);
             ability_name_textView.setText(R.string.ability_wis_short);
         } else {
-            ability_mod = mainActivity.allData.abilityScores.getMod(5);
+            ability_mod = mainActivity.currentCharacter().abilityScores.getMod(5);
             ability_name_textView.setText(R.string.ability_cha_short);
         }
     }
@@ -226,11 +226,11 @@ public class SetSkillsDialog extends DialogFragment {
 
     public void changeSkills() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.skillInfo.setSkill(this.skillNumber, this.proficient_with_skill);
-        mainActivity.allData.skillInfo.setBonus(this.skillNumber, this.misc_bonus);
-        mainActivity.allData.skillInfo.setDouble(this.skillNumber, this.double_bonus);
-        mainActivity.allData.skillInfo.setHalf(this.skillNumber, this.half_bonus);
-        mainActivity.allData.skillInfo.setRoundUp(this.skillNumber, this.round_up);
+        mainActivity.currentCharacter().skillInfo.setSkill(this.skillNumber, this.proficient_with_skill);
+        mainActivity.currentCharacter().skillInfo.setBonus(this.skillNumber, this.misc_bonus);
+        mainActivity.currentCharacter().skillInfo.setDouble(this.skillNumber, this.double_bonus);
+        mainActivity.currentCharacter().skillInfo.setHalf(this.skillNumber, this.half_bonus);
+        mainActivity.currentCharacter().skillInfo.setRoundUp(this.skillNumber, this.round_up);
         mainActivity.updateSkillsFragment(true);
     }
 }

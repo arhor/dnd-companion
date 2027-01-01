@@ -56,38 +56,38 @@ public class SkillsFragment extends Fragment {
         }
         for (int i4 = 0; i4 < 18; i4++) {
             if (i4 == 0) {
-                mod = mainActivity.allData.abilityScores.getMod(0);
+                mod = mainActivity.currentCharacter().abilityScores.getMod(0);
             } else if (i4 < 4) {
-                mod = mainActivity.allData.abilityScores.getMod(1);
+                mod = mainActivity.currentCharacter().abilityScores.getMod(1);
             } else if (i4 < 9) {
-                mod = mainActivity.allData.abilityScores.getMod(3);
+                mod = mainActivity.currentCharacter().abilityScores.getMod(3);
             } else if (i4 < 14) {
-                mod = mainActivity.allData.abilityScores.getMod(4);
+                mod = mainActivity.currentCharacter().abilityScores.getMod(4);
             } else {
-                mod = mainActivity.allData.abilityScores.getMod(5);
+                mod = mainActivity.currentCharacter().abilityScores.getMod(5);
             }
-            int bonus = mainActivity.allData.skillInfo.getBonus(i4) + mod;
-            if (mainActivity.allData.skillInfo.getSkill(i4)) {
-                bonus += mainActivity.allData.proficiencyBonus;
-                if (mainActivity.allData.skillInfo.getDouble(i4)) {
-                    iFloor = mainActivity.allData.proficiencyBonus;
+            int bonus = mainActivity.currentCharacter().skillInfo.getBonus(i4) + mod;
+            if (mainActivity.currentCharacter().skillInfo.getSkill(i4)) {
+                bonus += mainActivity.currentCharacter().proficiencyBonus;
+                if (mainActivity.currentCharacter().skillInfo.getDouble(i4)) {
+                    iFloor = mainActivity.currentCharacter().proficiencyBonus;
                     bonus += iFloor;
                 }
-            } else if (mainActivity.allData.skillInfo.getHalf(i4)) {
-                iFloor = (int) Math.floor(mainActivity.allData.proficiencyBonus / 2);
-                if (mainActivity.allData.skillInfo.getRoundUp(i4)) {
-                    iFloor = (int) Math.ceil(mainActivity.allData.proficiencyBonus / 2);
+            } else if (mainActivity.currentCharacter().skillInfo.getHalf(i4)) {
+                iFloor = (int) Math.floor(mainActivity.currentCharacter().proficiencyBonus / 2);
+                if (mainActivity.currentCharacter().skillInfo.getRoundUp(i4)) {
+                    iFloor = (int) Math.ceil(mainActivity.currentCharacter().proficiencyBonus / 2);
                 }
                 bonus += iFloor;
             }
-            setSkills(i4, bonus, mainActivity.allData.skillInfo.getSkill(i4));
+            setSkills(i4, bonus, mainActivity.currentCharacter().skillInfo.getSkill(i4));
         }
-        updateAbilityMods(mainActivity.allData.abilityScores.getAllMods());
+        updateAbilityMods(mainActivity.currentCharacter().abilityScores.getAllMods());
         if (bundle != null) {
             boolean z = bundle.getBoolean("wrap_mirror");
             this.wrap_mirror = z;
             if (!z) {
-                mainActivity.skills_fragment = this;
+                mainActivity.registerPage(SheetPage.SKILLS, this);
             }
         }
         return viewInflate;

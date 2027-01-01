@@ -65,7 +65,7 @@ public class SetSpellNameDialog extends DialogFragment {
         this.remove_spell_checkBox = viewInflate.findViewById(R.id.remove_spell_checkBox);
         mainActivity.setTextStyle(this.name_change_text, 0);
         mainActivity.setTextStyle(this.remove_spell_checkBox, 0);
-        String spellName = mainActivity.allData.spellList.getSpellName(this.spellLevel, this.spellSlot);
+        String spellName = mainActivity.currentCharacter().spellList.getSpellName(this.spellLevel, this.spellSlot);
         this.nameChange = spellName;
         this.name_change_text.setText(spellName);
         this.name_change_text.addTextChangedListener(this.nameChangeListener);
@@ -91,12 +91,12 @@ public class SetSpellNameDialog extends DialogFragment {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (this.newSlot) {
             if (!this.nameChange.isEmpty()) {
-                mainActivity.allData.spellList.addSpell(this.spellLevel, this.nameChange);
+                mainActivity.currentCharacter().spellList.addSpell(this.spellLevel, this.nameChange);
             }
         } else if (!this.nameChange.isEmpty()) {
-            mainActivity.allData.spellList.setSpellName(this.spellLevel, this.spellSlot, this.nameChange);
+            mainActivity.currentCharacter().spellList.setSpellName(this.spellLevel, this.spellSlot, this.nameChange);
         } else {
-            mainActivity.allData.spellList.removeSpell(this.spellLevel, this.spellSlot);
+            mainActivity.currentCharacter().spellList.removeSpell(this.spellLevel, this.spellSlot);
         }
         mainActivity.updateSpellFragmentSpellName(this.spellLevel);
     }

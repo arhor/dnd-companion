@@ -139,14 +139,14 @@ public class SetInitDialog extends DialogFragment {
         mainActivity.setTextStyle(this.double_proficiency_checkBox, 0);
         mainActivity.setTextStyle(this.half_proficiency_checkBox, 0);
         mainActivity.setTextStyle(this.round_up_checkBox, 0);
-        this.dex_mod = mainActivity.allData.abilityScores.getMod(1);
-        this.init_misc_mod = mainActivity.allData.initMiscMod + mainActivity.allData.improvedInitiative;
+        this.dex_mod = mainActivity.currentCharacter().abilityScores.getMod(1);
+        this.init_misc_mod = mainActivity.currentCharacter().initMiscMod + mainActivity.currentCharacter().improvedInitiative;
         this.dex_mod_change_text.setText(String.format(java.util.Locale.ROOT, "%d", this.dex_mod));
         this.init_misc_change_text.setText(String.format(java.util.Locale.ROOT, "%d", this.init_misc_mod));
-        this.add_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getSkill(18));
-        this.double_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getDouble(18) && mainActivity.allData.skillInfo.getSkill(18));
-        this.half_proficiency_checkBox.setChecked(mainActivity.allData.skillInfo.getHalf(18) && !mainActivity.allData.skillInfo.getSkill(18));
-        this.round_up_checkBox.setChecked(mainActivity.allData.skillInfo.getHalf(18) && mainActivity.allData.skillInfo.getRoundUp(18) && !mainActivity.allData.skillInfo.getSkill(18));
+        this.add_proficiency_checkBox.setChecked(mainActivity.currentCharacter().skillInfo.getSkill(18));
+        this.double_proficiency_checkBox.setChecked(mainActivity.currentCharacter().skillInfo.getDouble(18) && mainActivity.currentCharacter().skillInfo.getSkill(18));
+        this.half_proficiency_checkBox.setChecked(mainActivity.currentCharacter().skillInfo.getHalf(18) && !mainActivity.currentCharacter().skillInfo.getSkill(18));
+        this.round_up_checkBox.setChecked(mainActivity.currentCharacter().skillInfo.getHalf(18) && mainActivity.currentCharacter().skillInfo.getRoundUp(18) && !mainActivity.currentCharacter().skillInfo.getSkill(18));
         if (this.add_proficiency_checkBox.isChecked()) {
             this.double_proficiency_checkBox.setVisibility(View.VISIBLE);
             this.half_proficiency_checkBox.setVisibility(View.GONE);
@@ -154,8 +154,8 @@ public class SetInitDialog extends DialogFragment {
         if (this.half_proficiency_checkBox.isChecked()) {
             this.round_up_checkBox.setVisibility(View.VISIBLE);
         }
-        this.proficiencyBonus = mainActivity.allData.proficiencyBonus;
-        this.extra_ability_spinner.setSelection(mainActivity.allData.customData.getExtraAbilityModifierToInitiative());
+        this.proficiencyBonus = mainActivity.currentCharacter().proficiencyBonus;
+        this.extra_ability_spinner.setSelection(mainActivity.currentCharacter().customData.getExtraAbilityModifierToInitiative());
         this.extra_ability_spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
@@ -212,26 +212,26 @@ public class SetInitDialog extends DialogFragment {
         }
         int selectedItemPosition = this.extra_ability_spinner.getSelectedItemPosition() - 1;
         if (selectedItemPosition >= 0 && selectedItemPosition < 6) {
-            mod += ((MainActivity) getActivity()).allData.abilityScores.getMod(selectedItemPosition);
+            mod += ((MainActivity) getActivity()).currentCharacter().abilityScores.getMod(selectedItemPosition);
         }
         this.initButton.setText(String.format(java.util.Locale.ROOT, "%d", mod));
     }
 
     public void changeInit() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.initMiscMod = this.init_misc_mod;
+        mainActivity.currentCharacter().initMiscMod = this.init_misc_mod;
         boolean z = false;
-        mainActivity.allData.improvedInitiative = 0;
-        mainActivity.allData.saveToDB |= 1;
-        mainActivity.allData.skillInfo.setSkill(18, this.add_proficiency_checkBox.isChecked());
-        mainActivity.allData.skillInfo.setDouble(18, this.double_proficiency_checkBox.isChecked() && this.add_proficiency_checkBox.isChecked());
-        mainActivity.allData.skillInfo.setHalf(18, this.half_proficiency_checkBox.isChecked() && !this.add_proficiency_checkBox.isChecked());
-        CharacterSkills characterskills = mainActivity.allData.skillInfo;
+        mainActivity.currentCharacter().improvedInitiative = 0;
+        mainActivity.currentCharacter().saveToDB |= 1;
+        mainActivity.currentCharacter().skillInfo.setSkill(18, this.add_proficiency_checkBox.isChecked());
+        mainActivity.currentCharacter().skillInfo.setDouble(18, this.double_proficiency_checkBox.isChecked() && this.add_proficiency_checkBox.isChecked());
+        mainActivity.currentCharacter().skillInfo.setHalf(18, this.half_proficiency_checkBox.isChecked() && !this.add_proficiency_checkBox.isChecked());
+        CharacterSkills characterskills = mainActivity.currentCharacter().skillInfo;
         if (this.half_proficiency_checkBox.isChecked() && this.round_up_checkBox.isChecked() && !this.add_proficiency_checkBox.isChecked()) {
             z = true;
         }
         characterskills.setRoundUp(18, z);
-        mainActivity.allData.customData.setExtraAbilityModifierToInitiative(this.extra_ability_spinner.getSelectedItemPosition());
+        mainActivity.currentCharacter().customData.setExtraAbilityModifierToInitiative(this.extra_ability_spinner.getSelectedItemPosition());
         mainActivity.updateDefenseFragment(true);
     }
 }

@@ -107,7 +107,7 @@ public class ModifyResourceDialog extends DialogFragment {
         mainActivity.setTextStyle(this.resourceUse, 1);
         mainActivity.setTextStyle(this.resourceRegain, 1);
         this.resourceChange = 1;
-        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.currentCharacter().customData.getResourceEntryWithDisplayCode(303);
         this.resourceEntry = resourceEntryWithDisplayCode;
         if (resourceEntryWithDisplayCode != null) {
             this.maxValue = resourceEntryWithDisplayCode.max;

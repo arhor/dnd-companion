@@ -219,27 +219,27 @@ public class SetACDialog extends DialogFragment {
         arrayAdapterCreateFromResource2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
         this.unarmored_defense_spinner.setAdapter(arrayAdapterCreateFromResource2);
         this.select_armor_spinner = viewInflate.findViewById(R.id.armor_list_spinner);
-        this.ac_from_armor = mainActivity.allData.armorBonus;
-        this.ac_from_shield = mainActivity.allData.shieldBonus;
-        this.ac_from_misc = mainActivity.allData.miscArmorBonus;
-        this.dex_mod = mainActivity.allData.abilityScores.getMod(1);
-        this.max_dex = mainActivity.allData.maxDex;
-        this.medium_armor_max_dex = mainActivity.allData.customData.mediumArmorMaxDex;
-        this.unarmored_ability_mods[0] = mainActivity.allData.abilityScores.getMod(0);
-        this.unarmored_ability_mods[1] = mainActivity.allData.abilityScores.getMod(2);
-        this.unarmored_ability_mods[2] = mainActivity.allData.abilityScores.getMod(3);
-        this.unarmored_ability_mods[3] = mainActivity.allData.abilityScores.getMod(4);
-        this.unarmored_ability_mods[4] = mainActivity.allData.abilityScores.getMod(5);
-        int i = mainActivity.allData.unarmoredDefense;
+        this.ac_from_armor = mainActivity.currentCharacter().armorBonus;
+        this.ac_from_shield = mainActivity.currentCharacter().shieldBonus;
+        this.ac_from_misc = mainActivity.currentCharacter().miscArmorBonus;
+        this.dex_mod = mainActivity.currentCharacter().abilityScores.getMod(1);
+        this.max_dex = mainActivity.currentCharacter().maxDex;
+        this.medium_armor_max_dex = mainActivity.currentCharacter().customData.mediumArmorMaxDex;
+        this.unarmored_ability_mods[0] = mainActivity.currentCharacter().abilityScores.getMod(0);
+        this.unarmored_ability_mods[1] = mainActivity.currentCharacter().abilityScores.getMod(2);
+        this.unarmored_ability_mods[2] = mainActivity.currentCharacter().abilityScores.getMod(3);
+        this.unarmored_ability_mods[3] = mainActivity.currentCharacter().abilityScores.getMod(4);
+        this.unarmored_ability_mods[4] = mainActivity.currentCharacter().abilityScores.getMod(5);
+        int i = mainActivity.currentCharacter().unarmoredDefense;
         this.unarmored_type = i;
         if (i > 6) {
             this.unarmored_type = 0;
         } else if (i > 2) {
             this.unarmored_type = i - 1;
         }
-        this.lightArmor = mainActivity.customManager.getListOfCustomArmorByType(0);
-        this.mediumArmor = mainActivity.customManager.getListOfCustomArmorByType(1);
-        this.heavyArmor = mainActivity.customManager.getListOfCustomArmorByType(2);
+        this.lightArmor = mainActivity.customManager().getListOfCustomArmorByType(0);
+        this.mediumArmor = mainActivity.customManager().getListOfCustomArmorByType(1);
+        this.heavyArmor = mainActivity.customManager().getListOfCustomArmorByType(2);
         setArmorNames();
         this.armor_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_armor));
         this.shield_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_shield));
@@ -247,10 +247,10 @@ public class SetACDialog extends DialogFragment {
         this.max_dex_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.max_dex));
         this.misc_change_text.setText(String.format(java.util.Locale.getDefault(), "%d", this.ac_from_misc));
         this.unarmored_defense_spinner.setSelection(this.unarmored_type);
-        int i2 = mainActivity.allData.customData.armorType;
+        int i2 = mainActivity.currentCharacter().customData.armorType;
         this.armor_type = i2;
         if (i2 < -1 || i2 > 3) {
-            this.armor_type = mainActivity.allData.getArmorTypeValueFromMaxDex();
+            this.armor_type = mainActivity.currentCharacter().getArmorTypeValueFromMaxDex();
         }
         this.armor_type_spinner.setSelection(this.armor_type + 1);
         updateArmorButtons();
@@ -355,18 +355,18 @@ public class SetACDialog extends DialogFragment {
 
     public void changeArmor() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.armorBonus = this.ac_from_armor;
-        mainActivity.allData.shieldBonus = this.ac_from_shield;
-        mainActivity.allData.miscArmorBonus = this.ac_from_misc;
-        mainActivity.allData.maxDex = getMaxDex();
+        mainActivity.currentCharacter().armorBonus = this.ac_from_armor;
+        mainActivity.currentCharacter().shieldBonus = this.ac_from_shield;
+        mainActivity.currentCharacter().miscArmorBonus = this.ac_from_misc;
+        mainActivity.currentCharacter().maxDex = getMaxDex();
         int selectedItemPosition = this.unarmored_defense_spinner.getSelectedItemPosition();
         this.unarmored_type = selectedItemPosition;
         if (selectedItemPosition >= 2) {
             this.unarmored_type = selectedItemPosition + 1;
         }
-        mainActivity.allData.unarmoredDefense = this.unarmored_type;
-        mainActivity.allData.customData.armorType = this.armor_type;
-        mainActivity.allData.saveToDB |= 4;
+        mainActivity.currentCharacter().unarmoredDefense = this.unarmored_type;
+        mainActivity.currentCharacter().customData.armorType = this.armor_type;
+        mainActivity.currentCharacter().saveToDB |= 4;
         mainActivity.updateDefenseFragment(true);
     }
 

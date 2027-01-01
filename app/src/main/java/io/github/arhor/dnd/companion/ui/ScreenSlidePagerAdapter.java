@@ -6,11 +6,11 @@ import androidx.fragment.app.FragmentStatePagerAdapter;
 
 @SuppressWarnings("deprecation")
 class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
-    private final MainActivity mainActivity;
+    private final SheetPages pages;
 
-    public ScreenSlidePagerAdapter(MainActivity mainActivity, FragmentManager fragmentManager) {
-        super(fragmentManager);
-        this.mainActivity = mainActivity;
+    ScreenSlidePagerAdapter(SheetPages pages) {
+        super(pages.fragmentManager());
+        this.pages = pages;
     }
 
     @Override
@@ -22,22 +22,24 @@ class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
     public Fragment getItem(int i) {
         try {
             if (i == 0) {
-                mainActivity.wrap_fragments[0] = mainActivity.fragmentLayout.get(mainActivity.fragmentLayout.size() - 1).getDuplicate(0);
-                return mainActivity.wrap_fragments[0];
+                final Fragment mirror = pages.layout().get(pages.layoutSize() - 1).getDuplicate(0);
+                pages.setWrapFragment(0, mirror);
+                return mirror;
             }
-            if (i == mainActivity.fragmentLayout.size() + 1) {
-                mainActivity.wrap_fragments[1] = mainActivity.fragmentLayout.get(0).getDuplicate(1);
-                return mainActivity.wrap_fragments[1];
+            if (i == pages.layoutSize() + 1) {
+                final Fragment mirror = pages.layout().get(0).getDuplicate(1);
+                pages.setWrapFragment(1, mirror);
+                return mirror;
             }
-            return mainActivity.fragmentLayout.get(i - 1).getFragment();
+            return pages.layout().get(i - 1).getFragment();
         } catch (IndexOutOfBoundsException unused) {
-            mainActivity.updatePages();
+            pages.updatePages();
             return getItem(i);
         }
     }
 
     @Override
     public int getCount() {
-        return mainActivity.fragmentLayout.size() + 2;
+        return pages.layoutSize() + 2;
     }
 }

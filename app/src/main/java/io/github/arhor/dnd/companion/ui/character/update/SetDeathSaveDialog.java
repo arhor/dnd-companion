@@ -35,13 +35,13 @@ public class SetDeathSaveDialog extends DialogFragment {
     public void passSave(boolean z) {
         MainActivity mainActivity = (MainActivity) getActivity();
         if (z) {
-            if (mainActivity.allData.deathSaveSuccesses < 3) {
-                mainActivity.allData.deathSaveSuccesses++;
+            if (mainActivity.currentCharacter().deathSaveSuccesses < 3) {
+                mainActivity.currentCharacter().deathSaveSuccesses++;
             }
-        } else if (mainActivity.allData.deathSaveFailures < 3) {
-            mainActivity.allData.deathSaveFailures++;
+        } else if (mainActivity.currentCharacter().deathSaveFailures < 3) {
+            mainActivity.currentCharacter().deathSaveFailures++;
         }
-        mainActivity.allData.saveToDB |= 16;
+        mainActivity.currentCharacter().saveToDB |= 16;
         mainActivity.updateDefenseFragment(true);
     }
 }
