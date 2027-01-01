@@ -90,11 +90,11 @@ final class SheetPresenter {
     void updateSpellMirror() {
         final Fragment first = pages.visibleMirrorFor(3, 0);
         if (first != null) {
-            ((SpellsFragment) first).updateEntireFragment(pages.primary(SheetPage.SPELLS));
+            ((SpellsFragment) first).updateEntireFragment((SpellsFragment) pages.primary(SheetPage.SPELLS));
         }
         final Fragment second = pages.visibleMirrorFor(3, 1);
         if (second != null) {
-        ((SpellsFragment) second).updateEntireFragment(pages.primary(SheetPage.SPELLS));
+        ((SpellsFragment) second).updateEntireFragment((SpellsFragment) pages.primary(SheetPage.SPELLS));
         }
     }
 
@@ -167,11 +167,11 @@ final class SheetPresenter {
 
         final Fragment first = pages.visibleMirrorFor(2, 0);
         if (first != null && updateMirrors) {
-            ((OffenseFragment) first).updateEntireFragment(pages.primary(SheetPage.OFFENSE));
+            ((OffenseFragment) first).updateEntireFragment(offenseFragment);
         }
         final Fragment second = pages.visibleMirrorFor(2, 1);
-        if (second != null            && updateMirrors) {
-        ((OffenseFragment) second).updateEntireFragment(pages.primary(SheetPage.OFFENSE));
+        if (second != null && updateMirrors) {
+        ((OffenseFragment) second).updateEntireFragment(offenseFragment);
         }
     }
 
@@ -265,11 +265,11 @@ final class SheetPresenter {
 
         final Fragment first = pages.visibleMirrorFor(0, 0);
         if (first != null && updateMirrors) {
-            ((DefenseFragment) first).updateEntireFragment(pages.primary(SheetPage.DEFENSE));
+            ((DefenseFragment) first).updateEntireFragment(defenseFragment);
         }
         final Fragment second = pages.visibleMirrorFor(0, 1);
-        if (second != null            && updateMirrors) {
-        ((DefenseFragment) second).updateEntireFragment(pages.primary(SheetPage.DEFENSE));
+        if (second != null && updateMirrors) {
+        ((DefenseFragment) second).updateEntireFragment(defenseFragment);
         }
     }
 
@@ -290,11 +290,11 @@ final class SheetPresenter {
 
         final Fragment first = pages.visibleMirrorFor(1, 0);
         if (first != null && updateMirrors) {
-            ((SkillsFragment) first).updateEntireFragment(pages.primary(SheetPage.SKILLS));
+            ((SkillsFragment) first).updateEntireFragment(skillsFragment);
         }
         final Fragment second = pages.visibleMirrorFor(1, 1);
-        if (second != null            && updateMirrors) {
-        ((SkillsFragment) second).updateEntireFragment(pages.primary(SheetPage.SKILLS));
+        if (second != null && updateMirrors) {
+        ((SkillsFragment) second).updateEntireFragment(skillsFragment);
         }
     }
 
