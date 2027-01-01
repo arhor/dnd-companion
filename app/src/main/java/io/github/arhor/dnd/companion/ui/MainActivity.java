@@ -8,14 +8,12 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -26,36 +24,19 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 import io.github.arhor.dnd.companion.R;
-import io.github.arhor.dnd.companion.data.CharacterDataMapper;
-import io.github.arhor.dnd.companion.data.DBTools;
-import io.github.arhor.dnd.companion.domain.AttackPane;
+import io.github.arhor.dnd.companion.character.CharacterSession;
+import io.github.arhor.dnd.companion.data.BuiltInContentLoader;
+import io.github.arhor.dnd.companion.data.CharacterRepository;
 import io.github.arhor.dnd.companion.domain.BackupStub;
 import io.github.arhor.dnd.companion.domain.Character;
-import io.github.arhor.dnd.companion.domain.CharacterFeats;
-import io.github.arhor.dnd.companion.domain.CharacterHitDice;
-import io.github.arhor.dnd.companion.domain.CharacterNotes;
-import io.github.arhor.dnd.companion.domain.CharacterResources;
-import io.github.arhor.dnd.companion.domain.CharacterSkills;
-import io.github.arhor.dnd.companion.domain.CharacterSpells;
-import io.github.arhor.dnd.companion.domain.CharacterStats;
+import io.github.arhor.dnd.companion.domain.CharacterRules;
 import io.github.arhor.dnd.companion.domain.CustomManager;
-import io.github.arhor.dnd.companion.domain.MulticlassData;
-import io.github.arhor.dnd.companion.domain.ResourceEntry;
-import io.github.arhor.dnd.companion.domain.Weapon;
+import io.github.arhor.dnd.companion.domain.SpellSlotProgression;
 import io.github.arhor.dnd.companion.ui.character.create.CreationWizardUseDialog;
 import io.github.arhor.dnd.companion.ui.character.update.CastSpellDialog;
 import io.github.arhor.dnd.companion.ui.character.update.ModifyHealthDialog;
@@ -99,9 +80,13 @@ public class MainActivity extends AppCompatActivity {
             }
         }
     };
-    public DBTools dbTools = new DBTools(this);
-    public Character allData = new Character();
-    public CustomManager customManager = new CustomManager(this, this.allData);
+    private CharacterSession characterSession;
+    private SheetPresenter presenter;
+    /**
+     * Compatibility view of the session's live character used by legacy dialogs and fragments.
+     */
+    public Character allData;
+    public CustomManager customManager;
     public DefenseFragment defense_fragment = new DefenseFragment();
     public SkillsFragment skills_fragment = new SkillsFragment();
     public OffenseFragment offense_fragment = new OffenseFragment();
@@ -114,7 +99,6 @@ public class MainActivity extends AppCompatActivity {
     public int pageHeight = 0;
     public int[][] spellsPerLevel = new int[10][20];
     public boolean waitForInput = false;
-    public long MAX_BACKUP_ENTRIES = 20;
     public ViewPager mPager;
     public FragmentStatePagerAdapter mPagerAdapter;
 
@@ -127,28 +111,24 @@ public class MainActivity extends AppCompatActivity {
         }
         Objects.requireNonNull(getSupportActionBar()).setTitle("");
         setContentView(R.layout.activity_main);
+
+        this.characterSession = new CharacterSession(this, new CharacterRepository(this));
+        this.allData = characterSession.currentCharacter();
+        this.customManager = characterSession.customManager();
+        this.presenter = new SheetPresenter(this);
+
         SharedPreferences sharedPreferences = getSharedPreferences("FifthEditionCharacterSheetPreferences", 0);
-        this.MAX_BACKUP_ENTRIES = sharedPreferences.getInt("maxBackupEntries", 20);
+        characterSession.setMaxBackupEntries(sharedPreferences.getInt("maxBackupEntries", 20));
         int i = sharedPreferences.getInt("launchCount", -1);
         if (sharedPreferences.getInt("versionCode", 0) < getVersion()) {
             Log.i("", "167");
         }
         initializeManagerData();
-        int[] listInfo = this.dbTools.getListInfo();
-        int i5 = listInfo[0];
-        if (i5 >= 0) {
-            this.allData.characterNumber = i5;
-            this.allData.totalCharacters = listInfo[1];
-            updateCharacterData(this.allData.characterNumber + 1);
-            getSupportActionBar().setTitle(this.allData.noteList.getNote(15));
+        CharacterSession.OpenResult openResult = characterSession.open();
+        if (openResult.restoredExistingCharacter()) {
+            Objects.requireNonNull(getSupportActionBar()).setTitle(allData.noteList.getNote(15));
             i++;
         } else {
-            this.allData.characterNumber = 0;
-            this.allData.totalCharacters = 1;
-            this.dbTools.setListInfo(this.allData.characterNumber, this.allData.totalCharacters);
-            this.dbTools.setBackground(0);
-            initializeCharacter();
-            setUpNewDB();
             characterWizardAsk();
         }
         SharedPreferences.Editor editorEdit = sharedPreferences.edit();
@@ -157,7 +137,7 @@ public class MainActivity extends AppCompatActivity {
         editorEdit.apply();
         this.waitForInput = false;
         setPages();
-        setSpellsPerLevel();
+        this.spellsPerLevel = SpellSlotProgression.createTable();
         this.mPager = findViewById(R.id.fragment_container);
         ScreenSlidePagerAdapter screenSlidePagerAdapter = new ScreenSlidePagerAdapter(this, getSupportFragmentManager());
         this.mPagerAdapter = screenSlidePagerAdapter;
@@ -200,129 +180,12 @@ public class MainActivity extends AppCompatActivity {
         this.pageWidth = this.mPager.getWidth();
     }
 
-    private void initializeCharacter() {
-        this.allData.proficiencyBonus = 2;
-        this.allData.miscSpellAttackBonus = 0;
-        this.allData.miscSpellDCBonus = 0;
-        this.allData.castingStatCode = 3;
-        this.allData.offenseAbilityDisplay = 0;
-        this.allData.weaponList = new AttackPane();
-        this.allData.initMiscMod = 0;
-        this.allData.improvedInitiative = 0;
-        this.allData.currentHealth = 10;
-        this.allData.maxHealth = 10;
-        this.allData.currentTempHP = 0;
-        this.allData.armorBonus = 10;
-        this.allData.shieldBonus = 0;
-        this.allData.miscArmorBonus = 0;
-        this.allData.maxDex = 10;
-        this.allData.baseSpeed = 30;
-        this.allData.speedMiscMod = 0;
-        this.allData.movementMode = "Speed";
-        this.allData.showDeathSaves = true;
-        this.allData.deathSaveSuccesses = 0;
-        this.allData.deathSaveFailures = 0;
-        this.allData.raceCode = -1;
-        this.allData.subraceCode = -1;
-        this.allData.backgroundCode = -1;
-        int i = 0;
-        while (i < 5) {
-            int i2 = i + 1;
-            this.allData.pagePosition[i] = i2;
-            i = i2;
-        }
-        this.allData.unarmoredDefense = 0;
-        this.allData.classTracker = new MulticlassData();
-        this.allData.abilityScores = new CharacterStats(11, 12, 13, 14, 15, 16);
-        this.allData.skillInfo = new CharacterSkills();
-        this.allData.spellList = new CharacterSpells();
-        this.allData.featCode = new CharacterFeats();
-        this.allData.noteList = new CharacterNotes();
-        this.allData.hitDiceList = new CharacterHitDice();
-        this.allData.classResource = new CharacterResources();
-        this.allData.saveToDB = 4095;
-    }
 
-    private void setSpellsPerLevel() {
-        for (int i = 0; i < 20; i++) {
-            if (i < 3) {
-                this.spellsPerLevel[0][i] = 3;
-            } else if (i < 9) {
-                this.spellsPerLevel[0][i] = 4;
-            } else {
-                this.spellsPerLevel[0][i] = 5;
-            }
-            if (i == 0) {
-                this.spellsPerLevel[1][i] = 2;
-            } else if (i == 1) {
-                this.spellsPerLevel[1][i] = 3;
-            } else {
-                this.spellsPerLevel[1][i] = 4;
-            }
-            if (i < 2) {
-                this.spellsPerLevel[2][i] = 0;
-            } else if (i == 2) {
-                this.spellsPerLevel[2][i] = 2;
-            } else {
-                this.spellsPerLevel[2][i] = 3;
-            }
-            if (i < 4) {
-                this.spellsPerLevel[3][i] = 0;
-            } else if (i == 4) {
-                this.spellsPerLevel[3][i] = 2;
-            } else {
-                this.spellsPerLevel[3][i] = 3;
-            }
-            if (i < 6) {
-                this.spellsPerLevel[4][i] = 0;
-            } else if (i == 6) {
-                this.spellsPerLevel[4][i] = 1;
-            } else if (i == 7) {
-                this.spellsPerLevel[4][i] = 2;
-            } else {
-                this.spellsPerLevel[4][i] = 3;
-            }
-            if (i < 8) {
-                this.spellsPerLevel[5][i] = 0;
-            } else if (i == 8) {
-                this.spellsPerLevel[5][i] = 1;
-            } else if (i < 17) {
-                this.spellsPerLevel[5][i] = 2;
-            } else {
-                this.spellsPerLevel[5][i] = 3;
-            }
-            if (i < 10) {
-                this.spellsPerLevel[6][i] = 0;
-            } else if (i < 18) {
-                this.spellsPerLevel[6][i] = 1;
-            } else {
-                this.spellsPerLevel[6][i] = 2;
-            }
-            if (i < 12) {
-                this.spellsPerLevel[7][i] = 0;
-            } else if (i < 19) {
-                this.spellsPerLevel[7][i] = 1;
-            } else {
-                this.spellsPerLevel[7][i] = 2;
-            }
-            if (i < 14) {
-                this.spellsPerLevel[8][i] = 0;
-            } else {
-                this.spellsPerLevel[8][i] = 1;
-            }
-            if (i < 16) {
-                this.spellsPerLevel[9][i] = 0;
-            } else {
-                this.spellsPerLevel[9][i] = 1;
-            }
-        }
-    }
 
     @Override
     protected void onPause() {
         super.onPause();
-        this.dbTools.updateListInfo(this.allData.characterNumber, this.allData.totalCharacters);
-        saveCharacterDataToDB();
+        characterSession.persistOnPause();
     }
 
     @Override
@@ -393,16 +256,16 @@ public class MainActivity extends AppCompatActivity {
         setSkillsDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void onSpellLevelButtonPress(String str) {
-        int i = Integer.parseInt(str.substring(11, 12));
-        SpellsFragment spellsFragment = this.spells_fragment;
+    public void onSpellLevelButtonPress(final String str) {
+        final int spellLevel = Integer.parseInt(str.substring(11, 12));
+        final SpellsFragment spellsFragment = this.spells_fragment;
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        int i2 = this.allData.spellList.spellLevelIsShown(i) ? 8 : 0;
-        this.allData.spellList.toggleShowSpellLevel(i);
-        this.spells_fragment.toggleLevelButtons(i, i2);
-        updateWrapSpellButtons(i, i2);
+        final int visibility = characterSession.isSpellLevelShown(spellLevel) ? 8 : 0;
+        characterSession.toggleSpellLevelShown(spellLevel);
+        spellsFragment.toggleLevelButtons(spellLevel, visibility);
+        updateWrapSpellButtons(spellLevel, visibility);
     }
 
     public void onSpellLevelPerDayButtonPress(int i, int i2) {
@@ -427,8 +290,11 @@ public class MainActivity extends AppCompatActivity {
         setSpellNameDialog.show(supportFragmentManager, "fragment_edit_name");
     }
 
-    public void onSpellPreparePress(String str) {
-        this.allData.spellList.toggleSpellisPrepared(Integer.parseInt(str.substring(11, 12)), Integer.parseInt(str.substring(17, str.indexOf(98) - 1)) - 1);
+    public void onSpellPreparePress(final String str) {
+        characterSession.toggleSpellPrepared(
+            Integer.parseInt(str.substring(11, 12)),
+            Integer.parseInt(str.substring(17, str.indexOf(98) - 1)) - 1
+        );
     }
 
     public void onOffenseAbilityButtonPress() {
@@ -443,7 +309,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void onOffenseResourceButtonPress() {
-        if (this.allData.getResourceWithDisplayCodeIsSpendable(303)) {
+        if (characterSession.canSpendOffenseResource()) {
             new ModifyResourceDialog().show(getSupportFragmentManager(), "fragment_edit_name");
         }
     }
@@ -486,419 +352,90 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void updateSpellFragmentSpellName(final int spellLevel) {
-        final SpellsFragment spellsFragment = spells_fragment;
-        if (spellsFragment == null || !spellsFragment.isVisible()) {
-            return;
-        }
-        final CharacterSpells characterSpells = allData.spellList;
-        spells_fragment.updateSpellNames(
-            spellLevel,
-            characterSpells.getSlotsUsed(spellLevel),
-            characterSpells.getLevelSpellNames(spellLevel),
-            characterSpells.getLevelSpellsPrepared(spellLevel)
-        );
-        updateSpellMirror();
+        presenter.updateSpellFragmentSpellName(spellLevel);
     }
 
     public void updateSpellFragmentAttackTotal() {
-        final SpellsFragment spellsFragment = spells_fragment;
-        if (spellsFragment == null || !spellsFragment.isVisible()) {
-            return;
-        }
-        final Character character = allData;
-
-        spellsFragment.updateSpellStats(character);
-        spellsFragment.updateSpellsPerLevel(character, spellsPerLevel);
-
-        updateSpellMirror();
+        presenter.updateSpellFragmentAttackTotal();
     }
 
     public void updateSpellFragmentSpellsRemaining() {
-        SpellsFragment spellsFragment = this.spells_fragment;
-        if (spellsFragment == null || !spellsFragment.isVisible()) {
-            return;
-        }
-        this.spells_fragment.updateSpellsPerLevel(this.allData, this.spellsPerLevel);
-        updateSpellMirror();
+        presenter.updateSpellFragmentSpellsRemaining();
     }
 
     public void updateSpellsFragment() {
-        SpellsFragment spellsFragment = this.spells_fragment;
-        if (spellsFragment == null || !spellsFragment.isVisible()) {
-            return;
-        }
-        for (int i = 0; i < 10; i++) {
-            this.spells_fragment.updateSpellNames(
-                i,
-                this.allData.spellList.getSlotsUsed(i),
-                this.allData.spellList.getLevelSpellNames(i),
-                this.allData.spellList.getLevelSpellsPrepared(i)
-            );
-        }
-        this.spells_fragment.setAllSpellLevelButtons(this.allData.spellList.getAllSpellLevelsShown());
-        updateSpellFragmentAttackTotal();
+        presenter.updateSpellsFragment();
     }
 
-    public void resetRemainingSlots(int i) {
-        this.allData.spellList.resetRemainingSlots(i);
+    public void resetRemainingSlots(final int i) {
+        characterSession.resetRemainingSpellSlots(i);
     }
 
     public void updateSpellMirror() {
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 3) {
-                ((SpellsFragment) this.wrap_fragments[0]).updateEntireFragment(this.spells_fragment);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 3) {
-            ((SpellsFragment) this.wrap_fragments[1]).updateEntireFragment(this.spells_fragment);
-        }
+        presenter.updateSpellMirror();
     }
 
-    public void removeWeapon(int i) {
-        this.allData.weaponList.removeWeapon(i);
+    public void removeWeapon(final int i) {
+        characterSession.removeWeapon(i);
         updateOffenseFragment(true);
     }
 
-    public void updateOffenseFragment(boolean z) {
-        int i;
-        int i2;
-        String displayName;
-        int i3;
-        Weapon weapon;
-        StringBuilder strSubstring;
-        OffenseFragment offenseFragment = this.offense_fragment;
-        if (offenseFragment == null || !offenseFragment.isVisible()) {
-            return;
-        }
-        int i4 = 0;
-        while (true) {
-            String strSubstring2 = "";
-            if (i4 >= 10 || (weapon = this.allData.weaponList.getWeapon(i4)) == null) {
-                break;
-            }
-            int mod = this.allData.abilityScores.getMod(weapon.abilityCode) + weapon.attackMagicBonus + weapon.attackMiscBonus + this.allData.customData.getTotalGlobalAttackBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
-            if (weapon.proficient) {
-                mod += this.allData.proficiencyBonus;
-            }
-            String string = Integer.toString(mod);
-            if (mod > 0) {
-                string = "+" + string;
-            }
-            int totalGlobalDamageBonusForWeaponTypes = weapon.damageMagicBonus + weapon.damageMiscBonus + this.allData.customData.getTotalGlobalDamageBonusForWeaponTypes(weapon.getHandedType(), weapon.getRangeType());
-            if (weapon.damageAddAbility) {
-                totalGlobalDamageBonusForWeaponTypes += this.allData.abilityScores.getMod(weapon.abilityCode);
-            }
-            if (weapon.totalDamageDice >= 1 && weapon.getDieNumber(0) != 0) {
-                strSubstring = new StringBuilder();
-                for (int i5 = 0; i5 < weapon.totalDamageDice; i5++) {
-                    if (weapon.getDieSize(i5) != 1) {
-                        strSubstring.append(weapon.getDieNumber(i5)).append("d").append(weapon.getDieSize(i5)).append("+");
-                    } else {
-                        totalGlobalDamageBonusForWeaponTypes += weapon.getDieNumber(i5);
-                    }
-                }
-                if (totalGlobalDamageBonusForWeaponTypes <= 0 && (!strSubstring.isEmpty())) {
-                    strSubstring = new StringBuilder(strSubstring.substring(0, strSubstring.length() - 1));
-                }
-                if (totalGlobalDamageBonusForWeaponTypes != 0) {
-                    strSubstring.append(totalGlobalDamageBonusForWeaponTypes);
-                }
-            } else {
-                strSubstring = new StringBuilder("0");
-            }
-            String str = strSubstring.toString();
-            String[] stringArray = getResources().getStringArray(R.array.damage_type_array);
-            int damageType = weapon.getDamageType();
-            if (damageType > 12) {
-                damageType = 0;
-            }
-            if (damageType >= 0) {
-                strSubstring2 = stringArray[damageType];
-                if (damageType == 0) {
-                    strSubstring2 = strSubstring2.substring(0, 8);
-                }
-            }
-            this.offense_fragment.setWeaponButtons(i4, weapon.name, weapon.range, strSubstring2, string, str, weapon.totalDamageDice);
-            i4++;
-        }
-        this.offense_fragment.updateOffenseButtons(
-            this.allData.proficiencyBonus,
-            this.allData.offenseAbilityDisplay,
-            this.allData.abilityScores.getMod(this.allData.offenseAbilityDisplay)
-        );
-        ResourceEntry resourceEntryWithDisplayCode = this.allData.customData.getResourceEntryWithDisplayCode(303);
-        if (resourceEntryWithDisplayCode == null) {
-            i = 0;
-            i2 = 0;
-            displayName = "";
-            i3 = 0;
-        } else {
-            if (resourceEntryWithDisplayCode.typeCode == 0) {
-                i = resourceEntryWithDisplayCode.current;
-            } else {
-                i = resourceEntryWithDisplayCode.max;
-            }
-            i3 = resourceEntryWithDisplayCode.dieSize;
-            displayName = resourceEntryWithDisplayCode.getDisplayName();
-            i2 = 1000;
-        }
-        this.offense_fragment.updateThirdOffenseButton(i2, i, i3, displayName);
-        this.offense_fragment.updateWeaponLayouts(this.allData.weaponList.weaponCount);
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && z && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 2) {
-                ((OffenseFragment) this.wrap_fragments[0]).updateEntireFragment(this.offense_fragment);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && z && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 2) {
-            ((OffenseFragment) this.wrap_fragments[1]).updateEntireFragment(this.offense_fragment);
-        }
+    public void updateOffenseFragment(final boolean z) {
+        presenter.updateOffenseFragment(z);
     }
 
-    public void updateNotesEntry(int i, String str) {
+    public void updateNotesEntry(final int i, final String str) {
         if (i < 0 || i > 15 || this.waitForInput) {
             return;
         }
-        this.allData.noteList.setNote(i, str);
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 4) {
-                ((NotesFragment) this.wrap_fragments[0]).notes_editText[i].setText(str);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 4) {
-            ((NotesFragment) this.wrap_fragments[1]).notes_editText[i].setText(str);
-        }
+        characterSession.updateNote(i, str);
+        presenter.updateNotesEntry(i, str);
     }
 
-    public void updateNotesCurrency(int i, int i2) {
+    public void updateNotesCurrency(final int i, final int i2) {
         if (i < 0 || i > 5 || this.waitForInput) {
             return;
         }
-        this.allData.noteList.setResource(i, i2);
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 4) {
-                if (i < 5) {
-                    ((NotesFragment) this.wrap_fragments[0]).currency_editText[i].setText(Integer.toString(i2));
-                } else {
-                    ((NotesFragment) this.wrap_fragments[0]).experience_editText.setText(Integer.toString(i2));
-                }
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 4) {
-            if (i < 5) {
-                ((NotesFragment) this.wrap_fragments[1]).currency_editText[i].setText(Integer.toString(i2));
-            } else {
-                ((NotesFragment) this.wrap_fragments[1]).experience_editText.setText(Integer.toString(i2));
-            }
-        }
+        characterSession.updateCurrency(i, i2);
+        presenter.updateNotesCurrency(i, i2);
     }
 
     public void updateStats() {
-        DefenseFragment defenseFragment = this.defense_fragment;
-        if (defenseFragment != null && defenseFragment.isVisible()) {
-            updateDefenseFragment(true);
-        }
-        SkillsFragment skillsFragment = this.skills_fragment;
-        if (skillsFragment != null && skillsFragment.isVisible()) {
-            updateSkillsFragment(true);
-        }
-        OffenseFragment offenseFragment = this.offense_fragment;
-        if (offenseFragment != null && offenseFragment.isVisible()) {
-            updateOffenseFragment(true);
-        }
-        SpellsFragment spellsFragment = this.spells_fragment;
-        if (spellsFragment == null || !spellsFragment.isVisible()) {
-            return;
-        }
-        updateSpellFragmentAttackTotal();
+        presenter.updateStats();
     }
 
-    public void updateDefenseFragment(boolean z) {
-        int i;
-        DefenseFragment defenseFragment = this.defense_fragment;
-        if (defenseFragment == null || !defenseFragment.isVisible()) {
-            return;
-        }
-        this.defense_fragment.setHealth(this.allData.currentHealth, this.allData.maxHealth, this.allData.currentTempHP);
-        this.defense_fragment.setName(this.allData.noteList.getNote(15));
-        Objects.requireNonNull(getSupportActionBar()).setTitle(this.allData.noteList.getNote(15));
-        this.defense_fragment.setLevel(this.allData.noteList.getNote(16));
-        int mod = this.allData.abilityScores.getMod(1) + this.allData.initMiscMod;
-        if (this.allData.skillInfo.getSkill(18)) {
-            mod += this.allData.proficiencyBonus;
-            if (this.allData.skillInfo.getDouble(18)) {
-                i = this.allData.proficiencyBonus;
-                mod += i;
-            }
-        } else if (this.allData.skillInfo.getHalf(18)) {
-            if (this.allData.skillInfo.getRoundUp(18)) {
-                mod = (int) (((double) mod) + Math.ceil(((double) this.allData.proficiencyBonus) / 2.0d));
-            } else {
-                i = this.allData.proficiencyBonus / 2;
-                mod += i;
-            }
-        }
-        int extraAbilityModifierToInitiative = this.allData.customData.getExtraAbilityModifierToInitiative() - 1;
-        if (extraAbilityModifierToInitiative >= 0 && extraAbilityModifierToInitiative < 6) {
-            mod += this.allData.abilityScores.getMod(extraAbilityModifierToInitiative);
-        }
-        this.defense_fragment.setInit(mod);
-        this.defense_fragment.setSpeed(this.allData.baseSpeed + this.allData.speedMiscMod, this.allData.movementMode);
-        this.defense_fragment.setArmor(calculateTotalArmor());
-        this.defense_fragment.setHitDice(this.allData.hitDiceList.count(), this.allData.hitDiceList.getAllRemaining(), this.allData.hitDiceList.getAllSizes());
-        this.defense_fragment.setProficiency(this.allData.proficiencyBonus);
-        this.defense_fragment.setStatScores(this.allData.abilityScores.getAllScores(), this.allData.abilityScores.getAllMods(), this.allData.abilityScores.getAllSaves(), this.allData.proficiencyBonus, this.allData.abilityScores.getAllBonus(), this.allData.abilityScores.getAbilityToAllSaves());
-        this.defense_fragment.toggleDeathSavesButton(this.allData.currentHealth, this.allData.showDeathSaves);
-        this.defense_fragment.updateDeathSaves(this.allData.deathSaveSuccesses, this.allData.deathSaveFailures);
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && z && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 0) {
-                ((DefenseFragment) this.wrap_fragments[0]).updateEntireFragment(this.defense_fragment);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if ((z && (fragment2 != null)) && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 0) {
-            ((DefenseFragment) this.wrap_fragments[1]).updateEntireFragment(this.defense_fragment);
-        }
+    public void updateDefenseFragment(final boolean z) {
+        presenter.updateDefenseFragment(z);
     }
 
-    public void updateSkillsFragment(boolean z) {
-        int iFloor;
-        SkillsFragment skillsFragment = this.skills_fragment;
-        if (skillsFragment == null || !skillsFragment.isVisible()) {
-            return;
-        }
-        for (int i = 0; i < 18; i++) {
-            int bonus = this.allData.skillInfo.getBonus(i) + getAbilityModBySkill(i);
-            if (this.allData.skillInfo.getSkill(i)) {
-                bonus += this.allData.proficiencyBonus;
-                if (this.allData.skillInfo.getDouble(i)) {
-                    iFloor = this.allData.proficiencyBonus;
-                    bonus += iFloor;
-                }
-            } else if (this.allData.skillInfo.getHalf(i)) {
-                iFloor = (int) Math.floor((double) this.allData.proficiencyBonus / 2);
-                if (this.allData.skillInfo.getRoundUp(i)) {
-                    iFloor = (int) Math.ceil((double) this.allData.proficiencyBonus / 2);
-                }
-                bonus += iFloor;
-            }
-            this.skills_fragment.setSkills(i, bonus, this.allData.skillInfo.getSkill(i));
-        }
-        this.skills_fragment.updateAbilityMods(this.allData.abilityScores.getAllMods());
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && z && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 1) {
-                ((SkillsFragment) this.wrap_fragments[0]).updateEntireFragment(this.skills_fragment);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && z && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 1) {
-            ((SkillsFragment) this.wrap_fragments[1]).updateEntireFragment(this.skills_fragment);
-        }
+    public void updateSkillsFragment(final boolean z) {
+        presenter.updateSkillsFragment(z);
     }
 
-    public void applyRest(boolean z) {
-        int i;
-        int i2;
-        int i3 = 0;
-        while (i3 < this.allData.customData.resourceList.size()) {
-            ResourceEntry resourceEntry = this.allData.customData.resourceList.get(i3);
-            if (resourceEntry.reset == 0) {
-                i2 = z ? resourceEntry.restoreLong : resourceEntry.restoreShort;
-            } else if (resourceEntry.reset == 1) {
-                i2 = resourceEntry.max;
-            } else if (resourceEntry.reset == 2) {
-                i2 = z ? resourceEntry.max : resourceEntry.restoreShort;
-            } else {
-                i2 = 0;
-            }
-            int i4 = i2 + resourceEntry.current;
-            if (i4 > resourceEntry.max) {
-                i4 = resourceEntry.max;
-            }
-            resourceEntry.current = i4;
-            i3++;
-        }
-        if (!z) {
-            this.allData.spellList.restoreCustomSlotsFromRest();
-        }
-        if (z) {
-            Character characterVar = this.allData;
-            characterVar.currentHealth = characterVar.maxHealth;
-            int totalLevel = this.allData.customData.getTotalLevel() / 2;
-            if (totalLevel < 1) {
-                totalLevel = 1;
-            }
-            this.allData.hitDiceList.restoreHitDice(totalLevel);
-            for (i = 1; i < 10; i++) {
-                resetRemainingSlots(i);
-            }
-        }
-        updateAllFragments();
+    public void applyRest(final boolean z) {
+        characterSession.applyRest(z);
+        presenter.updateAllFragments();
     }
 
-    private int getAbilityModBySkill(int i) {
-        if (i == 0) {
-            return this.allData.abilityScores.getMod(0);
-        }
-        if (i < 4) {
-            return this.allData.abilityScores.getMod(1);
-        }
-        if (i < 9) {
-            return this.allData.abilityScores.getMod(3);
-        }
-        if (i < 14) {
-            return this.allData.abilityScores.getMod(4);
-        }
-        return this.allData.abilityScores.getMod(5);
-    }
 
     public int calculateTotalArmor() {
-        int mod1 = (this.allData.maxDex != 0)
-            ? Math.min(this.allData.abilityScores.getMod(1), this.allData.maxDex)
-            : 0;
-
-        int mod2 = (this.allData.unarmoredDefense > 0 && this.allData.unarmoredDefense < 7)
-            ? this.allData.abilityScores.getMod(this.allData.unarmoredDefense - 1)
-            : 0;
-
-        return allData.armorBonus + allData.shieldBonus + mod1 + allData.miscArmorBonus + mod2;
+        return CharacterRules.calculateTotalArmor(allData);
     }
 
-    public void setCurrentCharacter(int i) {
+    public void setCurrentCharacter(final int i) {
         if (this.allData.characterNumber != i) {
-            saveCharacterDataToDB();
-            this.allData.characterNumber = i;
             this.waitForInput = true;
-            updateCharacterData(this.allData.characterNumber + 1);
+            characterSession.selectCharacter(i);
             updateAllFragments();
             updatePages();
         }
     }
 
-    public void createNewCharacter(boolean z) {
-        saveCharacterDataToDB();
-        Character characterVar = this.allData;
-        characterVar.characterNumber = characterVar.totalCharacters;
-        this.allData.totalCharacters++;
+    public void createNewCharacter(final boolean z) {
+        characterSession.beginNewCharacter();
         this.waitForInput = true;
-        initializeCharacter();
         updateAllFragments();
-        setUpNewDB();
+        characterSession.persistNewCharacter();
         updatePages();
         if (z) {
             characterWizardAsk();
@@ -919,80 +456,27 @@ public class MainActivity extends AppCompatActivity {
 
     public void characterWizardSetName() {
         updateAllFragments();
-        this.allData.noteList.setNote(15, "");
+        characterSession.clearName();
         onButtonPress(10);
     }
 
     public List<String> getCharacterNames() {
-        String str;
-        List<String> characterNames = this.dbTools.getCharacterNames();
-        for (int i = 0; i < characterNames.size(); i++) {
-            try {
-                str = characterNames.get(i).split("⊠")[15] + ", " + characterNames.get(i).split("⊠")[16];
-            } catch (Exception unused) {
-                str = " , ";
-            }
-            characterNames.set(i, str);
-        }
-        if (characterNames.size() > this.allData.characterNumber) {
-            characterNames.set(this.allData.characterNumber, this.allData.noteList.getNote(15) + ", " + this.allData.noteList.getNote(16));
-        }
-        return characterNames;
+        return characterSession.getCharacterNames();
     }
 
     public List<BackupStub> getBackupInfo() {
-        List<BackupStub> backup = dbTools.getBackupListInfo();
-        Collections.reverse(backup);
-        return backup;
+        return characterSession.getBackupInfo();
     }
 
-    public ArrayList<String> getBackupNames(List<BackupStub> list) {
-        String date;
-        String str;
-        ArrayList<String> arrayList = new ArrayList<>();
-        for (int i = 0; i < list.size(); i++) {
-            final BackupStub backup = list.get(i);
-            if (backup == null) {
-                continue;
-            }
-
-            final String characterName = backup.getName();
-            if (characterName == null) {
-                continue;
-            }
-
-            try {
-                str = characterName.split("⊠")[15] + ", " + characterName.split("⊠")[16];
-                date = getDate(Timestamp.valueOf(backup.getTime()));
-            } catch (Exception unused) {
-                date = "";
-                str = " , ";
-            }
-            arrayList.add(date + " " + str);
-        }
-        return arrayList;
+    public ArrayList<String> getBackupNames(final List<BackupStub> list) {
+        return characterSession.getBackupNames(list);
     }
 
-    public void deleteCharacterEntry(int characterNumber) {
-        if (this.allData.characterNumber != characterNumber) {
-            saveCharacterDataToDB();
-        }
-        int newCharNum = characterNumber + 1;
-        this.dbTools.deleteCharacter(newCharNum);
-        this.dbTools.changeCharacterNumber(newCharNum);
-        this.allData.totalCharacters--;
+    public void deleteCharacterEntry(final int characterNumber) {
+        final boolean wizardRequired = characterSession.deleteCharacter(characterNumber);
         this.waitForInput = true;
-        if (this.allData.totalCharacters == 0) {
-            this.allData.characterNumber = 0;
-            this.allData.totalCharacters = 1;
-            initializeCharacter();
-            setUpNewDB();
+        if (wizardRequired) {
             characterWizardAsk();
-        } else if (this.allData.characterNumber == characterNumber) {
-            this.allData.characterNumber = 0;
-            updateCharacterData(this.allData.characterNumber + 1);
-        } else if (this.allData.characterNumber > characterNumber) {
-            this.allData.characterNumber--;
         }
         updateAllFragments();
         updatePages();
@@ -1085,74 +569,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void updateAllFragments() {
-        DefenseFragment defenseFragment = this.defense_fragment;
-        if (defenseFragment != null && defenseFragment.isVisible()) {
-            updateDefenseFragment(true);
-        }
-        SkillsFragment skillsFragment = this.skills_fragment;
-        if (skillsFragment != null && skillsFragment.isVisible()) {
-            updateSkillsFragment(true);
-        }
-        OffenseFragment offenseFragment = this.offense_fragment;
-        if (offenseFragment != null && offenseFragment.isVisible()) {
-            updateOffenseFragment(true);
-        }
-        SpellsFragment spellsFragment = this.spells_fragment;
-        if (spellsFragment != null && spellsFragment.isVisible()) {
-            updateSpellsFragment();
-        }
-        NotesFragment notesFragment = this.notes_fragment;
-        if (notesFragment == null || !notesFragment.isVisible()) {
-            return;
-        }
-        this.notes_fragment.updateNotes(this.allData.noteList.getAllNotes());
-        this.notes_fragment.updateCurrency(this.allData.noteList.getAllResources());
-        this.notes_fragment.updateExperience(this.allData.noteList.getResource(5));
+        presenter.updateAllFragments();
     }
 
-    public void updateWrapPagesScroll(int i, int i2) {
-        if (i == 3) {
-            Fragment fragment = this.wrap_fragments[0];
-            if (fragment != null && fragment.isVisible()) {
-                ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-                if (arrayList.get(arrayList.size() - 1).fragment_number == i) {
-                    ((SpellsFragment) this.wrap_fragments[0]).spells_scrollView.scrollTo(0, i2);
-                }
-            }
-            Fragment fragment2 = this.wrap_fragments[1];
-            if (fragment2 != null && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == i) {
-                ((SpellsFragment) this.wrap_fragments[1]).spells_scrollView.scrollTo(0, i2);
-                return;
-            }
-            return;
-        }
-        if (i == 4) {
-            Fragment fragment3 = this.wrap_fragments[0];
-            if (fragment3 != null && fragment3.isVisible()) {
-                ArrayList<FragmentTracker> arrayList2 = this.fragmentLayout;
-                if (arrayList2.get(arrayList2.size() - 1).fragment_number == i) {
-                    ((NotesFragment) this.wrap_fragments[0]).notes_scrollView.scrollTo(0, i2);
-                }
-            }
-            Fragment fragment4 = this.wrap_fragments[1];
-            if (fragment4 != null && fragment4.isVisible() && this.fragmentLayout.get(0).fragment_number == i) {
-                ((NotesFragment) this.wrap_fragments[1]).notes_scrollView.scrollTo(0, i2);
-            }
-        }
+    public void updateWrapPagesScroll(final int i, final int i2) {
+        presenter.updateWrapPagesScroll(i, i2);
     }
 
-    public void updateWrapSpellButtons(int i, int i2) {
-        Fragment fragment = this.wrap_fragments[0];
-        if (fragment != null && fragment.isVisible()) {
-            ArrayList<FragmentTracker> arrayList = this.fragmentLayout;
-            if (arrayList.get(arrayList.size() - 1).fragment_number == 3) {
-                ((SpellsFragment) this.wrap_fragments[0]).toggleLevelButtons(i, i2);
-            }
-        }
-        Fragment fragment2 = this.wrap_fragments[1];
-        if (fragment2 != null && fragment2.isVisible() && this.fragmentLayout.get(0).fragment_number == 3) {
-            ((SpellsFragment) this.wrap_fragments[1]).toggleLevelButtons(i, i2);
-        }
+    public void updateWrapSpellButtons(final int i, final int i2) {
+        presenter.updateWrapSpellButtons(i, i2);
     }
 
     public void setPages() {
@@ -1187,90 +612,38 @@ public class MainActivity extends AppCompatActivity {
         updateAllFragments();
     }
 
-    private void updateCharacterData(int i) {
-        var dataInfo = this.dbTools.getDataInfo(Integer.toString(i));
-        this.allData.initMiscMod = safeParseInt(dataInfo.get("initMiscMod"));
-        this.allData.improvedInitiative = safeParseInt(dataInfo.get("improvedInitiative"));
-        this.allData.currentHealth = safeParseInt(dataInfo.get("currentHealth"));
-        this.allData.maxHealth = safeParseInt(dataInfo.get("maxHealth"));
-        this.allData.currentTempHP = safeParseInt(dataInfo.get("currentTempHP"));
-        this.allData.armorBonus = safeParseInt(dataInfo.get("armorBonus"));
-        this.allData.shieldBonus = safeParseInt(dataInfo.get("shieldBonus"));
-        this.allData.miscArmorBonus = safeParseInt(dataInfo.get("miscArmorBonus"));
-        this.allData.maxDex = safeParseInt(dataInfo.get("maxDex"));
-        this.allData.proficiencyBonus = safeParseInt(dataInfo.get("proficiencyBonus"));
-        this.allData.miscSpellAttackBonus = safeParseInt(dataInfo.get("miscSpellAttackBonus"));
-        this.allData.miscSpellDCBonus = safeParseInt(dataInfo.get("miscSpellDCBonus"));
-        this.allData.castingStatCode = safeParseInt(dataInfo.get("castingStatCode"));
-        this.allData.offenseAbilityDisplay = safeParseInt(dataInfo.get("offenseAbilityDisplay"));
-        this.allData.deathSaveSuccesses = safeParseInt(dataInfo.get("deathSaveSuccesses"));
-        this.allData.deathSaveFailures = safeParseInt(dataInfo.get("deathSaveFailures"));
-        this.allData.showDeathSaves = fullParseBoolean(dataInfo.get("showDeathSaves"));
-        this.allData.baseSpeed = safeParseInt(dataInfo.get("baseSpeed"));
-        this.allData.speedMiscMod = safeParseInt(dataInfo.get("speedMiscMod"));
-        this.allData.movementMode = dataInfo.get("movementMode");
-        this.allData.raceCode = safeParseInt(dataInfo.get("raceCode"));
-        this.allData.subraceCode = safeParseInt(dataInfo.get("subraceCode"));
-        this.allData.backgroundCode = safeParseInt(dataInfo.get("backgroundCode"));
-        for (int i2 = 0; i2 < 5; i2++) {
-            this.allData.pagePosition[i2] = safeParseInt(dataInfo.get("pagePosition" + i2));
-        }
-        this.allData.unarmoredDefense = safeParseInt(dataInfo.get("unarmoredDefense"));
-        this.allData.updateFeatCodesAndCustomData(dataInfo.get("featCode"));
-        this.allData.classTracker = new MulticlassData(dataInfo.get("multiclassFeatures"));
-        this.allData.weaponList = new AttackPane(dataInfo.get("weaponList"));
-        this.allData.abilityScores = new CharacterStats(dataInfo.get("abilityScores"));
-        this.allData.skillInfo = new CharacterSkills(dataInfo.get("skillInfo"));
-        this.allData.spellList = new CharacterSpells(dataInfo.get("spellList"));
-        this.allData.noteList = new CharacterNotes(dataInfo.get("noteList"));
-        this.allData.hitDiceList = new CharacterHitDice(dataInfo.get("hitDiceList"));
-        this.allData.classResource = new CharacterResources(dataInfo.get("classResource"));
-        this.allData.transferResourcesToCustomData();
-        if (this.customManager != null && this.allData.customData.hasNoRace() && this.allData.raceCode >= 0) {
-            this.customManager.updateCharacterToUseCustomData();
-        }
-        this.allData.saveToDB = 0;
+
+
+
+    public long getMaxBackupEntries() {
+        return characterSession.getMaxBackupEntries();
     }
 
-    private void setUpNewDB() {
-        this.dbTools.insertData(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, true, true));
-        this.allData.saveToDB = 0;
-    }
-
-    private void saveCharacterDataToDB() {
-        this.dbTools.updateData(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, true, true));
+    public void setMaxBackupEntries(final long maxBackupEntries) {
+        characterSession.setMaxBackupEntries(maxBackupEntries);
     }
 
     public void createCharacterBackup() {
-        this.dbTools.insertBackup(CharacterDataMapper.toMap(this.allData, this.allData.characterNumber, false, false), this.MAX_BACKUP_ENTRIES);
+        characterSession.createCharacterBackup();
     }
 
-    public void loadCharacterBackup(int characterNumber) {
-        var backupInfo = this.dbTools.getBackupInfo(Integer.toString(characterNumber));
-        backupInfo.put("dataId", Integer.toString(this.allData.totalCharacters + 1));
-        this.allData.totalCharacters++;
-        this.dbTools.insertData(backupInfo);
+    public void loadCharacterBackup(final int characterNumber) {
+        characterSession.loadCharacterBackup(characterNumber);
         new CharacterSelectDialog().show(getSupportFragmentManager(), "fragment_edit_name");
     }
 
-    public int safeParseInt(String str) {
+
+
+    public int safeParseInt(final String str) {
         try {
             return Integer.parseInt(str);
-        } catch (NumberFormatException unused) {
+        } catch (NumberFormatException ignored) {
             return 0;
         }
     }
 
-    private boolean fullParseBoolean(String str) {
-        return Boolean.parseBoolean(str) || safeParseInt(str) > 0;
-    }
-
     public void setTextStyle(final TextView view, final int style) {
-        view.setTypeface(Typeface.create(Typeface.SANS_SERIF, style));
-        if (view instanceof EditText) {
-            return;
-        }
-        view.setAllCaps(false);
+        presenter.setTextStyle(view, style);
     }
 
     public int getVersion() {
@@ -1289,45 +662,12 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private String getDate(Timestamp timestamp) {
-        return new SimpleDateFormat("MMM dd, yyyy h:mm a", java.util.Locale.getDefault())
-            .format(timestamp);
-    }
 
-    public void deleteBackup(int characterNumber) {
-        this.dbTools.deleteBackup(characterNumber);
+    public void deleteBackup(final int characterNumber) {
+        characterSession.deleteBackup(characterNumber);
     }
 
     public void initializeManagerData() {
-        final var json = new StringBuilder();
-        final var resources = getResources();
-
-        try (
-            final var reader = new BufferedReader(
-                new InputStreamReader(
-                    resources.openRawResource(
-                        R.raw.custom_master_list
-                    )
-                )
-            )
-        ) {
-            reader.lines().forEach(json::append);
-        } catch (IOException e) {
-            Log.e("CustomData", "Unable to read built-in content", e);
-            return;
-        }
-
-        try {
-            customManager.hardcodedLists.importCustomDataAsJSONObject(
-                new JSONObject(
-                    json.toString()
-                )
-            );
-
-            customManager.combineCustomLists();
-            customManager.initialized = true;
-        } catch (JSONException e) {
-            Log.e("External Error", "Invalid built-in custom data", e);
-        }
+        BuiltInContentLoader.load(getResources(), customManager);
     }
 }
