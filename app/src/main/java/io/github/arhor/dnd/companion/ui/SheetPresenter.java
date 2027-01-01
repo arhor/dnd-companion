@@ -4,16 +4,17 @@ import android.content.res.Resources;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import java.util.ArrayList;
 import java.util.Objects;
 
 import androidx.fragment.app.Fragment;
 
 import io.github.arhor.dnd.companion.R;
+import io.github.arhor.dnd.companion.character.CharacterSession;
 import io.github.arhor.dnd.companion.domain.Character;
 import io.github.arhor.dnd.companion.domain.CharacterRules;
 import io.github.arhor.dnd.companion.domain.CharacterSpells;
 import io.github.arhor.dnd.companion.domain.ResourceEntry;
+import io.github.arhor.dnd.companion.domain.SpellSlotProgression;
 import io.github.arhor.dnd.companion.domain.Weapon;
 
 /**
@@ -24,17 +25,22 @@ import io.github.arhor.dnd.companion.domain.Weapon;
  */
 final class SheetPresenter {
     private final MainActivity activity;
+    private final SheetPages pages;
+    private final CharacterSession characterSession;
+    private final int[][] spellsPerLevel = SpellSlotProgression.createTable();
 
-    SheetPresenter(final MainActivity activity) {
+    SheetPresenter(final MainActivity activity, final SheetPages pages, final CharacterSession characterSession) {
         this.activity = activity;
+        this.pages = pages;
+        this.characterSession = characterSession;
     }
 
     void updateSpellFragmentSpellName(final int spellLevel) {
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        final CharacterSpells characterSpells = activity.allData.spellList;
+        final CharacterSpells characterSpells = characterSession.currentCharacter().spellList;
         spellsFragment.updateSpellNames(
             spellLevel,
             characterSpells.getSlotsUsed(spellLevel),
@@ -45,64 +51,59 @@ final class SheetPresenter {
     }
 
     void updateSpellFragmentAttackTotal() {
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        final Character character = activity.allData;
+        final Character character = characterSession.currentCharacter();
         spellsFragment.updateSpellStats(character);
-        spellsFragment.updateSpellsPerLevel(character, activity.spellsPerLevel);
+        spellsFragment.updateSpellsPerLevel(character, spellsPerLevel);
         updateSpellMirror();
     }
 
     void updateSpellFragmentSpellsRemaining() {
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
-        spellsFragment.updateSpellsPerLevel(activity.allData, activity.spellsPerLevel);
+        spellsFragment.updateSpellsPerLevel(characterSession.currentCharacter(), spellsPerLevel);
         updateSpellMirror();
     }
 
     void updateSpellsFragment() {
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
         for (int i = 0; i < 10; i++) {
             spellsFragment.updateSpellNames(
                 i,
-                activity.allData.spellList.getSlotsUsed(i),
-                activity.allData.spellList.getLevelSpellNames(i),
-                activity.allData.spellList.getLevelSpellsPrepared(i)
+                characterSession.currentCharacter().spellList.getSlotsUsed(i),
+                characterSession.currentCharacter().spellList.getLevelSpellNames(i),
+                characterSession.currentCharacter().spellList.getLevelSpellsPrepared(i)
             );
         }
-        spellsFragment.setAllSpellLevelButtons(activity.allData.spellList.getAllSpellLevelsShown());
+        spellsFragment.setAllSpellLevelButtons(characterSession.currentCharacter().spellList.getAllSpellLevelsShown());
         updateSpellFragmentAttackTotal();
     }
 
     void updateSpellMirror() {
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 3) {
-                ((SpellsFragment) activity.wrap_fragments[0]).updateEntireFragment(activity.spells_fragment);
-            }
+        final Fragment first = pages.visibleMirrorFor(3, 0);
+        if (first != null) {
+            ((SpellsFragment) first).updateEntireFragment(pages.primary(SheetPage.SPELLS));
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 3) {
-            ((SpellsFragment) activity.wrap_fragments[1]).updateEntireFragment(activity.spells_fragment);
+        final Fragment second = pages.visibleMirrorFor(3, 1);
+        if (second != null) {
+        ((SpellsFragment) second).updateEntireFragment(pages.primary(SheetPage.SPELLS));
         }
     }
 
     void updateOffenseFragment(final boolean updateMirrors) {
-        final OffenseFragment offenseFragment = activity.offense_fragment;
+        final OffenseFragment offenseFragment = (OffenseFragment) pages.primary(SheetPage.OFFENSE);
         if (offenseFragment == null || !offenseFragment.isVisible()) {
             return;
         }
-        final Character character = activity.allData;
+        final Character character = characterSession.currentCharacter();
         int weaponIndex = 0;
         while (true) {
             String damageTypeName = "";
@@ -164,80 +165,64 @@ final class SheetPresenter {
         offenseFragment.updateThirdOffenseButton(resourceType, resourceValue, resourceDie, resourceName);
         offenseFragment.updateWeaponLayouts(character.weaponList.weaponCount);
 
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && updateMirrors && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 2) {
-                ((OffenseFragment) activity.wrap_fragments[0]).updateEntireFragment(activity.offense_fragment);
-            }
+        final Fragment first = pages.visibleMirrorFor(2, 0);
+        if (first != null && updateMirrors) {
+            ((OffenseFragment) first).updateEntireFragment(pages.primary(SheetPage.OFFENSE));
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && updateMirrors
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 2) {
-            ((OffenseFragment) activity.wrap_fragments[1]).updateEntireFragment(activity.offense_fragment);
+        final Fragment second = pages.visibleMirrorFor(2, 1);
+        if (second != null            && updateMirrors) {
+        ((OffenseFragment) second).updateEntireFragment(pages.primary(SheetPage.OFFENSE));
         }
     }
 
     void updateNotesEntry(final int index, final String text) {
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 4) {
-                ((NotesFragment) activity.wrap_fragments[0]).notes_editText[index].setText(text);
-            }
+        final Fragment first = pages.visibleMirrorFor(4, 0);
+        if (first != null) {
+            ((NotesFragment) first).notes_editText[index].setText(text);
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 4) {
-            ((NotesFragment) activity.wrap_fragments[1]).notes_editText[index].setText(text);
+        final Fragment second = pages.visibleMirrorFor(4, 1);
+        if (second != null) {
+        ((NotesFragment) second).notes_editText[index].setText(text);
         }
     }
 
     void updateNotesCurrency(final int index, final int value) {
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 4) {
-                if (index < 5) {
-                    ((NotesFragment) activity.wrap_fragments[0]).currency_editText[index]
-                        .setText(Integer.toString(value));
-                } else {
-                    ((NotesFragment) activity.wrap_fragments[0]).experience_editText
-                        .setText(Integer.toString(value));
-                }
-            }
-        }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 4) {
+        final Fragment first = pages.visibleMirrorFor(4, 0);
+        if (first != null) {
             if (index < 5) {
-                ((NotesFragment) activity.wrap_fragments[1]).currency_editText[index]
+                ((NotesFragment) first).currency_editText[index]
                     .setText(Integer.toString(value));
             } else {
-                ((NotesFragment) activity.wrap_fragments[1]).experience_editText
+                ((NotesFragment) first).experience_editText
                     .setText(Integer.toString(value));
             }
+        }
+        final Fragment second = pages.visibleMirrorFor(4, 1);
+        if (second != null) {
+        if (index < 5) {
+            ((NotesFragment) second).currency_editText[index]
+                .setText(Integer.toString(value));
+        } else {
+            ((NotesFragment) second).experience_editText
+                .setText(Integer.toString(value));
+        }
         }
     }
 
     void updateStats() {
-        final DefenseFragment defenseFragment = activity.defense_fragment;
+        final DefenseFragment defenseFragment = (DefenseFragment) pages.primary(SheetPage.DEFENSE);
         if (defenseFragment != null && defenseFragment.isVisible()) {
             updateDefenseFragment(true);
         }
-        final SkillsFragment skillsFragment = activity.skills_fragment;
+        final SkillsFragment skillsFragment = (SkillsFragment) pages.primary(SheetPage.SKILLS);
         if (skillsFragment != null && skillsFragment.isVisible()) {
             updateSkillsFragment(true);
         }
-        final OffenseFragment offenseFragment = activity.offense_fragment;
+        final OffenseFragment offenseFragment = (OffenseFragment) pages.primary(SheetPage.OFFENSE);
         if (offenseFragment != null && offenseFragment.isVisible()) {
             updateOffenseFragment(true);
         }
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment == null || !spellsFragment.isVisible()) {
             return;
         }
@@ -245,11 +230,11 @@ final class SheetPresenter {
     }
 
     void updateDefenseFragment(final boolean updateMirrors) {
-        final DefenseFragment defenseFragment = activity.defense_fragment;
+        final DefenseFragment defenseFragment = (DefenseFragment) pages.primary(SheetPage.DEFENSE);
         if (defenseFragment == null || !defenseFragment.isVisible()) {
             return;
         }
-        final Character character = activity.allData;
+        final Character character = characterSession.currentCharacter();
         defenseFragment.setHealth(
             character.currentHealth,
             character.maxHealth,
@@ -278,28 +263,22 @@ final class SheetPresenter {
         defenseFragment.toggleDeathSavesButton(character.currentHealth, character.showDeathSaves);
         defenseFragment.updateDeathSaves(character.deathSaveSuccesses, character.deathSaveFailures);
 
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && updateMirrors && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 0) {
-                ((DefenseFragment) activity.wrap_fragments[0]).updateEntireFragment(activity.defense_fragment);
-            }
+        final Fragment first = pages.visibleMirrorFor(0, 0);
+        if (first != null && updateMirrors) {
+            ((DefenseFragment) first).updateEntireFragment(pages.primary(SheetPage.DEFENSE));
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && updateMirrors
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 0) {
-            ((DefenseFragment) activity.wrap_fragments[1]).updateEntireFragment(activity.defense_fragment);
+        final Fragment second = pages.visibleMirrorFor(0, 1);
+        if (second != null            && updateMirrors) {
+        ((DefenseFragment) second).updateEntireFragment(pages.primary(SheetPage.DEFENSE));
         }
     }
 
     void updateSkillsFragment(final boolean updateMirrors) {
-        final SkillsFragment skillsFragment = activity.skills_fragment;
+        final SkillsFragment skillsFragment = (SkillsFragment) pages.primary(SheetPage.SKILLS);
         if (skillsFragment == null || !skillsFragment.isVisible()) {
             return;
         }
-        final Character character = activity.allData;
+        final Character character = characterSession.currentCharacter();
         for (int i = 0; i < 18; i++) {
             skillsFragment.setSkills(
                 i,
@@ -309,95 +288,72 @@ final class SheetPresenter {
         }
         skillsFragment.updateAbilityMods(character.abilityScores.getAllMods());
 
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && updateMirrors && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 1) {
-                ((SkillsFragment) activity.wrap_fragments[0]).updateEntireFragment(activity.skills_fragment);
-            }
+        final Fragment first = pages.visibleMirrorFor(1, 0);
+        if (first != null && updateMirrors) {
+            ((SkillsFragment) first).updateEntireFragment(pages.primary(SheetPage.SKILLS));
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && updateMirrors
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 1) {
-            ((SkillsFragment) activity.wrap_fragments[1]).updateEntireFragment(activity.skills_fragment);
+        final Fragment second = pages.visibleMirrorFor(1, 1);
+        if (second != null            && updateMirrors) {
+        ((SkillsFragment) second).updateEntireFragment(pages.primary(SheetPage.SKILLS));
         }
     }
 
     void updateAllFragments() {
-        final DefenseFragment defenseFragment = activity.defense_fragment;
+        final DefenseFragment defenseFragment = (DefenseFragment) pages.primary(SheetPage.DEFENSE);
         if (defenseFragment != null && defenseFragment.isVisible()) {
             updateDefenseFragment(true);
         }
-        final SkillsFragment skillsFragment = activity.skills_fragment;
+        final SkillsFragment skillsFragment = (SkillsFragment) pages.primary(SheetPage.SKILLS);
         if (skillsFragment != null && skillsFragment.isVisible()) {
             updateSkillsFragment(true);
         }
-        final OffenseFragment offenseFragment = activity.offense_fragment;
+        final OffenseFragment offenseFragment = (OffenseFragment) pages.primary(SheetPage.OFFENSE);
         if (offenseFragment != null && offenseFragment.isVisible()) {
             updateOffenseFragment(true);
         }
-        final SpellsFragment spellsFragment = activity.spells_fragment;
+        final SpellsFragment spellsFragment = (SpellsFragment) pages.primary(SheetPage.SPELLS);
         if (spellsFragment != null && spellsFragment.isVisible()) {
             updateSpellsFragment();
         }
-        final NotesFragment notesFragment = activity.notes_fragment;
+        final NotesFragment notesFragment = (NotesFragment) pages.primary(SheetPage.NOTES);
         if (notesFragment == null || !notesFragment.isVisible()) {
             return;
         }
-        notesFragment.updateNotes(activity.allData.noteList.getAllNotes());
-        notesFragment.updateCurrency(activity.allData.noteList.getAllResources());
-        notesFragment.updateExperience(activity.allData.noteList.getResource(5));
+        notesFragment.updateNotes(characterSession.currentCharacter().noteList.getAllNotes());
+        notesFragment.updateCurrency(characterSession.currentCharacter().noteList.getAllResources());
+        notesFragment.updateExperience(characterSession.currentCharacter().noteList.getResource(5));
     }
 
     void updateWrapPagesScroll(final int page, final int scrollY) {
+        final Fragment first = pages.visibleMirrorFor(page, 0);
+        final Fragment second = pages.visibleMirrorFor(page, 1);
         if (page == 3) {
-            final Fragment first = activity.wrap_fragments[0];
-            if (first != null && first.isVisible()) {
-                final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-                if (layout.get(layout.size() - 1).fragment_number == page) {
-                    ((SpellsFragment) activity.wrap_fragments[0]).spells_scrollView.scrollTo(0, scrollY);
-                }
+            if (first != null) {
+                ((SpellsFragment) first).spells_scrollView.scrollTo(0, scrollY);
             }
-            final Fragment second = activity.wrap_fragments[1];
-            if (second != null
-                && second.isVisible()
-                && activity.fragmentLayout.get(0).fragment_number == page) {
-                ((SpellsFragment) activity.wrap_fragments[1]).spells_scrollView.scrollTo(0, scrollY);
+            if (second != null) {
+                ((SpellsFragment) second).spells_scrollView.scrollTo(0, scrollY);
             }
             return;
         }
         if (page == 4) {
-            final Fragment first = activity.wrap_fragments[0];
-            if (first != null && first.isVisible()) {
-                final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-                if (layout.get(layout.size() - 1).fragment_number == page) {
-                    ((NotesFragment) activity.wrap_fragments[0]).notes_scrollView.scrollTo(0, scrollY);
-                }
+            if (first != null) {
+                ((NotesFragment) first).notes_scrollView.scrollTo(0, scrollY);
             }
-            final Fragment second = activity.wrap_fragments[1];
-            if (second != null
-                && second.isVisible()
-                && activity.fragmentLayout.get(0).fragment_number == page) {
-                ((NotesFragment) activity.wrap_fragments[1]).notes_scrollView.scrollTo(0, scrollY);
+            if (second != null) {
+                ((NotesFragment) second).notes_scrollView.scrollTo(0, scrollY);
             }
         }
     }
 
     void updateWrapSpellButtons(final int spellLevel, final int visibility) {
-        final Fragment first = activity.wrap_fragments[0];
-        if (first != null && first.isVisible()) {
-            final ArrayList<FragmentTracker> layout = activity.fragmentLayout;
-            if (layout.get(layout.size() - 1).fragment_number == 3) {
-                ((SpellsFragment) activity.wrap_fragments[0]).toggleLevelButtons(spellLevel, visibility);
-            }
+        final Fragment first = pages.visibleMirrorFor(3, 0);
+        if (first != null) {
+            ((SpellsFragment) first).toggleLevelButtons(spellLevel, visibility);
         }
-        final Fragment second = activity.wrap_fragments[1];
-        if (second != null
-            && second.isVisible()
-            && activity.fragmentLayout.get(0).fragment_number == 3) {
-            ((SpellsFragment) activity.wrap_fragments[1]).toggleLevelButtons(spellLevel, visibility);
+        final Fragment second = pages.visibleMirrorFor(3, 1);
+        if (second != null) {
+        ((SpellsFragment) second).toggleLevelButtons(spellLevel, visibility);
         }
     }
 

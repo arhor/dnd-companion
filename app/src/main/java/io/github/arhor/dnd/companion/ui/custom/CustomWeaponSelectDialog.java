@@ -269,7 +269,7 @@ public class CustomWeaponSelectDialog extends DialogFragment {
             return;
         }
         if (this.weapon_radioGroup.getCheckedRadioButtonId() == this.custom_radio.getId()) {
-            mainActivity.allData.weaponList.addWeapon();
+            mainActivity.currentCharacter().weaponList.addWeapon();
         } else {
             ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(this.weapon_name);

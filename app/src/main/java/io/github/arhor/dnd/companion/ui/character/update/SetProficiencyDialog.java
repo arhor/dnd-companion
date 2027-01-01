@@ -53,7 +53,7 @@ public class SetProficiencyDialog extends DialogFragment {
         this.label_textView = textView;
         mainActivity.setTextStyle(textView, 0);
         mainActivity.setTextStyle(this.proficiency_editText, 0);
-        int i = mainActivity.allData.proficiencyBonus;
+        int i = mainActivity.currentCharacter().proficiencyBonus;
         this.proficiencyBonus = i;
         this.proficiency_editText.setText(String.format(Locale.ROOT, "%d", i));
         this.proficiency_editText.addTextChangedListener(this.proficiencyChangeListener);
@@ -63,8 +63,8 @@ public class SetProficiencyDialog extends DialogFragment {
 
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.proficiencyBonus = this.proficiencyBonus;
-        mainActivity.allData.saveToDB |= 64;
+        mainActivity.currentCharacter().proficiencyBonus = this.proficiencyBonus;
+        mainActivity.currentCharacter().saveToDB |= 64;
         mainActivity.updateStats();
     }
 }

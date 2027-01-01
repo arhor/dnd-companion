@@ -137,9 +137,9 @@ public class SetSpeedDialog extends DialogFragment {
         mainActivity.setTextStyle(this.burrowRadio, 0);
         mainActivity.setTextStyle(this.climbRadio, 0);
         mainActivity.setTextStyle(this.speedText, 0);
-        this.base_speed = mainActivity.allData.baseSpeed;
-        this.speed_misc_mod = mainActivity.allData.speedMiscMod;
-        this.movement_mode = mainActivity.allData.movementMode;
+        this.base_speed = mainActivity.currentCharacter().baseSpeed;
+        this.speed_misc_mod = mainActivity.currentCharacter().speedMiscMod;
+        this.movement_mode = mainActivity.currentCharacter().movementMode;
         this.base_speed_change_text.setText(String.format(Locale.ROOT, "%d", this.base_speed));
         this.speed_misc_change_text.setText(String.format(Locale.ROOT, "%d", this.speed_misc_mod));
         this.speedText.setText(getMovementModeLabel());
@@ -193,10 +193,10 @@ public class SetSpeedDialog extends DialogFragment {
 
     public void changeSpeed() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.baseSpeed = this.base_speed;
-        mainActivity.allData.speedMiscMod = this.speed_misc_mod;
-        mainActivity.allData.movementMode = this.movement_mode;
-        mainActivity.allData.saveToDB |= 32;
+        mainActivity.currentCharacter().baseSpeed = this.base_speed;
+        mainActivity.currentCharacter().speedMiscMod = this.speed_misc_mod;
+        mainActivity.currentCharacter().movementMode = this.movement_mode;
+        mainActivity.currentCharacter().saveToDB |= 32;
         mainActivity.updateDefenseFragment(true);
     }
 }

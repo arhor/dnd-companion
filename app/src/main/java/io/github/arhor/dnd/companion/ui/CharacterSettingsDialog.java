@@ -130,7 +130,7 @@ public class CharacterSettingsDialog extends DialogFragment {
         this.maxBackups.setText(Long.toString(mainActivity.getMaxBackupEntries()));
         this.upArrow[0].setEnabled(false);
         this.downArrow[4].setEnabled(false);
-        this.layout = mainActivity.allData.pagePosition;
+        this.layout = mainActivity.currentCharacter().pagePosition;
         initPageLayouts();
         builder.setPositiveButton(R.string.alert_dialog_apply, (dialogInterface, i3) -> {
                 CharacterSettingsDialog.this.setPageLayout();
@@ -221,8 +221,8 @@ public class CharacterSettingsDialog extends DialogFragment {
                 iArr[this.page_positions.get(i2).page] = -(i2 + 1);
             }
         }
-        mainActivity.allData.pagePosition = iArr;
-        mainActivity.allData.saveToDB |= 1024;
+        mainActivity.currentCharacter().pagePosition = iArr;
+        mainActivity.currentCharacter().saveToDB |= 1024;
         try {
             i = Integer.parseInt(this.maxBackups.getText().toString());
         } catch (Exception unused) {

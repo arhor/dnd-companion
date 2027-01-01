@@ -56,7 +56,7 @@ public class CastSpellDialog extends DialogFragment {
             final var radioGroup = dialogView.<RadioGroup>findViewById(R.id.cast_spell_radioGroup);
             radioGroup.setOnCheckedChangeListener(spellCastCheckedChangeListener);
 
-            final var characterSpells = mainActivity.allData.spellList;
+            final var characterSpells = mainActivity.currentCharacter().spellList;
             final var slotsRemaining = characterSpells.getSpellSlotsRemaining(spellLevel);
 
             if (slotsRemaining == maxSpellSlots) {
@@ -85,7 +85,7 @@ public class CastSpellDialog extends DialogFragment {
 
     public void setSpellsRemaining() {
         if (getActivity() instanceof MainActivity activity) {
-            final var characterSpells = activity.allData.spellList;
+            final var characterSpells = activity.currentCharacter().spellList;
 
             if (selectedActionId == castSpellRadioButton.getId()) {
                 if (characterSpells.getSpellSlotsRemaining(spellLevel) > 0) {

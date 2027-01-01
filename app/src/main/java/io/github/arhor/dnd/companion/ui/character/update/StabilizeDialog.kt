@@ -33,7 +33,7 @@ class StabilizeDialog : DialogFragment() {
                 ComposeView(activity).apply {
                     setContent {
                         StabilizeDialogContent(
-                            maxHealth = activity.allData!!.maxHealth,
+                            maxHealth = activity.currentCharacter()!!.maxHealth,
                         )
                     }
                     layoutParams = ViewGroup.LayoutParams(

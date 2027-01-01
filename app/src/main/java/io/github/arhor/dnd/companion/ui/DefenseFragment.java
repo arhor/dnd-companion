@@ -236,41 +236,41 @@ public class DefenseFragment extends Fragment {
         this.hitDiceText_manyDice = getResources().getDimensionPixelSize(R.dimen.hit_dice_text_size3);
         this.hitDiceText_manyMediumDice = getResources().getDimensionPixelSize(R.dimen.hit_dice_text_size4);
         this.hitDiceText_manyLargeDice = getResources().getDimensionPixelSize(R.dimen.hit_dice_text_size5);
-        setHealth(mainActivity.allData.currentHealth, mainActivity.allData.maxHealth, mainActivity.allData.currentTempHP);
-        setName(mainActivity.allData.noteList.getNote(15));
-        setLevel(mainActivity.allData.noteList.getNote(16));
-        int mod = mainActivity.allData.abilityScores.getMod(1) + mainActivity.allData.initMiscMod + mainActivity.allData.improvedInitiative;
-        if (mainActivity.allData.skillInfo.getSkill(18)) {
-            mod += mainActivity.allData.proficiencyBonus;
-            if (mainActivity.allData.skillInfo.getDouble(18)) {
-                i = mainActivity.allData.proficiencyBonus;
+        setHealth(mainActivity.currentCharacter().currentHealth, mainActivity.currentCharacter().maxHealth, mainActivity.currentCharacter().currentTempHP);
+        setName(mainActivity.currentCharacter().noteList.getNote(15));
+        setLevel(mainActivity.currentCharacter().noteList.getNote(16));
+        int mod = mainActivity.currentCharacter().abilityScores.getMod(1) + mainActivity.currentCharacter().initMiscMod + mainActivity.currentCharacter().improvedInitiative;
+        if (mainActivity.currentCharacter().skillInfo.getSkill(18)) {
+            mod += mainActivity.currentCharacter().proficiencyBonus;
+            if (mainActivity.currentCharacter().skillInfo.getDouble(18)) {
+                i = mainActivity.currentCharacter().proficiencyBonus;
                 mod += i;
             }
-        } else if (mainActivity.allData.skillInfo.getHalf(18)) {
-            if (mainActivity.allData.skillInfo.getRoundUp(18)) {
-                mod = (int) (((double) mod) + Math.ceil(((double) mainActivity.allData.proficiencyBonus) / 2.0d));
+        } else if (mainActivity.currentCharacter().skillInfo.getHalf(18)) {
+            if (mainActivity.currentCharacter().skillInfo.getRoundUp(18)) {
+                mod = (int) (((double) mod) + Math.ceil(((double) mainActivity.currentCharacter().proficiencyBonus) / 2.0d));
             } else {
-                i = mainActivity.allData.proficiencyBonus / 2;
+                i = mainActivity.currentCharacter().proficiencyBonus / 2;
                 mod += i;
             }
         }
-        int extraAbilityModifierToInitiative = mainActivity.allData.customData.getExtraAbilityModifierToInitiative() - 1;
+        int extraAbilityModifierToInitiative = mainActivity.currentCharacter().customData.getExtraAbilityModifierToInitiative() - 1;
         if (extraAbilityModifierToInitiative >= 0 && extraAbilityModifierToInitiative < 6) {
-            mod += mainActivity.allData.abilityScores.getMod(extraAbilityModifierToInitiative);
+            mod += mainActivity.currentCharacter().abilityScores.getMod(extraAbilityModifierToInitiative);
         }
         setInit(mod);
-        setSpeed(mainActivity.allData.baseSpeed + mainActivity.allData.speedMiscMod, mainActivity.allData.movementMode);
+        setSpeed(mainActivity.currentCharacter().baseSpeed + mainActivity.currentCharacter().speedMiscMod, mainActivity.currentCharacter().movementMode);
         setArmor(mainActivity.calculateTotalArmor());
-        setHitDice(mainActivity.allData.hitDiceList.count(), mainActivity.allData.hitDiceList.getAllRemaining(), mainActivity.allData.hitDiceList.getAllSizes());
-        setProficiency(mainActivity.allData.proficiencyBonus);
-        setStatScores(mainActivity.allData.abilityScores.getAllScores(), mainActivity.allData.abilityScores.getAllMods(), mainActivity.allData.abilityScores.getAllSaves(), mainActivity.allData.proficiencyBonus, mainActivity.allData.abilityScores.getAllBonus(), mainActivity.allData.abilityScores.getAbilityToAllSaves());
-        toggleDeathSavesButton(mainActivity.allData.currentHealth, mainActivity.allData.showDeathSaves);
-        updateDeathSaves(mainActivity.allData.deathSaveSuccesses, mainActivity.allData.deathSaveFailures);
+        setHitDice(mainActivity.currentCharacter().hitDiceList.count(), mainActivity.currentCharacter().hitDiceList.getAllRemaining(), mainActivity.currentCharacter().hitDiceList.getAllSizes());
+        setProficiency(mainActivity.currentCharacter().proficiencyBonus);
+        setStatScores(mainActivity.currentCharacter().abilityScores.getAllScores(), mainActivity.currentCharacter().abilityScores.getAllMods(), mainActivity.currentCharacter().abilityScores.getAllSaves(), mainActivity.currentCharacter().proficiencyBonus, mainActivity.currentCharacter().abilityScores.getAllBonus(), mainActivity.currentCharacter().abilityScores.getAbilityToAllSaves());
+        toggleDeathSavesButton(mainActivity.currentCharacter().currentHealth, mainActivity.currentCharacter().showDeathSaves);
+        updateDeathSaves(mainActivity.currentCharacter().deathSaveSuccesses, mainActivity.currentCharacter().deathSaveFailures);
         if (bundle != null) {
             boolean z = bundle.getBoolean("wrap_mirror");
             this.wrap_mirror = z;
             if (!z) {
-                mainActivity.defense_fragment = this;
+                mainActivity.registerPage(SheetPage.DEFENSE, this);
             }
         }
         return viewInflate;

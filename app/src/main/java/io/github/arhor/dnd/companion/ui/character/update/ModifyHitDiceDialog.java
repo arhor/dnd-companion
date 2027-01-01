@@ -80,11 +80,11 @@ public class ModifyHitDiceDialog extends DialogFragment {
         this.use_button.setOnClickListener(this.changeDiceListener);
         this.regain_button.setOnClickListener(this.changeDiceListener);
         this.hit_dice_radioGroup.setOnCheckedChangeListener(this.selectDieSizeListener);
-        this.size = mainActivity.allData.hitDiceList.getAllSizes();
-        this.max = mainActivity.allData.hitDiceList.getAllNumbers();
-        this.current = mainActivity.allData.hitDiceList.getAllRemaining();
+        this.size = mainActivity.currentCharacter().hitDiceList.getAllSizes();
+        this.max = mainActivity.currentCharacter().hitDiceList.getAllNumbers();
+        this.current = mainActivity.currentCharacter().hitDiceList.getAllRemaining();
         for (int i2 = 0; i2 < 4; i2++) {
-            if (i2 < mainActivity.allData.hitDiceList.count()) {
+            if (i2 < mainActivity.currentCharacter().hitDiceList.count()) {
                 this.die_size_radioButton[i2].setText(getString(R.string.dice_count_size, this.current[i2], this.size[i2]));
             } else {
                 this.die_size_radioButton[i2].setVisibility(View.GONE);
@@ -104,9 +104,9 @@ public class ModifyHitDiceDialog extends DialogFragment {
 
     public void modifyHitDice() {
         MainActivity mainActivity = (MainActivity) requireActivity();
-        for (int i = 0; i < mainActivity.allData.hitDiceList.count(); i++) {
-            if (mainActivity.allData.hitDiceList.getRemaining(i) != this.current[i]) {
-                mainActivity.allData.hitDiceList.setRemaining(i, this.current[i]);
+        for (int i = 0; i < mainActivity.currentCharacter().hitDiceList.count(); i++) {
+            if (mainActivity.currentCharacter().hitDiceList.getRemaining(i) != this.current[i]) {
+                mainActivity.currentCharacter().hitDiceList.setRemaining(i, this.current[i]);
             }
         }
         mainActivity.updateDefenseFragment(true);

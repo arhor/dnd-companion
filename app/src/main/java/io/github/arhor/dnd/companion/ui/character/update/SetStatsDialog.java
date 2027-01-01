@@ -150,17 +150,17 @@ public class SetStatsDialog extends DialogFragment {
         mainActivity.setTextStyle(this.int_save_checkBox, 0);
         mainActivity.setTextStyle(this.wis_save_checkBox, 0);
         mainActivity.setTextStyle(this.cha_save_checkBox, 0);
-        this.str_score = mainActivity.allData.abilityScores.getScore(0);
-        this.dex_score = mainActivity.allData.abilityScores.getScore(1);
-        this.con_score = mainActivity.allData.abilityScores.getScore(2);
-        this.int_score = mainActivity.allData.abilityScores.getScore(3);
-        this.wis_score = mainActivity.allData.abilityScores.getScore(4);
-        this.cha_score = mainActivity.allData.abilityScores.getScore(5);
-        this.save_bonus = mainActivity.allData.abilityScores.getAllBonus();
+        this.str_score = mainActivity.currentCharacter().abilityScores.getScore(0);
+        this.dex_score = mainActivity.currentCharacter().abilityScores.getScore(1);
+        this.con_score = mainActivity.currentCharacter().abilityScores.getScore(2);
+        this.int_score = mainActivity.currentCharacter().abilityScores.getScore(3);
+        this.wis_score = mainActivity.currentCharacter().abilityScores.getScore(4);
+        this.cha_score = mainActivity.currentCharacter().abilityScores.getScore(5);
+        this.save_bonus = mainActivity.currentCharacter().abilityScores.getAllBonus();
         for (int i3 = 0; i3 < 6; i3++) {
             this.save_bonus_editText[i3].setText(String.format(java.util.Locale.ROOT, "%d", this.save_bonus[i3]));
         }
-        int abilityToAllSaves = mainActivity.allData.abilityScores.getAbilityToAllSaves();
+        int abilityToAllSaves = mainActivity.currentCharacter().abilityScores.getAbilityToAllSaves();
         this.protection_ability = abilityToAllSaves;
         this.protection_aura_spinner.setSelection(abilityToAllSaves);
         this.str_score_editText.setText(String.format(java.util.Locale.ROOT, "%d", this.str_score));
@@ -178,12 +178,12 @@ public class SetStatsDialog extends DialogFragment {
         for (int i4 = 0; i4 < 6; i4++) {
             this.save_bonus_editText[i4].addTextChangedListener(this.allStatsChangeListener);
         }
-        this.str_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(0));
-        this.dex_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(1));
-        this.con_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(2));
-        this.int_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(3));
-        this.wis_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(4));
-        this.cha_save_checkBox.setChecked(mainActivity.allData.abilityScores.getSave(5));
+        this.str_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(0));
+        this.dex_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(1));
+        this.con_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(2));
+        this.int_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(3));
+        this.wis_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(4));
+        this.cha_save_checkBox.setChecked(mainActivity.currentCharacter().abilityScores.getSave(5));
         builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i5) -> SetStatsDialog.this.changeStats());
         return builder.create();
     }
@@ -204,15 +204,15 @@ public class SetStatsDialog extends DialogFragment {
 
     public void changeStats() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.abilityScores.setAllScores(new int[]{this.str_score, this.dex_score, this.con_score, this.int_score, this.wis_score, this.cha_score});
-        mainActivity.allData.abilityScores.setSave(0, this.str_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setSave(1, this.dex_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setSave(2, this.con_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setSave(3, this.int_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setSave(4, this.wis_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setSave(5, this.cha_save_checkBox.isChecked());
-        mainActivity.allData.abilityScores.setAllBonus(this.save_bonus);
-        mainActivity.allData.abilityScores.setAbilityToAllSaves(this.protection_aura_spinner.getSelectedItemPosition());
+        mainActivity.currentCharacter().abilityScores.setAllScores(new int[]{this.str_score, this.dex_score, this.con_score, this.int_score, this.wis_score, this.cha_score});
+        mainActivity.currentCharacter().abilityScores.setSave(0, this.str_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setSave(1, this.dex_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setSave(2, this.con_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setSave(3, this.int_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setSave(4, this.wis_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setSave(5, this.cha_save_checkBox.isChecked());
+        mainActivity.currentCharacter().abilityScores.setAllBonus(this.save_bonus);
+        mainActivity.currentCharacter().abilityScores.setAbilityToAllSaves(this.protection_aura_spinner.getSelectedItemPosition());
         mainActivity.updateStats();
     }
 }

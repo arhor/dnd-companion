@@ -68,7 +68,7 @@ class SetWeaponNameDialog : DialogFragment() {
         val builder = AlertDialog.Builder(ContextThemeWrapper(activity, R.style.CharacterDialog))
 
         if (activity is MainActivity) {
-            val weapon = activity.allData!!.weaponList.getWeapon(weaponNumber)
+            val weapon = activity.currentCharacter()!!.weaponList.getWeapon(weaponNumber)
             weaponName.value = weapon.name ?: ""
             weaponRange.value = weapon.range ?: ""
             weaponDamageType.intValue = weapon.damageType.takeIf { it in 0..12 } ?: -1

@@ -64,9 +64,9 @@ public class SetHealthDialog extends DialogFragment {
         mainActivity.setTextStyle(this.hpButton, 0);
         mainActivity.setTextStyle(this.hp_change_text, 0);
         mainActivity.setTextStyle(this.show_death_saves_checkBox, 0);
-        this.healthChange = mainActivity.allData.maxHealth;
+        this.healthChange = mainActivity.currentCharacter().maxHealth;
         updateCurrentHealthButton();
-        this.show_death_saves_checkBox.setChecked(mainActivity.allData.showDeathSaves);
+        this.show_death_saves_checkBox.setChecked(mainActivity.currentCharacter().showDeathSaves);
         this.hp_change_text.setText(String.format(Locale.ROOT, "%d", this.healthChange));
         this.hp_change_text.addTextChangedListener(this.healthChangeListener);
         builder.setPositiveButton(R.string.alert_dialog_ok, (dialogInterface, i) -> SetHealthDialog.this.setHealth());
@@ -75,25 +75,25 @@ public class SetHealthDialog extends DialogFragment {
 
     private void updateCurrentHealthButton() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        if (mainActivity.allData.currentTempHP > 0) {
-            this.hpButton.setText(String.format(Locale.ROOT, "%d", mainActivity.allData.currentHealth + mainActivity.allData.currentTempHP));
+        if (mainActivity.currentCharacter().currentTempHP > 0) {
+            this.hpButton.setText(String.format(Locale.ROOT, "%d", mainActivity.currentCharacter().currentHealth + mainActivity.currentCharacter().currentTempHP));
             this.hpButton.setTextColor(Color.parseColor("#086BFF"));
         } else {
-            this.hpButton.setText(String.format(Locale.ROOT, "%d", mainActivity.allData.currentHealth));
+            this.hpButton.setText(String.format(Locale.ROOT, "%d", mainActivity.currentCharacter().currentHealth));
             this.hpButton.setTextColor(Color.parseColor("#000000"));
         }
     }
 
     public void setHealth() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        if (mainActivity.allData.maxHealth != this.healthChange) {
-            mainActivity.allData.maxHealth = this.healthChange;
-            mainActivity.allData.currentHealth = mainActivity.allData.maxHealth;
-            mainActivity.allData.saveToDB |= 2;
+        if (mainActivity.currentCharacter().maxHealth != this.healthChange) {
+            mainActivity.currentCharacter().maxHealth = this.healthChange;
+            mainActivity.currentCharacter().currentHealth = mainActivity.currentCharacter().maxHealth;
+            mainActivity.currentCharacter().saveToDB |= 2;
         }
-        if (mainActivity.allData.showDeathSaves != this.show_death_saves_checkBox.isChecked()) {
-            mainActivity.allData.showDeathSaves = this.show_death_saves_checkBox.isChecked();
-            mainActivity.allData.saveToDB |= 16;
+        if (mainActivity.currentCharacter().showDeathSaves != this.show_death_saves_checkBox.isChecked()) {
+            mainActivity.currentCharacter().showDeathSaves = this.show_death_saves_checkBox.isChecked();
+            mainActivity.currentCharacter().saveToDB |= 16;
         }
         mainActivity.updateDefenseFragment(true);
     }

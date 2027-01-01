@@ -169,7 +169,6 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             }
         }
     };
-    public Character allData;
     int abilityModCode;
     Spinner ability_spinner;
     TextView ability_title;
@@ -224,10 +223,10 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         builder.setView(viewInflate);
         final MainActivity mainActivity = (MainActivity) getActivity();
         if (mainActivity != null) {
-            List<String> listOfResourcesToDisplay = mainActivity.allData.getListOfResourcesToDisplay();
+            List<String> listOfResourcesToDisplay = mainActivity.currentCharacter().getListOfResourcesToDisplay();
             this.resourceNames = listOfResourcesToDisplay;
             listOfResourcesToDisplay.add(0, getString(R.string.none));
-            this.entryList = mainActivity.allData.customData.getResourceList();
+            this.entryList = mainActivity.currentCharacter().customData.getResourceList();
         }
         this.ability_spinner = viewInflate.findViewById(R.id.ability_spinner);
         ArrayAdapter<CharSequence> arrayAdapterCreateFromResource = CustomAdapter.createFromResource(getActivity(), R.array.ability_array, R.layout.simpler_spinner_item);
@@ -288,11 +287,11 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         mainActivity.setTextStyle(this.reset_never_button, 0);
         mainActivity.setTextStyle(this.spendable_button, 0);
         mainActivity.setTextStyle(this.static_button, 0);
-        int i = mainActivity.allData.offenseAbilityDisplay;
+        int i = mainActivity.currentCharacter().offenseAbilityDisplay;
         this.abilityModCode = i;
         this.ability_spinner.setSelection(i);
         this.resource_spinner.setOnItemSelectedListener(this.resourceItemSelectedListener);
-        ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+        ResourceEntry resourceEntryWithDisplayCode = mainActivity.currentCharacter().customData.getResourceEntryWithDisplayCode(303);
         if (resourceEntryWithDisplayCode != null) {
             this.maxValue = resourceEntryWithDisplayCode.max;
             this.diceSize = resourceEntryWithDisplayCode.dieSize;
@@ -317,8 +316,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
         this.regain_long_editText.addTextChangedListener(this.resourceNumberChangeListener);
         this.name_editText.addTextChangedListener(this.customNameChangeListener);
         this.add_resource_button.setOnClickListener(view -> {
-                mainActivity.allData.customData.addNewCustomResource();
-                SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
+                mainActivity.currentCharacter().customData.addNewCustomResource();
+                SetOffenseAbilityDialog.this.resourceNames = mainActivity.currentCharacter().getListOfResourcesToDisplay();
             SetOffenseAbilityDialog.this.resourceNames.add(0, SetOffenseAbilityDialog.this.getString(R.string.none));
             CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                 customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
@@ -330,8 +329,8 @@ public class SetOffenseAbilityDialog extends DialogFragment {
                 if (selectedItemPosition > 0) {
                     final String string = SetOffenseAbilityDialog.this.resource_spinner.getSelectedItem().toString();
                     new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.CharacterDialog)).setTitle(SetOffenseAbilityDialog.this.getString(R.string.remove_resource_confirmation, string)).setPositiveButton(R.string.alert_dialog_remove, (dialogInterface, i2) -> {
-                            mainActivity.allData.customData.removeCustomResourceWithName(string);
-                            SetOffenseAbilityDialog.this.resourceNames = mainActivity.allData.getListOfResourcesToDisplay();
+                            mainActivity.currentCharacter().customData.removeCustomResourceWithName(string);
+                            SetOffenseAbilityDialog.this.resourceNames = mainActivity.currentCharacter().getListOfResourcesToDisplay();
                         SetOffenseAbilityDialog.this.resourceNames.add(0, SetOffenseAbilityDialog.this.getString(R.string.none));
                         CustomAdapter customAdapter2 = new CustomAdapter(view.getContext(), R.layout.simpler_spinner_item, SetOffenseAbilityDialog.this.resourceNames);
                             customAdapter2.setDropDownViewResource(R.layout.simpler_spinner_dropdown_item);
@@ -404,18 +403,18 @@ public class SetOffenseAbilityDialog extends DialogFragment {
             this.entryList.get(this.resourceCode - 1).restoreLong = this.longRest;
             this.entryList.get(this.resourceCode - 1).reset = this.resetType;
             this.entryList.get(this.resourceCode - 1).typeCode = this.spendableCode;
-            ResourceEntry resourceEntryWithDisplayCode = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+            ResourceEntry resourceEntryWithDisplayCode = mainActivity.currentCharacter().customData.getResourceEntryWithDisplayCode(303);
             if (resourceEntryWithDisplayCode != null) {
                 resourceEntryWithDisplayCode.displayCode = -1;
             }
             this.entryList.get(this.resourceCode - 1).displayCode = 303;
         } else {
-            ResourceEntry resourceEntryWithDisplayCode2 = mainActivity.allData.customData.getResourceEntryWithDisplayCode(303);
+            ResourceEntry resourceEntryWithDisplayCode2 = mainActivity.currentCharacter().customData.getResourceEntryWithDisplayCode(303);
             if (resourceEntryWithDisplayCode2 != null) {
                 resourceEntryWithDisplayCode2.displayCode = -1;
             }
         }
-        mainActivity.allData.offenseAbilityDisplay = this.abilityModCode;
+        mainActivity.currentCharacter().offenseAbilityDisplay = this.abilityModCode;
         mainActivity.updateOffenseFragment(true);
     }
 

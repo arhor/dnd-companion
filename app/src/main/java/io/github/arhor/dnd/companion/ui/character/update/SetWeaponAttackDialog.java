@@ -116,15 +116,15 @@ public class SetWeaponAttackDialog extends DialogFragment {
         mainActivity.setTextStyle(this.weapon_proficiency_checkBox, 0);
         mainActivity.setTextStyle(this.proficiency_textView, 0);
         mainActivity.setTextStyle(this.category_button, 0);
-        final int rangeType = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).getRangeType();
-        final int handedType = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).getHandedType();
-        this.proficiencyBonus = mainActivity.allData.proficiencyBonus;
-        this.magicAttackBonus = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).attackMagicBonus;
-        this.miscAttackBonus = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).attackMiscBonus;
-        this.categoryAttackBonus = mainActivity.allData.customData.getTotalGlobalAttackBonusForWeaponTypes(handedType, rangeType);
-        this.abilityModCode = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).abilityCode;
+        final int rangeType = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).getRangeType();
+        final int handedType = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).getHandedType();
+        this.proficiencyBonus = mainActivity.currentCharacter().proficiencyBonus;
+        this.magicAttackBonus = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).attackMagicBonus;
+        this.miscAttackBonus = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).attackMiscBonus;
+        this.categoryAttackBonus = mainActivity.currentCharacter().customData.getTotalGlobalAttackBonusForWeaponTypes(handedType, rangeType);
+        this.abilityModCode = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).abilityCode;
         this.abilityMod = getAbilityMod();
-        this.proficient_with_weapon = mainActivity.allData.weaponList.getWeapon(this.weaponNumber).proficient;
+        this.proficient_with_weapon = mainActivity.currentCharacter().weaponList.getWeapon(this.weaponNumber).proficient;
         this.proficiency_bonus_editText.setText(String.format(Locale.ROOT, "%d", this.proficiencyBonus));
         this.weapon_ability_mod_editText.setText(String.format(Locale.ROOT, "%d", this.abilityMod));
         this.weapon_magic_bonus_editText.setText(String.format(Locale.ROOT, "%d", this.magicAttackBonus));
@@ -145,7 +145,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
                 setWeaponCategoryBonusesDialog.dismissListener = dialogInterface ->  {
                         MainActivity mainActivity2 = (MainActivity) SetWeaponAttackDialog.this.getActivity();
                         if (mainActivity2 != null) {
-                            SetWeaponAttackDialog.this.categoryAttackBonus = mainActivity2.allData.customData.getTotalGlobalAttackBonusForWeaponTypes(handedType, rangeType);
+                            SetWeaponAttackDialog.this.categoryAttackBonus = mainActivity2.currentCharacter().customData.getTotalGlobalAttackBonusForWeaponTypes(handedType, rangeType);
                         }
                         SetWeaponAttackDialog.this.updateAttackTextViews();
                     };
@@ -162,7 +162,7 @@ public class SetWeaponAttackDialog extends DialogFragment {
 
     @SuppressWarnings("ConstantConditions")
     private int getAbilityMod() {
-        int mod = ((MainActivity) getActivity()).allData.abilityScores.getMod(this.abilityModCode);
+        int mod = ((MainActivity) getActivity()).currentCharacter().abilityScores.getMod(this.abilityModCode);
         int i = this.abilityModCode;
         String str = "Str";
         if (i != 0) {
@@ -201,9 +201,9 @@ public class SetWeaponAttackDialog extends DialogFragment {
     @SuppressWarnings("ConstantConditions")
     public void setName() {
         MainActivity mainActivity = (MainActivity) getActivity();
-        mainActivity.allData.weaponList.setWeaponAttackBonus(this.weaponNumber, 0, this.magicAttackBonus);
-        mainActivity.allData.weaponList.setWeaponAttackBonus(this.weaponNumber, 1, this.miscAttackBonus);
-        mainActivity.allData.weaponList.setWeaponProficient(this.weaponNumber, this.proficient_with_weapon);
+        mainActivity.currentCharacter().weaponList.setWeaponAttackBonus(this.weaponNumber, 0, this.magicAttackBonus);
+        mainActivity.currentCharacter().weaponList.setWeaponAttackBonus(this.weaponNumber, 1, this.miscAttackBonus);
+        mainActivity.currentCharacter().weaponList.setWeaponProficient(this.weaponNumber, this.proficient_with_weapon);
         mainActivity.updateOffenseFragment(true);
     }
 }

@@ -147,7 +147,7 @@ public class NewWeaponDialog extends DialogFragment {
         mainActivity.setTextStyle(this.select_radio, 0);
         mainActivity.setTextStyle(this.strength_finesse_radio, 0);
         mainActivity.setTextStyle(this.dexterity_finesse_radio, 0);
-        int classLevel = mainActivity.allData.classTracker.getClassLevel(7);
+        int classLevel = mainActivity.currentCharacter().classTracker.getClassLevel(7);
         if (classLevel >= 17) {
             this.monkCode = 5;
         } else if (classLevel >= 11) {
@@ -166,7 +166,7 @@ public class NewWeaponDialog extends DialogFragment {
         int[] iArr3 = iArr[1];
         iArr3[0] = R.array.martial_melee_weapon_names;
         iArr3[1] = R.array.martial_ranged_weapon_names;
-        this.unarmedFeat = mainActivity.allData.featCode.contains(38);
+        this.unarmedFeat = mainActivity.currentCharacter().featCode.contains(38);
         this.finesse_weapons = new ArrayList<>();
         this.monk_weapons = new ArrayList<>();
         this.finesse_weapons.add("Dagger");
@@ -276,7 +276,7 @@ public class NewWeaponDialog extends DialogFragment {
         int range;
         MainActivity mainActivity = (MainActivity) requireActivity();
         if (this.weapon_radioGroup.getCheckedRadioButtonId() == this.custom_radio.getId()) {
-            mainActivity.allData.weaponList.addWeapon();
+            mainActivity.currentCharacter().weaponList.addWeapon();
         } else {
             if (this.finesse_layout.getVisibility() == View.VISIBLE) {
                 if (this.finesse_radioGroup.getCheckedRadioButtonId() == this.strength_finesse_radio.getId()) {
@@ -287,7 +287,7 @@ public class NewWeaponDialog extends DialogFragment {
             } else {
                 this.abilityModCode = this.weapon_range_spinner.getSelectedItemPosition();
             }
-            CustomWeapon customWeaponByName = mainActivity.customManager.getCustomWeaponByName(this.weapon_name);
+            CustomWeapon customWeaponByName = mainActivity.customManager().getCustomWeaponByName(this.weapon_name);
             if (customWeaponByName != null) {
                 int handed = customWeaponByName.getHanded();
                 range = customWeaponByName.getRange();
@@ -296,7 +296,7 @@ public class NewWeaponDialog extends DialogFragment {
                 i = 0;
                 range = 0;
             }
-            mainActivity.allData.weaponList.addWeapon(this.weapon_name, this.weapon_range, this.weapon_damage_type, this.abilityModCode, this.die_number, this.die_size, i, range);
+            mainActivity.currentCharacter().weaponList.addWeapon(this.weapon_name, this.weapon_range, this.weapon_damage_type, this.abilityModCode, this.die_number, this.die_size, i, range);
         }
         mainActivity.updateOffenseFragment(true);
     }
