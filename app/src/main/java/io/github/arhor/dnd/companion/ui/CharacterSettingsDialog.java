@@ -127,7 +127,7 @@ public class CharacterSettingsDialog extends DialogFragment {
             mainActivity.setTextStyle(this.downArrow[i], 0);
             i = i2;
         }
-        this.maxBackups.setText(Long.toString(mainActivity.MAX_BACKUP_ENTRIES));
+        this.maxBackups.setText(Long.toString(mainActivity.getMaxBackupEntries()));
         this.upArrow[0].setEnabled(false);
         this.downArrow[4].setEnabled(false);
         this.layout = mainActivity.allData.pagePosition;
@@ -228,7 +228,7 @@ public class CharacterSettingsDialog extends DialogFragment {
         } catch (Exception unused) {
             i = 20;
         }
-        mainActivity.MAX_BACKUP_ENTRIES = i;
+        mainActivity.setMaxBackupEntries(i);
         SharedPreferences.Editor editorEdit = mainActivity.getSharedPreferences("FifthEditionCharacterSheetPreferences", 0).edit();
         editorEdit.putInt("maxBackupEntries", i);
         editorEdit.apply();
