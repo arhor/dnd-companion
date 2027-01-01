@@ -104,7 +104,7 @@ class SetWeaponNameDialog : DialogFragment() {
 
     fun setName() {
         (activity as? MainActivity)?.run {
-            allData!!.weaponList.let {
+            currentCharacter().weaponList.let {
                 it.setWeaponName(weaponNumber, weaponName.value)
                 it.setWeaponRange(weaponNumber, weaponRange.value)
                 it.setWeaponDamageType(weaponNumber, weaponDamageType.intValue)

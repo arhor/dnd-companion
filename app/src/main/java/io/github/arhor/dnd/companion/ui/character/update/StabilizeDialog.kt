@@ -52,7 +52,7 @@ class StabilizeDialog : DialogFragment() {
 
     fun stabilize() {
         (activity as? MainActivity)?.run {
-            allData!!.also { character ->
+            currentCharacter().also { character ->
                 character.deathSaveSuccesses = 0
                 character.deathSaveFailures = 0
                 character.currentHealth = 1
