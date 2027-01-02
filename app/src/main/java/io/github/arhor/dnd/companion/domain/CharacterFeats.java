@@ -60,6 +60,10 @@ public class CharacterFeats {
         return this.feats.size();
     }
 
+    public List<Integer> getFeats() {
+        return this.feats;
+    }
+
     public String print(final boolean clearSave) {
         if (clearSave) {
         }

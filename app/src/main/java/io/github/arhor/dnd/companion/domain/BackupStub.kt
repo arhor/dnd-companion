@@ -1,7 +1,8 @@
 package io.github.arhor.dnd.companion.domain
 
-class BackupStub(
+data class BackupStub(
     val dataId: Int,
     val name: String?,
-    val time: String?,
+    val levelText: String?,
+    val createdAt: Long,
 )

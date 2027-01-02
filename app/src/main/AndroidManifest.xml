@@ -25,6 +25,7 @@
     </queries>
 
     <application
+        android:name=".DndCompanionApplication"
         android:allowBackup="true"
         android:appCategory="game"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"

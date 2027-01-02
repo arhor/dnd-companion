@@ -18,6 +18,7 @@ import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager.widget.ViewPager
+import dagger.hilt.android.AndroidEntryPoint
 import io.github.arhor.dnd.companion.R
 import io.github.arhor.dnd.companion.character.CharacterSession
 import io.github.arhor.dnd.companion.data.BuiltInContentLoader
@@ -52,10 +53,15 @@ import io.github.arhor.dnd.companion.ui.character.update.SetWeaponDamageDialog
 import io.github.arhor.dnd.companion.ui.character.update.SetWeaponNameDialog
 import io.github.arhor.dnd.companion.ui.character.update.StabilizeDialog
 import io.github.arhor.dnd.companion.ui.custom.CustomWeaponSelectDialog
+import javax.inject.Inject
 
 @Suppress("DEPRECATION")
 @SuppressLint("SetTextI18n")
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    @Inject
+    lateinit var characterRepository: CharacterRepository
+
     private val mainPageChangeListener = object : ViewPager.SimpleOnPageChangeListener() {
         override fun onPageScrollStateChanged(state: Int) {
             if (state == 0) {
@@ -83,7 +89,7 @@ class MainActivity : AppCompatActivity() {
         }
         supportActionBar?.title = ""
 
-        characterSession = CharacterSession(this, CharacterRepository(this))
+        characterSession = CharacterSession(this, characterRepository)
         pages = SheetPages(this, characterSession)
         presenter = SheetPresenter(this, pages, characterSession)
 

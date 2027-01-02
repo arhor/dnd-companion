@@ -144,6 +144,10 @@ public class CharacterStats {
         this.abilityToAllSaves = i;
     }
 
+    public void restoreAbilityToAllSaves(int i) {
+        this.abilityToAllSaves = i;
+    }
+
     public int getAbilityToAllSaves() {
         return this.abilityToAllSaves;
     }
