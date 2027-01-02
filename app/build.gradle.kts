@@ -53,8 +53,12 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
-        languageVersion = KotlinVersion.KOTLIN_2_5
+        languageVersion = KotlinVersion.KOTLIN_2_4
     }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
@@ -74,6 +78,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.viewpager)
     implementation(libs.hilt.android)
+    implementation(libs.javax.inject)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)

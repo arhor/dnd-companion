@@ -164,6 +164,42 @@ public class CharacterResources {
         return -1;
     }
 
+    public int getDefenseResource(int i) {
+        if (i < 0 || i > 5) {
+            return -1;
+        }
+        return this.defense[i];
+    }
+
+    public void setDefenseResource(int i, int value) {
+        if (i < 0 || i > 5) {
+            return;
+        }
+        this.defense[i] = value;
+    }
+
+    public int getSpellResource(int i) {
+        if (i < 0 || i > 2) {
+            return -1;
+        }
+        return this.spells[i];
+    }
+
+    public void setSpellResource(int i, int value) {
+        if (i < 0 || i > 2) {
+            return;
+        }
+        this.spells[i] = value;
+    }
+
+    public List<Resource> getResources() {
+        return this.data;
+    }
+
+    public void setResources(List<Resource> resources) {
+        this.data = new ArrayList<>(resources);
+    }
+
     public int getOffenseResource(int i) {
         if (i < 0 || i > 2) {
             return -1;

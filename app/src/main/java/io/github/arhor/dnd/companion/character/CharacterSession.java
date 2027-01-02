@@ -2,14 +2,11 @@ package io.github.arhor.dnd.companion.character;
 
 import androidx.fragment.app.FragmentActivity;
 
-import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 import io.github.arhor.dnd.companion.data.CharacterRepository;
 import io.github.arhor.dnd.companion.domain.BackupStub;
@@ -135,17 +132,6 @@ public final class CharacterSession {
 
     public List<String> getCharacterNames() {
         final List<String> characterNames = repository.getCharacterNames();
-        for (int i = 0; i < characterNames.size(); i++) {
-            String name;
-            try {
-                name = characterNames.get(i).split("⊠")[15]
-                    + ", "
-                    + characterNames.get(i).split("⊠")[16];
-            } catch (Exception ignored) {
-                name = " , ";
-            }
-            characterNames.set(i, name);
-        }
         if (characterNames.size() > character.characterNumber) {
             characterNames.set(
                 character.characterNumber,
@@ -156,23 +142,20 @@ public final class CharacterSession {
     }
 
     public List<BackupStub> getBackupInfo() {
-        final List<BackupStub> backups = repository.getBackupListInfo();
-        Collections.reverse(backups);
-        return backups;
+        return repository.getBackupListInfo();
     }
 
     public ArrayList<String> getBackupNames(final List<BackupStub> backups) {
         final ArrayList<String> names = new ArrayList<>();
         for (final BackupStub backup : backups) {
-            if (backup == null || backup.getName() == null) {
+            if (backup == null) {
                 continue;
             }
             String date;
             String name;
             try {
-                final String[] parts = backup.getName().split("⊠");
-                name = parts[15] + ", " + parts[16];
-                date = formatBackupDate(Timestamp.valueOf(backup.getTime()));
+                name = backup.getName() + ", " + (backup.getLevelText() == null ? "" : backup.getLevelText());
+                date = formatBackupDate(new Date(backup.getCreatedAt()));
             } catch (Exception ignored) {
                 date = "";
                 name = " , ";
@@ -187,10 +170,9 @@ public final class CharacterSession {
     }
 
     public void loadCharacterBackup(final int dataId) {
-        final Map<String, String> backupInfo = repository.getBackupInfo(dataId);
-        backupInfo.put("dataId", Integer.toString(character.totalCharacters + 1));
-        character.totalCharacters++;
-        repository.insertRawCharacter(backupInfo);
+        if (repository.restoreBackup(dataId)) {
+            character.totalCharacters++;
+        }
     }
 
     public void deleteBackup(final int characterNumber) {

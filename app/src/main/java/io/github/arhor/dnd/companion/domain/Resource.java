@@ -17,6 +17,34 @@ public class Resource {
         this.name = "";
     }
 
+    public Resource(int id, int value, String name, int remaining, int extra) {
+        this.id = id;
+        this.value = value;
+        this.name = name;
+        this.remaining = remaining;
+        this.extra = extra;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getValue() {
+        return value;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getRemaining() {
+        return remaining;
+    }
+
+    public int getExtra() {
+        return extra;
+    }
+
     public Resource(List<String> list) {
         if (list.size() != 5) {
             return;
