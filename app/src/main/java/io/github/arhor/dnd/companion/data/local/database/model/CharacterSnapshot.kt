@@ -153,6 +153,7 @@ data class WeaponState(
     val proficient: Boolean,
     val damageAddAbility: Boolean,
     val damageDice: List<DamageDieState>,
+    val totalDamageDice: Int = damageDice.size,
 )
 
 @Serializable

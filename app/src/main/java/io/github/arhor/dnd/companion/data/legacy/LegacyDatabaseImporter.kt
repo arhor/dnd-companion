@@ -4,11 +4,13 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
+import android.util.Log
 import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.arhor.dnd.companion.data.local.database.CharacterDatabase
 import io.github.arhor.dnd.companion.data.local.database.entity.CharacterBackupEntity
 import io.github.arhor.dnd.companion.data.local.database.entity.CharacterEntity
+import io.github.arhor.dnd.companion.data.local.database.entity.LegacyImportStateEntity
 import io.github.arhor.dnd.companion.data.local.database.model.CharacterSnapshot
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -28,7 +30,17 @@ class LegacyDatabaseImporter @Inject constructor(
     )
 
     fun importIfNeeded(database: CharacterDatabase) {
+        val importStateDao = database.legacyImportStateDao()
+        val existingState = runBlocking { importStateDao.get() }
+        if (existingState != null) {
+            if (selectionStore.selectedCharacterIndex == null) {
+                selectionStore.selectedCharacterIndex = existingState.selectedCharacterIndex
+            }
+            archiveLegacyDatabaseIfPresent()
+            return
+        }
         if (preferences.getBoolean(KEY_IMPORTED, false)) {
+            archiveLegacyDatabaseIfPresent()
             return
         }
         val legacyFile = context.getDatabasePath(LEGACY_DATABASE_NAME)
@@ -42,7 +54,8 @@ class LegacyDatabaseImporter @Inject constructor(
                 null,
                 SQLiteDatabase.OPEN_READONLY,
             )
-        } catch (_: SQLiteException) {
+        } catch (exception: SQLiteException) {
+            Log.w(TAG, "Failed to open legacy database; leaving it untouched", exception)
             return
         }
 
@@ -53,6 +66,9 @@ class LegacyDatabaseImporter @Inject constructor(
             characters = readCharacters(legacyDatabase)
             backups = readBackups(legacyDatabase)
             selection = readSelection(legacyDatabase)
+        } catch (exception: Exception) {
+            Log.w(TAG, "Failed to read legacy database; leaving it untouched", exception)
+            return
         } finally {
             legacyDatabase.close()
         }
@@ -84,6 +100,9 @@ class LegacyDatabaseImporter @Inject constructor(
                         ),
                     )
                 }
+                importStateDao.upsert(
+                    LegacyImportStateEntity(selectedCharacterIndex = selection),
+                )
             }
         }
 
@@ -106,17 +125,16 @@ class LegacyDatabaseImporter @Inject constructor(
         }
 
     private fun readSelection(database: SQLiteDatabase): Int? {
-        try {
-            database.rawQuery(
-                "SELECT characterNumber FROM characterlist WHERE dataId = 1",
-                null,
-            ).use { cursor ->
-                if (cursor.moveToFirst() && !cursor.isNull(0)) {
-                    return cursor.getString(0)?.toIntOrNull()
-                }
-            }
-        } catch (_: SQLiteException) {
+        if (!tableExists(database, "characterlist")) {
             return null
+        }
+        database.rawQuery(
+            "SELECT characterNumber FROM characterlist WHERE dataId = 1",
+            null,
+        ).use { cursor ->
+            if (cursor.moveToFirst() && !cursor.isNull(0)) {
+                return cursor.getString(0)?.toIntOrNull()
+            }
         }
         return null
     }
@@ -126,17 +144,29 @@ class LegacyDatabaseImporter @Inject constructor(
         table: String,
         mapper: (Cursor) -> T,
     ): List<T> {
-        val rows = mutableListOf<T>()
-        try {
-            database.rawQuery("SELECT * FROM $table ORDER BY dataId ASC", null).use { cursor ->
-                while (cursor.moveToNext()) {
-                    rows.add(mapper(cursor))
-                }
-            }
-        } catch (_: SQLiteException) {
+        if (!tableExists(database, table)) {
             return emptyList()
         }
+        val rows = mutableListOf<T>()
+        database.rawQuery("SELECT * FROM $table ORDER BY dataId ASC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                rows.add(mapper(cursor))
+            }
+        }
         return rows
+    }
+
+    private fun tableExists(database: SQLiteDatabase, table: String): Boolean =
+        database.rawQuery(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+            arrayOf(table),
+        ).use { cursor -> cursor.moveToFirst() }
+
+    private fun archiveLegacyDatabaseIfPresent() {
+        val legacyFile = context.getDatabasePath(LEGACY_DATABASE_NAME)
+        if (legacyFile.exists()) {
+            archiveLegacyDatabase(legacyFile)
+        }
     }
 
     private fun archiveLegacyDatabase(legacyFile: File) {
@@ -161,6 +191,7 @@ class LegacyDatabaseImporter @Inject constructor(
     )
 
     private companion object {
+        const val TAG = "LegacyDatabaseImporter"
         const val LEGACY_DATABASE_NAME = "charactersheetdata.db"
         const val PREFERENCES_NAME = "FifthEditionCharacterSheetPreferences"
         const val KEY_IMPORTED = "legacyDatabaseImported"

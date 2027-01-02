@@ -70,14 +70,14 @@ object CharacterSnapshotMapper {
             backgroundCode = character.backgroundCode,
             pagePositions = character.pagePosition.toList(),
             unarmoredDefense = character.unarmoredDefense,
-            featCodes = character.featCode.getFeats().toList(),
+            featCodes = character.featCode.getFeats().filter { it >= 0 }.toList(),
             multiclass = character.classTracker.data.map { singleClass ->
                 ClassState(
                     level = singleClass.level,
                     classCode = singleClass.classCode,
                     archetypeCode = singleClass.archetypeCode,
-                    featureACodes = singleClass.featureA.filterNotNull(),
-                    featureBCodes = singleClass.featureB.filterNotNull(),
+                    featureACodes = singleClass.featureA.filterNotNull().filter { it >= 0 },
+                    featureBCodes = singleClass.featureB.filterNotNull().filter { it >= 0 },
                 )
             },
             weapons = character.weaponList.weaponList.map { weapon ->
@@ -95,6 +95,7 @@ object CharacterSnapshotMapper {
                     damageDice = weapon.damageDice.map { die ->
                         DamageDieState(number = die.number, size = die.size)
                     },
+                    totalDamageDice = weapon.totalDamageDice,
                 )
             },
             abilityScores = AbilityScoresState(
@@ -185,7 +186,7 @@ object CharacterSnapshotMapper {
                 globalDamageBonus = customData.globalDamageBonus.map { it.toList() },
                 hitPointsLevelUpBonus = customData.hitPointsLevelUpBonus,
                 mediumArmorMaxDex = customData.mediumArmorMaxDex,
-                menuSelections = customData.menuSelections.mapValues { it.value.toList() },
+                menuSelections = customData.menuSelections.mapValues { it.value.toMutableList() },
                 race = customData.race,
                 resourceList = customData.resourceList.map { resource ->
                     ResourceEntryState(
@@ -236,7 +237,7 @@ object CharacterSnapshotMapper {
         character.unarmoredDefense = snapshot.unarmoredDefense
 
         val characterFeats = CharacterFeats()
-        snapshot.featCodes.forEach(characterFeats::add)
+        snapshot.featCodes.filter { it >= 0 }.forEach(characterFeats::add)
         character.featCode = characterFeats
 
         val multiclass = MulticlassData()
@@ -250,8 +251,8 @@ object CharacterSnapshotMapper {
                 featureACodes = mutableListOf(),
                 featureBCodes = mutableListOf(),
             )
-            singleClass.featureA.addAll(state.featureACodes)
-            singleClass.featureB.addAll(state.featureBCodes)
+            singleClass.featureA.addAll(state.featureACodes.filter { it >= 0 })
+            singleClass.featureB.addAll(state.featureBCodes.filter { it >= 0 })
             multiclass.data.add(singleClass)
         }
         multiclass.totalClasses = multiclass.data.size
@@ -272,7 +273,7 @@ object CharacterSnapshotMapper {
                 proficient = state.proficient
                 damageAddAbility = state.damageAddAbility
                 damageDice = state.damageDice.map { DamageDie(it.number, it.size) }.toMutableList()
-                totalDamageDice = damageDice.size
+                totalDamageDice = state.totalDamageDice
             }
             attackPane.addWeapon(weapon)
         }
@@ -294,7 +295,7 @@ object CharacterSnapshotMapper {
             stats.setSave(index, saves[index])
             stats.setBonus(index, bonuses[index])
         }
-        stats.setAbilityToAllSaves(scores.abilityToAllSaves.coerceIn(0, 6))
+        stats.restoreAbilityToAllSaves(scores.abilityToAllSaves)
         character.abilityScores = stats
 
         val skillSnapshot = snapshot.skills.skills
@@ -320,6 +321,9 @@ object CharacterSnapshotMapper {
         spellList.hide_cantrips = spellSnapshot.hideCantrips
         val spellsByLevel = MutableList(10) { mutableListOf<Spell>() }
         spellSnapshot.spells.forEach { state ->
+            if (state.name.isEmpty()) {
+                return@forEach
+            }
             val spell = Spell(state.level, state.name).apply {
                 range = state.range
                 casting_time = state.castingTime
@@ -352,9 +356,6 @@ object CharacterSnapshotMapper {
         snapshot.hitDice.forEachIndexed { index, die ->
             hitDice.addDie(die.number, die.size)
             hitDice.setRemaining(index, die.remaining)
-        }
-        if (hitDice.count() == 0) {
-            hitDice.addDie(1, 8)
         }
         character.hitDiceList = hitDice
 
@@ -403,7 +404,7 @@ object CharacterSnapshotMapper {
             hitPointsLevelUpBonus = customData.hitPointsLevelUpBonus
             mediumArmorMaxDex = customData.mediumArmorMaxDex
             menuSelections = HashMap<String, List<String>>().apply {
-                customData.menuSelections.forEach { (key, value) -> put(key, value.toList()) }
+                customData.menuSelections.forEach { (key, value) -> put(key, value.toMutableList()) }
             }
             race = customData.race
             resourceList = customData.resourceList.map { state ->

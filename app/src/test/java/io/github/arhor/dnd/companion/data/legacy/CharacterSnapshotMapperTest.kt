@@ -5,6 +5,7 @@ import io.github.arhor.dnd.companion.domain.ClassEntry
 import io.github.arhor.dnd.companion.domain.DamageDie
 import io.github.arhor.dnd.companion.domain.ResourceEntry
 import io.github.arhor.dnd.companion.domain.SingleClass
+import io.github.arhor.dnd.companion.data.local.database.model.SpellState
 import io.github.arhor.dnd.companion.domain.Spell
 import io.github.arhor.dnd.companion.domain.Weapon
 import org.junit.Assert.assertArrayEquals
@@ -220,5 +221,77 @@ class CharacterSnapshotMapperTest {
         assertEquals("Rage", restored.customData.resourceList.last().name)
         assertEquals(3, restored.customData.resourceList.last().max)
         assertEquals(2, restored.customData.resourceList.last().current)
+    }
+
+    @Test
+    fun applyRestoresMutableMenuSelectionLists() {
+        val character = Character().apply {
+            customData.menuSelections["single"] = mutableListOf("Defense")
+            customData.menuSelections["empty"] = mutableListOf()
+        }
+        val snapshot = CharacterSnapshotMapper.toSnapshot(character)
+        val restored = Character()
+        CharacterSnapshotMapper.apply(snapshot, restored)
+
+        val single = restored.customData.menuSelections.getValue("single")
+        single.add("Archery")
+        val empty = restored.customData.menuSelections.getValue("empty")
+        empty.add("Dueling")
+
+        assertEquals(listOf("Defense", "Archery"), single)
+        assertEquals(listOf("Dueling"), empty)
+    }
+
+    @Test
+    fun applyMatchesLegacyNormalizationForEdgeValues() {
+        val character = Character().apply {
+            hitDiceList.removeDie(0)
+            featCode.add(4)
+            weaponList.addWeapon(Weapon("Longsword", "Melee", 1, 0, 1, 6))
+        }
+        val base = CharacterSnapshotMapper.toSnapshot(character)
+        val snapshot = base.copy(
+            featCodes = listOf(-1, 4),
+            weapons = base.weapons.map { it.copy(totalDamageDice = 3) },
+            abilityScores = base.abilityScores.copy(abilityToAllSaves = 9),
+            spells = base.spells.copy(
+                spells = listOf(
+                    SpellState(
+                        level = 1,
+                        name = "",
+                        range = "",
+                        castingTime = "",
+                        save = "",
+                        duration = "",
+                        text = "",
+                        prepared = true,
+                        color = 0,
+                    ),
+                    SpellState(
+                        level = 1,
+                        name = "Magic Missile",
+                        range = "",
+                        castingTime = "",
+                        save = "",
+                        duration = "",
+                        text = "",
+                        prepared = true,
+                        color = 0,
+                    ),
+                ),
+            ),
+        )
+
+        val restored = Character()
+        CharacterSnapshotMapper.apply(snapshot, restored)
+
+        assertEquals(0, restored.hitDiceList.count())
+        assertEquals(9, restored.abilityScores.getAbilityToAllSaves())
+        assertEquals(1, restored.featCode.size())
+        assertEquals(4, restored.featCode.get(0))
+        assertEquals(3, restored.weaponList.getWeapon(0).totalDamageDice)
+        assertEquals(1, restored.weaponList.getWeapon(0).damageDice.size)
+        assertEquals(1, restored.spellList.getSlotsUsed(1))
+        assertEquals("Magic Missile", restored.spellList.getSpellName(1, 0))
     }
 }
