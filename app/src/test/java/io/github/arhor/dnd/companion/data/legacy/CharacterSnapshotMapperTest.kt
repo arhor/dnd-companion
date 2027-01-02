@@ -147,6 +147,7 @@ class CharacterSnapshotMapperTest {
             customData.unarmoredStrikeDieNumber = 1
             customData.unarmoredStrikeDieSize = 4
         }
+        character.transferResourcesToCustomData()
 
         val snapshot = CharacterSnapshotMapper.toSnapshot(character)
         assertEquals("Aria", snapshot.characterName())
@@ -191,15 +192,33 @@ class CharacterSnapshotMapperTest {
         assertEquals(2, restored.classResource.getDefenseResource(0))
         assertEquals(4, restored.classResource.getOffenseResource(0))
         assertEquals(6, restored.classResource.getSpellResource(0))
-        assertEquals("Rage", restored.classResource.getResources().single().getName())
+        assertTrue(restored.classResource.getResources().isEmpty())
         assertEquals(1, restored.customData.abilityModifierToInitiative)
         assertEquals(22, restored.customData.abilityScoreMaximum[0])
         assertEquals("Sage", restored.customData.background)
         assertEquals("Feature", restored.customData.classFeatures.single())
         assertEquals("Evoker", restored.customData.classList.single().archetype)
         assertEquals(listOf("a", "b"), restored.customData.menuSelections["menu"])
-        assertEquals("Ki", restored.customData.resourceList.single().name)
+        assertEquals(listOf("Ki", "Rage"), restored.customData.resourceList.map { it.name })
         assertEquals(1, restored.customData.globalAttackBonus[0][0])
         assertEquals(2, restored.customData.globalDamageBonus[0][0])
+    }
+
+    @Test
+    fun applyTransfersLegacyClassResourcesToCustomData() {
+        val character = Character().apply {
+            classResource.setResources(
+                listOf(io.github.arhor.dnd.companion.domain.Resource(1, 3, "Rage", 2, 1)),
+            )
+        }
+
+        val snapshot = CharacterSnapshotMapper.toSnapshot(character)
+        val restored = Character()
+        CharacterSnapshotMapper.apply(snapshot, restored)
+
+        assertTrue(restored.classResource.getResources().isEmpty())
+        assertEquals("Rage", restored.customData.resourceList.last().name)
+        assertEquals(3, restored.customData.resourceList.last().max)
+        assertEquals(2, restored.customData.resourceList.last().current)
     }
 }

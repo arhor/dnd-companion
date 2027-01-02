@@ -7,6 +7,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import io.github.arhor.dnd.companion.data.legacy.LegacyDatabaseImporter
 import io.github.arhor.dnd.companion.data.local.database.CharacterDatabase
 import io.github.arhor.dnd.companion.data.local.database.converter.CharacterSnapshotConverter
 import io.github.arhor.dnd.companion.data.local.database.dao.CharacterBackupDao
@@ -34,6 +35,7 @@ object DatabaseModule {
     fun provideCharacterDatabase(
         @ApplicationContext context: Context,
         converter: CharacterSnapshotConverter,
+        legacyDatabaseImporter: LegacyDatabaseImporter,
     ): CharacterDatabase = Room.databaseBuilder(
         context,
         CharacterDatabase::class.java,
@@ -41,6 +43,7 @@ object DatabaseModule {
     )
         .addTypeConverter(converter)
         .build()
+        .also(legacyDatabaseImporter::importIfNeeded)
 
     @Provides
     fun provideCharacterDao(database: CharacterDatabase): CharacterDao = database.characterDao()

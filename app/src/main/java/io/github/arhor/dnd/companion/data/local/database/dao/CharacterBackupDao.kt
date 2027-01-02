@@ -26,22 +26,23 @@ interface CharacterBackupDao {
     @Query("DELETE FROM character_backups WHERE id = :id")
     suspend fun deleteById(id: Long)
 
+    @Query("SELECT COUNT(*) FROM character_backups")
+    suspend fun count(): Int
+
     @Query(
         """
         DELETE FROM character_backups
-        WHERE id NOT IN (
-            SELECT id FROM character_backups
-            ORDER BY createdAt DESC, id DESC
-            LIMIT :maxEntries
-        )
+        WHERE createdAt = (SELECT MIN(createdAt) FROM character_backups)
         """,
     )
-    suspend fun trimTo(maxEntries: Int)
+    suspend fun deleteOldestTimestampGroup()
 
     @Transaction
     suspend fun insertWithRetention(entity: CharacterBackupEntity, maxEntries: Int): Long {
         val id = insert(entity)
-        trimTo(maxEntries)
+        if (count() > maxEntries) {
+            deleteOldestTimestampGroup()
+        }
         return id
     }
 }

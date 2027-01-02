@@ -148,7 +148,7 @@ public final class CharacterSession {
     public ArrayList<String> getBackupNames(final List<BackupStub> backups) {
         final ArrayList<String> names = new ArrayList<>();
         for (final BackupStub backup : backups) {
-            if (backup == null) {
+            if (backup == null || backup.getName() == null) {
                 continue;
             }
             String date;

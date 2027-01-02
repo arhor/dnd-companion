@@ -25,28 +25,16 @@ class CharacterRepository @Inject constructor(
 ) {
     fun getListInfo(): IntArray = runBlocking {
         val ids = store.getCharacterIds()
-        if (ids.isEmpty()) {
-            return@runBlocking intArrayOf(-1, 0, 0)
-        }
-        val selectedId = selectionStore.selectedCharacterId
-        val selectedIndex = selectedId
-            ?.let(ids::indexOf)
-            ?.takeIf { it >= 0 }
-            ?: 0
+        val selectedIndex = selectionStore.selectedCharacterIndex ?: NO_SELECTION
         intArrayOf(selectedIndex, ids.size, 0)
     }
 
     fun initializeListInfo(characterNumber: Int, totalCharacters: Int) {
-        selectionStore.selectedCharacterId = null
+        selectionStore.selectedCharacterIndex = characterNumber
     }
 
     fun updateListInfo(characterNumber: Int, totalCharacters: Int) {
-        runBlocking {
-            val id = store.getCharacterIds().getOrNull(characterNumber)
-            if (id != null) {
-                selectionStore.selectedCharacterId = id
-            }
-        }
+        selectionStore.selectedCharacterIndex = characterNumber
     }
 
     fun loadCharacter(dataId: Int, character: Character) {
@@ -54,20 +42,18 @@ class CharacterRepository @Inject constructor(
             val id = store.getCharacterIds().getOrNull(dataId - 1) ?: return@runBlocking
             val snapshot = store.getCharacter(id) ?: return@runBlocking
             CharacterSnapshotMapper.apply(snapshot, character)
-            selectionStore.selectedCharacterId = id
         }
     }
 
     fun insertCharacter(character: Character) {
         val snapshot = CharacterSnapshotMapper.toSnapshot(character)
-        val id = runBlocking {
+        runBlocking {
             store.createCharacter(
                 snapshot = snapshot,
                 name = snapshot.characterName(),
                 levelText = snapshot.levelText(),
             )
         }
-        selectionStore.selectedCharacterId = id
         character.saveToDB = 0
     }
 
@@ -86,27 +72,15 @@ class CharacterRepository @Inject constructor(
 
     fun getCharacterNames(): MutableList<String> = runBlocking {
         store.getCharacterSummaries()
-            .map { summary ->
-                if (summary.name.isBlank() && summary.levelText.isBlank()) {
-                    " , "
-                } else {
-                    "${summary.name}, ${summary.levelText}"
-                }
-            }
+            .map { summary -> "${summary.name}, ${summary.levelText}" }
             .toMutableList()
     }
 
     fun deleteCharacter(dataId: Int) {
         runBlocking {
             val ids = store.getCharacterIds()
-            val deletedIndex = dataId - 1
-            val deletedId = ids.getOrNull(deletedIndex) ?: return@runBlocking
+            val deletedId = ids.getOrNull(dataId - 1) ?: return@runBlocking
             store.deleteCharacter(deletedId)
-            if (selectionStore.selectedCharacterId == deletedId) {
-                val remainingIds = store.getCharacterIds()
-                selectionStore.selectedCharacterId =
-                    remainingIds.getOrNull(deletedIndex) ?: remainingIds.firstOrNull()
-            }
         }
     }
 
@@ -137,6 +111,8 @@ class CharacterRepository @Inject constructor(
     }
 
     fun restoreBackup(dataId: Int): Boolean = runBlocking {
+        // Legacy raw-map restore inserted a blank character for a missing id; keep a safe
+        // no-op guard for stale backup ids instead of creating corrupt rows.
         store.restoreBackup(dataId.toLong()) != null
     }
 
@@ -144,5 +120,9 @@ class CharacterRepository @Inject constructor(
         runBlocking {
             store.deleteBackup(dataId.toLong())
         }
+    }
+
+    private companion object {
+        const val NO_SELECTION = -1
     }
 }

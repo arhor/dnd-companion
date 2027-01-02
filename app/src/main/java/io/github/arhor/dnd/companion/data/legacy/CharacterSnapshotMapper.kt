@@ -425,6 +425,7 @@ object CharacterSnapshotMapper {
             unarmoredStrikeDieSize = customData.unarmoredStrikeDieSize
         }
         character.customData = data
+        character.transferResourcesToCustomData()
     }
 
     private fun List<Int>.padded(size: Int, defaultValue: Int): List<Int> =
